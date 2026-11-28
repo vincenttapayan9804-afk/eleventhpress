@@ -120,7 +120,7 @@ export function OpenResourcesSection() {
               {r.coverKind === "tile" ? (
                 <span className="mt-2 flex items-start justify-center gap-1 text-center text-[0.6rem] leading-snug text-muted-foreground">
                   <Info className="mt-px h-2.5 w-2.5 shrink-0" aria-hidden />
-                  <span>Identification tile · original cover not reproduced</span>
+                  <span>Eleventh Press display cover · original not reproduced</span>
                 </span>
               ) : r.coverRights && (
                 <span className="mt-2 flex items-start justify-center gap-1 text-center text-[0.6rem] leading-snug text-muted-foreground">
@@ -182,8 +182,9 @@ export function OpenResourcesSection() {
           <span className="font-medium text-foreground">Image rights notice.</span> Cover images and photographs credited
           to third parties (marked “cover image not openly licensed”) remain the exclusive property of their respective
           copyright holders, named in each title&apos;s details. They are excluded from the open licences and may not be
-          reused separately without the holder&apos;s prior written permission. Where a cover may not be shown at all, a
-          plain Eleventh Press identification tile is used instead. Names, logos and emblems shown on the covers,
+          reused separately without the holder&apos;s prior written permission. Where a cover may not be shown at all, an
+          Eleventh Press display cover is used instead: a new design, not the publisher&apos;s cover, made only from
+          public-domain artwork (credited with its source in each title&apos;s details) or original Eleventh Press artwork. Names, logos and emblems shown on the covers,
           including the UNESCO, UNICEF, World Health Organization, World Bank Group, Springer Nature and Commonwealth of
           Learning logos, the ASEAN emblem, the Education 2030 and Sustainable Development Goals marks and other partner
           and funder logos, belong to their owners, are not licensed under Creative Commons, and may not be reused
@@ -288,6 +289,15 @@ function ResourceDetail({ r, takeaways }: { r: OpenResource; takeaways: Editoria
         <div className="space-y-3">
           <img src={r.coverPath} alt={`Cover of ${r.title}`} className="w-full rounded-md shadow-lg" />
           <p className="text-[0.65rem] leading-snug text-muted-foreground">{r.coverCredit}</p>
+          {r.coverArt?.sourceUrl && (
+            <p className="text-[0.65rem] leading-snug text-muted-foreground">
+              Cover artwork source:{" "}
+              <a href={r.coverArt.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                Wikimedia Commons
+              </a>{" "}
+              ({r.coverArt.licence.toLowerCase()}).
+            </p>
+          )}
           {r.coverRights && (
             <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-2.5 text-[0.65rem] leading-snug">
               <p className="flex items-center gap-1 font-semibold">

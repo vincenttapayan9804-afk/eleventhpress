@@ -10,8 +10,10 @@
  * are served as received (public/open-resources/). Covers are renderings of
  * each PDF's own first page, except where the cover may not be reused (the
  * OECD forbids reuse of its cover images; other covers carry stock or
- * third-party images whose rights are not stated). Those titles show a plain
- * Eleventh Press identification tile instead (`coverKind: "tile"`).
+ * third-party images whose rights are not stated). Those titles show an
+ * Eleventh Press display cover instead (`coverKind: "tile"`): a new design
+ * built only from public-domain artwork or original Eleventh Press artwork,
+ * credited in `coverArt`, and labelled as not being the original cover.
  *
  * Licence obligations reflected in the UI (src/components/open-resources-section.tsx):
  * - attribution to the rights holder, with the licence named and linked;
@@ -43,6 +45,17 @@ export type CoverRights = {
   owner: string;
   /** Why the image sits outside the open licence (quoting the publisher where it says so). */
   basis: string;
+};
+
+/** The artwork on an Eleventh Press display cover: public domain, or original to Eleventh Press. */
+export type CoverArt = {
+  work: string;
+  creator: string;
+  date: string;
+  /** "Public domain", or "Original artwork © Eleventh Press". */
+  licence: string;
+  /** Wikimedia Commons file page the image was taken from. */
+  sourceUrl?: string;
 };
 
 export type OpenResource = {
@@ -88,8 +101,12 @@ export type OpenResource = {
    * terms restrict elements printed in the PDF, such as its cover image).
    */
   pdfHost?: "local" | "publisher";
-  /** "tile" when the original cover may not be shown and an Eleventh Press identification tile is used. */
+  /**
+   * "tile" when the original cover may not be shown and an Eleventh Press
+   * display cover is used instead (artwork named in `coverArt`).
+   */
   coverKind?: "original" | "tile";
+  coverArt?: CoverArt;
   funding?: string;
   summary: string;
   description: string[];
@@ -168,14 +185,20 @@ const COL_TERMS = { label: "Commonwealth of Learning Open Access Repository (OAS
 
 /** The OECD's own licence condition, printed on each OECD title's imprint page. */
 const OECD_NOTICE =
-  "Per the OECD's licence conditions, the CC BY 4.0 licence does not apply to third-party material in the work, and the OECD logo, visual identity and cover image may not be used without the OECD's express permission. For that reason Eleventh Press does not redistribute this PDF: the download links go to the OECD's own copy, and a plain identification tile stands in for the cover. No OECD endorsement of Eleventh Press is suggested or implied.";
+  "Per the OECD's licence conditions, the CC BY 4.0 licence does not apply to third-party material in the work, and the OECD logo, visual identity and cover image may not be used without the OECD's express permission. For that reason Eleventh Press does not redistribute this PDF: the download links go to the OECD's own copy, and an Eleventh Press display cover stands in for the publisher's cover. No OECD endorsement of Eleventh Press is suggested or implied.";
 
 const WORLD_BANK_NOTICE =
   "Per the World Bank, it does not necessarily own each component of the content in the work (such as tables, figures or images); the licence does not warrant that reusing a third-party component will not infringe its owner's rights, and permission for such reuse must be sought from that owner.";
 
-/** Shown for titles whose cover is replaced by an Eleventh Press identification tile. */
+/** Shown for titles whose cover is replaced by an Eleventh Press display cover. */
 export const TILE_COVER_CREDIT =
-  "Identification tile designed by Eleventh Press. The publication's original cover is not reproduced on this page.";
+  "Display cover designed by Eleventh Press. The publication's original cover is not reproduced on this page.";
+
+/** Credit line for an Eleventh Press display cover, naming the artwork used on it. */
+export function displayCoverCredit(art: CoverArt): string {
+  const source = art.creator === "Eleventh Press" ? `Artwork: ${art.work}, Eleventh Press` : `Artwork: ${art.creator}, ${art.work}, ${art.date} (${art.licence.toLowerCase()})`;
+  return `${TILE_COVER_CREDIT} ${source}.`;
+}
 
 const unesdoc = (id: string) => `https://unesdoc.unesco.org/ark:/48223/pf0000${id}`;
 
@@ -847,7 +870,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
     terms: OECD_TERMS,
     rightsHolder: "© OECD 2026",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "The School of Athens", creator: "Raphael", date: "1509–1511", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg" },
+    coverCredit: displayCoverCredit({ work: "The School of Athens", creator: "Raphael", date: "1509–1511", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg" }),
     coverRights: {
       label: "Gerhard Richter, “Lesende”",
       printedCredit: "Photo credits: Cover © Gerhard Richter 2025 (23122025).",
@@ -896,7 +920,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
     terms: OECD_TERMS,
     rightsHolder: "© OECD 2026",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "Composition VIII", creator: "Wassily Kandinsky", date: "1923", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1923_-_Composition_8,_huile_sur_toile,_140_cm_x_201_cm,_Mus%C3%A9e_Guggenheim,_New_York.jpg" },
+    coverCredit: displayCoverCredit({ work: "Composition VIII", creator: "Wassily Kandinsky", date: "1923", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1923_-_Composition_8,_huile_sur_toile,_140_cm_x_201_cm,_Mus%C3%A9e_Guggenheim,_New_York.jpg" }),
     coverRights: {
       label: "© Viktoriia Hnatiuk/Shutterstock",
       printedCredit: "Photo credits: © Viktoriia Hnatiuk/Shutterstock.",
@@ -1034,7 +1059,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
       "The licence is recorded on the World Bank Open Knowledge Repository record for this report (hdl.handle.net/10986/42811). The report's own rights page permits reproduction, in whole or in part, for noncommercial purposes with full attribution.",
     rightsHolder: "© 2025 The World Bank",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "Eight-point star lattice (original illustration)", creator: "Eleventh Press", date: "2026", licence: "Original artwork © Eleventh Press" },
+    coverCredit: displayCoverCredit({ work: "Eight-point star lattice (original illustration)", creator: "Eleventh Press", date: "2026", licence: "Original artwork © Eleventh Press" }),
     coverRights: {
       label: "iStock.com / Vadim Nefedov",
       printedCredit: "Cover photo: iStock.com / Vadim Nefedov",
@@ -1085,7 +1111,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
       "The PDF carries no licence statement; the licence is the one the publisher, Neil Butcher & Associates, states for this paper on its resource page (nba.co.za).",
     rightsHolder: "Neil Butcher & Associates, 2023",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "Power House Mechanic Working on Steam Pump", creator: "Lewis W. Hine", date: "1920", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Lewis_Hine_Power_house_mechanic_working_on_steam_pump.jpg" },
+    coverCredit: displayCoverCredit({ work: "Power House Mechanic Working on Steam Pump", creator: "Lewis W. Hine", date: "1920", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Lewis_Hine_Power_house_mechanic_working_on_steam_pump.jpg" }),
     summary:
       "A practical review of how educational technology can widen access to TVET and improve its quality and relevance, with recommendations matched to each country's stage of EdTech readiness.",
     description: [
@@ -1130,7 +1157,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
       "This file is Chapter 12 (pages 185–200) of Latchem, C. (Ed.) (2017), Using ICTs and Blended Learning in Transforming TVET, provided as a separate chapter extract. Eleventh Press has made no other changes. The complete book is available from the Commonwealth of Learning.",
     rightsHolder: "© UNESCO and Commonwealth of Learning, 2017",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "À la mémoire de J.M. Jacquard (portrait woven on a Jacquard loom)", creator: "after Claude Bonnefond; woven by Didier, Petit et Cie", date: "c. 1839", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:%C3%80_la_m%C3%A9moire_de_J.M._Jacquard_LCCN2002737214.jpg" },
+    coverCredit: displayCoverCredit({ work: "À la mémoire de J.M. Jacquard (portrait woven on a Jacquard loom)", creator: "after Claude Bonnefond; woven by Didier, Petit et Cie", date: "c. 1839", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:%C3%80_la_m%C3%A9moire_de_J.M._Jacquard_LCCN2002737214.jpg" }),
     summary:
       "What it really costs to deliver technical and vocational training at a distance or with technology, and why cheaper per student does not always mean more cost-effective.",
     description: [
@@ -1169,7 +1197,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
     terms: null,
     rightsHolder: "Neil Butcher & Associates, 2019",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "The Tree of Life (Stoclet Frieze)", creator: "Gustav Klimt", date: "1909", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Klimt_Tree_of_Life_1909.jpg" },
+    coverCredit: displayCoverCredit({ work: "The Tree of Life (Stoclet Frieze)", creator: "Gustav Klimt", date: "1909", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Klimt_Tree_of_Life_1909.jpg" }),
     thirdPartyNotice:
       "The publication's cover image is credited to Fati and the Honey Tree, by Osu Library Fund, illustrated by Therson Boadu (Sub-Saharan Publishers), via StoryWeaver. As its licence terms are not restated in the report, Eleventh Press does not reproduce it here. Figures and screenshots of other organisations' platforms remain theirs.",
     funding: "Funded by the William and Flora Hewlett Foundation.",
@@ -1210,7 +1239,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
     terms: null,
     rightsHolder: "Academic Partnerships, 2013",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "Earth's City Lights", creator: "NASA / NOAA Defense Meteorological Satellite Program", date: "1994–1995", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Earth's_City_Lights_by_DMSP,_1994-1995_(large).jpg" },
+    coverCredit: displayCoverCredit({ work: "Earth's City Lights", creator: "NASA / NOAA Defense Meteorological Satellite Program", date: "1994–1995", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Earth's_City_Lights_by_DMSP,_1994-1995_(large).jpg" }),
     thirdPartyNotice:
       "The cover illustration's creator and licence are not stated in the publication, so Eleventh Press does not reproduce it here. The licence stated in the PDF (CC BY-SA 3.0) is used; where a later web listing gives a different licence, the one printed in the work applies.",
     summary:
@@ -1250,7 +1280,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
     terms: null,
     rightsHolder: "Academic Partnerships, 2014",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "The Blue Marble", creator: "NASA, Apollo 17 crew", date: "1972", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg" },
+    coverCredit: displayCoverCredit({ work: "The Blue Marble", creator: "NASA, Apollo 17 crew", date: "1972", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg" }),
     thirdPartyNotice:
       "The cover illustration's creator and licence are not stated in the publication, so Eleventh Press does not reproduce it here. The licence stated in the PDF (CC BY-SA 3.0) is used; where a later web listing gives a different licence, the one printed in the work applies.",
     summary:
@@ -1291,7 +1322,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
     terms: COL_TERMS,
     rightsHolder: "© 2012 by the Commonwealth of Learning",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "Leiden University Library", creator: "Jan Cornelisz. van 't Woudt (Woudanus)", date: "1610", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Leiden_1610.jpg" },
+    coverCredit: displayCoverCredit({ work: "Leiden University Library", creator: "Jan Cornelisz. van 't Woudt (Woudanus)", date: "1610", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Leiden_1610.jpg" }),
     thirdPartyNotice:
       "The cover photograph's creator and licence are not stated in the publication, so Eleventh Press does not reproduce it here.",
     funding:
@@ -1381,7 +1413,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
       "The PDF states: “This publication is licensed under the Creative Commons Attribution-Noncommercial CC BY-NC” and gives no version number; the link above goes to the current version of that licence. DORA's Zenodo record for the guide lists CC BY 4.0, which is more permissive. Eleventh Press follows the stricter licence printed in the PDF itself: the guide is shown unchanged, free of charge and for non-commercial use only.",
     rightsHolder: "Declaration on Research Assessment (DORA), 2026",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "The Astronomer", creator: "Johannes Vermeer", date: "1668", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Astronomer_-_1668.jpg" },
+    coverCredit: displayCoverCredit({ work: "The Astronomer", creator: "Johannes Vermeer", date: "1668", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Astronomer_-_1668.jpg" }),
     thirdPartyNotice:
       "The DORA, Global Research Council and Science Europe logos, the photographs in the guide (for example the one credited “© Peter Madsen”) and the third-party material it quotes or links to are not covered by the licence. The original cover is not reproduced here. DORA, the Global Research Council and Science Europe have not reviewed this listing, and no endorsement of Eleventh Press is suggested or implied.",
     summary:
@@ -1425,7 +1458,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
     terms: null,
     rightsHolder: "© 2026 selection and editorial matter, Malene K. Brandshaug and Axel Borchgrevink; individual chapters, the contributors",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "River meanders (original illustration)", creator: "Eleventh Press", date: "2026", licence: "Original artwork © Eleventh Press" },
+    coverCredit: displayCoverCredit({ work: "River meanders (original illustration)", creator: "Eleventh Press", date: "2026", licence: "Original artwork © Eleventh Press" }),
     thirdPartyNotice:
       "Per the publisher, the Creative Commons licence applies to the Open Access version of the book; any third-party material in it is not included in the licence unless a credit line says otherwise. This is a NoDerivatives licence: Eleventh Press shows the book unchanged and does not adapt, excerpt or translate it, and its Editorial Takeaways are separate commentary, not a version of the book. The Routledge and Taylor & Francis names and logos are trademarks of their owners. Routledge and the authors have not reviewed this listing, and no endorsement of Eleventh Press is suggested or implied.",
     summary:
@@ -1469,7 +1503,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
       "The imprint page states that the Open Access version of the book is available under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 licence. The DOI link above follows Taylor & Francis's pattern for e-book ISBNs; the PDF itself does not print a DOI.",
     rightsHolder: "© 2021 selection and editorial matter, Juha I. Uitto; individual chapters, the contributors",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "Earthrise", creator: "William Anders, NASA Apollo 8", date: "1968", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg" },
+    coverCredit: displayCoverCredit({ work: "Earthrise", creator: "William Anders, NASA Apollo 8", date: "1968", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg" }),
     thirdPartyNotice:
       "This is a NoDerivatives licence: Eleventh Press shows the book unchanged and does not adapt, excerpt or translate it, and its Editorial Takeaways are separate commentary, not a version of the book. Chapters, figures and quotations from other sources remain the property of their owners and are not covered by the licence unless the book says so. The Routledge and Taylor & Francis names and logos are trademarks of their owners. Routledge and the authors have not reviewed this listing, and no endorsement of Eleventh Press is suggested or implied.",
     summary:
@@ -1512,7 +1547,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
     terms: null,
     rightsHolder: "© András Schweitzer / Amsterdam University Press B.V. | Central European University Press, 2026",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "Fractured arcade (original illustration)", creator: "Eleventh Press", date: "2026", licence: "Original artwork © Eleventh Press" },
+    coverCredit: displayCoverCredit({ work: "Fractured arcade (original illustration)", creator: "Eleventh Press", date: "2026", licence: "Original artwork © Eleventh Press" }),
     funding:
       "An electronic version is freely available thanks to the libraries supporting CEU Press's Opening the Future model.",
     thirdPartyNotice:
@@ -1559,7 +1595,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
       "The imprint page states that a PDF version is available free in Open Access under a Creative Commons Attribution-Non Commercial-No Derivatives 3.0 licence. The DOI link above follows Taylor & Francis's pattern for e-book ISBNs; the PDF itself does not print a DOI.",
     rightsHolder: "© 2013 Adèle Langlois",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "The Anatomy Lesson of Dr Nicolaes Tulp", creator: "Rembrandt van Rijn", date: "1632", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg" },
+    coverCredit: displayCoverCredit({ work: "The Anatomy Lesson of Dr Nicolaes Tulp", creator: "Rembrandt van Rijn", date: "1632", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg" }),
     funding:
       "The author's doctoral research and follow-up project were funded by the Wellcome Trust (grant refs 075315 and 096024), with further support from Innogen, the Open University and the University of Lincoln.",
     thirdPartyNotice:
@@ -1605,7 +1642,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
     terms: null,
     rightsHolder: "© 2026 Douglas V. Porpora",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "Stephoidea, plate 71 of Kunstformen der Natur", creator: "Ernst Haeckel", date: "1904", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Haeckel_Stephoidea.jpg" },
+    coverCredit: displayCoverCredit({ work: "Stephoidea, plate 71 of Kunstformen der Natur", creator: "Ernst Haeckel", date: "1904", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Haeckel_Stephoidea.jpg" }),
     thirdPartyNotice:
       "Per the publisher, any third-party material in the book is not included in the Creative Commons licence unless a credit line says otherwise. The Routledge and Taylor & Francis names and logos are trademarks of their owners. Routledge and the author have not reviewed this listing, and no endorsement of Eleventh Press is suggested or implied.",
     summary:
@@ -1648,7 +1686,8 @@ export const OPEN_RESOURCES: OpenResource[] = [
     terms: null,
     rightsHolder: "© 2024 Jonathan Anomaly",
     coverKind: "tile",
-    coverCredit: TILE_COVER_CREDIT,
+    coverArt: { work: "Vitruvian Man", creator: "Leonardo da Vinci", date: "c. 1490", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Da_Vinci_Vitruve_Luc_Viatour.jpg" },
+    coverCredit: displayCoverCredit({ work: "Vitruvian Man", creator: "Leonardo da Vinci", date: "c. 1490", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Da_Vinci_Vitruve_Luc_Viatour.jpg" }),
     thirdPartyNotice:
       "This is a NoDerivatives licence: Eleventh Press shows the book unchanged and does not adapt, excerpt or translate it, and its Editorial Takeaways are separate commentary, not a version of the book. The cover image is credited to Getty and is not reproduced here. The book argues positions on contested ethical questions; they are the author's own, and Eleventh Press neither endorses nor disputes them. The book's back-cover biography states that the author works with a company that offers polygenic embryo screening. The Routledge and Taylor & Francis names and logos are trademarks of their owners. Routledge and the author have not reviewed this listing, and no endorsement of Eleventh Press is suggested or implied.",
     summary:

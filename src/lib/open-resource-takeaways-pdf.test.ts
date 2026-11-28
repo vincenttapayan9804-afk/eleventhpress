@@ -66,10 +66,11 @@ describe("Open Resources catalogue files and rights", () => {
     });
   }
 
-  test("OECD titles link to the OECD's copy and use an identification tile", () => {
+  test("OECD titles link to the OECD's copy and use an Eleventh Press display cover", () => {
     for (const r of OPEN_RESOURCES.filter((x) => x.org === "OECD")) {
       expect(isPublisherHosted(r)).toBe(true);
       expect(r.coverKind).toBe("tile");
+      expect(r.coverArt).toBeDefined();
     }
   });
 
