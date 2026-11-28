@@ -24,7 +24,7 @@ const COVERS = {
     headline: "TB deaths fall, but the diagnosis gap remains", stat: "1.13M", label: "TB deaths in 2025, down 4% on 2024", source: "WHO Global Tuberculosis Report 2026",
   },
   "imf-world-economic-outlook-october-2026-global-growth": {
-    bg: "port", pos: "60% 50%", hue: 220, eyebrow: "News · Business & Economy",
+    bg: "refinery", pos: "60% 60%", hue: 220, eyebrow: "News · Business & Economy",
     headline: "An energy shock meets an AI boom", stat: "3.1%", label: "Global growth forecast for 2026", source: "IMF World Economic Outlook, October 2026",
   },
   "nobel-prize-medicine-2026-optogenetics": {
@@ -32,7 +32,7 @@ const COVERS = {
     headline: "A light switch for brain cells", stat: "Optogenetics", label: "Neurons switched on and off with light", source: "Nobel Prize in Physiology or Medicine 2026",
   },
   "stanford-ai-index-2026-key-findings": {
-    bg: "eniac", pos: "65% 40%", hue: 200, eyebrow: "News · Technology",
+    bg: "pleiades_c", pos: "right center", size: "auto 100%", hue: 200, eyebrow: "News · Technology",
     headline: "AI capability surges, safety lags behind", stat: "53%", label: "Generative AI adoption within three years", source: "Stanford HAI AI Index 2026",
   },
   "oecd-education-at-a-glance-2026-teacher-shortages": {
@@ -40,11 +40,11 @@ const COVERS = {
     headline: "The teacher shortage is about qualifications", stat: "9.1%", label: "Teachers not fully qualified, OECD average", source: "OECD Education at a Glance 2026",
   },
   "gallup-state-of-the-global-workplace-2026-employee-engagement": {
-    bg: "wireroom", pos: "50% 40%", hue: 35, eyebrow: "News · Workplace Psychology",
+    bg: "meeting", pos: "70% 30%", hue: 35, eyebrow: "News · Workplace Psychology",
     headline: "Engagement falls as managers burn out", stat: "20%", label: "Employees engaged at work worldwide, 2025", source: "Gallup State of the Global Workplace 2026",
   },
   "nobel-prize-physics-2026-francis-halzen-icecube": {
-    bg: "aurora", pos: "40% 70%", hue: 240, filter: "saturate(1.15) brightness(1.15)", tint: 0, eyebrow: "News · Nobel Prize in Physics",
+    bg: "icl", pos: "85% 85%", hue: 240, filter: "saturate(1.1) brightness(1.1)", tint: 0, eyebrow: "News · Nobel Prize in Physics",
     headline: "A neutrino telescope buried in Antarctic ice", stat: "1 km³", label: "Of ice turned into the IceCube observatory", source: "Nobel Prize in Physics 2026 · IceCube",
   },
   "global-physical-activity-unchanged-nature-2026": {
@@ -56,7 +56,7 @@ const COVERS = {
     headline: "Startups at record highs struggle to survive", stat: "36 / 53", label: "Economies where startup finance is insufficient", source: "GEM 2025/2026 Global Report",
   },
   "nobel-prize-chemistry-2026-kagan-soai-homochirality": {
-    art: "chirality", pos: "right 40%", size: "auto 150%", hue: 320, eyebrow: "News · Nobel Prize in Chemistry",
+    art: "chirality-cover", pos: "center", hue: 320, eyebrow: "News · Nobel Prize in Chemistry",
     headline: "How molecules choose a hand", stat: "1 hand", label: "Life builds key molecules in one mirror-image form", source: "Nobel Prize in Chemistry 2026",
   },
 };
@@ -64,13 +64,13 @@ const COVERS = {
 /** In-story pictures: [slug, output name, source (photo key or art:<name>)]. */
 const FIGURES = [
   ["who-global-tuberculosis-report-2026-key-findings", "tb-bacteria", "tb"],
-  ["imf-world-economic-outlook-october-2026-global-growth", "container-port", "port"],
+  ["imf-world-economic-outlook-october-2026-global-growth", "oil-refinery", "refinery"],
   ["nobel-prize-medicine-2026-optogenetics", "chlamydomonas", "chlamy"],
   ["nobel-prize-medicine-2026-optogenetics", "how-optogenetics-works", "art:optogenetics"],
-  ["stanford-ai-index-2026-key-findings", "eniac", "eniac"],
+  ["stanford-ai-index-2026-key-findings", "supercomputer", "pleiades_c"],
   ["oecd-education-at-a-glance-2026-teacher-shortages", "classroom", "classroom"],
-  ["gallup-state-of-the-global-workplace-2026-employee-engagement", "wire-room", "wireroom"],
-  ["nobel-prize-physics-2026-francis-halzen-icecube", "south-pole-aurora", "aurora"],
+  ["gallup-state-of-the-global-workplace-2026-employee-engagement", "team-meeting", "meeting"],
+  ["nobel-prize-physics-2026-francis-halzen-icecube", "icecube-lab", "icl"],
   ["nobel-prize-physics-2026-francis-halzen-icecube", "how-icecube-works", "art:icecube"],
   ["global-physical-activity-unchanged-nature-2026", "biglin-brothers-racing", "rowing"],
   ["gem-global-entrepreneurship-monitor-2025-2026-survival-gap", "country-store", "store"],

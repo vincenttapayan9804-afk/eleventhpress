@@ -335,17 +335,17 @@ export const NEWS: MediaStory[] = [
       {
         "type": "image",
         "after": -1,
-        "src": "/newsroom/imf-world-economic-outlook-october-2026-global-growth/container-port.webp",
+        "src": "/newsroom/imf-world-economic-outlook-october-2026-global-growth/oil-refinery.webp",
         "width": 1280,
-        "height": 845,
-        "alt": "Aerial view of a container port with stacked shipping containers, cranes and a docked cargo ship.",
-        "caption": "A US container port from the air. Higher energy and commodity prices raise costs across shipping and production, which the IMF treats as a negative global supply shock [2].",
+        "height": 720,
+        "alt": "Aerial view of a large oil refinery with storage tanks, distillation towers and pipework under a blue sky.",
+        "caption": "An oil refinery. Higher energy and commodity prices triggered by war in the Middle East are the IMF’s main reason for rising inflation, which it describes as a negative global supply shock: prices go up while output goes down [2].",
         "image": {
-          "credit": "U.S. Customs and Border Protection",
-          "licence": "Public domain",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_the_Port_of_Miami_Container_Port.jpg"
+          "credit": "Petron Bataan Refinery, Limay, Philippines (Wikimedia Commons contributor)",
+          "licence": "CC0 1.0 (public domain dedication)",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Petron_Bataan_Refinery_in_Limay_Bataan.jpg"
         },
-        "title": "Trade under an energy shock"
+        "title": "The energy shock"
       },
       {
         "type": "chart",
@@ -419,12 +419,12 @@ export const NEWS: MediaStory[] = [
       }
     ],
     cover: {
-      image: {"credit": "U.S. Customs and Border Protection", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_the_Port_of_Miami_Container_Port.jpg"},
+      image: {"credit": "Petron Bataan Refinery, Limay, Philippines (Wikimedia Commons contributor)", "licence": "CC0 1.0 (public domain dedication)", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Petron_Bataan_Refinery_in_Limay_Bataan.jpg"},
       stat: "3.1%",
       statLabel: "Global growth forecast for 2026",
       source: "IMF World Economic Outlook, October 2026",
       hue: 220,
-      alt: "Cover: an aerial view of a container port with the IMF forecast of 3.1% global growth for 2026, from the October 2026 World Economic Outlook.",
+      alt: "Cover: an aerial view of an oil refinery, for the energy price shock in the IMF's October 2026 World Economic Outlook, with its forecast of 3.1% global growth for 2026.",
     },
   },
 
@@ -553,7 +553,7 @@ export const NEWS: MediaStory[] = [
         "width": 1200,
         "height": 700,
         "alt": "Diagram: blue light shines on a neuron's membrane, opening a channelrhodopsin channel; positive ions flow into the cell and a nerve signal spikes.",
-        "caption": "How optogenetics works. Neurons engineered to carry channelrhodopsin respond to blue light: the channel opens, positive ions flow in, and the cell fires [2][3].",
+        "caption": "How optogenetics works. Neurons engineered to carry channelrhodopsin respond to blue light: the channel opens, positive ions flow in, and the cell fires [2][3]. Schematic, not to scale.",
         "image": {
           "credit": "Illustration: Eleventh Press newsroom",
           "licence": "Original artwork © Eleventh Press"
@@ -669,18 +669,18 @@ export const NEWS: MediaStory[] = [
     figures: [
       {
         "type": "image",
-        "after": -1,
-        "src": "/newsroom/stanford-ai-index-2026-key-findings/eniac.webp",
-        "width": 1280,
-        "height": 978,
-        "alt": "Black-and-white photograph of two programmers setting switches and cables on the ENIAC computer, a room-sized machine of panels and dials.",
-        "caption": "Glen Beck and Betty Snyder programming ENIAC, one of the first general-purpose electronic computers, at the Ballistic Research Laboratory (c. 1947–1955). Eight decades on, industry produced more than 90% of notable frontier AI models in 2025 [2].",
+        "after": 1,
+        "src": "/newsroom/stanford-ai-index-2026-key-findings/supercomputer.webp",
+        "width": 679,
+        "height": 665,
+        "alt": "Rows of black supercomputer cabinets in a brightly lit machine room.",
+        "caption": "Rows of cabinets in NASA’s Pleiades supercomputer. Frontier AI models are trained on computing at this kind of industrial scale, and industry produced more than 90% of notable frontier models in 2025 [2].",
         "image": {
-          "credit": "U.S. Army Photo",
+          "credit": "NASA Ames Research Center (cropped)",
           "licence": "Public domain",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eniac.jpg"
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pleiades_supercomputer.jpg"
         },
-        "title": "From room-sized computers to frontier models"
+        "title": "The computing behind frontier AI"
       },
       {
         "type": "chart",
@@ -792,12 +792,12 @@ export const NEWS: MediaStory[] = [
       }
     ],
     cover: {
-      image: {"credit": "U.S. Army Photo", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eniac.jpg"},
+      image: {"credit": "NASA Ames Research Center (cropped)", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pleiades_supercomputer.jpg"},
       stat: "53%",
       statLabel: "Generative AI adoption within three years",
       source: "Stanford HAI AI Index 2026",
       hue: 200,
-      alt: "Cover: a historical photograph of the ENIAC computer with the figure 53% generative AI adoption within three years, from the Stanford AI Index 2026.",
+      alt: "Cover: rows of supercomputer cabinets, the kind of computing frontier AI is trained on, with the figure 53% generative AI adoption within three years, from the Stanford AI Index 2026.",
     },
   },
 
@@ -1066,18 +1066,18 @@ export const NEWS: MediaStory[] = [
     figures: [
       {
         "type": "image",
-        "after": -1,
-        "src": "/newsroom/gallup-state-of-the-global-workplace-2026-employee-engagement/wire-room.webp",
+        "after": 1,
+        "src": "/newsroom/gallup-state-of-the-global-workplace-2026-employee-engagement/team-meeting.webp",
         "width": 1280,
-        "height": 1476,
-        "alt": "Black-and-white photograph of a teleprinter in a newspaper wire room, with a worker beside it and sheets of paper spilling across the desk.",
-        "caption": "A teleprinter in the wire room of The New York Times, 1942: the information work of its day. Gallup’s research finds that managers shape much of what makes daily work engaging: clear expectations, recognition and development [1][2].",
+        "height": 853,
+        "alt": "Five colleagues around a conference table covered in papers, one standing and one gesturing as she speaks, in a team meeting.",
+        "caption": "A team meeting. In Gallup’s research, managers shape their teams’ daily experience: clear expectations, recognition, development and the sense that someone cares. Gallup attributes most of the fall in global engagement to managers, whose own engagement dropped five points in a year [1][2].",
         "image": {
-          "credit": "U.S. Office of War Information / Library of Congress",
+          "credit": "National Cancer Institute (Visuals Online)",
           "licence": "Public domain",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wire_room_of_the_New_York_Times_newspaper.8d22711v.jpg"
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Staff_meeting_(3).jpg"
         },
-        "title": "Where the working day is shaped"
+        "title": "Where engagement is won or lost"
       },
       {
         "type": "chart",
@@ -1172,12 +1172,12 @@ export const NEWS: MediaStory[] = [
       }
     ],
     cover: {
-      image: {"credit": "U.S. Office of War Information / Library of Congress", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wire_room_of_the_New_York_Times_newspaper.8d22711v.jpg"},
+      image: {"credit": "National Cancer Institute (Visuals Online)", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Staff_meeting_(3).jpg"},
       stat: "20%",
       statLabel: "Employees engaged at work worldwide, 2025",
       source: "Gallup State of the Global Workplace 2026",
       hue: 35,
-      alt: "Cover: a 1942 photograph of a newspaper teleprinter with the figure 20% of employees engaged at work in 2025, from Gallup's State of the Global Workplace 2026.",
+      alt: "Cover: a team meeting around a conference table, with the figure 20% of employees engaged at work in 2025, from Gallup's State of the Global Workplace 2026.",
     },
   },
 
@@ -1286,17 +1286,17 @@ export const NEWS: MediaStory[] = [
       {
         "type": "image",
         "after": -1,
-        "src": "/newsroom/nobel-prize-physics-2026-francis-halzen-icecube/south-pole-aurora.webp",
+        "src": "/newsroom/nobel-prize-physics-2026-francis-halzen-icecube/icecube-lab.webp",
         "width": 1280,
-        "height": 853,
-        "alt": "Green and purple aurora arcing across a starry polar night sky above the flat snow of the South Pole.",
-        "caption": "The aurora australis over the South Pole, where IceCube’s sensors sit deep beneath the ice. The observatory instruments a full cubic kilometre of Antarctic ice [3].",
+        "height": 774,
+        "alt": "The IceCube Laboratory, a two-tower building on stilts, on the flat snow of the South Pole under a starry sky with the Milky Way and a faint aurora.",
+        "caption": "The IceCube Laboratory at the South Pole. The sensor cables come up to this building, where their data are collected; the detector itself is the cubic kilometre of ice below, instrumented with thousands of optical sensors [3].",
         "image": {
-          "credit": "Keith Vanderlinde / National Science Foundation",
-          "licence": "Public domain",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aurora_Australis_at_the_South_Pole_(4860012723).jpg"
+          "credit": "John Hardin, “The ICL at Dawn” (cropped)",
+          "licence": "CC BY 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_ICL_at_Dawn.jpg"
         },
-        "title": "Watching the sky from under the ice"
+        "title": "The observatory on the surface"
       },
       {
         "type": "image",
@@ -1305,7 +1305,7 @@ export const NEWS: MediaStory[] = [
         "width": 1200,
         "height": 760,
         "alt": "Diagram: the IceCube Lab on the Antarctic surface above vertical cables of optical sensors spanning one kilometre of ice, with a neutrino track and a glowing cone of light.",
-        "caption": "How IceCube sees a neutrino. A rare collision in the ice produces charged particles that give off faint blue light; sensors on cables deep in the ice record its timing and pattern, revealing the neutrino’s energy and direction [2][3].",
+        "caption": "How IceCube sees a neutrino. A rare collision in the ice produces charged particles that give off faint blue light; sensors on cables deep in the ice record its timing and pattern, revealing the neutrino’s energy and direction [2][3]. Schematic, not to scale.",
         "image": {
           "credit": "Illustration: Eleventh Press newsroom",
           "licence": "Original artwork © Eleventh Press"
@@ -1356,12 +1356,12 @@ export const NEWS: MediaStory[] = [
       }
     ],
     cover: {
-      image: {"credit": "Keith Vanderlinde / National Science Foundation", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aurora_Australis_at_the_South_Pole_(4860012723).jpg"},
+      image: {"credit": "John Hardin, “The ICL at Dawn” (cropped and toned for the cover)", "licence": "CC BY 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_ICL_at_Dawn.jpg"},
       stat: "1 km³",
       statLabel: "Of Antarctic ice turned into a neutrino telescope",
       source: "Nobel Prize in Physics 2026 · IceCube",
       hue: 240,
-      alt: "Cover: the aurora australis over the South Pole, home of the IceCube neutrino observatory honoured by the 2026 Nobel Prize in Physics, with the figure one cubic kilometre of instrumented ice.",
+      alt: "Cover: the IceCube Laboratory at the South Pole under a starry sky, for the 2026 Nobel Prize in Physics, with the figure one cubic kilometre of instrumented ice.",
     },
   },
 
@@ -1825,8 +1825,8 @@ export const NEWS: MediaStory[] = [
         "src": "/newsroom/nobel-prize-chemistry-2026-kagan-soai-homochirality/mirror-image-molecules.webp",
         "width": 1200,
         "height": 700,
-        "alt": "Diagram: a carbon atom bonded to four different groups (H, OH, NH2 and COOH) and, across a dashed mirror line, its mirror image.",
-        "caption": "A chiral molecule and its mirror image: the same atoms and bonds, arranged so that neither can be laid exactly over the other, like a left and a right hand [3].",
+        "alt": "Diagram: the amino acid alanine, a carbon atom bonded to four different groups (H, CH3, NH2 and COOH), and across a dashed mirror line its mirror image.",
+        "caption": "The amino acid alanine and its mirror image: the same atoms and bonds, arranged so that neither can be laid exactly over the other, like a left and a right hand. The proteins of living things are built almost exclusively from one of the two forms [3].",
         "image": {
           "credit": "Illustration: Eleventh Press newsroom",
           "licence": "Original artwork © Eleventh Press"
@@ -1881,7 +1881,7 @@ export const NEWS: MediaStory[] = [
       statLabel: "Life builds key molecules in one mirror-image form",
       source: "Nobel Prize in Chemistry 2026",
       hue: 320,
-      alt: "Cover: an illustration of a molecule and its mirror image, the subject of the 2026 Nobel Prize in Chemistry awarded to Henri B. Kagan and Kenso Soai.",
+      alt: "Cover: an illustration of the amino acid alanine and its mirror image, the subject of the 2026 Nobel Prize in Chemistry awarded to Henri B. Kagan and Kenso Soai.",
     },
   },
 ];
