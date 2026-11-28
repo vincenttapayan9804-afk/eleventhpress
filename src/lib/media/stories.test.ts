@@ -1,4 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { MEDIA_STORIES, getMediaStory, mediaReadMinutes, mediaStoryListItem, stripCitations } from "@/lib/media/stories";
 
 const CITE = /\[(\d+)\]/g;
@@ -61,7 +63,28 @@ describe("media stories", () => {
     const s = getMediaStory("who-global-tuberculosis-report-2026-key-findings")!;
     const item = mediaStoryListItem(s);
     expect(item.href).toBe("/media/who-global-tuberculosis-report-2026-key-findings");
-    expect(item.heroImageUrl).toBe("/media/who-global-tuberculosis-report-2026-key-findings/cover");
+    expect(item.heroImageUrl).toBe("/newsroom/who-global-tuberculosis-report-2026-key-findings/cover.jpg");
     expect(item.status).toBe("PUBLISHED");
+  });
+
+  it("gives every news story an image cover and at least two credited figures that exist", () => {
+    const pub = (p: string) => join(process.cwd(), "public", p);
+    for (const s of MEDIA_STORIES.filter((x) => x.type === "NEWS")) {
+      expect(s.cover.image, `${s.slug} cover image`).toBeDefined();
+      expect(existsSync(pub(`/newsroom/${s.slug}/cover.jpg`)), `${s.slug} cover file`).toBe(true);
+      const figs = s.figures ?? [];
+      expect(figs.some((f) => f.type === "image"), `${s.slug} has a picture`).toBe(true);
+      // A chart only where the story cites numbers worth charting; otherwise a second picture or diagram.
+      expect(figs.length, `${s.slug} has at least two figures`).toBeGreaterThanOrEqual(2);
+      for (const f of figs) {
+        expect(f.after >= -1 && f.after < s.sections.length, `${s.slug} figure placement`).toBe(true);
+        expect(f.alt.length, `${s.slug} figure alt`).toBeGreaterThan(20);
+        for (const m of f.caption.matchAll(CITE)) expect(Number(m[1]) <= s.references.length, `${s.slug} caption cites [${m[1]}]`).toBe(true);
+        if (f.type === "image") {
+          expect(existsSync(pub(f.src)), `${s.slug} ${f.src}`).toBe(true);
+          expect(f.image.licence.length).toBeGreaterThan(5);
+        }
+      }
+    }
   });
 });

@@ -118,6 +118,12 @@
   --chart-3: oklch(0.76 0.11 294);
   --chart-4: oklch(0.55 0.14 290);
   --chart-5: oklch(0.68 0.10 300);
+  /* Newsroom charts: validated categorical palette (dataviz validator, light surface). */
+  --newsviz-1: oklch(0.50 0.18 296);
+  --newsviz-2: oklch(0.64 0.13 70);
+  --newsviz-3: oklch(0.56 0.12 230);
+  --newsviz-context: oklch(0.84 0.05 292);
+  --newsviz-grid: oklch(0.88 0.015 285);
 
   --sidebar: oklch(0.98 0.006 285 / 0.82);
   --sidebar-foreground: oklch(0.18 0.025 285);
@@ -187,6 +193,12 @@ body[data-tenant-font="system"] {
      royal-600 text alone) stayed a dark, low-chroma purple no matter the
      theme — invisible against the dark background these tokens exist to
      support. */
+  /* Newsroom charts, stepped for the dark surface (validated separately). */
+  --newsviz-1: oklch(0.66 0.17 296);
+  --newsviz-2: oklch(0.68 0.14 72);
+  --newsviz-3: oklch(0.64 0.12 225);
+  --newsviz-context: oklch(0.38 0.06 292);
+  --newsviz-grid: oklch(0.30 0.02 285);
   --royal-50: oklch(0.22 0.05 290);
   --royal-100: oklch(0.26 0.07 291);
   --royal-200: oklch(0.32 0.09 292);

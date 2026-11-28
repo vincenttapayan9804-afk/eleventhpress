@@ -12,13 +12,15 @@ import type { MediaStory } from "@/lib/media/types";
  */
 
 const PUBLISHED = "2026-11-14";
+/** Figures, covers and copy edits added on this date. */
+const REVISED = "2026-11-28";
 
 export const NEWS: MediaStory[] = [
   {
     slug: "who-global-tuberculosis-report-2026-key-findings",
     type: "NEWS",
     title: "WHO Global Tuberculosis Report 2026: Deaths Fall to 1.13 Million, but Progress Remains Too Slow",
-    dek: "TB killed an estimated 1.13 million people in 2025, 4% fewer than in 2024. New cases barely moved, and international funding fell for a second year.",
+    dek: "Tuberculosis killed an estimated 1.13 million people in 2025, 4% fewer than a year earlier. But new cases barely fell, about 2.2 million people with TB were never diagnosed or reported, and international funding dropped for a second year.",
     metaDescription:
       "WHO's Global Tuberculosis Report 2026: 10.6 million people fell ill with TB in 2025 and 1.13 million died. Key findings on deaths, diagnosis gaps and funding.",
     keywords: [
@@ -32,7 +34,7 @@ export const NEWS: MediaStory[] = [
     ],
     category: "Health",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "The World Health Organization’s Global Tuberculosis Report 2026, released on 12 November 2026, estimates that 10.6 million people fell ill with tuberculosis in 2025 and 1.13 million died [1][3]. Deaths fell 4% from 2024 and are now 35% below 2015 levels, but new cases fell by only 0.7% and an estimated 2.2 million people with TB were never diagnosed or reported [3].",
     keyPoints: [
@@ -74,7 +76,8 @@ export const NEWS: MediaStory[] = [
       {
         heading: "Why it matters",
         paragraphs: [
-          "The 2026 report shows a response that is still moving in the right direction but at a pace that leaves the 2030 targets out of reach. Falling deaths show that diagnosis and treatment work when people can reach them; the flat incidence curve and the 2.2 million missing cases show how many still cannot. For researchers and funders, the report’s financing chapter is a reminder that domestic budgets are now carrying most of the load.",
+          "The 2026 report describes a response that works where it reaches people and stalls where it does not. Deaths are down 35% since 2015 because diagnosis and treatment save lives [3]. Incidence has barely moved because too many people with TB are never found: an estimated 2.2 million cases went undiagnosed or unreported in 2025 [3].",
+          "Money is the other constraint. Total funding covers about 30% of the 2027 target, and domestic budgets now supply 86% of it [3]. The next gains depend on whether countries can keep raising their own spending while donor funding shrinks, and on closing the diagnosis gap that keeps the epidemic going.",
         ],
       },
     ],
@@ -122,12 +125,114 @@ export const NEWS: MediaStory[] = [
         url: "https://cdn.who.int/media/docs/default-source/hq-tuberculosis/technical-appendix-global-tuberculosis-report-2026.pdf",
       },
     ],
+    figures: [
+      {
+        "type": "image",
+        "after": 0,
+        "src": "/newsroom/who-global-tuberculosis-report-2026-key-findings/tb-bacteria.webp",
+        "width": 1280,
+        "height": 1235,
+        "alt": "Scanning electron micrograph of rod-shaped Mycobacterium tuberculosis bacteria clustered together.",
+        "caption": "Mycobacterium tuberculosis, the bacterium that causes TB, seen through a scanning electron microscope. The scale bar marks two micrometres. TB remains the world’s leading cause of death from a single infectious agent [3][5].",
+        "image": {
+          "credit": "CDC / Dr. Ray Butler; Janice Haney Carr (Public Health Image Library 8438)",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mycobacterium_tuberculosis.jpg"
+        },
+        "title": "The bacterium behind the numbers"
+      },
+      {
+        "type": "chart",
+        "after": 0,
+        "title": "TB deaths fell 4% in a year",
+        "chart": {
+          "kind": "bars",
+          "unit": "Deaths (millions)",
+          "items": [
+            {
+              "label": "2024",
+              "value": 1.18,
+              "display": "1.18 million"
+            },
+            {
+              "label": "2025",
+              "value": 1.13,
+              "display": "1.13 million",
+              "emphasis": true
+            }
+          ]
+        },
+        "alt": "Bar chart: estimated TB deaths fell from 1.18 million in 2024 to 1.13 million in 2025.",
+        "caption": "Estimated deaths from tuberculosis worldwide. The 2025 estimate has a 95% uncertainty interval of 1.05–1.22 million [3].",
+        "source": "WHO Global Tuberculosis Report 2026"
+      },
+      {
+        "type": "chart",
+        "after": 2,
+        "title": "One in five people with TB were never diagnosed or reported",
+        "chart": {
+          "kind": "split",
+          "unit": "People (millions)",
+          "parts": [
+            {
+              "label": "Diagnosed and notified",
+              "value": 8.4,
+              "display": "8.4 million"
+            },
+            {
+              "label": "Undiagnosed or unreported",
+              "value": 2.2,
+              "display": "2.2 million"
+            }
+          ]
+        },
+        "alt": "Split bar: of 10.6 million people who developed TB in 2025, 8.4 million were diagnosed and notified and 2.2 million were not.",
+        "caption": "Of the 10.6 million people estimated to have developed TB in 2025 [3].",
+        "source": "WHO Global Tuberculosis Report 2026"
+      },
+      {
+        "type": "chart",
+        "after": 3,
+        "title": "Funding covers about 30% of what countries committed to",
+        "chart": {
+          "kind": "bars",
+          "unit": "US$ billion, 2025",
+          "items": [
+            {
+              "label": "Domestic funding",
+              "value": 5.6,
+              "display": "$5.6 bn"
+            },
+            {
+              "label": "International donor funding",
+              "value": 0.94,
+              "display": "$0.94 bn"
+            },
+            {
+              "label": "Total available",
+              "value": 6.6,
+              "display": "$6.6 bn",
+              "emphasis": true
+            },
+            {
+              "label": "Annual target by 2027",
+              "value": 22,
+              "display": "$22 bn"
+            }
+          ]
+        },
+        "alt": "Bar chart: TB funding in 2025 was US$ 6.6 billion, mostly domestic, against an annual target of US$ 22 billion by 2027.",
+        "caption": "Funding for TB prevention, diagnosis and treatment in low- and middle-income countries. Domestic sources supplied 86% of the total [1][3].",
+        "source": "WHO Global Tuberculosis Report 2026"
+      }
+    ],
     cover: {
+      image: {"credit": "CDC / Dr. Ray Butler; Janice Haney Carr (Public Health Image Library 8438)", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mycobacterium_tuberculosis.jpg"},
       stat: "1.13M",
       statLabel: "TB deaths in 2025, down 4% on 2024",
       source: "WHO Global Tuberculosis Report 2026",
       hue: 12,
-      alt: "Data card: 1.13 million tuberculosis deaths in 2025, down 4% on 2024, from the WHO Global Tuberculosis Report 2026.",
+      alt: "Cover: an electron micrograph of tuberculosis bacteria with the figure 1.13 million TB deaths in 2025, down 4% on 2024, from the WHO Global Tuberculosis Report 2026.",
     },
   },
 
@@ -135,7 +240,7 @@ export const NEWS: MediaStory[] = [
     slug: "imf-world-economic-outlook-october-2026-global-growth",
     type: "NEWS",
     title: "IMF October 2026 Outlook: Global Growth Slows to 3.1% as an AI Boom Offsets an Energy Shock",
-    dek: "The IMF’s latest World Economic Outlook, “Resilience Under Strain, Urgent Choices”, sees growth of 3.1% this year and 3.4% in 2027, with inflation peaking at 4.7%.",
+    dek: "In “Resilience Under Strain, Urgent Choices”, the IMF forecasts 3.1% global growth this year and 3.4% in 2027, while inflation climbs to 4.7%: an energy shock and an AI investment boom are pulling the world economy in opposite directions.",
     metaDescription:
       "IMF World Economic Outlook, October 2026: global growth of 3.1% in 2026 and 3.4% in 2027, inflation peaking at 4.7%, and the risks from energy prices and AI.",
     keywords: [
@@ -149,7 +254,7 @@ export const NEWS: MediaStory[] = [
     ],
     category: "Business & Economy",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "The International Monetary Fund projects global growth of 3.1% in 2026, 0.4 percentage points below 2025, rising to 3.4% in 2027, according to its October 2026 World Economic Outlook [1][2]. The IMF says higher energy and commodity prices triggered by war in the Middle East are acting as a negative supply shock, while an AI-driven technology boom is acting as a positive demand shock [2].",
     keyPoints: [
@@ -177,7 +282,7 @@ export const NEWS: MediaStory[] = [
         heading: "How is artificial intelligence affecting the world economy?",
         paragraphs: [
           "On the other side of the ledger is the technology boom, which the IMF says is mostly driven by AI and acts as a positive demand shock through heavy investment in data centres, chips and power [2]. The Fund also flagged a structural risk: AI supply chains are highly concentrated in a few countries, sectors and firms, which creates potential chokepoints [2].",
-          "For businesses, that combination explains a split picture. Firms in AI-linked supply chains are investing and hiring, while energy-intensive and import-dependent sectors face higher costs.",
+          "For businesses, the two shocks produce a split picture. Firms tied to AI supply chains are investing heavily, while energy-intensive and import-dependent sectors absorb higher costs [2].",
         ],
       },
       {
@@ -189,7 +294,8 @@ export const NEWS: MediaStory[] = [
       {
         heading: "Why it matters",
         paragraphs: [
-          "A 3.1% world economy is not a recession, but it is one in which inflation is drifting up while growth drifts down. For entrepreneurs and finance teams, the IMF’s numbers argue for planning around higher input costs and tighter public budgets, while watching whether the AI investment cycle keeps its momentum.",
+          "A 3.1% world economy is not in recession, but it pairs slowing growth with rising inflation, the uncomfortable mix a supply shock produces [2]. For entrepreneurs and finance teams, the IMF’s numbers argue for planning around higher energy and input costs and tighter public budgets [2][3].",
+          "The swing factor is the AI investment cycle. It is supporting demand today, and the IMF lists a sharp correction in AI-related asset prices among the main risks to its forecast [1][2].",
         ],
       },
     ],
@@ -225,12 +331,100 @@ export const NEWS: MediaStory[] = [
         url: "https://www.imf.org/en/blogs/articles/2026/10/12/global-economic-resilience-is-under-strain-demanding-decisive-policy-action",
       },
     ],
+    figures: [
+      {
+        "type": "image",
+        "after": -1,
+        "src": "/newsroom/imf-world-economic-outlook-october-2026-global-growth/container-port.webp",
+        "width": 1280,
+        "height": 845,
+        "alt": "Aerial view of a container port with stacked shipping containers, cranes and a docked cargo ship.",
+        "caption": "A US container port from the air. Higher energy and commodity prices raise costs across shipping and production, which the IMF treats as a negative global supply shock [2].",
+        "image": {
+          "credit": "U.S. Customs and Border Protection",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_the_Port_of_Miami_Container_Port.jpg"
+        },
+        "title": "Trade under an energy shock"
+      },
+      {
+        "type": "chart",
+        "after": 0,
+        "title": "Growth forecasts for 2026",
+        "chart": {
+          "kind": "bars",
+          "unit": "% growth, 2026",
+          "items": [
+            {
+              "label": "India",
+              "value": 7.0,
+              "display": "7%"
+            },
+            {
+              "label": "China",
+              "value": 4.5,
+              "display": "4.5%"
+            },
+            {
+              "label": "World",
+              "value": 3.1,
+              "display": "3.1%",
+              "emphasis": true
+            }
+          ]
+        },
+        "alt": "Bar chart: IMF 2026 growth projections of 7% for India, 4.5% for China and 3.1% for the world.",
+        "caption": "Projections cited by the IMF at the launch of the October 2026 World Economic Outlook [2].",
+        "source": "IMF World Economic Outlook, October 2026"
+      },
+      {
+        "type": "chart",
+        "after": 1,
+        "title": "Growth edges up in 2027 as inflation eases",
+        "chart": {
+          "kind": "bars",
+          "unit": "%",
+          "items": [
+            {
+              "group": "Global growth",
+              "label": "2026",
+              "value": 3.1,
+              "display": "3.1%",
+              "emphasis": true
+            },
+            {
+              "group": "Global growth",
+              "label": "2027",
+              "value": 3.4,
+              "display": "3.4%"
+            },
+            {
+              "group": "Global headline inflation",
+              "label": "2026",
+              "value": 4.7,
+              "display": "4.7%",
+              "emphasis": true
+            },
+            {
+              "group": "Global headline inflation",
+              "label": "2027",
+              "value": 4.1,
+              "display": "4.1%"
+            }
+          ]
+        },
+        "alt": "Bar chart: IMF projects global growth of 3.1% in 2026 and 3.4% in 2027, and inflation of 4.7% in 2026 and 4.1% in 2027.",
+        "caption": "IMF baseline projections, which assume the Middle East conflict does not escalate further [1][2].",
+        "source": "IMF World Economic Outlook, October 2026"
+      }
+    ],
     cover: {
+      image: {"credit": "U.S. Customs and Border Protection", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_the_Port_of_Miami_Container_Port.jpg"},
       stat: "3.1%",
       statLabel: "Global growth forecast for 2026",
       source: "IMF World Economic Outlook, October 2026",
       hue: 220,
-      alt: "Data card: the IMF forecasts 3.1% global growth for 2026, from the October 2026 World Economic Outlook.",
+      alt: "Cover: an aerial view of a container port with the IMF forecast of 3.1% global growth for 2026, from the October 2026 World Economic Outlook.",
     },
   },
 
@@ -238,7 +432,7 @@ export const NEWS: MediaStory[] = [
     slug: "nobel-prize-medicine-2026-optogenetics",
     type: "NEWS",
     title: "2026 Nobel Prize in Medicine Honours Optogenetics, the Light Switch for Brain Cells",
-    dek: "Karl Deisseroth, Peter Hegemann and Georg Nagel share the prize for discovering light-gated ion channels and turning them into a tool that switches individual neurons on and off.",
+    dek: "Karl Deisseroth, Peter Hegemann and Georg Nagel share the prize for finding light-gated ion channels in a pond alga and turning them into optogenetics, a tool that switches chosen neurons on and off with light.",
     metaDescription:
       "The 2026 Nobel Prize in Physiology or Medicine goes to Deisseroth, Hegemann and Nagel for light-gated ion channels and optogenetics. What they found and why it matters.",
     keywords: [
@@ -253,7 +447,7 @@ export const NEWS: MediaStory[] = [
     ],
     category: "Neuroscience & Psychology",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "The 2026 Nobel Prize in Physiology or Medicine was awarded on 5 October 2026 to Karl Deisseroth, Peter Hegemann and Georg Nagel “for their discoveries concerning light-gated ion channels and optogenetics” [1][4]. Their work made it possible to switch individual nerve cells on or off with light, giving neuroscience and psychology a precise way to test how specific brain circuits shape memories, feelings and behaviour [1][2].",
     keyPoints: [
@@ -282,6 +476,13 @@ export const NEWS: MediaStory[] = [
         paragraphs: [
           "The Nobel Assembly framed the discovery as a way to study how nerve cells shape memories, feelings and behaviour in a living brain [1]. Brain imaging can show which areas become active during fear, reward or decision-making; optogenetics lets scientists switch a specific circuit on or off and observe what changes. That shift from correlation to causal testing is why the technique spread so quickly through neuroscience laboratories studying anxiety, addiction, learning and memory, mostly in animal models.",
           "Clinical use is at an early stage. One milestone came in 2021, when researchers reported partial recovery of visual function in a blind patient with retinitis pigmentosa after optogenetic therapy combined with light-stimulating goggles [7].",
+        ],
+      },
+      {
+        heading: "Why it matters",
+        paragraphs: [
+          "Optogenetics changed what brain research can claim. Before it, scientists could mostly observe which areas were active during a behaviour; with it, they can switch a defined set of neurons on or off and test whether the behaviour changes [1][2]. That is the difference between a correlation and a cause.",
+          "The prize also shows how basic research pays off in ways no one plans. A question about how a single-celled alga swims towards light produced one of the defining tools of modern neuroscience [2][3].",
         ],
       },
     ],
@@ -329,12 +530,44 @@ export const NEWS: MediaStory[] = [
         url: "https://doi.org/10.1038/s41591-021-01351-4",
       },
     ],
+    figures: [
+      {
+        "type": "image",
+        "after": 0,
+        "src": "/newsroom/nobel-prize-medicine-2026-optogenetics/chlamydomonas.webp",
+        "width": 1280,
+        "height": 1023,
+        "alt": "Transmission electron micrograph of a thin section through a single Chlamydomonas cell, showing its internal structures.",
+        "caption": "A thin section through Chlamydomonas, the single-celled green alga in which the light-gated channel was found [2][3]. The alga uses light-sensitive proteins to swim towards light.",
+        "image": {
+          "credit": "Dartmouth Electron Microscope Facility",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chlamydomonas_TEM_07.jpg"
+        },
+        "title": "Where the switch came from"
+      },
+      {
+        "type": "image",
+        "after": 1,
+        "src": "/newsroom/nobel-prize-medicine-2026-optogenetics/how-optogenetics-works.webp",
+        "width": 1200,
+        "height": 700,
+        "alt": "Diagram: blue light shines on a neuron's membrane, opening a channelrhodopsin channel; positive ions flow into the cell and a nerve signal spikes.",
+        "caption": "How optogenetics works. Neurons engineered to carry channelrhodopsin respond to blue light: the channel opens, positive ions flow in, and the cell fires [2][3].",
+        "image": {
+          "credit": "Illustration: Eleventh Press newsroom",
+          "licence": "Original artwork © Eleventh Press"
+        },
+        "title": "A light switch for a neuron"
+      }
+    ],
     cover: {
+      image: {"credit": "Dartmouth Electron Microscope Facility", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chlamydomonas_TEM_07.jpg"},
       stat: "On / Off",
       statLabel: "Neurons switched with light: optogenetics",
       source: "Nobel Prize in Physiology or Medicine 2026",
       hue: 285,
-      alt: "Data card: optogenetics switches neurons on and off with light, the subject of the 2026 Nobel Prize in Physiology or Medicine.",
+      alt: "Cover: an electron micrograph of the alga Chlamydomonas, source of the light-gated channel behind optogenetics, for the 2026 Nobel Prize in Physiology or Medicine awarded for optogenetics.",
     },
   },
 
@@ -342,7 +575,7 @@ export const NEWS: MediaStory[] = [
     slug: "stanford-ai-index-2026-key-findings",
     type: "NEWS",
     title: "Stanford AI Index 2026: Capabilities Surge, Adoption Reaches 53%, and Safety Lags Behind",
-    dek: "The ninth AI Index finds frontier models matching human baselines on hard benchmarks while documented AI incidents rise and public trust trails expert optimism.",
+    dek: "The ninth AI Index finds frontier models matching or beating human baselines on hard benchmarks, while documented AI incidents climb and public trust trails far behind expert optimism.",
     metaDescription:
       "Stanford HAI's AI Index 2026: coding benchmark scores near 100% of human baseline, 53% generative AI adoption, $285.9B US private investment and 362 AI incidents.",
     keywords: [
@@ -356,7 +589,7 @@ export const NEWS: MediaStory[] = [
     ],
     category: "Technology",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "Stanford HAI’s 2026 AI Index reports that AI capability is still climbing fast: performance on the SWE-bench Verified coding benchmark rose from 60% to near 100% in a single year, and generative AI reached 53% population adoption within three years [1][2]. The same report finds documented AI incidents rising to 362, from 233 in 2024, and a wide gap between expert and public expectations [2].",
     keyPoints: [
@@ -396,7 +629,8 @@ export const NEWS: MediaStory[] = [
       {
         heading: "Why it matters",
         paragraphs: [
-          "For organisations deciding how to use AI, the Index offers a practical lesson: benchmark headlines describe what models can do at their best, not how reliably they perform on your task. The jagged profile, superhuman on some tests and unreliable on others, argues for careful evaluation, human review and clear accountability before AI output is trusted in high-stakes work.",
+          "For organisations deciding how to use AI, the Index offers a practical lesson: benchmark headlines describe what models can do at their best, not how reliably they perform on your task. The jagged profile, superhuman on some tests and unreliable on others, argues for careful evaluation, human review and clear accountability before AI output is trusted in high-stakes work [2].",
+          "The gap between experts and the public matters too. When 73% of experts but only 23% of the public expect AI to improve jobs, adoption will depend as much on earning trust as on improving models [2].",
         ],
       },
     ],
@@ -432,12 +666,138 @@ export const NEWS: MediaStory[] = [
         url: "https://www.census.gov/library/stories/2026/05/ai-use-businesses.html",
       },
     ],
+    figures: [
+      {
+        "type": "image",
+        "after": -1,
+        "src": "/newsroom/stanford-ai-index-2026-key-findings/eniac.webp",
+        "width": 1280,
+        "height": 978,
+        "alt": "Black-and-white photograph of two programmers setting switches and cables on the ENIAC computer, a room-sized machine of panels and dials.",
+        "caption": "Glen Beck and Betty Snyder programming ENIAC, one of the first general-purpose electronic computers, at the Ballistic Research Laboratory (c. 1947–1955). Eight decades on, industry produced more than 90% of notable frontier AI models in 2025 [2].",
+        "image": {
+          "credit": "U.S. Army Photo",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eniac.jpg"
+        },
+        "title": "From room-sized computers to frontier models"
+      },
+      {
+        "type": "chart",
+        "after": 0,
+        "title": "Superhuman on some tests, unreliable on others",
+        "chart": {
+          "kind": "bars",
+          "unit": "% read correctly",
+          "max": 100,
+          "items": [
+            {
+              "label": "Humans",
+              "value": 90.1,
+              "display": "90.1%"
+            },
+            {
+              "label": "Frontier AI models",
+              "value": 50.6,
+              "display": "50.6%",
+              "emphasis": true
+            }
+          ]
+        },
+        "alt": "Bar chart: humans read analogue clocks correctly 90.1% of the time, frontier AI models 50.6%.",
+        "caption": "Accuracy at reading analogue clocks. The same class of models wins gold-medal results in competition mathematics [2].",
+        "source": "Stanford HAI, AI Index 2026"
+      },
+      {
+        "type": "chart",
+        "after": 2,
+        "title": "AI use is highest in information and finance",
+        "chart": {
+          "kind": "bars",
+          "unit": "% of US firms",
+          "max": 50,
+          "items": [
+            {
+              "label": "Information",
+              "value": 39.7,
+              "display": "39.7%"
+            },
+            {
+              "label": "Finance and insurance",
+              "value": 33.9,
+              "display": "33.9%"
+            },
+            {
+              "label": "All US firms",
+              "value": 19.8,
+              "display": "19.8%",
+              "emphasis": true
+            }
+          ]
+        },
+        "alt": "Bar chart: 39.7% of US information firms, 33.9% of finance and insurance firms and 19.8% of all US firms used AI to produce goods or services in early May 2026.",
+        "caption": "Share of US firms using AI to produce goods or services, early May 2026 [4].",
+        "source": "U.S. Census Bureau, Business Trends and Outlook Survey"
+      },
+      {
+        "type": "chart",
+        "after": 3,
+        "title": "Documented AI incidents rose by more than half",
+        "chart": {
+          "kind": "bars",
+          "unit": "Documented incidents",
+          "items": [
+            {
+              "label": "2024",
+              "value": 233,
+              "display": "233"
+            },
+            {
+              "label": "2025",
+              "value": 362,
+              "display": "362",
+              "emphasis": true
+            }
+          ]
+        },
+        "alt": "Bar chart: documented AI incidents rose from 233 in 2024 to 362 in 2025.",
+        "caption": "AI incidents documented in the AI Index [2].",
+        "source": "Stanford HAI, AI Index 2026"
+      },
+      {
+        "type": "chart",
+        "after": 3,
+        "title": "Experts and the public disagree about jobs",
+        "chart": {
+          "kind": "bars",
+          "unit": "% expecting a positive impact on jobs",
+          "max": 100,
+          "items": [
+            {
+              "label": "AI experts",
+              "value": 73,
+              "display": "73%"
+            },
+            {
+              "label": "The public",
+              "value": 23,
+              "display": "23%",
+              "emphasis": true
+            }
+          ]
+        },
+        "alt": "Bar chart: 73% of AI experts and 23% of the public expect AI to have a positive impact on jobs.",
+        "caption": "Share expecting AI to have a positive impact on jobs [2].",
+        "source": "Stanford HAI, AI Index 2026"
+      }
+    ],
     cover: {
+      image: {"credit": "U.S. Army Photo", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eniac.jpg"},
       stat: "53%",
       statLabel: "Generative AI adoption within three years",
       source: "Stanford HAI AI Index 2026",
       hue: 200,
-      alt: "Data card: generative AI reached 53% population adoption within three years, from the Stanford AI Index 2026.",
+      alt: "Cover: a historical photograph of the ENIAC computer with the figure 53% generative AI adoption within three years, from the Stanford AI Index 2026.",
     },
   },
 
@@ -445,7 +805,7 @@ export const NEWS: MediaStory[] = [
     slug: "oecd-education-at-a-glance-2026-teacher-shortages",
     type: "NEWS",
     title: "Education at a Glance 2026: OECD Finds Teacher Shortages Are About Qualifications, Not Just Vacancies",
-    dek: "Unfilled posts are below 4% of the teaching workforce everywhere with data, but about 9% of teachers are not fully qualified, and 6.4% of qualified teachers left in a single year.",
+    dek: "Empty posts are under 4% of the teaching workforce in every system with data. The deeper problem is qualifications: 9.1% of teachers are not fully qualified, and 6.4% of qualified teachers left the profession in a single year.",
     metaDescription:
       "OECD Education at a Glance 2026: 9.1% of teachers not fully qualified, 6.4% attrition and maths and science gaps. Key findings on teacher shortages explained.",
     keywords: [
@@ -458,7 +818,7 @@ export const NEWS: MediaStory[] = [
     ],
     category: "Education",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "The OECD’s Education at a Glance 2026 finds that teacher shortages show up less as empty posts than as underqualified staff: unfilled vacancies were under 4% of the primary and secondary teaching workforce in all 20 systems with data in 2024/25, but 9.1% of teachers across OECD countries were not fully qualified [1][2]. Shortages are concentrated in mathematics and science and in rural, remote and disadvantaged schools [1].",
     keyPoints: [
@@ -498,7 +858,8 @@ export const NEWS: MediaStory[] = [
       {
         heading: "Why it matters",
         paragraphs: [
-          "Falling pupil numbers will ease pressure in some places, with the OECD projecting a 9% fall in the 5–14 population between 2024 and 2033, but the decline will be uneven [1]. The report’s central message for policymakers is that vacancy counts understate the problem. Students in shortage subjects and disadvantaged areas are the most likely to be taught by teachers who are not yet fully qualified.",
+          "Falling pupil numbers will ease pressure in some places, with the OECD projecting a 9% fall in the 5–14 population between 2024 and 2033, but the decline will be uneven [1]. The report’s central message for policymakers is that vacancy counts understate the problem: a post can be filled and still be filled by someone who is not yet fully qualified [1][2].",
+          "That burden falls unevenly. Shortages cluster in mathematics and science and in rural, remote and disadvantaged schools, so the students with the fewest alternatives are the most likely to be affected [1]. Keeping qualified teachers, through workload, working conditions and career structure, may matter as much as recruiting new ones.",
         ],
       },
     ],
@@ -538,12 +899,75 @@ export const NEWS: MediaStory[] = [
         url: "https://www.oecd.org/en/publications/education-at-a-glance-2026_c0e523a9-en/ireland_659909ab-en.html",
       },
     ],
+    figures: [
+      {
+        "type": "image",
+        "after": -1,
+        "src": "/newsroom/oecd-education-at-a-glance-2026-teacher-shortages/classroom.webp",
+        "width": 1280,
+        "height": 971,
+        "alt": "Historical photograph of a classroom: pupils working at wooden desks while a teacher stands among them, with a classical bust and pictures on the walls.",
+        "caption": "A Washington, D.C., classroom photographed by Frances Benjamin Johnston around 1899. More than a century later, the OECD finds the hardest posts to fill are in mathematics and science and in rural, remote and disadvantaged schools [1].",
+        "image": {
+          "credit": "Frances Benjamin Johnston / Library of Congress",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Classroom_with_students_and_teacher,_Washington,_D.C._LCCN2001703720.jpg"
+        },
+        "title": "The classroom, then and now"
+      },
+      {
+        "type": "chart",
+        "after": 1,
+        "title": "Not fully qualified: wide gaps between countries",
+        "chart": {
+          "kind": "bars",
+          "unit": "% of primary and secondary teachers",
+          "items": [
+            {
+              "label": "Sweden (public schools)",
+              "value": 13.9,
+              "display": "13.9%"
+            },
+            {
+              "label": "OECD average",
+              "value": 9.1,
+              "display": "9.1%",
+              "emphasis": true
+            },
+            {
+              "label": "Ireland",
+              "value": 0.3,
+              "display": "0.3%"
+            }
+          ]
+        },
+        "alt": "Bar chart: 13.9% of teachers in Sweden's public schools, 9.1% on average across the OECD and 0.3% in Ireland were not fully qualified.",
+        "caption": "Share of teachers not fully qualified. The OECD average is for 2024/25; Chile, Denmark, Estonia and Germany were above 18% [1][2][4][5].",
+        "source": "OECD Education at a Glance 2026 and country notes"
+      },
+      {
+        "type": "chart",
+        "after": 2,
+        "title": "11 of 16 systems lack qualified maths and science teachers",
+        "chart": {
+          "kind": "dots",
+          "filled": 11,
+          "total": 16,
+          "filledLabel": "Report shortages in secondary maths and science",
+          "restLabel": "Did not report these shortages"
+        },
+        "alt": "Dot chart: 11 of 16 countries and economies with data reported shortages of fully qualified secondary mathematics and science teachers.",
+        "caption": "Countries and economies with data on secondary mathematics and science teacher shortages [1].",
+        "source": "OECD Education at a Glance 2026"
+      }
+    ],
     cover: {
+      image: {"credit": "Frances Benjamin Johnston / Library of Congress", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Classroom_with_students_and_teacher,_Washington,_D.C._LCCN2001703720.jpg"},
       stat: "9.1%",
       statLabel: "Teachers not fully qualified, OECD average",
       source: "OECD Education at a Glance 2026",
       hue: 160,
-      alt: "Data card: 9.1% of primary and secondary teachers in OECD countries were not fully qualified in 2024/25, from Education at a Glance 2026.",
+      alt: "Cover: a historical classroom photograph with the figure 9.1% of primary and secondary teachers in OECD countries not fully qualified in 2024/25, from Education at a Glance 2026.",
     },
   },
 
@@ -551,7 +975,7 @@ export const NEWS: MediaStory[] = [
     slug: "gallup-state-of-the-global-workplace-2026-employee-engagement",
     type: "NEWS",
     title: "Global Employee Engagement Falls to 20%, Gallup’s 2026 Workplace Report Finds — Managers Drive the Decline",
-    dek: "Engagement hit its lowest level since 2020, costing an estimated $10 trillion in lost productivity. A five-point drop among managers accounts for most of the fall.",
+    dek: "Only one employee in five is engaged at work, the lowest level since 2020, at an estimated cost of $10 trillion in lost productivity. A five-point fall in manager engagement drove most of the decline.",
     metaDescription:
       "Gallup State of the Global Workplace 2026: engagement fell to 20% in 2025, manager engagement dropped from 27% to 22%, costing an estimated $10 trillion.",
     keywords: [
@@ -564,7 +988,7 @@ export const NEWS: MediaStory[] = [
     ],
     category: "Business & Workplace Psychology",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "Gallup’s State of the Global Workplace 2026 report finds that only 20% of employees worldwide were engaged at work in 2025, the lowest level since 2020, at an estimated cost of $10 trillion in lost productivity [1]. The decline is driven by managers: manager engagement fell five points in a year, from 27% to 22% [2].",
     keyPoints: [
@@ -585,7 +1009,7 @@ export const NEWS: MediaStory[] = [
         heading: "Why are managers the key to the decline?",
         paragraphs: [
           "Most of the downturn comes from managers. Gallup reports that manager engagement fell five points, from 27% to 22%, between 2024 and 2025, the largest year-on-year drop it has recorded, and nine points since 2022 [2]. South Asia saw the steepest regional fall in manager engagement, at eight points [2].",
-          "This matters because, in Gallup’s research, managers shape the daily experience of their teams: clarity of expectations, recognition, development and the feeling that someone cares. When managers disengage, the effect cascades.",
+          "This matters because, in Gallup’s research, managers shape the daily experience of their teams: clear expectations, recognition, development and the sense that someone cares [1]. When managers disengage, the effect cascades through everyone who reports to them.",
         ],
       },
       {
@@ -603,7 +1027,7 @@ export const NEWS: MediaStory[] = [
       {
         heading: "Why it matters",
         paragraphs: [
-          "For business leaders, the report reframes engagement as a management-capability problem rather than a perks problem. For organisational psychologists, the manager decline is a reminder that the people expected to absorb change, including the rollout of AI tools, are often the least supported.",
+          "For business leaders, the report reframes engagement as a management problem rather than a perks problem: the gap between 22% of managers engaged worldwide and 79% in best-practice organisations is the clearest measure of what is possible [2]. For organisational psychologists, the manager decline is a reminder that the people expected to absorb change, including the rollout of AI tools, are often the least supported.",
         ],
       },
     ],
@@ -639,12 +1063,121 @@ export const NEWS: MediaStory[] = [
         url: "https://www.gallup.com/workplace/697850/state-of-the-global-workplace-regional-data.aspx",
       },
     ],
+    figures: [
+      {
+        "type": "image",
+        "after": -1,
+        "src": "/newsroom/gallup-state-of-the-global-workplace-2026-employee-engagement/wire-room.webp",
+        "width": 1280,
+        "height": 1476,
+        "alt": "Black-and-white photograph of a teleprinter in a newspaper wire room, with a worker beside it and sheets of paper spilling across the desk.",
+        "caption": "A teleprinter in the wire room of The New York Times, 1942: the information work of its day. Gallup’s research finds that managers shape much of what makes daily work engaging: clear expectations, recognition and development [1][2].",
+        "image": {
+          "credit": "U.S. Office of War Information / Library of Congress",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wire_room_of_the_New_York_Times_newspaper.8d22711v.jpg"
+        },
+        "title": "Where the working day is shaped"
+      },
+      {
+        "type": "chart",
+        "after": 0,
+        "title": "Four in five employees are not engaged",
+        "chart": {
+          "kind": "split",
+          "unit": "% of employees, 2025",
+          "parts": [
+            {
+              "label": "Engaged",
+              "value": 20,
+              "display": "20%"
+            },
+            {
+              "label": "Not engaged",
+              "value": 64,
+              "display": "64%"
+            },
+            {
+              "label": "Actively disengaged",
+              "value": 16,
+              "display": "16%"
+            }
+          ]
+        },
+        "alt": "Split bar: 20% of employees worldwide were engaged in 2025, 64% not engaged and 16% actively disengaged.",
+        "caption": "Employees worldwide by Gallup engagement category, 2025 [1].",
+        "source": "Gallup, State of the Global Workplace 2026"
+      },
+      {
+        "type": "chart",
+        "after": 1,
+        "title": "Manager engagement fell five points in a year",
+        "chart": {
+          "kind": "bars",
+          "unit": "% of managers engaged",
+          "max": 100,
+          "items": [
+            {
+              "label": "Managers, 2024",
+              "value": 27,
+              "display": "27%"
+            },
+            {
+              "label": "Managers, 2025",
+              "value": 22,
+              "display": "22%",
+              "emphasis": true
+            },
+            {
+              "label": "Best-practice organisations, 2025",
+              "value": 79,
+              "display": "79%"
+            }
+          ]
+        },
+        "alt": "Bar chart: manager engagement fell from 27% in 2024 to 22% in 2025; in best-practice organisations it was 79%.",
+        "caption": "Share of managers engaged. Manager engagement is down nine points since 2022 [2].",
+        "source": "Gallup, State of the Global Workplace 2026"
+      },
+      {
+        "type": "chart",
+        "after": 3,
+        "title": "Engagement varies widely by region",
+        "chart": {
+          "kind": "bars",
+          "unit": "% of employees engaged",
+          "max": 40,
+          "items": [
+            {
+              "label": "United States and Canada",
+              "value": 31,
+              "display": "31%"
+            },
+            {
+              "label": "Global",
+              "value": 20,
+              "display": "20%",
+              "emphasis": true
+            },
+            {
+              "label": "Europe",
+              "value": 12,
+              "display": "12%"
+            }
+          ]
+        },
+        "alt": "Bar chart: employee engagement was 31% in the United States and Canada, 20% globally and 12% in Europe.",
+        "caption": "Highest and lowest regional engagement against the global figure [1][3].",
+        "source": "Gallup, State of the Global Workplace 2026"
+      }
+    ],
     cover: {
+      image: {"credit": "U.S. Office of War Information / Library of Congress", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wire_room_of_the_New_York_Times_newspaper.8d22711v.jpg"},
       stat: "20%",
       statLabel: "Employees engaged at work worldwide, 2025",
       source: "Gallup State of the Global Workplace 2026",
       hue: 35,
-      alt: "Data card: 20% of employees worldwide were engaged at work in 2025, from Gallup's State of the Global Workplace 2026.",
+      alt: "Cover: a 1942 photograph of a newspaper teleprinter with the figure 20% of employees engaged at work in 2025, from Gallup's State of the Global Workplace 2026.",
     },
   },
 
@@ -652,7 +1185,7 @@ export const NEWS: MediaStory[] = [
     slug: "nobel-prize-physics-2026-francis-halzen-icecube",
     type: "NEWS",
     title: "Nobel Prize in Physics 2026: Francis Halzen and the Neutrino Telescope Buried in Antarctic Ice",
-    dek: "Halzen is honoured for decisive contributions to the IceCube Neutrino Observatory, a cubic kilometre of instrumented ice at the South Pole that discovered high-energy neutrinos from the cosmos.",
+    dek: "Halzen is honoured for decisive contributions to IceCube, a cubic kilometre of instrumented ice at the South Pole that caught the first high-energy neutrinos from beyond the solar system and opened a new way of seeing the universe.",
     metaDescription:
       "The 2026 Nobel Prize in Physics goes to Francis Halzen for the IceCube Neutrino Observatory and the discovery of high-energy astrophysical neutrinos. Key facts.",
     keywords: [
@@ -665,7 +1198,7 @@ export const NEWS: MediaStory[] = [
     ],
     category: "Research",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "The Royal Swedish Academy of Sciences awarded the 2026 Nobel Prize in Physics to Francis Halzen “for decisive contributions to the IceCube Neutrino Observatory and the discovery of high-energy neutrinos of astrophysical origin” [1][3]. Halzen first proposed using Antarctic ice as a neutrino detector in 1988; the completed observatory instruments a full cubic kilometre of ice at the South Pole [3].",
     keyPoints: [
@@ -749,12 +1282,86 @@ export const NEWS: MediaStory[] = [
         url: "https://doi.org/10.1126/science.adc9818",
       },
     ],
+    figures: [
+      {
+        "type": "image",
+        "after": -1,
+        "src": "/newsroom/nobel-prize-physics-2026-francis-halzen-icecube/south-pole-aurora.webp",
+        "width": 1280,
+        "height": 853,
+        "alt": "Green and purple aurora arcing across a starry polar night sky above the flat snow of the South Pole.",
+        "caption": "The aurora australis over the South Pole, where IceCube’s sensors sit deep beneath the ice. The observatory instruments a full cubic kilometre of Antarctic ice [3].",
+        "image": {
+          "credit": "Keith Vanderlinde / National Science Foundation",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aurora_Australis_at_the_South_Pole_(4860012723).jpg"
+        },
+        "title": "Watching the sky from under the ice"
+      },
+      {
+        "type": "image",
+        "after": 1,
+        "src": "/newsroom/nobel-prize-physics-2026-francis-halzen-icecube/how-icecube-works.webp",
+        "width": 1200,
+        "height": 760,
+        "alt": "Diagram: the IceCube Lab on the Antarctic surface above vertical cables of optical sensors spanning one kilometre of ice, with a neutrino track and a glowing cone of light.",
+        "caption": "How IceCube sees a neutrino. A rare collision in the ice produces charged particles that give off faint blue light; sensors on cables deep in the ice record its timing and pattern, revealing the neutrino’s energy and direction [2][3].",
+        "image": {
+          "credit": "Illustration: Eleventh Press newsroom",
+          "licence": "Original artwork © Eleventh Press"
+        },
+        "title": "A telescope made of ice"
+      },
+      {
+        "type": "chart",
+        "after": 2,
+        "title": "From an idea in 1988 to a Nobel Prize",
+        "chart": {
+          "kind": "timeline",
+          "events": [
+            {
+              "year": "1988",
+              "label": "Halzen first presents the idea of capturing neutrinos in South Pole ice."
+            },
+            {
+              "year": "2011",
+              "label": "IceCube is completed, instrumenting a cubic kilometre of Antarctic ice."
+            },
+            {
+              "year": "2013",
+              "label": "First evidence of high-energy neutrinos from beyond the solar system."
+            },
+            {
+              "year": "2018",
+              "label": "A neutrino is linked to the flaring blazar TXS 0506+056, the first evidence of an individual cosmic source."
+            },
+            {
+              "year": "2022",
+              "label": "Neutrino emission identified from the active galaxy NGC 1068."
+            },
+            {
+              "year": "2023",
+              "label": "High-energy neutrinos observed from the plane of the Milky Way."
+            },
+            {
+              "year": "2026",
+              "label": "Halzen is awarded the Nobel Prize in Physics.",
+              "emphasis": true
+            }
+          ]
+        },
+        "alt": "Timeline of IceCube milestones from 1988 to the 2026 Nobel Prize.",
+        "caption": "Milestones in IceCube’s history [1][3][5][6][7][8].",
+        "source": "Nobel Prize press release; IceCube Collaboration papers in Science"
+      }
+    ],
     cover: {
+      image: {"credit": "Keith Vanderlinde / National Science Foundation", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aurora_Australis_at_the_South_Pole_(4860012723).jpg"},
       stat: "1 km³",
       statLabel: "Of Antarctic ice turned into a neutrino telescope",
       source: "Nobel Prize in Physics 2026 · IceCube",
       hue: 240,
-      alt: "Data card: one cubic kilometre of Antarctic ice instrumented as the IceCube neutrino telescope, honoured by the 2026 Nobel Prize in Physics.",
+      alt: "Cover: the aurora australis over the South Pole, home of the IceCube neutrino observatory honoured by the 2026 Nobel Prize in Physics, with the figure one cubic kilometre of instrumented ice.",
     },
   },
 
@@ -762,7 +1369,7 @@ export const NEWS: MediaStory[] = [
     slug: "global-physical-activity-unchanged-nature-2026",
     type: "NEWS",
     title: "One in Three Adults Still Miss WHO Exercise Targets After Two Decades, Nature Studies Find",
-    dek: "Papers in Nature Health and Nature Medicine show that physical inactivity has barely moved since the early 2000s, despite a wave of national activity policies.",
+    dek: "Three papers in Nature Health and Nature Medicine find that physical inactivity has barely moved since the early 2000s, even as countries adopted a wave of national activity policies.",
     metaDescription:
       "Nature Health and Nature Medicine 2026: one in three adults and about 80% of adolescents miss WHO activity guidelines, and inactivity has not improved in 20 years.",
     keywords: [
@@ -776,7 +1383,7 @@ export const NEWS: MediaStory[] = [
     ],
     category: "Health & Fitness",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "Global physical activity has not improved in two decades: about one in three adults and roughly 80% of adolescents worldwide still do not meet WHO activity guidelines, according to papers published in Nature Health and Nature Medicine in March 2026 [1][2]. Countries adopted far more physical-activity policies after 2004, the authors found, but implementation has remained weak [2].",
     keyPoints: [
@@ -809,7 +1416,8 @@ export const NEWS: MediaStory[] = [
       {
         heading: "Why it matters",
         paragraphs: [
-          "The findings shift the conversation from individual motivation to systems: safe streets, active transport, school sport and workplace design. For individuals, the evidence remains encouraging; every extra bout of movement counts towards the guideline, and the largest health gains come from moving from very little activity to some.",
+          "The findings shift the conversation from individual motivation to systems: safe streets, active transport, school sport and workplace design. Policies on paper have not changed behaviour, the authors conclude, because they were weakly implemented and given low political priority [2][4].",
+          "For individuals, the guidance is unchanged and achievable: WHO counts every minute of moderate activity towards the weekly 150–300 minutes, and moving from very little activity to some brings the largest gains [7].",
         ],
       },
     ],
@@ -857,12 +1465,76 @@ export const NEWS: MediaStory[] = [
         url: "https://doi.org/10.1136/bjsports-2020-102955",
       },
     ],
+    figures: [
+      {
+        "type": "chart",
+        "after": 0,
+        "title": "The share of inactive adults has risen, not fallen",
+        "chart": {
+          "kind": "bars",
+          "unit": "% of adults insufficiently active",
+          "max": 40,
+          "items": [
+            {
+              "label": "2000",
+              "value": 23,
+              "display": "23%"
+            },
+            {
+              "label": "2010",
+              "value": 26,
+              "display": "26%"
+            },
+            {
+              "label": "2022",
+              "value": 31,
+              "display": "31%",
+              "emphasis": true
+            }
+          ]
+        },
+        "alt": "Bar chart: 23% of adults were insufficiently active in 2000, 26% in 2010 and 31% in 2022.",
+        "caption": "Adults worldwide not meeting WHO physical-activity guidelines. In 2022 that was nearly 1.8 billion people [5][6].",
+        "source": "Strain et al., The Lancet Global Health (2024); WHO"
+      },
+      {
+        "type": "chart",
+        "after": 0,
+        "title": "Adolescents: about four in five fall short",
+        "chart": {
+          "kind": "dots",
+          "filled": 8,
+          "total": 10,
+          "filledLabel": "Do not meet WHO guidelines",
+          "restLabel": "Meet the guidelines"
+        },
+        "alt": "Dot chart: about 8 in 10 adolescents worldwide do not meet WHO physical-activity guidelines.",
+        "caption": "Around 80% of adolescents do not meet WHO physical-activity guidelines; each dot is one in ten [1][2].",
+        "source": "Nature Health and Nature Medicine, 2026"
+      },
+      {
+        "type": "image",
+        "after": 3,
+        "src": "/newsroom/global-physical-activity-unchanged-nature-2026/biglin-brothers-racing.webp",
+        "width": 1280,
+        "height": 846,
+        "alt": "Painting of two rowers in white shirts racing a narrow two-man boat on a calm river, with another boat behind them.",
+        "caption": "Thomas Eakins, The Biglin Brothers Racing (1872). WHO recommends 150–300 minutes of moderate or 75–150 minutes of vigorous activity a week for adults [7].",
+        "image": {
+          "credit": "Thomas Eakins / National Gallery of Art, Washington",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Eakins_-_The_Biglin_Brothers_Racing.jpg"
+        },
+        "title": "Movement as a habit"
+      }
+    ],
     cover: {
+      image: {"credit": "Thomas Eakins / National Gallery of Art, Washington", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Eakins_-_The_Biglin_Brothers_Racing.jpg"},
       stat: "1 in 3",
       statLabel: "Adults miss WHO physical-activity guidelines",
       source: "Nature Health & Nature Medicine, 2026",
       hue: 140,
-      alt: "Data card: one in three adults miss WHO physical-activity guidelines, from studies in Nature Health and Nature Medicine, 2026.",
+      alt: "Cover: Thomas Eakins's painting of two rowers racing, with the figure one in three adults missing WHO physical-activity guidelines, from Nature Health and Nature Medicine, 2026.",
     },
   },
 
@@ -870,7 +1542,7 @@ export const NEWS: MediaStory[] = [
     slug: "gem-global-entrepreneurship-monitor-2025-2026-survival-gap",
     type: "NEWS",
     title: "Startups Hit Record Highs but Struggle to Survive, Global Entrepreneurship Monitor Warns",
-    dek: "GEM’s 2025/2026 Global Report finds early-stage entrepreneurship at record levels across many of its 53 economies, but too few ventures grow into established businesses.",
+    dek: "GEM’s 2025/2026 Global Report finds early-stage entrepreneurship at record levels in many of its 53 economies, but too few new ventures survive long enough to become established businesses.",
     metaDescription:
       "GEM 2025/2026 Global Report: record early-stage entrepreneurship, a widening survival gap, weak finance in 36 of 53 economies and new data on women founders.",
     keywords: [
@@ -883,7 +1555,7 @@ export const NEWS: MediaStory[] = [
     ],
     category: "Business & Entrepreneurship",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "The Global Entrepreneurship Monitor’s 2025/2026 Global Report, “From Uncertainty to Opportunity”, finds early-stage entrepreneurial activity at record highs in many of the 53 economies it surveys, while the progression from startup to established business, a firm older than 3.5 years, is stalling [1]. GEM calls this the “Survival Gap” [1].",
     keyPoints: [
@@ -923,7 +1595,7 @@ export const NEWS: MediaStory[] = [
       {
         heading: "Why it matters",
         paragraphs: [
-          "Startup counts make attractive headlines, but jobs, innovation and tax revenue come disproportionately from firms that survive and grow. GEM’s data point policymakers and support programmes towards the second and third years of a business: access to growth finance, management skills, and support for founders with caring responsibilities.",
+          "Startup counts make attractive headlines, but jobs, innovation and tax revenue come disproportionately from firms that survive and grow. GEM’s data point policymakers and support programmes towards the second and third years of a business: access to growth finance, rated insufficient in 36 of 53 economies, management skills, and support for founders with caring responsibilities [1][2].",
         ],
       },
     ],
@@ -955,12 +1627,99 @@ export const NEWS: MediaStory[] = [
         url: "https://gemconsortium.org/news/new-gem-report-finds-women-are-active-in-high-potential-entrepreneurship-%E2%80%94-but-activity-falls-sharply-at-the-established-business-stage",
       },
     ],
+    figures: [
+      {
+        "type": "image",
+        "after": -1,
+        "src": "/newsroom/gem-global-entrepreneurship-monitor-2025-2026-survival-gap/country-store.webp",
+        "width": 1280,
+        "height": 894,
+        "alt": "Black-and-white photograph of a small wooden country store with a porch and signs, beside a dirt road.",
+        "caption": "Dorothea Lange, Country store on dirt road, Gordonton, North Carolina (1939). GEM counts a business as established once it has paid wages for more than 3.5 years [1].",
+        "image": {
+          "credit": "Dorothea Lange / Farm Security Administration, Library of Congress",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dorothea_Lange,_Country_store_on_dirt_road,_Gordonton,_North_Carolina,_1939.jpg"
+        },
+        "title": "Surviving past the start"
+      },
+      {
+        "type": "chart",
+        "after": 1,
+        "title": "Startup finance falls short in 36 of 53 economies",
+        "chart": {
+          "kind": "dots",
+          "filled": 36,
+          "total": 53,
+          "filledLabel": "Finance rated insufficient",
+          "restLabel": "Other economies"
+        },
+        "alt": "Dot chart: entrepreneurial finance was rated insufficient in 36 of the 53 economies GEM surveyed.",
+        "caption": "GEM’s national experts rated both the provision of and access to entrepreneurial finance as insufficient in 36 of 53 economies [1].",
+        "source": "GEM 2025/2026 Global Report"
+      },
+      {
+        "type": "chart",
+        "after": 3,
+        "title": "Women start businesses, but fewer reach the established stage",
+        "chart": {
+          "kind": "bars",
+          "unit": "%",
+          "max": 25,
+          "items": [
+            {
+              "group": "Running a new business",
+              "label": "Women",
+              "value": 12,
+              "display": "12%",
+              "emphasis": true
+            },
+            {
+              "group": "Running a new business",
+              "label": "Men",
+              "value": 14,
+              "display": "14%"
+            },
+            {
+              "group": "Women’s high-potential activity",
+              "label": "Early stage",
+              "value": 6.0,
+              "display": "6.0%",
+              "emphasis": true
+            },
+            {
+              "group": "Women’s high-potential activity",
+              "label": "Established stage",
+              "value": 0.1,
+              "display": "0.1%"
+            },
+            {
+              "group": "Exited for family or personal reasons",
+              "label": "Women",
+              "value": 20,
+              "display": "20%",
+              "emphasis": true
+            },
+            {
+              "group": "Exited for family or personal reasons",
+              "label": "Men",
+              "value": 13,
+              "display": "13%"
+            }
+          ]
+        },
+        "alt": "Bar chart: 12% of women and 14% of men were running new businesses; women's high-potential activity was 6.0% at the early stage and 0.1% at the established stage; 20% of women and 13% of men cited family or personal reasons for exiting.",
+        "caption": "From GEM’s 2025 Adult Population Survey of 150,799 adults in 48 economies [2].",
+        "source": "GEM 2025/2026 Women’s Entrepreneurship Report"
+      }
+    ],
     cover: {
+      image: {"credit": "Dorothea Lange / Farm Security Administration, Library of Congress", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dorothea_Lange,_Country_store_on_dirt_road,_Gordonton,_North_Carolina,_1939.jpg"},
       stat: "36 / 53",
       statLabel: "Economies where startup finance is insufficient",
       source: "GEM 2025/2026 Global Report",
       hue: 55,
-      alt: "Data card: entrepreneurial finance rated insufficient in 36 of 53 economies, from the GEM 2025/2026 Global Report.",
+      alt: "Cover: Dorothea Lange's photograph of a small country store with the figure 36 of 53 economies where startup finance is insufficient, from the GEM 2025/2026 Global Report.",
     },
   },
 
@@ -968,7 +1727,7 @@ export const NEWS: MediaStory[] = [
     slug: "nobel-prize-chemistry-2026-kagan-soai-homochirality",
     type: "NEWS",
     title: "Nobel Prize in Chemistry 2026: Kagan and Soai Explain How Molecules Choose a Hand",
-    dek: "Henri B. Kagan and Kenso Soai are honoured for discovering non-linear effects and autocatalysis in asymmetric synthesis, work that bears on why life uses only one mirror-image form of its molecules.",
+    dek: "Henri B. Kagan and Kenso Soai are honoured for showing how a small imbalance between mirror-image molecules can grow into an almost pure single form, a clue to why life uses only one “hand” of its key molecules.",
     metaDescription:
       "The 2026 Nobel Prize in Chemistry goes to Henri B. Kagan and Kenso Soai for non-linear effects and autocatalysis in asymmetric organic synthesis. What it means.",
     keywords: [
@@ -982,7 +1741,7 @@ export const NEWS: MediaStory[] = [
     ],
     category: "Research",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "The 2026 Nobel Prize in Chemistry was awarded on 7 October 2026 to Henri B. Kagan and Kenso Soai “for the discovery of non-linear effects and autocatalysis in asymmetric organic synthesis” [1][2]. Their discoveries show how a small imbalance between mirror-image molecules can be amplified into an almost pure single form, a central clue to why living things use only one “hand” of key molecules [3].",
     keyPoints: [
@@ -1014,7 +1773,8 @@ export const NEWS: MediaStory[] = [
       {
         heading: "Why it matters",
         paragraphs: [
-          "The Soai reaction is a working chemical model of how a slight, perhaps random, chiral bias on the early Earth could have been amplified into the single-handed chemistry of life. In applied chemistry, non-linear effects are now a standard tool for understanding how chiral catalysts behave, which matters for the efficient manufacture of single-form drugs and fine chemicals.",
+          "The Soai reaction is a working chemical model of how a slight, perhaps random, chiral bias on the early Earth could have been amplified into the single-handed chemistry of life [3]. It turns an old puzzle about the origin of life into something that can be tested in a flask.",
+          "In applied chemistry, non-linear effects are now a standard tool for understanding how chiral catalysts behave, which matters for the efficient manufacture of single-form drugs and fine chemicals [3].",
         ],
       },
     ],
@@ -1058,12 +1818,70 @@ export const NEWS: MediaStory[] = [
         url: "https://doi.org/10.1038/378767a0",
       },
     ],
+    figures: [
+      {
+        "type": "image",
+        "after": 0,
+        "src": "/newsroom/nobel-prize-chemistry-2026-kagan-soai-homochirality/mirror-image-molecules.webp",
+        "width": 1200,
+        "height": 700,
+        "alt": "Diagram: a carbon atom bonded to four different groups (H, OH, NH2 and COOH) and, across a dashed mirror line, its mirror image.",
+        "caption": "A chiral molecule and its mirror image: the same atoms and bonds, arranged so that neither can be laid exactly over the other, like a left and a right hand [3].",
+        "image": {
+          "credit": "Illustration: Eleventh Press newsroom",
+          "licence": "Original artwork © Eleventh Press"
+        },
+        "title": "Two hands of one molecule"
+      },
+      {
+        "type": "chart",
+        "after": 2,
+        "title": "Four decades from discovery to Nobel",
+        "chart": {
+          "kind": "timeline",
+          "events": [
+            {
+              "year": "1986",
+              "label": "Kagan’s group describes non-linear effects in asymmetric synthesis."
+            },
+            {
+              "year": "1995",
+              "label": "Soai reports asymmetric autocatalysis: a product that catalyses its own formation and amplifies a small excess of one mirror image."
+            },
+            {
+              "year": "2026",
+              "label": "Kagan and Soai are awarded the Nobel Prize in Chemistry.",
+              "emphasis": true
+            }
+          ]
+        },
+        "alt": "Timeline: 1986 Kagan's non-linear effects, 1995 Soai's asymmetric autocatalysis, 2026 Nobel Prize.",
+        "caption": "Key papers behind the prize [1][5][6].",
+        "source": "Nobel Prize press release; JACS (1986); Nature (1995)"
+      },
+      {
+        "type": "image",
+        "after": 3,
+        "src": "/newsroom/nobel-prize-chemistry-2026-kagan-soai-homochirality/louis-pasteur.webp",
+        "width": 1280,
+        "height": 1765,
+        "alt": "Black-and-white studio portrait of Louis Pasteur, seated, with a beard and dark coat.",
+        "caption": "Louis Pasteur, photographed by Paul Nadar. In 1848 Pasteur separated mirror-image crystals of a tartaric acid salt by hand, the discovery that first revealed molecular chirality.",
+        "image": {
+          "credit": "Paul Nadar / Smithsonian Institution Libraries",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louis_Pasteur,_foto_av_Paul_Nadar.jpg"
+        },
+        "title": "Where the story of chirality began"
+      }
+    ],
     cover: {
+      image: {"credit": "Illustration: Eleventh Press newsroom", "licence": "Original artwork © Eleventh Press"},
       stat: "1 hand",
       statLabel: "Life builds key molecules in one mirror-image form",
       source: "Nobel Prize in Chemistry 2026",
       hue: 320,
-      alt: "Data card: mirror-image molecules, the subject of the 2026 Nobel Prize in Chemistry awarded to Henri B. Kagan and Kenso Soai.",
+      alt: "Cover: an illustration of a molecule and its mirror image, the subject of the 2026 Nobel Prize in Chemistry awarded to Henri B. Kagan and Kenso Soai.",
     },
   },
 ];

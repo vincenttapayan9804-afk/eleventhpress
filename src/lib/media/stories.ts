@@ -27,8 +27,12 @@ export function mediaStoryPath(s: Pick<MediaStory, "slug">): string {
   return `/media/${s.slug}`;
 }
 
-export function mediaCoverPath(s: Pick<MediaStory, "slug">): string {
-  return `/media/${s.slug}/cover`;
+/**
+ * The story's cover: a static editorial cover (public/newsroom/<slug>/cover.jpg)
+ * when the story has a cover image, otherwise the generated data card.
+ */
+export function mediaCoverPath(s: Pick<MediaStory, "slug" | "cover">): string {
+  return s.cover.image ? `/newsroom/${s.slug}/cover.jpg` : `/media/${s.slug}/cover`;
 }
 
 /** Citation markers like "[1]" or "[2][3]" removed — for meta tags, JSON-LD and word counts. */

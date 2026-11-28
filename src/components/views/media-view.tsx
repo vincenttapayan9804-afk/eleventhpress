@@ -28,12 +28,13 @@ function postDate(publishedAt: string | null) {
 }
 
 /**
- * The newsroom's own stories use generated 1200×630 data cards with the
- * headline number and source printed on them. They must be shown whole, at
- * their own proportions, never cropped or zoomed like a photo.
+ * The newsroom's own stories use 1200×630 covers with the headline, number
+ * and source printed on them: generated data cards (/media/<slug>/cover) or
+ * editorial photo covers (/newsroom/<slug>/cover.jpg). They must be shown
+ * whole, at their own proportions, never cropped or zoomed like a photo.
  */
 function isDataCard(post: PostItem) {
-  return Boolean(post.href && post.heroImageUrl?.endsWith("/cover"));
+  return Boolean(post.href && (post.heroImageUrl?.endsWith("/cover") || post.heroImageUrl?.endsWith("/cover.jpg")));
 }
 
 /**
