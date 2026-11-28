@@ -5,8 +5,11 @@ import { requireRole } from "@/lib/auth";
 import { ALL_ROLES as VALID_ROLES } from "@/lib/roles";
 import { parseBody } from "@/lib/validate";
 import { requirePlatformSuperAdmin } from "@/lib/tenant-auth";
+import { planRoleChange } from "@/lib/role-expiry";
 
-const RoleChangeSchema = z.object({ role: z.string().min(1).max(50) });
+// expiresInDays: optional. Gives a privileged role for that many days, then the
+// daily job puts the account back on the role it had before.
+const RoleChangeSchema = z.object({ role: z.string().min(1).max(50), expiresInDays: z.number().optional() });
 
 // Platform-level roles a TENANT_ADMIN must never grant (or hold onto by
 // changing someone else into one) — only SUPER_ADMIN can create more
@@ -37,7 +40,7 @@ export async function POST(
   const { id } = await params;
   const parsed = await parseBody(req, RoleChangeSchema);
   if (!parsed.ok) return parsed.response;
-  const { role } = parsed.data;
+  const { role, expiresInDays } = parsed.data;
   if (!VALID_ROLES.includes(role)) {
     return NextResponse.json({ error: `role must be one of: ${VALID_ROLES.join(", ")}` }, { status: 400 });
   }
@@ -74,9 +77,16 @@ export async function POST(
     }
   }
 
+  const plan = planRoleChange({
+    newRole: role,
+    days: expiresInDays,
+    current: { role: target.role, roleRevertTo: target.roleRevertTo, roleExpiresAt: target.roleExpiresAt },
+  });
+  if ("error" in plan) return NextResponse.json({ error: plan.error }, { status: 400 });
+
   const updated = await db.user.update({
     where: { id },
-    data: { role },
+    data: { role, roleExpiresAt: plan.roleExpiresAt, roleRevertTo: plan.roleRevertTo },
   });
 
   await db.auditLog.create({
@@ -85,11 +95,11 @@ export async function POST(
       action: "ROLE_CHANGE",
       entityType: "USER",
       entityId: id,
-      metadata: JSON.stringify({ from: target.role, to: role, targetEmail: target.email }),
+      metadata: JSON.stringify({ from: target.role, to: role, targetEmail: target.email, ...(plan.roleExpiresAt ? { expiresAt: plan.roleExpiresAt.toISOString(), revertsTo: plan.roleRevertTo } : {}) }),
     },
   });
 
   return NextResponse.json({
-    user: { id: updated.id, email: updated.email, fullName: updated.fullName, role: updated.role },
+    user: { id: updated.id, email: updated.email, fullName: updated.fullName, role: updated.role, roleExpiresAt: updated.roleExpiresAt },
   });
 }

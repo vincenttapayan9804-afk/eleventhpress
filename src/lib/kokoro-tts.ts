@@ -71,7 +71,14 @@ function getTts(): Promise<any | null> {
         const { env } = await import("@huggingface/transformers");
         env.cacheDir = KOKORO_CACHE_DIR;
         const { KokoroTTS } = await import("kokoro-js");
-        return await KokoroTTS.from_pretrained(MODEL_ID, { dtype: "q8", device: "cpu" });
+        const tts = await KokoroTTS.from_pretrained(MODEL_ID, { dtype: "q8", device: "cpu" });
+        // A model pinned in models.lock.json must match its checksums, or it is
+        // not used (the catch below makes narration report it as unavailable).
+        // A model that is not pinned loads as before.
+        const { assertModelIntegrity } = await import("@/lib/model-integrity");
+        const { join } = await import("node:path");
+        await assertModelIntegrity(MODEL_ID, join(String(env.cacheDir), MODEL_ID));
+        return tts;
       } catch (e) {
         console.error("[kokoro-tts] local Kokoro model failed to load:", e);
         return null;
