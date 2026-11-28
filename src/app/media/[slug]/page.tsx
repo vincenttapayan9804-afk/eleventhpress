@@ -19,6 +19,7 @@ import { getCurrentTenant } from "@/lib/tenant";
 import { fmtLongDate } from "@/lib/resources";
 import { slugifyHeading } from "@/components/resources/content-blocks";
 import { CitedText } from "@/components/media/cited-text";
+import { ImageCreditLine, StoryFigure } from "@/components/media/story-figure";
 import { BackToMedia, MediaPageShell } from "@/components/media/media-page-shell";
 import { SpaShell } from "@/components/spa-shell";
 
@@ -106,7 +107,10 @@ export default async function MediaStoryPage({ params }: Props) {
       alternativeHeadline: story.dek,
       description: story.metaDescription,
       abstract: stripCitations(story.lede),
-      image: [`${APP_BASE_URL}${cover}`],
+      image: [
+        `${APP_BASE_URL}${cover}`,
+        ...(story.figures ?? []).flatMap((f) => (f.type === "image" ? [`${APP_BASE_URL}${f.src}`] : [])),
+      ],
       url,
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
       datePublished: story.datePublished,
@@ -138,6 +142,7 @@ export default async function MediaStoryPage({ params }: Props) {
     },
   ];
 
+  const figuresAfter = (index: number) => (story.figures ?? []).filter((f) => f.after === index);
   const keyLabel = isNews ? "Key facts" : "Top 10 key takeaways";
   const toc = [
     { id: "key-points", label: keyLabel },
@@ -190,7 +195,15 @@ export default async function MediaStoryPage({ params }: Props) {
             className="w-full rounded-xl border border-border object-cover shadow-[0_24px_64px_oklch(0.38_0.18_295/0.14)]"
           />
           <figcaption className="mt-2 text-xs text-muted-foreground">
-            Graphic: {JOURNAL_IDENTITY.name} editorial studio. Data: {story.cover.source}.
+            {story.cover.image ? (
+              <>
+                Cover: {JOURNAL_IDENTITY.name} newsroom. Image: <ImageCreditLine image={story.cover.image} />. Data: {story.cover.source}.
+              </>
+            ) : (
+              <>
+                Graphic: {JOURNAL_IDENTITY.name} editorial studio. Data: {story.cover.source}.
+              </>
+            )}
           </figcaption>
         </figure>
 
@@ -216,7 +229,11 @@ export default async function MediaStoryPage({ params }: Props) {
               </ol>
             </section>
 
-            {story.sections.map((s) => (
+            {figuresAfter(-1).map((f, i) => (
+              <StoryFigure key={`kp-${i}`} figure={f} />
+            ))}
+
+            {story.sections.map((s, sectionIndex) => (
               <section key={s.heading} id={slugifyHeading(s.heading)} className="scroll-mt-24">
                 <h2 className="font-display text-2xl font-semibold leading-snug">{s.heading}</h2>
                 <div className="mt-4 space-y-4 text-[1.02rem] leading-[1.8] text-foreground/85">
@@ -243,6 +260,13 @@ export default async function MediaStoryPage({ params }: Props) {
                     </p>
                   )}
                 </div>
+                {figuresAfter(sectionIndex).length > 0 && (
+                  <div className="mt-8 space-y-8">
+                    {figuresAfter(sectionIndex).map((f, i) => (
+                      <StoryFigure key={`${sectionIndex}-${i}`} figure={f} />
+                    ))}
+                  </div>
+                )}
               </section>
             ))}
 

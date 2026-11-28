@@ -30,8 +30,20 @@ export interface MediaStory {
   sections: ContentSection[];
   faqs: Faq[];
   references: Reference[];
-  /** Cover graphic: an original data card, generated at /media/<slug>/cover. */
+  /**
+   * Figures placed in the story: photographs and illustrations (public domain
+   * or original to Eleventh Press, each credited) and charts drawn from the
+   * story's own cited figures.
+   */
+  figures?: MediaFigure[];
+  /**
+   * Cover graphic. With `image`, the cover is an editorial cover built on that
+   * picture and shipped as a static file (public/newsroom/<slug>/cover.jpg);
+   * without it, an original data card generated at /media/<slug>/cover.
+   */
   cover: {
+    /** The picture the editorial cover is built on, with its credit. */
+    image?: MediaImageCredit;
     /** The headline number, e.g. "3.1%". */
     stat: string;
     /** What the number measures, e.g. "Global growth forecast, 2026". */
@@ -44,3 +56,70 @@ export interface MediaStory {
     alt: string;
   };
 }
+
+/** Where a picture comes from and the terms it is used under. */
+export interface MediaImageCredit {
+  /** Credit line, e.g. "U.S. Army Photo" or "Illustration: Eleventh Press". */
+  credit: string;
+  /** "Public domain", a Creative Commons licence code, or "Original artwork © Eleventh Press". */
+  licence: string;
+  /** The file page the image was taken from (e.g. Wikimedia Commons). */
+  sourceUrl?: string;
+}
+
+/** A chart drawn from figures the story cites; every value must appear in the text. */
+export type MediaChart =
+  | {
+      /** Horizontal bars on one shared scale. */
+      kind: "bars";
+      /** Unit shown in the data table header, e.g. "%" or "US$ billion". */
+      unit: string;
+      /** Scale maximum; defaults to the largest value. */
+      max?: number;
+      items: { label: string; value: number; display: string; emphasis?: boolean; group?: string }[];
+    }
+  | {
+      /** One bar split into parts of a whole. */
+      kind: "split";
+      unit: string;
+      parts: { label: string; value: number; display: string }[];
+    }
+  | {
+      /** "n of N": one dot per unit, filled for the ones counted. */
+      kind: "dots";
+      filled: number;
+      total: number;
+      filledLabel: string;
+      restLabel: string;
+    }
+  | {
+      /** Dated milestones in order. */
+      kind: "timeline";
+      events: { year: string; label: string; emphasis?: boolean }[];
+    };
+
+interface MediaFigureBase {
+  /** Index of the section the figure follows; -1 places it after the key points. */
+  after: number;
+  /** Short heading shown above a chart, or as the image's title. */
+  title?: string;
+  /** Caption; may carry citation markers like [3]. */
+  caption: string;
+  alt: string;
+}
+
+export type MediaFigure =
+  | (MediaFigureBase & {
+      type: "image";
+      /** Path under public/, e.g. /newsroom/<slug>/micrograph.webp. */
+      src: string;
+      width: number;
+      height: number;
+      image: MediaImageCredit;
+    })
+  | (MediaFigureBase & {
+      type: "chart";
+      chart: MediaChart;
+      /** Where the numbers come from, e.g. "WHO Global Tuberculosis Report 2026". */
+      source: string;
+    });

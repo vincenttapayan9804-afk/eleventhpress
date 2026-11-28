@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+<defs><linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f5"/><stop offset=".18" stop-color="#4f86b8"/><stop offset="1" stop-color="#0b1d3a"/></linearGradient>
+<radialGradient id="ch"><stop offset="0" stop-color="#6fd3ff" stop-opacity=".85"/><stop offset="1" stop-color="#6fd3ff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="760" fill="url(#ice)"/>
+<rect x="0" y="0" width="1200" height="96" fill="#eef6fb"/>
+<rect x="545" y="44" width="110" height="52" fill="#3b4a5e"/><text x="600" y="34" text-anchor="middle" font-size="20" fill="#24324a" font-family="Inter, Helvetica, Arial, sans-serif">IceCube Lab (surface)</text>
+<line x1="160" y1="96" x2="160" y2="700" stroke="#a9c9e6" stroke-width="1.6" opacity=".7"/>
+<circle cx="160" cy="250" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="160" cy="280" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="160" cy="310" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="160" cy="340" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="160" cy="370" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="160" cy="400" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="160" cy="430" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="160" cy="460" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="160" cy="490" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="160" cy="520" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="160" cy="550" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="160" cy="580" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="160" cy="610" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="160" cy="640" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="160" cy="670" r="6" fill="#e9f3fb" opacity=".9"/>
+<line x1="240" y1="96" x2="240" y2="700" stroke="#a9c9e6" stroke-width="1.6" opacity=".7"/>
+<circle cx="240" cy="250" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="240" cy="280" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="240" cy="310" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="240" cy="340" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="240" cy="370" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="240" cy="400" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="240" cy="430" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="240" cy="460" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="240" cy="490" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="240" cy="520" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="240" cy="550" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="240" cy="580" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="240" cy="610" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="240" cy="640" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="240" cy="670" r="6" fill="#e9f3fb" opacity=".9"/>
+<line x1="320" y1="96" x2="320" y2="700" stroke="#a9c9e6" stroke-width="1.6" opacity=".7"/>
+<circle cx="320" cy="250" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="320" cy="280" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="320" cy="310" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="320" cy="340" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="320" cy="370" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="320" cy="400" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="320" cy="430" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="320" cy="460" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="320" cy="490" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="320" cy="520" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="320" cy="550" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="320" cy="580" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="320" cy="610" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="320" cy="640" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="320" cy="670" r="6" fill="#e9f3fb" opacity=".9"/>
+<line x1="400" y1="96" x2="400" y2="700" stroke="#a9c9e6" stroke-width="1.6" opacity=".7"/>
+<circle cx="400" cy="250" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="400" cy="280" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="400" cy="310" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="400" cy="340" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="400" cy="370" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="400" cy="400" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="400" cy="430" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="400" cy="460" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="400" cy="490" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="400" cy="520" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="400" cy="550" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="400" cy="580" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="400" cy="610" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="400" cy="640" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="400" cy="670" r="6" fill="#e9f3fb" opacity=".9"/>
+<line x1="480" y1="96" x2="480" y2="700" stroke="#a9c9e6" stroke-width="1.6" opacity=".7"/>
+<circle cx="480" cy="250" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="480" cy="280" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="480" cy="310" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="480" cy="340" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="480" cy="370" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="480" cy="400" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="480" cy="430" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="480" cy="460" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="480" cy="490" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="480" cy="520" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="480" cy="550" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="480" cy="580" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="480" cy="610" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="480" cy="640" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="480" cy="670" r="6" fill="#e9f3fb" opacity=".9"/>
+<line x1="560" y1="96" x2="560" y2="700" stroke="#a9c9e6" stroke-width="1.6" opacity=".7"/>
+<circle cx="560" cy="250" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="560" cy="280" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="560" cy="310" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="560" cy="340" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="560" cy="370" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="560" cy="400" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="560" cy="430" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="560" cy="460" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="560" cy="490" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="560" cy="520" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="560" cy="550" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="560" cy="580" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="560" cy="610" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="560" cy="640" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="560" cy="670" r="6" fill="#e9f3fb" opacity=".9"/>
+<line x1="640" y1="96" x2="640" y2="700" stroke="#a9c9e6" stroke-width="1.6" opacity=".7"/>
+<circle cx="640" cy="250" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="640" cy="280" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="640" cy="310" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="640" cy="340" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="640" cy="370" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="640" cy="400" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="640" cy="430" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="640" cy="460" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="640" cy="490" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="640" cy="520" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="640" cy="550" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="640" cy="580" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="640" cy="610" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="640" cy="640" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="640" cy="670" r="6" fill="#e9f3fb" opacity=".9"/>
+<line x1="720" y1="96" x2="720" y2="700" stroke="#a9c9e6" stroke-width="1.6" opacity=".7"/>
+<circle cx="720" cy="250" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="720" cy="280" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="720" cy="310" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="720" cy="340" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="720" cy="370" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="720" cy="400" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="720" cy="430" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="720" cy="460" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="720" cy="490" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="720" cy="520" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="720" cy="550" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="720" cy="580" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="720" cy="610" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="720" cy="640" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="720" cy="670" r="6" fill="#e9f3fb" opacity=".9"/>
+<line x1="800" y1="96" x2="800" y2="700" stroke="#a9c9e6" stroke-width="1.6" opacity=".7"/>
+<circle cx="800" cy="250" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="800" cy="280" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="800" cy="310" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="800" cy="340" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="800" cy="370" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="800" cy="400" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="800" cy="430" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="800" cy="460" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="800" cy="490" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="800" cy="520" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="800" cy="550" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="800" cy="580" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="800" cy="610" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="800" cy="640" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="800" cy="670" r="6" fill="#e9f3fb" opacity=".9"/>
+<line x1="880" y1="96" x2="880" y2="700" stroke="#a9c9e6" stroke-width="1.6" opacity=".7"/>
+<circle cx="880" cy="250" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="880" cy="280" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="880" cy="310" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="880" cy="340" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="880" cy="370" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="880" cy="400" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="880" cy="430" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="880" cy="460" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="880" cy="490" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="880" cy="520" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="880" cy="550" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="880" cy="580" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="880" cy="610" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="880" cy="640" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="880" cy="670" r="6" fill="#e9f3fb" opacity=".9"/>
+<line x1="960" y1="96" x2="960" y2="700" stroke="#a9c9e6" stroke-width="1.6" opacity=".7"/>
+<circle cx="960" cy="250" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="960" cy="280" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="960" cy="310" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="960" cy="340" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="960" cy="370" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="960" cy="400" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="960" cy="430" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="960" cy="460" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="960" cy="490" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="960" cy="520" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="960" cy="550" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="960" cy="580" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="960" cy="610" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="960" cy="640" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="960" cy="670" r="6" fill="#e9f3fb" opacity=".9"/>
+<line x1="1040" y1="96" x2="1040" y2="700" stroke="#a9c9e6" stroke-width="1.6" opacity=".7"/>
+<circle cx="1040" cy="250" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="1040" cy="280" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="1040" cy="310" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="1040" cy="340" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="1040" cy="370" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="1040" cy="400" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="1040" cy="430" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="1040" cy="460" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="1040" cy="490" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="1040" cy="520" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="1040" cy="550" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="1040" cy="580" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="1040" cy="610" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="1040" cy="640" r="6" fill="#e9f3fb" opacity=".9"/>
+<circle cx="1040" cy="670" r="6" fill="#e9f3fb" opacity=".9"/>
+<ellipse cx="720" cy="470" rx="210" ry="120" fill="url(#ch)" transform="rotate(-28 720 470)"/>
+<line x1="1120" y1="720" x2="560" y2="330" stroke="#ffd36b" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="1010" y="740" fill="#ffd36b" font-size="20" font-family="Inter, Helvetica, Arial, sans-serif">neutrino track</text>
+<path d="M1150,250 L1150,700" stroke="#cfe6f5" stroke-width="2"/><path d="M1140,250 h20 M1140,700 h20" stroke="#cfe6f5" stroke-width="2"/>
+<text x="1135" y="480" fill="#cfe6f5" font-size="20" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif">1 km</text>
+<text x="40" y="150" fill="#0b1d3a" font-size="20" font-family="Inter, Helvetica, Arial, sans-serif">Antarctic ice</text>
+<text x="40" y="735" fill="#cfe6f5" font-size="20" font-family="Inter, Helvetica, Arial, sans-serif">optical sensors on cables, deep in the ice</text>
+</svg>
