@@ -67,9 +67,9 @@ describe("media stories", () => {
     expect(item.status).toBe("PUBLISHED");
   });
 
-  it("gives every news story an image cover and at least two credited figures that exist", () => {
+  it("gives every story an image cover and at least two credited figures that exist", () => {
     const pub = (p: string) => join(process.cwd(), "public", p);
-    for (const s of MEDIA_STORIES.filter((x) => x.type === "NEWS")) {
+    for (const s of MEDIA_STORIES) {
       expect(s.cover.image, `${s.slug} cover image`).toBeDefined();
       expect(existsSync(pub(`/newsroom/${s.slug}/cover.jpg`)), `${s.slug} cover file`).toBe(true);
       const figs = s.figures ?? [];

@@ -8,13 +8,15 @@ import type { MediaStory } from "@/lib/media/types";
  */
 
 const PUBLISHED = "2026-11-14";
+/** Figures, covers and copy edits added on this date. */
+const REVISED = "2026-11-28";
 
 export const MEDIA_BLOGS: MediaStory[] = [
   {
     slug: "generative-ai-productivity-evidence-workplace",
     type: "BLOG",
     title: "Does Generative AI Really Make Us More Productive? What the Best Evidence Shows",
-    dek: "Randomised trials and field studies find real gains, largest for less experienced workers, but also a “jagged frontier” where AI makes people worse. A guide to the evidence and what it means for teams.",
+    dek: "The strongest studies find real gains, up to 34% for less experienced workers, but also a “jagged frontier” where AI makes capable people worse. What the evidence shows, and how teams should use it.",
     metaDescription:
       "What rigorous studies show about generative AI and productivity: 14% gains in customer support, 40% faster writing, and where AI help backfires. Evidence explained.",
     keywords: [
@@ -28,7 +30,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
     ],
     category: "Technology",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "Yes, on the right tasks. The strongest studies find that generative AI raised customer-support productivity by 14% on average and by 34% for novices [1], cut the time professionals spent on writing tasks by 40% while raising quality by 18% [2], and helped consultants finish 12.2% more tasks, 25.1% faster [3]. On tasks outside the AI’s capability, the same consultants were 19 percentage points less likely to get the right answer [3].",
     keyPoints: [
@@ -47,7 +49,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
       {
         heading: "Why is the evidence on AI productivity so mixed?",
         paragraphs: [
-          "Headlines swing between “AI doubles output” and “AI is overhyped” because they often rely on surveys, vendor case studies or benchmark scores. The studies worth paying attention to have a control group: workers who did the same tasks without AI, so differences can be attributed to the tool. Three such studies, published in leading economics and science outlets, form the core of what we know.",
+          "Headlines swing between “AI doubles output” and “AI is overhyped” because they often rely on surveys, vendor case studies or benchmark scores. The studies worth trusting have a control group: workers who did the same tasks without AI, so differences can be attributed to the tool. Three such studies, published in leading economics and science outlets, form the core of what we know [1][2][3].",
           "Each measures something different (support tickets resolved, writing time and quality, consulting deliverables), and each covers a specific task in a specific setting. Read together, they tell a consistent story about who benefits, on which tasks, and where the risks lie.",
         ],
       },
@@ -158,12 +160,153 @@ export const MEDIA_BLOGS: MediaStory[] = [
         url: "https://www.census.gov/library/stories/2026/05/ai-use-businesses.html",
       },
     ],
+    figures: [
+      {
+        "type": "image",
+        "after": -1,
+        "src": "/newsroom/generative-ai-productivity-evidence-workplace/support-agent.webp",
+        "width": 1280,
+        "height": 910,
+        "alt": "A technician wearing a phone headset answers a customer's call while typing at a computer keyboard.",
+        "caption": "A support technician takes a customer call. The largest field study of generative AI at work followed more than 5,000 customer-support agents as an AI assistant was rolled out [1].",
+        "image": {
+          "credit": "National Cancer Institute (Visuals Online)",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Man_responds_to_telephone_call.jpg"
+        },
+        "title": "Where the strongest evidence comes from"
+      },
+      {
+        "type": "chart",
+        "after": 1,
+        "title": "Novices gained most from the AI assistant",
+        "chart": {
+          "kind": "bars",
+          "unit": "% more issues resolved per hour",
+          "items": [
+            {
+              "label": "All agents",
+              "value": 14,
+              "display": "+14%"
+            },
+            {
+              "label": "Novice and lower-skilled agents",
+              "value": 34,
+              "display": "+34%",
+              "emphasis": true
+            }
+          ],
+          "max": 40
+        },
+        "alt": "Bar chart: an AI assistant raised issues resolved per hour by 14% for all agents and 34% for novice and lower-skilled agents.",
+        "caption": "Change in customer-support issues resolved per hour with access to an AI assistant. The most experienced agents saw minimal gains [1].",
+        "source": "Brynjolfsson, Li & Raymond (NBER / QJE)"
+      },
+      {
+        "type": "chart",
+        "after": 2,
+        "title": "ChatGPT made writing faster and better",
+        "chart": {
+          "kind": "bars",
+          "unit": "% change with ChatGPT",
+          "items": [
+            {
+              "label": "Time taken: reduced by",
+              "value": 40,
+              "display": "40%",
+              "emphasis": true
+            },
+            {
+              "label": "Rated quality: increased by",
+              "value": 18,
+              "display": "18%"
+            }
+          ],
+          "max": 50
+        },
+        "alt": "Bar chart: ChatGPT cut the time professionals took on writing tasks by 40% and raised rated quality by 18%.",
+        "caption": "Randomised experiment with 453 college-educated professionals. Participants did not fact-check, so real-world speed gains will be smaller [2].",
+        "source": "Noy & Zhang, Science (2023)"
+      },
+      {
+        "type": "image",
+        "after": 3,
+        "src": "/newsroom/generative-ai-productivity-evidence-workplace/jagged-frontier.webp",
+        "width": 1200,
+        "height": 700,
+        "alt": "Diagram: a jagged line marks the edge of AI capability across a row of tasks that look equally hard to people; most tasks fall inside it, a few fall outside.",
+        "caption": "Tasks that look equally hard to people can fall on either side of what AI does well. On a task outside the frontier, consultants using AI were 19 percentage points less likely to reach the correct answer [3]. Schematic.",
+        "image": {
+          "credit": "Illustration: Eleventh Press newsroom",
+          "licence": "Original artwork © Eleventh Press"
+        },
+        "title": "Inside and outside the frontier"
+      },
+      {
+        "type": "chart",
+        "after": 3,
+        "title": "Inside the frontier, consultants with GPT-4 did more, faster and better",
+        "chart": {
+          "kind": "bars",
+          "unit": "% improvement with GPT-4",
+          "items": [
+            {
+              "label": "Tasks completed",
+              "value": 12.2,
+              "display": "+12.2%"
+            },
+            {
+              "label": "Speed",
+              "value": 25.1,
+              "display": "+25.1%"
+            },
+            {
+              "label": "Rated quality",
+              "value": 40,
+              "display": "more than +40%",
+              "emphasis": true
+            }
+          ],
+          "max": 50
+        },
+        "alt": "Bar chart: on tasks within AI's capability, BCG consultants using GPT-4 completed 12.2% more tasks, 25.1% faster, with more than 40% higher rated quality.",
+        "caption": "Randomised experiment with 758 Boston Consulting Group consultants, on creative product-development tasks within the AI’s capability [3].",
+        "source": "Dell’Acqua et al., Harvard Business School (2023)"
+      },
+      {
+        "type": "chart",
+        "after": 4,
+        "title": "People use AI far more than firms do",
+        "chart": {
+          "kind": "bars",
+          "unit": "%",
+          "items": [
+            {
+              "label": "Population adoption of generative AI, within three years",
+              "value": 53,
+              "display": "53%"
+            },
+            {
+              "label": "US firms using AI to produce goods or services, May 2026",
+              "value": 19.8,
+              "display": "19.8%",
+              "emphasis": true
+            }
+          ],
+          "max": 60
+        },
+        "alt": "Bar chart: generative AI reached 53% population adoption within three years, while 19.8% of US firms used AI to produce goods or services in early May 2026.",
+        "caption": "Two different measures: individual adoption worldwide [4] and firm-level use in the United States [5].",
+        "source": "Stanford HAI AI Index 2026; U.S. Census Bureau"
+      }
+    ],
     cover: {
+      image: {"credit": "National Cancer Institute (Visuals Online)", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Man_responds_to_telephone_call.jpg"},
       stat: "+14%",
       statLabel: "Support issues resolved per hour with an AI assistant",
       source: "Brynjolfsson, Li & Raymond, NBER / QJE",
       hue: 190,
-      alt: "Data card: an AI assistant raised customer-support issues resolved per hour by 14%, from Brynjolfsson, Li and Raymond.",
+      alt: "Cover: a support technician with a headset taking a customer call, with the figure 14% more issues resolved per hour with an AI assistant, from Brynjolfsson, Li and Raymond.",
     },
   },
 
@@ -171,7 +314,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
     slug: "how-many-steps-a-day-exercise-evidence",
     type: "BLOG",
     title: "How Many Steps a Day Do You Really Need? The Science of Exercise, Explained",
-    dek: "Ten thousand steps was a marketing number. The latest meta-analyses point to about 7,000, show that intensity and short bursts matter, and explain what WHO guidelines actually ask of you.",
+    dek: "Ten thousand steps began as a marketing slogan. The latest meta-analyses point to about 7,000 a day, show that short bursts of intensity count, and explain what the WHO guidelines actually ask of you.",
     metaDescription:
       "Do you need 10,000 steps a day? New research says about 7,000 steps cuts death risk by 47% versus 2,000. What the evidence says about steps, exercise and health.",
     keywords: [
@@ -185,7 +328,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
     ],
     category: "Health & Fitness",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "For most adults, about 7,000 steps a day captures most of the health benefit of walking. A 2025 meta-analysis of 57 studies found that 7,000 steps a day, compared with 2,000, was associated with a 47% lower risk of death from any cause [1]. Benefits continue beyond that but level off, and WHO’s core advice remains 150–300 minutes of moderate activity a week plus strength training [3].",
     keyPoints: [
@@ -328,12 +471,95 @@ export const MEDIA_BLOGS: MediaStory[] = [
         url: "https://www.natureasia.com/en/info/press-releases/detail/9261",
       },
     ],
+    figures: [
+      {
+        "type": "image",
+        "after": -1,
+        "src": "/newsroom/how-many-steps-a-day-exercise-evidence/paris-street.webp",
+        "width": 1280,
+        "height": 970,
+        "alt": "Painting of a rainy Paris street crossing: well-dressed pedestrians with umbrellas walk across wet cobblestones between tall buildings.",
+        "caption": "Gustave Caillebotte, Paris Street; Rainy Day (1877). Walking remains the most common way adults stay active, and for most of them about 7,000 steps a day captures most of its health benefit [1].",
+        "image": {
+          "credit": "Gustave Caillebotte / Art Institute of Chicago",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg"
+        },
+        "title": "Everyday walking"
+      },
+      {
+        "type": "chart",
+        "after": 1,
+        "title": "What 7,000 steps a day is linked to, compared with 2,000",
+        "chart": {
+          "kind": "bars",
+          "unit": "% lower risk with 7,000 steps",
+          "items": [
+            {
+              "label": "Death from any cause",
+              "value": 47,
+              "display": "47% lower",
+              "emphasis": true
+            },
+            {
+              "label": "Dementia",
+              "value": 38,
+              "display": "38% lower"
+            },
+            {
+              "label": "Cardiovascular disease",
+              "value": 25,
+              "display": "25% lower"
+            },
+            {
+              "label": "Depressive symptoms",
+              "value": 22,
+              "display": "22% lower"
+            }
+          ],
+          "max": 60
+        },
+        "alt": "Bar chart: compared with 2,000 steps a day, 7,000 steps was associated with 47% lower risk of death, 38% lower dementia risk, 25% lower cardiovascular disease and 22% fewer depressive symptoms.",
+        "caption": "Associations from a meta-analysis of 57 studies. These are observational findings: strong, consistent links rather than proof that steps alone cause the difference [1].",
+        "source": "Ding et al., The Lancet Public Health (2025)"
+      },
+      {
+        "type": "image",
+        "after": 3,
+        "src": "/newsroom/how-many-steps-a-day-exercise-evidence/who-week.webp",
+        "width": 1200,
+        "height": 700,
+        "alt": "Diagram of a week: 30-minute bars of moderate activity on five days and strength sessions on two days, with two rest days.",
+        "caption": "One way to meet the WHO guidelines: 150 minutes of moderate activity across the week plus muscle strengthening on two days. The guidelines also stress that some activity is better than none [3].",
+        "image": {
+          "credit": "Illustration: Eleventh Press newsroom",
+          "licence": "Original artwork © Eleventh Press"
+        },
+        "title": "What the guidelines look like in a real week"
+      },
+      {
+        "type": "chart",
+        "after": 3,
+        "title": "About three in ten adults don’t meet the guidelines",
+        "chart": {
+          "kind": "dots",
+          "filled": 3,
+          "total": 10,
+          "filledLabel": "Insufficiently active",
+          "restLabel": "Meet the guidelines"
+        },
+        "alt": "Dot chart: about 3 in 10 adults worldwide were insufficiently active in 2022.",
+        "caption": "31% of adults worldwide, nearly 1.8 billion people, did not meet the WHO guidelines in 2022; each dot is one in ten [4].",
+        "source": "World Health Organization (2024)"
+      }
+    ],
     cover: {
+      image: {"credit": "Gustave Caillebotte / Art Institute of Chicago", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg"},
       stat: "7,000",
       statLabel: "Daily steps linked to 47% lower risk of death vs 2,000",
       source: "Ding et al., The Lancet Public Health, 2025",
       hue: 130,
-      alt: "Data card: 7,000 daily steps linked to a 47% lower risk of death than 2,000 steps, from Ding et al. in The Lancet Public Health, 2025.",
+      alt: "Cover: Gustave Caillebotte's painting of pedestrians walking a rainy Paris street, with the figure 7,000 daily steps linked to a 47% lower risk of death than 2,000, from Ding et al., 2025.",
     },
   },
 
@@ -341,7 +567,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
     slug: "science-of-learning-retrieval-practice-spaced-repetition",
     type: "BLOG",
     title: "The Science of Learning: Why Retrieval Practice and Spacing Beat Rereading",
-    dek: "Decades of cognitive psychology show that the study habits students like most, rereading and highlighting, work least. Here is what works, why, and how teachers and learners can use it.",
+    dek: "Decades of cognitive psychology show that the study habits students like most, rereading and highlighting, work least. What works instead, why it feels harder, and how teachers and learners can use it.",
     metaDescription:
       "Evidence-based study techniques: retrieval practice and spaced repetition beat rereading and highlighting. What cognitive psychology says and how to apply it.",
     keywords: [
@@ -355,7 +581,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
     ],
     category: "Education & Psychology",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "The two most effective study techniques are practice testing (retrieval practice) and distributed practice (spacing study over time); a landmark review of ten common techniques rated only these two as “high utility”, while rereading, highlighting and summarising rated low [1]. In one classic experiment, students who repeatedly tested themselves recalled 61% of a passage a week later, against 40% for students who repeatedly reread it [2].",
     keyPoints: [
@@ -496,12 +722,94 @@ export const MEDIA_BLOGS: MediaStory[] = [
         url: "https://doi.org/10.1016/j.jarmac.2014.07.002",
       },
     ],
+    figures: [
+      {
+        "type": "image",
+        "after": -1,
+        "src": "/newsroom/science-of-learning-retrieval-practice-spaced-repetition/country-school.webp",
+        "width": 1280,
+        "height": 711,
+        "alt": "Painting of a one-room country schoolhouse: a young teacher stands at her desk while children sit on benches reading and reciting, with sunlight through the windows.",
+        "caption": "Winslow Homer, The Country School (1871). The techniques that work best, testing yourself and spacing study out, need no technology at all [1].",
+        "image": {
+          "credit": "Winslow Homer / Saint Louis Art Museum",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_The_Country_School.jpg"
+        },
+        "title": "An old classroom, a lasting lesson"
+      },
+      {
+        "type": "chart",
+        "after": 1,
+        "title": "Testing beat rereading a week later",
+        "chart": {
+          "kind": "bars",
+          "unit": "% of the passage recalled after one week",
+          "items": [
+            {
+              "label": "Studied once, then tested three times",
+              "value": 61,
+              "display": "61%",
+              "emphasis": true
+            },
+            {
+              "label": "Studied four times",
+              "value": 40,
+              "display": "40%"
+            }
+          ],
+          "max": 80
+        },
+        "alt": "Bar chart: students who studied once and tested themselves three times recalled 61% after a week; those who studied four times recalled 40%.",
+        "caption": "Recall of prose passages one week later. The rereaders predicted they would remember more [2].",
+        "source": "Roediger & Karpicke, Psychological Science (2006)"
+      },
+      {
+        "type": "image",
+        "after": 2,
+        "src": "/newsroom/science-of-learning-retrieval-practice-spaced-repetition/spaced-retrieval.webp",
+        "width": 1200,
+        "height": 700,
+        "alt": "Diagram: six study sessions on a timeline at days 1, 2, 4, 8, 16 and 30, each starting with a self-quiz, with the gaps between them growing.",
+        "caption": "Spaced retrieval combines the two high-utility techniques: recall from memory, at intervals that grow longer over time [1][3]. An illustrative schedule.",
+        "image": {
+          "credit": "Illustration: Eleventh Press newsroom",
+          "licence": "Original artwork © Eleventh Press"
+        },
+        "title": "Spacing and retrieval together"
+      },
+      {
+        "type": "chart",
+        "after": 4,
+        "title": "Frequent quizzes eased test anxiety",
+        "chart": {
+          "kind": "split",
+          "unit": "% of students",
+          "parts": [
+            {
+              "label": "Less nervous about unit tests and exams",
+              "value": 72,
+              "display": "72%"
+            },
+            {
+              "label": "Other responses",
+              "value": 28,
+              "display": "28%"
+            }
+          ]
+        },
+        "alt": "Split bar: 72% of middle- and high-school students said retrieval practice made them less nervous about tests.",
+        "caption": "Survey of middle- and high-school students who took frequent low-stakes quizzes [8].",
+        "source": "Agarwal et al., Journal of Applied Research in Memory and Cognition (2014)"
+      }
+    ],
     cover: {
+      image: {"credit": "Winslow Homer / Saint Louis Art Museum", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_The_Country_School.jpg"},
       stat: "61% vs 40%",
       statLabel: "Recall after a week: self-testing vs rereading",
       source: "Roediger & Karpicke, Psychological Science, 2006",
       hue: 265,
-      alt: "Data card: 61% recall after one week with self-testing versus 40% with rereading, from Roediger and Karpicke, 2006.",
+      alt: "Cover: Winslow Homer's painting of a country schoolroom, with the figure 61% recall after a week with self-testing versus 40% with rereading, from Roediger and Karpicke, 2006.",
     },
   },
 
@@ -509,7 +817,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
     slug: "research-integrity-paper-mills-retractions",
     type: "BLOG",
     title: "Research Integrity in the Paper-Mill Era: What Record Retractions Mean for Science",
-    dek: "More than 10,000 papers were retracted in 2023, and organised fraud is growing faster than legitimate science. How we got here, how the scholarly record is fighting back, and what authors and readers can do.",
+    dek: "More than 10,000 papers were retracted in 2023, a record, and organised fraud is growing faster than legitimate science. How we got here, how the scholarly record is fighting back, and what authors and readers can do.",
     metaDescription:
       "Over 10,000 papers were retracted in 2023 and paper-mill output is outpacing real science. What drives research fraud and how authors and readers can protect themselves.",
     keywords: [
@@ -523,7 +831,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
     ],
     category: "Research",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "Retractions reached a record in 2023, when more than 10,000 research papers were withdrawn, over 8,000 of them from journals owned by Hindawi [1]. A 2025 PNAS study found that the networks producing fraudulent papers at scale are large, resilient and growing faster than legitimate science [3]. Most retractions are caused by misconduct rather than honest error [2].",
     keyPoints: [
@@ -561,7 +869,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
       {
         heading: "Why does a corrupted record matter beyond academia?",
         paragraphs: [
-          "Science builds on itself. Fabricated findings get cited, pooled into meta-analyses and used to justify new experiments, clinical trials and policies. Each fraudulent paper consumes reviewer time and funding and erodes trust in the honest work around it. Retracted papers can also keep being cited for years after withdrawal, especially when the retraction is not clearly flagged.",
+          "Science builds on itself. Fabricated findings get cited, pooled into meta-analyses and used to justify new experiments, clinical trials and policies. Each fraudulent paper consumes reviewer time and funding and erodes trust in the honest work around it. Retracted papers can also keep being cited after withdrawal, which is why open retraction data that reference tools can check automatically matters [5].",
         ],
       },
       {
@@ -665,12 +973,105 @@ export const MEDIA_BLOGS: MediaStory[] = [
         url: "https://sfdora.org/read/",
       },
     ],
+    figures: [
+      {
+        "type": "image",
+        "after": -1,
+        "src": "/newsroom/research-integrity-paper-mills-retractions/piltdown-skull.webp",
+        "width": 1280,
+        "height": 935,
+        "alt": "Painting of eight men, most in dark suits and one in a white coat, gathered around a table of skulls and bone fragments, with a portrait of Charles Darwin on the wall behind them.",
+        "caption": "John Cooke, A Discussion of the Piltdown Skull (1915). The “Piltdown Man”, presented as an early human ancestor, was exposed as a forgery in 1953: fraud can mislead a field for decades before it is caught.",
+        "image": {
+          "credit": "John Cooke, “A Discussion of the Piltdown Skull” (1915)",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piltdown_gang_(dark).jpg"
+        },
+        "title": "A hoax that fooled experts for decades"
+      },
+      {
+        "type": "chart",
+        "after": 0,
+        "title": "One publisher accounted for most of 2023’s record",
+        "chart": {
+          "kind": "bars",
+          "unit": "Retracted papers, 2023",
+          "items": [
+            {
+              "label": "All research papers",
+              "value": 10000,
+              "display": "more than 10,000",
+              "emphasis": true
+            },
+            {
+              "label": "From Hindawi journals",
+              "value": 8000,
+              "display": "more than 8,000"
+            }
+          ]
+        },
+        "alt": "Bar chart: more than 10,000 research papers were retracted in 2023, more than 8,000 of them from Hindawi journals.",
+        "caption": "Retractions issued in 2023. Hindawi, then part of Wiley, retracted its papers after discovering compromised special issues and peer review [1].",
+        "source": "Van Noorden, Nature (2023)"
+      },
+      {
+        "type": "chart",
+        "after": 1,
+        "title": "Most retractions were for misconduct, not error",
+        "chart": {
+          "kind": "bars",
+          "unit": "% of 2,047 retracted papers",
+          "items": [
+            {
+              "label": "Fraud or suspected fraud",
+              "value": 43.4,
+              "display": "43.4%",
+              "emphasis": true
+            },
+            {
+              "label": "Error",
+              "value": 21.3,
+              "display": "21.3%"
+            },
+            {
+              "label": "Duplicate publication",
+              "value": 14.2,
+              "display": "14.2%"
+            },
+            {
+              "label": "Plagiarism",
+              "value": 9.8,
+              "display": "9.8%"
+            }
+          ],
+          "max": 50
+        },
+        "alt": "Bar chart: of 2,047 retracted biomedical papers, 43.4% were retracted for fraud or suspected fraud, 21.3% for error, 14.2% for duplicate publication and 9.8% for plagiarism.",
+        "caption": "Reasons for retraction of all 2,047 biomedical and life-science papers indexed as retracted in PubMed. Fraud, duplication and plagiarism together, the misconduct categories, made up 67.4% [2].",
+        "source": "Fang, Steen & Casadevall, PNAS (2012)"
+      },
+      {
+        "type": "image",
+        "after": 4,
+        "src": "/newsroom/research-integrity-paper-mills-retractions/tortured-phrases.webp",
+        "width": 1200,
+        "height": 700,
+        "alt": "Table graphic: tortured phrases found in papers, such as counterfeit consciousness, profound learning, colossal information and irregular woodland, beside the established terms they replace.",
+        "caption": "“Tortured phrases” appear when text is run through paraphrasing tools to disguise plagiarism. Cabanac, Labbé and Magazinov used them to flag hundreds of problematic papers [6].",
+        "image": {
+          "credit": "Illustration: Eleventh Press newsroom",
+          "licence": "Original artwork © Eleventh Press"
+        },
+        "title": "How sleuths spot disguised plagiarism"
+      }
+    ],
     cover: {
+      image: {"credit": "John Cooke, “A Discussion of the Piltdown Skull” (1915)", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piltdown_gang_(dark).jpg"},
       stat: "10,000+",
       statLabel: "Research papers retracted in 2023, a record",
       source: "Van Noorden, Nature, 2023",
       hue: 0,
-      alt: "Data card: more than 10,000 research papers were retracted in 2023, a record, from Nature.",
+      alt: "Cover: John Cooke's 1915 painting of scientists examining the Piltdown skull, later exposed as a hoax, with the figure more than 10,000 research papers retracted in 2023.",
     },
   },
 
@@ -678,7 +1079,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
     slug: "why-new-businesses-fail-startup-survival-data",
     type: "BLOG",
     title: "Why Do New Businesses Fail? What Survival Data Teaches Founders in 2026",
-    dek: "About half of new US businesses are still operating after five years. Government data and the Global Entrepreneurship Monitor show when firms fail, why, and the habits that improve the odds.",
+    dek: "About half of new US businesses are still operating after five years. Government data and the Global Entrepreneurship Monitor show when new firms fail, why, and the habits that improve a founder’s odds.",
     metaDescription:
       "How many startups survive? BLS data show about half of new US businesses last five years. Why new firms fail and what founders can do to beat the odds in 2026.",
     keywords: [
@@ -692,7 +1093,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
     ],
     category: "Business & Entrepreneurship",
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: REVISED,
     lede:
       "About half of new businesses fail within five years. US Bureau of Labor Statistics data show five-year survival rates for new establishments ranging from 49.8% for the 2006 cohort to 57.3% for the 2018 cohort, with firms born into recessions faring worst [1]. Globally, the Global Entrepreneurship Monitor reports record startup activity but a widening gap between starting a business and sustaining it [3].",
     keyPoints: [
@@ -844,12 +1245,102 @@ export const MEDIA_BLOGS: MediaStory[] = [
         url: "https://www.gemconsortium.org/reports/womens-entrepreneurship",
       },
     ],
+    figures: [
+      {
+        "type": "image",
+        "after": -1,
+        "src": "/newsroom/why-new-businesses-fail-startup-survival-data/storefront.webp",
+        "width": 1280,
+        "height": 947,
+        "alt": "Black-and-white 1940 photograph of a New Orleans street front: the Asher Laundry shop with a striped awning and signs for shirts and suits, a man standing in its doorway, and three cars parked outside.",
+        "caption": "The Asher Laundry, a small neighbourhood business in New Orleans, photographed by Marion Post Wolcott in 1940. In the United States, about half of new establishments are still operating five years after they open [1].",
+        "image": {
+          "credit": "Marion Post Wolcott / Farm Security Administration, Library of Congress",
+          "licence": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:NewOrleansAsherLaundry1940.jpg"
+        },
+        "title": "Small businesses, long odds"
+      },
+      {
+        "type": "chart",
+        "after": 0,
+        "title": "About half of new establishments survive five years",
+        "chart": {
+          "kind": "bars",
+          "unit": "% still operating after five years",
+          "items": [
+            {
+              "label": "Born in 2006",
+              "value": 49.8,
+              "display": "49.8%"
+            },
+            {
+              "label": "Born in 2018",
+              "value": 57.3,
+              "display": "57.3%",
+              "emphasis": true
+            }
+          ],
+          "max": 100
+        },
+        "alt": "Bar chart: 49.8% of US establishments born in 2006 and 57.3% of those born in 2018 were still operating five years later.",
+        "caption": "Five-year survival rates for new US business establishments. Startups whose early years coincide with a recession have lower survival rates [1].",
+        "source": "U.S. Bureau of Labor Statistics, Business Employment Dynamics"
+      },
+      {
+        "type": "chart",
+        "after": 1,
+        "title": "Startup finance falls short in most economies",
+        "chart": {
+          "kind": "dots",
+          "filled": 36,
+          "total": 53,
+          "filledLabel": "Finance rated insufficient",
+          "restLabel": "Other economies"
+        },
+        "alt": "Dot chart: entrepreneurial finance was rated insufficient in 36 of the 53 economies GEM studied.",
+        "caption": "GEM’s national experts rated the provision of and access to entrepreneurial finance as insufficient in 36 of 53 economies [3].",
+        "source": "GEM 2025/2026 Global Report"
+      },
+      {
+        "type": "chart",
+        "after": 3,
+        "title": "Larger firms are far more likely to use AI",
+        "chart": {
+          "kind": "bars",
+          "unit": "% of US firms using AI, early May 2026",
+          "items": [
+            {
+              "label": "All firms",
+              "value": 19.8,
+              "display": "19.8%",
+              "emphasis": true
+            },
+            {
+              "label": "100–249 employees",
+              "value": 32,
+              "display": "32%"
+            },
+            {
+              "label": "250 or more employees",
+              "value": 37,
+              "display": "37%"
+            }
+          ],
+          "max": 50
+        },
+        "alt": "Bar chart: 19.8% of all US firms, 32% of firms with 100–249 employees and 37% of firms with 250 or more used AI in early May 2026.",
+        "caption": "Share of US firms using AI to produce goods or services [4].",
+        "source": "U.S. Census Bureau, Business Trends and Outlook Survey"
+      }
+    ],
     cover: {
+      image: {"credit": "Marion Post Wolcott / Farm Security Administration, Library of Congress", "licence": "Public domain", "sourceUrl": "https://commons.wikimedia.org/wiki/File:NewOrleansAsherLaundry1940.jpg"},
       stat: "~50%",
       statLabel: "New US businesses still operating after five years",
       source: "U.S. Bureau of Labor Statistics, Business Employment Dynamics",
       hue: 45,
-      alt: "Data card: about half of new US businesses are still operating after five years, from BLS Business Employment Dynamics.",
+      alt: "Cover: Marion Post Wolcott's 1940 photograph of a small neighbourhood business, with the figure about half of new US businesses still operating after five years.",
     },
   },
 ];

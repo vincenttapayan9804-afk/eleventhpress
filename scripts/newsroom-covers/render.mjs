@@ -1,4 +1,4 @@
-// Builds the newsroom's editorial covers (1200×630 JPEG, also the social-share
+// Builds the Media section's editorial covers (news and blog) (1200×630 JPEG, also the social-share
 // image) and the in-story pictures for the stories in src/lib/media/news.ts.
 //
 // Usage: node scripts/newsroom-covers/render.mjs <image-dir> [slug...]
@@ -59,6 +59,27 @@ const COVERS = {
     art: "chirality-cover", pos: "center", hue: 320, eyebrow: "News · Nobel Prize in Chemistry",
     headline: "How molecules choose a hand", stat: "1 hand", label: "Life builds key molecules in one mirror-image form", source: "Nobel Prize in Chemistry 2026",
   },
+  // Blog posts
+  "generative-ai-productivity-evidence-workplace": {
+    bg: "headset", pos: "70% 15%", hue: 190, eyebrow: "Blog · Technology",
+    headline: "Does generative AI really make us more productive?", stat: "+14%", label: "Support issues resolved per hour with an AI assistant", source: "Brynjolfsson, Li & Raymond, NBER / QJE",
+  },
+  "how-many-steps-a-day-exercise-evidence": {
+    bg: "caillebotte", pos: "75% 55%", hue: 130, eyebrow: "Blog · Health & Fitness", filter: "saturate(.9) contrast(1.05)", tint: 0.35,
+    headline: "How many steps a day do you really need?", stat: "7,000", label: "Daily steps linked to 47% lower risk of death vs 2,000", source: "Ding et al., The Lancet Public Health, 2025",
+  },
+  "science-of-learning-retrieval-practice-spaced-repetition": {
+    bg: "homer", pos: "60% 50%", hue: 265, eyebrow: "Blog · Education & Psychology", filter: "saturate(.95) brightness(1.1)", tint: 0.2,
+    headline: "Why retrieval practice and spacing beat rereading", stat: "61%", label: "Recalled after a week by self-testing, against 40% by rereading", source: "Roediger & Karpicke, Psychological Science, 2006",
+  },
+  "research-integrity-paper-mills-retractions": {
+    bg: "piltdown", pos: "75% 80%", hue: 0, eyebrow: "Blog · Research", filter: "brightness(1.2)", tint: 0.12,
+    headline: "Research integrity in the paper-mill era", stat: "10,000+", label: "Research papers retracted in 2023, a record", source: "Van Noorden, Nature, 2023",
+  },
+  "why-new-businesses-fail-startup-survival-data": {
+    bg: "laundry", pos: "80% 70%", hue: 45, eyebrow: "Blog · Business & Entrepreneurship",
+    headline: "Why do new businesses fail?", stat: "~50%", label: "New US businesses still operating after five years", source: "U.S. Bureau of Labor Statistics",
+  },
 };
 
 /** In-story pictures: [slug, output name, source (photo key or art:<name>)]. */
@@ -76,6 +97,15 @@ const FIGURES = [
   ["gem-global-entrepreneurship-monitor-2025-2026-survival-gap", "country-store", "store"],
   ["nobel-prize-chemistry-2026-kagan-soai-homochirality", "mirror-image-molecules", "art:chirality"],
   ["nobel-prize-chemistry-2026-kagan-soai-homochirality", "louis-pasteur", "pasteur"],
+  ["generative-ai-productivity-evidence-workplace", "support-agent", "headset"],
+  ["generative-ai-productivity-evidence-workplace", "jagged-frontier", "art:jagged-frontier"],
+  ["how-many-steps-a-day-exercise-evidence", "paris-street", "caillebotte"],
+  ["how-many-steps-a-day-exercise-evidence", "who-week", "art:who-week"],
+  ["science-of-learning-retrieval-practice-spaced-repetition", "country-school", "homer"],
+  ["science-of-learning-retrieval-practice-spaced-repetition", "spaced-retrieval", "art:spaced-retrieval"],
+  ["research-integrity-paper-mills-retractions", "piltdown-skull", "piltdown"],
+  ["research-integrity-paper-mills-retractions", "tortured-phrases", "art:tortured-phrases"],
+  ["why-new-businesses-fail-startup-survival-data", "storefront", "laundry"],
 ];
 
 const FONTS = `<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=block" rel="stylesheet">`;
@@ -106,7 +136,7 @@ function coverHtml(c) {
   </style></head><body>
   <div class="bg"></div><div class="tint"></div><div class="shade"></div><div class="frame"></div>
   <div class="col">
-    <div class="mark"><i>XI</i>Eleventh Press Newsroom</div>
+    <div class="mark"><i>XI</i>Eleventh Press ${c.eyebrow.startsWith("Blog") ? "Blog" : "Newsroom"}</div>
     <div class="eyebrow">${esc(c.eyebrow)}</div>
     <h1>${esc(c.headline)}</h1>
     <div class="stat"><span class="num">${esc(c.stat)}</span><span class="lab">${esc(c.label)}</span></div>
