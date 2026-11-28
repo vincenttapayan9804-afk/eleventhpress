@@ -41,3 +41,4 @@ npm-debug.log*
 # misc
 .DS_Store
 *.pem
+scripts/open-resource-covers/img/
