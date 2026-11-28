@@ -63,14 +63,18 @@ const SECURITY: Row[] = [
   { standard: "RFC 9116 security.txt", what: "A published, machine-readable contact for reporting vulnerabilities at /.well-known/security.txt.", status: "in-place" },
   { standard: "CycloneDX SBOM", what: "A software bill of materials generated automatically on every change, listing every component and version shipped.", status: "in-place" },
   { standard: "Automated code scanning", what: "Static analysis (Semgrep), secret scanning (Gitleaks) and dependency updates (Dependabot) run on every change and block a release when they fail.", status: "in-place" },
+  { standard: "Daily audit-log checks", what: "Every day the last 24 hours of the audit log are checked against six fixed rules: many failed sign-ins, repeated failures on one account, many password-reset requests, role changes, mass deletions and flagged AI requests. The platform owner is alerted with counts only. These are simple thresholds, not machine-learning detection.", status: "in-place" },
+  { standard: "Time-limited privileged access", what: "An administrator can give a role with special access for 7, 30, 90 or 365 days. At the end the account goes back to its earlier role, is signed out everywhere, and the change is logged. A permanent grant is still the default.", status: "in-place" },
+  { standard: "Key rotation without data loss", what: "The key that protects stored account tokens can be changed without anyone having to reconnect: the old key stays read-only, and a daily job re-seals every stored token with the new key.", status: "in-place" },
+  { standard: "Incident register", what: "Each security incident is recorded with its severity, the dates it was noticed and resolved, who was affected and what changed. Records cannot be edited after they are logged, and counts by severity and the average days to resolve are tracked.", status: "in-place" },
 ];
 
 const CSF: { fn: string; items: string }[] = [
   { fn: "Govern", items: "Published security, privacy, accessibility and AI policies; role-based permissions; each whitelabel portal's data isolated by Postgres row-level security." },
   { fn: "Identify", items: "Software bill of materials, automated dependency inventory and updates, a documented data inventory and cookie inventory." },
   { fn: "Protect", items: "TLS everywhere with HSTS preload, a strict Content-Security-Policy, bcrypt password hashing, TOTP two-factor and passkeys (WebAuthn), AES-256-GCM encryption for sensitive fields, CSRF tokens, HTTP-only session cookies and rate limiting." },
-  { fn: "Detect", items: "Code and secret scanning on every change, audit logs of privileged actions, and continuous health checks on the public status page." },
-  { fn: "Respond", items: "The incident response plan below, with a public vulnerability-disclosure contact." },
+  { fn: "Detect", items: "Code and secret scanning on every change, audit logs of privileged actions, a daily rule check of those logs that alerts the owner, and continuous health checks on the public status page." },
+  { fn: "Respond", items: "The incident response plan below, an incident register, and a public vulnerability-disclosure contact." },
   { fn: "Recover", items: "Managed Postgres with provider backups and point-in-time recovery, a documented restore runbook, and recovery targets below." },
 ];
 
@@ -127,6 +131,8 @@ const AI_ROWS: Row[] = [
   { standard: "COPE position on AI and authorship", what: "AI tools cannot be listed as authors; authors must disclose any use of generative AI in writing, data or images.", status: "in-place" },
   { standard: "Human oversight", what: "AI suggestions that change published content (alt text, translations, accessibility fixes) are reviewed and approved by an editor before they appear.", status: "in-place" },
   { standard: "MyData Declaration · your data in AI features", what: "Questions you ask the assistant and manuscript text sent for editorial triage go to AI model providers without your account details, and you can delete any assistant conversation at any time. See how we apply the MyData Declaration under Privacy.", status: "in-place" },
+  { standard: "AI request guard and usage log", what: "Text sent to an AI model is checked for common prompt-injection wording. A match is flagged and logged, and the model is told to treat the text only as material to work on; it is not blocked, because real manuscripts can quote such phrases. Replies are checked for secret-looking strings. Each call is logged with provider, model, timing and sizes, never the question or answer text. The checks cover common wording only and are not a guarantee.", status: "in-place" },
+  { standard: "AI model file checks", what: "The small models we run ourselves (for search and for speech) can be pinned to SHA-256 checksums, and a pinned model whose files do not match is not used. The check is built; no model is pinned yet.", status: "rolling-out" },
 ];
 
 function StatusBadge({ status }: { status: Status }) {
