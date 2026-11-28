@@ -28,6 +28,8 @@ export async function GET(req: NextRequest) {
       country: true,
       createdAt: true,
       researchPlan: true,
+      roleExpiresAt: true,
+      roleRevertTo: true,
     },
   });
 

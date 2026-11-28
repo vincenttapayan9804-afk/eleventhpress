@@ -38,6 +38,11 @@ model User {
   orcid                       String?
   // Role: SUPER_ADMIN | EDITOR | ASSOCIATE_EDITOR | REVIEWER | AUTHOR | READER | EXPERT
   role                        String    @default("READER")
+  // Temporary role grant: when roleExpiresAt passes, the daily sweep puts the
+  // account back on roleRevertTo and signs it out (src/lib/role-expiry.ts).
+  // Both null = the role is permanent.
+  roleExpiresAt               DateTime?
+  roleRevertTo                String?
   // Only meaningful when role === "EXPERT": CONTRIBUTOR (one-off Expert
   // Insight pieces) | COUNCIL_MEMBER (vetted, committed to recurring
   // monthly insights). Set once by the Prestige Application approval flow

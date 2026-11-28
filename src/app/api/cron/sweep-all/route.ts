@@ -16,6 +16,8 @@ import { submitSitemapToIndexNow } from "@/lib/indexnow";
 import { reindexStaleChunks } from "@/lib/chunk-reindex";
 import { sendComplianceReminders } from "@/lib/compliance-reminders";
 import { runSecurityAlerts } from "@/lib/security-alerts";
+import { sweepExpiredRoles } from "@/lib/role-expiry";
+import { reencryptStoredTokens } from "@/lib/field-key-rotation";
 
 /**
  * GET /api/cron/sweep-all
@@ -65,6 +67,11 @@ const SWEEPS = [
   // Not a stuck-job sweep: a daily count-based check of the audit log that
   // tells the platform owner about unusual sign-in, role or deletion activity.
   { name: "securityAlerts", run: () => runSecurityAlerts() },
+  // Not a stuck-job sweep: ends temporary role grants whose time has passed.
+  { name: "roleExpiry", run: () => sweepExpiredRoles() },
+  // Not a stuck-job sweep: after the field key is changed, seals stored account
+  // tokens again with the new key so nobody has to reconnect.
+  { name: "fieldKeyReencrypt", run: () => reencryptStoredTokens() },
   // Daily notification digest for people who chose one email a day.
   // Review invitation nudges, due-soon and overdue reminders, then the
   // daily notification digest — in that order, so a daily-summary user gets

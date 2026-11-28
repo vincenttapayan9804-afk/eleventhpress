@@ -55,6 +55,8 @@ interface AdminUser {
   country: string | null;
   createdAt: string;
   researchPlan: string | null;
+  roleExpiresAt?: string | null;
+  roleRevertTo?: string | null;
 }
 
 function UserManagementCard({ currentRole }: { currentRole?: string }) {
@@ -63,6 +65,8 @@ function UserManagementCard({ currentRole }: { currentRole?: string }) {
   const [savingId, setSavingId] = useState<string | null>(null);
   const [savingPlanId, setSavingPlanId] = useState<string | null>(null);
   const canEditResearchPlan = currentRole === "SUPER_ADMIN";
+  // How long the next role change lasts. "" = permanent. Only used for roles with special access.
+  const [duration, setDuration] = useState<string>("");
 
   async function load() {
     setLoading(true);
@@ -85,10 +89,10 @@ function UserManagementCard({ currentRole }: { currentRole?: string }) {
     try {
       await apiFetch(`/api/admin/users/${userId}/role`, {
         method: "POST",
-        body: JSON.stringify({ role }),
+        body: JSON.stringify({ role, ...(duration && !["READER", "AUTHOR"].includes(role) ? { expiresInDays: Number(duration) } : {}) }),
       });
-      setUsers((prev) => prev.map((u) => (u.id === userId ? { ...u, role } : u)));
-      toast.success("Role updated");
+      await load();
+      toast.success(duration && !["READER", "AUTHOR"].includes(role) ? `Role updated for ${duration} days` : "Role updated");
     } catch (e: any) {
       toast.error("Failed to update role", { description: e.message });
     } finally {
@@ -130,6 +134,22 @@ function UserManagementCard({ currentRole }: { currentRole?: string }) {
         </p>
       </CardHeader>
       <CardContent>
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <label htmlFor="role-duration">Next role change lasts</label>
+          <select
+            id="role-duration"
+            value={duration}
+            onChange={(e) => setDuration(e.target.value)}
+            className="h-8 rounded-md border border-border bg-background px-2 text-xs"
+          >
+            <option value="">Until changed (permanent)</option>
+            <option value="7">7 days</option>
+            <option value="30">30 days</option>
+            <option value="90">90 days</option>
+            <option value="365">1 year</option>
+          </select>
+          <span>Applies to roles with special access. After that the account goes back to its earlier role and is signed out.</span>
+        </div>
         <ScrollArea className="h-96 pr-3 epip-scroll">
           {loading ? (
             <p className="py-8 text-center text-sm text-muted-foreground">Loading…</p>
@@ -146,6 +166,11 @@ function UserManagementCard({ currentRole }: { currentRole?: string }) {
                       {u.email}
                       {u.affiliation ? ` · ${u.affiliation}` : ""}
                     </p>
+                    {u.roleExpiresAt && (
+                      <p className="text-xs text-amber-700 dark:text-amber-400" data-testid="role-expiry-note">
+                        Temporary: back to {u.roleRevertTo?.toLowerCase().replace(/_/g, " ")} on {new Date(u.roleExpiresAt).toLocaleDateString()}
+                      </p>
+                    )}
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <Select

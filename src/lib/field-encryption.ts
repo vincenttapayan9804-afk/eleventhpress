@@ -32,12 +32,31 @@ if (!FIELD_ENCRYPTION_KEY_HEX) {
   );
 }
 
-function getKey(): Buffer {
-  const key = Buffer.from(FIELD_ENCRYPTION_KEY_HEX!, "hex");
+function parseKey(hex: string): Buffer {
+  const key = Buffer.from(hex, "hex");
   if (key.length !== 32) {
     throw new Error("FIELD_ENCRYPTION_KEY must be a 64-character hex string (32 bytes) for AES-256-GCM.");
   }
   return key;
+}
+
+function getKey(): Buffer {
+  return parseKey(FIELD_ENCRYPTION_KEY_HEX!);
+}
+
+/**
+ * Keys used only for reading, so a key can be changed without losing data.
+ * Set FIELD_ENCRYPTION_KEY_PREVIOUS to the old key (several can be listed,
+ * separated by commas) when you change FIELD_ENCRYPTION_KEY. Old values keep
+ * decrypting, and the daily job (src/lib/field-key-rotation.ts) re-encrypts
+ * them with the new key. Remove the old key once the job reports nothing left.
+ */
+function getPreviousKeys(): Buffer[] {
+  return (process.env.FIELD_ENCRYPTION_KEY_PREVIOUS || "")
+    .split(",")
+    .map((k) => k.trim())
+    .filter(Boolean)
+    .map(parseKey);
 }
 
 /** Encrypts a plaintext string into a self-contained, storable value (marker + base64(iv | authTag | ciphertext)). */
@@ -49,19 +68,48 @@ export function encryptField(plaintext: string): string {
   return ENCRYPTED_PREFIX + Buffer.concat([iv, authTag, ciphertext]).toString("base64");
 }
 
-/** Decrypts a value produced by encryptField(). A value without the marker is passed through unchanged (legacy plaintext row). */
-export function decryptField(value: string): string {
-  if (!value.startsWith(ENCRYPTED_PREFIX)) {
-    return value;
-  }
+function decryptWith(key: Buffer, value: string): string {
   const raw = Buffer.from(value.slice(ENCRYPTED_PREFIX.length), "base64");
   const iv = raw.subarray(0, IV_LENGTH);
   const authTag = raw.subarray(IV_LENGTH, IV_LENGTH + AUTH_TAG_LENGTH);
   const ciphertext = raw.subarray(IV_LENGTH + AUTH_TAG_LENGTH);
-  const decipher = crypto.createDecipheriv(ALGORITHM, getKey(), iv, { authTagLength: AUTH_TAG_LENGTH });
+  const decipher = crypto.createDecipheriv(ALGORITHM, key, iv, { authTagLength: AUTH_TAG_LENGTH });
   decipher.setAuthTag(authTag);
-  const plaintext = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
-  return plaintext.toString("utf8");
+  return Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString("utf8");
+}
+
+/**
+ * Decrypts a value produced by encryptField(). A value without the marker is
+ * passed through unchanged (legacy plaintext row). The current key is tried
+ * first, then any previous keys; if none works the original error is thrown.
+ */
+export function decryptField(value: string): string {
+  if (!value.startsWith(ENCRYPTED_PREFIX)) {
+    return value;
+  }
+  try {
+    return decryptWith(getKey(), value);
+  } catch (err) {
+    for (const old of getPreviousKeys()) {
+      try {
+        return decryptWith(old, value);
+      } catch {
+        // try the next key
+      }
+    }
+    throw err;
+  }
+}
+
+/** True when a stored value is not protected by the current key: plaintext, or encrypted with an older key. */
+export function needsReencryption(value: string): boolean {
+  if (!value.startsWith(ENCRYPTED_PREFIX)) return true;
+  try {
+    decryptWith(getKey(), value);
+    return false;
+  } catch {
+    return true;
+  }
 }
 
 /** The four User columns encrypted at rest — kept as a single list so the Prisma extension in src/lib/db.ts and any future caller stay in sync. */
