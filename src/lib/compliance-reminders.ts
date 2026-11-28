@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { PLATFORM_OWNER_WHERE } from "@/lib/compliance-server";
 import { notify } from "@/lib/notify";
 import { DUE_SOON_DAYS, dueState, deviceState } from "@/lib/compliance";
 import { KIND_DEFS, isEventKind, summarizeRecords, type RecordKind } from "@/lib/compliance-records";
@@ -79,7 +80,7 @@ export async function sendComplianceReminders(now = new Date()): Promise<{ sent:
   const items = [...dueItems(policies, devices, now), ...recordDueItems(records, now, policies.length > 0)];
   if (items.length === 0) return { sent: 0, items: 0 };
 
-  const owners = await db.user.findMany({ where: { role: "SUPER_ADMIN", tenantId: null }, select: { id: true } });
+  const owners = await db.user.findMany({ where: PLATFORM_OWNER_WHERE, select: { id: true } });
   for (const o of owners) {
     await notify({ userId: o.id, type: items.some((i) => i.state === "OVERDUE") ? "WARNING" : "INFO", title: "Compliance reviews due", message: reminderMessage(items), link: "/dashboard/compliance" });
   }

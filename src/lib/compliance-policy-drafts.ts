@@ -84,7 +84,7 @@ To make sure people can reach only the data and functions their role needs.
 3. Shared accounts are not allowed. Every person has their own account.
 4. Access is removed on the day someone stops working on the platform.
 5. Elevated roles (super administrator, editor, associate editor, tenant administrator) are reviewed at least once a year. The review is recorded in the Compliance Register. The first one is due by January 2027.
-6. Elevated roles given for a short job are given for a set period and removed when it ends.
+6. Elevated roles given for a short job are given for a set period and removed when it ends. The platform records the end date when the role is given and removes the role automatically on that date.
 ${REVIEW}`,
   },
   {
@@ -110,7 +110,7 @@ To protect data in transit and at rest with standard, well-reviewed cryptography
 1. Only industry-standard algorithms are used. Home-made cryptography is not allowed.
 2. The owner keeps a Key Inventory in the Compliance Register: the name, purpose, where it is stored, who can read it, the date created and the next rotation date. The inventory never contains the secret itself.
 3. Each secret is rotated at least once a year, immediately after any suspected exposure, and whenever someone with access leaves.
-4. Field-encryption keys are rotated without losing data: the new key is added, data is re-encrypted, and only then the old key is retired. This capability is being built (target January 2027); until it exists, the field-encryption key is not rotated except after an exposure.
+4. Field-encryption keys are rotated without losing data: the old key is kept for reading only, a daily job re-seals stored data with the new key, and the old key is removed once nothing is left to re-seal.
 5. A key that is no longer needed is deleted from the hosting dashboard, and the deletion is recorded in the inventory.
 6. Customers do not supply their own keys. The platform does not offer customer-managed keys.
 ${REVIEW}`,
@@ -183,7 +183,7 @@ To keep a trustworthy record of what happens on the platform, and to notice prob
 
 ## Rules
 1. Sign-in failures, role changes, exports of personal data, encryption failures and changes to keys are logged.
-2. The owner is alerted by email when the audit trail shows unusual activity (many failed sign-ins, a new super administrator, or a very large export). This alerting is being built (target February 2027).
+2. The owner is notified when a day's audit log shows unusual activity: many failed sign-ins, repeated failures on one account, many password-reset requests, any role change, mass deletions or many flagged AI requests. These are fixed count rules, checked daily.
 3. Logs never contain passwords, session tokens or full payment details.
 4. The scope of what is logged is reviewed at least once a year and whenever the threat picture changes.
 ${REVIEW}`,
@@ -210,7 +210,7 @@ This policy adopts the Incident response and recovery runbook kept in the reposi
 5. Learn: publish a plain summary on the status page within 5 working days and file the follow-up fixes.
 
 ## Rules
-1. Every incident is recorded in the Compliance Register with severity, times, cause and fix. An Incident Register is being built (target February 2027).
+1. Every incident is recorded in the Incident Register, part of the Compliance Register, with its severity, the dates it was noticed and resolved, what happened, who was affected and what changed. A record cannot be edited once it is logged.
 2. The points of contact in the runbook (regulators, hosting, database, owner) are checked at least once a year.
 3. A tabletop exercise and a restore drill are run and recorded as the runbook says.
 ${REVIEW}`,
@@ -300,7 +300,7 @@ To choose suppliers with care, to be clear about who is responsible for which co
 
 ## Rules
 1. Before a supplier receives personal data, the owner checks what data it will hold, where, under what contract, and what security evidence it publishes (for example an independent audit report).
-2. A Supplier Register in the Compliance Register records, for each supplier: purpose, data held, location, contract or data-processing terms, security evidence and the date of the last review. The register is being built (target January 2027).
+2. A Supplier Register in the Compliance Register records, for each supplier: purpose, data held, location, contract or data-processing terms, security evidence and the date of the last review.
 3. Suppliers are reviewed at least once a year, and again after any breach or major change at the supplier.
 4. A supplier that handles personal data must agree to data-protection terms equivalent to ours. White-label customers receive written terms and a data-processing agreement.
 5. The shared-responsibility statement (who owns which control) is reviewed and validated at least once a year.

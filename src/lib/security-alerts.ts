@@ -8,6 +8,7 @@
  * email addresses or network addresses.
  */
 import { db } from "@/lib/db";
+import { PLATFORM_OWNER_WHERE } from "@/lib/compliance-server";
 import { notify } from "@/lib/notify";
 
 const HOUR = 3_600_000;
@@ -74,7 +75,7 @@ export async function runSecurityAlerts(now = new Date()): Promise<{ anomalies: 
   const found = detectAnomalies(events);
   if (found.length === 0) return { anomalies: 0, sent: 0 };
 
-  const owners = await db.user.findMany({ where: { role: "SUPER_ADMIN", tenantId: null }, select: { id: true } });
+  const owners = await db.user.findMany({ where: PLATFORM_OWNER_WHERE, select: { id: true } });
   for (const o of owners) {
     await notify({ userId: o.id, type: "WARNING", title: "Unusual activity on the platform", message: alertMessage(found), link: "/dashboard/compliance" });
   }

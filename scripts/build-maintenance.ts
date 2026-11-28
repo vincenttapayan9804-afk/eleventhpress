@@ -18,7 +18,9 @@
 import { spawnSync } from "node:child_process";
 import { db } from "../src/lib/db";
 
-type Step = { script: string; args?: string[]; mode: "every" | "once"; required?: boolean; alreadyApplied?: boolean };
+// productionOnly: skipped (and not recorded) outside the production deploy. Preview builds share the
+// production database, so a once-step that must only follow a merge to main uses this.
+type Step = { script: string; args?: string[]; mode: "every" | "once"; required?: boolean; alreadyApplied?: boolean; productionOnly?: boolean };
 
 const STEPS: Step[] = [
   { script: "seed.ts", mode: "every", required: true },
@@ -37,6 +39,7 @@ const STEPS: Step[] = [
   { script: "clear-placeholder-orcids.ts", mode: "once" },
   { script: "purge-old-ip-addresses.ts", mode: "every" },
   { script: "purge-research-conversations.ts", mode: "every" },
+  { script: "adopt-ready-policies.ts", mode: "once", productionOnly: true },
 ];
 
 async function done(name: string) {
@@ -51,6 +54,10 @@ async function main() {
   const started = Date.now();
   for (const step of STEPS) {
     const name = step.script.replace(/\.ts$/, "");
+    if (step.productionOnly && process.env.VERCEL_ENV !== "production") {
+      console.log(`[maintenance] ${name}: production only, skipped on this build`);
+      continue;
+    }
     if (step.mode === "once") {
       if (await done(name)) {
         console.log(`[maintenance] ${name}: already applied, skipped`);
