@@ -31,6 +31,8 @@ export function ImageCreditLine({ image }: { image: MediaImageCredit }) {
 
 function Bars({ chart }: { chart: Extract<MediaChart, { kind: "bars" }> }) {
   const max = chart.max ?? Math.max(...chart.items.map((i) => i.value));
+  // Room beside the longest bar for its value label, sized from the longest label.
+  const labelRoom = `${Math.max(...chart.items.map((i) => i.display.length)) * 0.62 + 1}em`;
   return (
     <div className="space-y-2.5">
       {chart.items.map((item, index) => {
@@ -44,7 +46,7 @@ function Bars({ chart }: { chart: Extract<MediaChart, { kind: "bars" }> }) {
               <span className={`text-sm leading-snug ${item.emphasis ? "font-semibold text-foreground" : "text-foreground/80"}`}>{item.label}</span>
               <div className="flex min-w-0 items-center" title={`${item.label}: ${item.display}`}>
                 {/* The track leaves room for the value label, so the longest bar and its label both fit. */}
-                <div className="flex w-[calc(100%-5rem)] items-center gap-2">
+                <div className="flex items-center gap-2" style={{ width: `calc(100% - ${labelRoom})` }}>
                   <div
                     className="h-5 shrink-0 rounded-r-[4px]"
                     style={{ width: `${pct}%`, minWidth: 4, background: item.emphasis ? SERIES[0] : "var(--newsviz-context)" }}
