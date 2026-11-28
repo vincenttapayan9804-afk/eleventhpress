@@ -42,7 +42,7 @@ export function parseLock(json: string): ModelLock {
   }
 }
 
-export function loadLock(path = join(process.cwd(), "models.lock.json")): ModelLock {
+export function loadLock(path = join(/*turbopackIgnore: true*/ process.cwd(), "models.lock.json")): ModelLock {
   try {
     return parseLock(readFileSync(path, "utf8"));
   } catch {

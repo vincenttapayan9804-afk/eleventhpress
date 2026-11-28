@@ -77,7 +77,7 @@ function getTts(): Promise<any | null> {
         // A model that is not pinned loads as before.
         const { assertModelIntegrity } = await import("@/lib/model-integrity");
         const { join } = await import("node:path");
-        await assertModelIntegrity(MODEL_ID, join(String(env.cacheDir), MODEL_ID));
+        await assertModelIntegrity(MODEL_ID, join(/*turbopackIgnore: true*/ String(env.cacheDir), MODEL_ID));
         return tts;
       } catch (e) {
         console.error("[kokoro-tts] local Kokoro model failed to load:", e);
