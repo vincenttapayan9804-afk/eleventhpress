@@ -7,7 +7,6 @@ import type { MediaStory } from "@/lib/media/types";
  * Observational findings are described as associations, not causes.
  */
 
-const PUBLISHED = "2026-11-14";
 /** Figures, covers and copy edits added on this date. */
 const REVISED = "2026-11-28";
 
@@ -29,7 +28,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
       "AI and skills",
     ],
     category: "Technology",
-    datePublished: PUBLISHED,
+    datePublished: "2026-06-24",
     dateModified: REVISED,
     lede:
       "Yes, on the right tasks. The strongest studies find that generative AI raised customer-support productivity by 14% on average and by 34% for novices [1], cut the time professionals spent on writing tasks by 40% while raising quality by 18% [2], and helped consultants finish 12.2% more tasks, 25.1% faster [3]. On tasks outside the AI’s capability, the same consultants were 19 percentage points less likely to get the right answer [3].",
@@ -327,7 +326,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
       "fitness science",
     ],
     category: "Health & Fitness",
-    datePublished: PUBLISHED,
+    datePublished: "2026-04-22",
     dateModified: REVISED,
     lede:
       "For most adults, about 7,000 steps a day captures most of the health benefit of walking. A 2025 meta-analysis of 57 studies found that 7,000 steps a day, compared with 2,000, was associated with a 47% lower risk of death from any cause [1]. Benefits continue beyond that but level off, and WHO’s core advice remains 150–300 minutes of moderate activity a week plus strength training [3].",
@@ -580,7 +579,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
       "how to study",
     ],
     category: "Education & Psychology",
-    datePublished: PUBLISHED,
+    datePublished: "2026-02-11",
     dateModified: REVISED,
     lede:
       "The two most effective study techniques are practice testing (retrieval practice) and distributed practice (spacing study over time); a landmark review of ten common techniques rated only these two as “high utility”, while rereading, highlighting and summarising rated low [1]. In one classic experiment, students who repeatedly tested themselves recalled 61% of a passage a week later, against 40% for students who repeatedly reread it [2].",
@@ -830,7 +829,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
       "publication ethics",
     ],
     category: "Research",
-    datePublished: PUBLISHED,
+    datePublished: "2026-01-21",
     dateModified: REVISED,
     lede:
       "Retractions reached a record in 2023, when more than 10,000 research papers were withdrawn, over 8,000 of them from journals owned by Hindawi [1]. A 2025 PNAS study found that the networks producing fraudulent papers at scale are large, resilient and growing faster than legitimate science [3]. Most retractions are caused by misconduct rather than honest error [2].",
@@ -1092,7 +1091,7 @@ export const MEDIA_BLOGS: MediaStory[] = [
       "business planning",
     ],
     category: "Business & Entrepreneurship",
-    datePublished: PUBLISHED,
+    datePublished: "2026-08-26",
     dateModified: REVISED,
     lede:
       "About half of new businesses fail within five years. US Bureau of Labor Statistics data show five-year survival rates for new establishments ranging from 49.8% for the 2006 cohort to 57.3% for the 2018 cohort, with firms born into recessions faring worst [1]. Globally, the Global Entrepreneurship Monitor reports record startup activity but a widening gap between starting a business and sustaining it [3].",
