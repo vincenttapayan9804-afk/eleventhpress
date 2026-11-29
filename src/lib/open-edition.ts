@@ -17,6 +17,7 @@
  */
 
 import { CONNECTED_WORLD_PIECES } from "./open-edition-connected-world";
+import { BLUE_PLANET_PIECES } from "./open-edition-blue-planet";
 
 export type VerificationStatus = "source" | "document" | "reported";
 
@@ -627,6 +628,30 @@ export const OPEN_EDITION_ISSUES: OpenEditionIssue[] = [
       "As before, every figure in our features links to its source and is logged in a verification table, and every reprint carries its licence. Our original articles are the copyright of Eleventh Press International Publishing; the reprints remain free to share under the terms their publishers chose.",
     ],
     pieces: CONNECTED_WORLD_PIECES,
+  },
+  {
+    id: "open-edition-blue-planet",
+    series: "Open Edition",
+    volume: 1,
+    issueNumber: 3,
+    year: 2026,
+    publishedAt: "2026-11-29",
+    title: "The Blue",
+    titleItalic: "Planet",
+    coverLine: "Climate, oceans and the ice that feeds our rivers",
+    coverStyle: "frame",
+    coverKicker: "Climate & Earth science",
+    description:
+      "Open Edition's third issue: seven original, fully sourced features on a climate out of balance, record ocean heat, acidification, rising seas, retreating glaciers, the ocean economy and the new High Seas Treaty, alongside four openly licensed reprints.",
+    cover: "/magazines/open-edition/03/cover.webp",
+    coverAlt: "The whole Earth seen from space: blue oceans, swirling white clouds, Africa and Antarctica",
+    pdf: "/magazines/open-edition/03/open-edition-vol1-no3-the-blue-planet.pdf",
+    editorsNote: [
+      "Our third issue is about the ocean, and the climate it holds in balance. The sea covers most of the planet and has absorbed around nine-tenths of the extra heat trapped by greenhouse gases. In 2025 and 2026 the evidence that this service is under strain became impossible to miss: record ocean heat, bleached reefs, faster sea-level rise and glaciers shrinking in every region on Earth.",
+      "The issue moves from the big picture to the details. It opens with the state of the climate and the strongest El Niño on record, follows the heat into the ocean and onto the reefs, looks at the changing chemistry of seawater, and then turns to the coasts and the ice. It ends with the people and rules that decide what happens next: the ocean economy, and the High Seas Treaty that took effect in January.",
+      "As in every issue, each figure in our features links to its source and is logged in a verification table, and every reprint carries its licence. All photographs are public domain, mostly from NASA and NOAA, chosen by Eleventh Press. Our original articles are the copyright of Eleventh Press International Publishing; the reprints remain free to share under the terms their publishers chose.",
+    ],
+    pieces: BLUE_PLANET_PIECES,
   },
 ];
 
