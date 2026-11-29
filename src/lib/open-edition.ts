@@ -82,9 +82,11 @@ export interface OpenEditionIssue {
   /**
    * Cover layout. "paper" (default): cream ground with a framed photo.
    * "frame": full-bleed photo inside a gold frame, with a kicker line.
+   * "bleed": classic full-bleed photo, italic/gold title above the cover
+   * lines, as on the Open Edition cover board.
    */
-  coverStyle?: "paper" | "frame";
-  /** Small caps line above the cover line ("frame" covers). */
+  coverStyle?: "paper" | "frame" | "bleed";
+  /** Small caps line above the cover line ("frame" and "bleed" covers). */
   coverKicker?: string;
   description: string;
   cover: string;
@@ -638,13 +640,13 @@ export const OPEN_EDITION_ISSUES: OpenEditionIssue[] = [
     publishedAt: "2026-11-29",
     title: "The Blue",
     titleItalic: "Planet",
-    coverLine: "Climate, oceans and the ice that feeds our rivers",
-    coverStyle: "frame",
-    coverKicker: "Climate & Earth science",
+    coverLine: "Climate · Oceans · Earth science",
+    coverStyle: "bleed",
+    coverKicker: "Inside",
     description:
       "Open Edition's third issue: seven original, fully sourced features on a climate out of balance, record ocean heat, acidification, rising seas, retreating glaciers, the ocean economy and the new High Seas Treaty, alongside four openly licensed reprints.",
     cover: "/magazines/open-edition/03/cover.webp",
-    coverAlt: "The whole Earth seen from space: blue oceans, swirling white clouds, Africa and Antarctica",
+    coverAlt: "The curve of the Earth seen from orbit: white cloud bands over a deep blue ocean",
     pdf: "/magazines/open-edition/03/open-edition-vol1-no3-the-blue-planet.pdf",
     editorsNote: [
       "Our third issue is about the ocean, and the climate it holds in balance. The sea covers most of the planet and has absorbed around nine-tenths of the extra heat trapped by greenhouse gases. In 2025 and 2026 the evidence that this service is under strain became impossible to miss: record ocean heat, bleached reefs, faster sea-level rise and glaciers shrinking in every region on Earth.",

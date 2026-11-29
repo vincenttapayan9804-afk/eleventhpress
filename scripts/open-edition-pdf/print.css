@@ -148,6 +148,22 @@ img { display: block; max-width: 100%; }
 .cover--frame .cover-bar { right: 12.6mm; bottom: 10.5mm; width: 35.7mm; padding: 2.9mm 3.4mm 2.1mm; background: #fcfbfe; color: #0f101f; border-radius: 1.26mm; }
 .cover--frame .cover-bar::before { height: 12.6mm; background: repeating-linear-gradient(90deg, #0f101f 0 0.74mm, transparent 0.74mm 1.47mm, #0f101f 1.47mm 2.94mm, transparent 2.94mm 3.68mm, #0f101f 3.68mm 4.1mm, transparent 4.1mm 5.25mm); }
 .cover--frame .cover-bar span { font-size: 10pt; letter-spacing: 0.1em; margin-top: 1.26mm; }
+/* "bleed" cover (Vol. 1, No. 3): classic full-bleed photo, as on the cover board.
+   Sizes are the screen cover's cqw values at 1cqw = 2.1mm. */
+.cover--bleed { background: #0f101f; color: #fcfbfe; }
+.cover--bleed .cover-photo { left: 0; right: 0; top: 0; bottom: 0; width: 210mm; height: 297mm; border-radius: 0; }
+.cover--bleed .cover-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(4 10 30 / 0.55) 0%, transparent 34%, transparent 52%, rgb(4 8 26 / 0.88) 100%); }
+.cover--bleed .cover-mast { left: 12.6mm; right: 12.6mm; top: 10.5mm; align-items: baseline; font: 400 11pt/1 var(--mono); letter-spacing: 0.22em; }
+.cover--bleed .cover-mast span:last-child { font-size: 10.2pt; letter-spacing: 0.14em; }
+.cover--bleed .cover-logo { left: 11.3mm; top: 20mm; font: 900 63mm/0.8 var(--serif-display); letter-spacing: -0.04em; color: #fcfbfe; }
+.cover--bleed .cover-logo i { font-weight: 300; }
+.cover--bleed .cover-title { top: auto; left: 12.6mm; right: 12.6mm; bottom: 46.2mm; margin: 0; font: italic 300 31.5mm/0.9 var(--serif-display); letter-spacing: -0.03em; }
+.cover--bleed .cover-title span { display: block; font-style: normal; font-weight: 700; color: #e4b750; }
+.cover--bleed .cover-line { left: 12.6mm; right: auto; width: 126mm; bottom: 10.5mm; margin: 0; font: 500 18.4pt/1.35 var(--sans); }
+.cover--bleed .cover-line b { display: block; font-weight: 700; font-size: 14.3pt; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1.3mm; }
+.cover--bleed .cover-bar { right: 12.6mm; bottom: 10.5mm; width: 35.7mm; padding: 2.9mm 3.4mm 2.1mm; background: #fcfbfe; color: #0f101f; border-radius: 1.26mm; }
+.cover--bleed .cover-bar::before { height: 12.6mm; background: repeating-linear-gradient(90deg, #0f101f 0 0.74mm, transparent 0.74mm 1.47mm, #0f101f 1.47mm 2.94mm, transparent 2.94mm 3.68mm, #0f101f 3.68mm 4.1mm, transparent 4.1mm 5.25mm); }
+.cover--bleed .cover-bar span { font-size: 10pt; letter-spacing: 0.1em; margin-top: 1.26mm; }
 
 /* --- Front matter: contents, editors' note, colophon ------------------- */
 
