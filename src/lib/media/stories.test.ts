@@ -87,4 +87,15 @@ describe("media stories", () => {
       }
     }
   });
+
+  it("dates every story on a real day, before its last revision and not in the future", () => {
+    const iso = /^\d{4}-\d{2}-\d{2}$/;
+    for (const s of MEDIA_STORIES) {
+      expect(s.datePublished, s.slug).toMatch(iso);
+      expect(Number.isNaN(Date.parse(s.datePublished)), s.slug).toBe(false);
+      expect(s.datePublished <= s.dateModified, `${s.slug} published after modified`).toBe(true);
+      expect(s.dateModified <= new Date().toISOString().slice(0, 10), `${s.slug} dated in the future`).toBe(true);
+    }
+    expect(new Set(MEDIA_STORIES.map((s) => s.datePublished)).size, "stories share publication dates").toBe(MEDIA_STORIES.length);
+  });
 });

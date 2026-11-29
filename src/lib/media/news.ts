@@ -11,7 +11,6 @@ import type { MediaStory } from "@/lib/media/types";
  * - Don't round, extrapolate or "update" a figure the source doesn't give.
  */
 
-const PUBLISHED = "2026-11-14";
 /** Figures, covers and copy edits added on this date. */
 const REVISED = "2026-11-28";
 
@@ -33,7 +32,7 @@ export const NEWS: MediaStory[] = [
       "global health",
     ],
     category: "Health",
-    datePublished: PUBLISHED,
+    datePublished: "2026-11-13",
     dateModified: REVISED,
     lede:
       "The World Health Organization’s Global Tuberculosis Report 2026, released on 12 November 2026, estimates that 10.6 million people fell ill with tuberculosis in 2025 and 1.13 million died [1][3]. Deaths fell 4% from 2024 and are now 35% below 2015 levels, but new cases fell by only 0.7% and an estimated 2.2 million people with TB were never diagnosed or reported [3].",
@@ -253,7 +252,7 @@ export const NEWS: MediaStory[] = [
       "business outlook",
     ],
     category: "Business & Economy",
-    datePublished: PUBLISHED,
+    datePublished: "2026-10-15",
     dateModified: REVISED,
     lede:
       "The International Monetary Fund projects global growth of 3.1% in 2026, 0.4 percentage points below 2025, rising to 3.4% in 2027, according to its October 2026 World Economic Outlook [1][2]. The IMF says higher energy and commodity prices triggered by war in the Middle East are acting as a negative supply shock, while an AI-driven technology boom is acting as a positive demand shock [2].",
@@ -446,7 +445,7 @@ export const NEWS: MediaStory[] = [
       "psychology research",
     ],
     category: "Neuroscience & Psychology",
-    datePublished: PUBLISHED,
+    datePublished: "2026-10-06",
     dateModified: REVISED,
     lede:
       "The 2026 Nobel Prize in Physiology or Medicine was awarded on 5 October 2026 to Karl Deisseroth, Peter Hegemann and Georg Nagel “for their discoveries concerning light-gated ion channels and optogenetics” [1][4]. Their work made it possible to switch individual nerve cells on or off with light, giving neuroscience and psychology a precise way to test how specific brain circuits shape memories, feelings and behaviour [1][2].",
@@ -588,7 +587,7 @@ export const NEWS: MediaStory[] = [
       "technology trends",
     ],
     category: "Technology",
-    datePublished: PUBLISHED,
+    datePublished: "2026-06-03",
     dateModified: REVISED,
     lede:
       "Stanford HAI’s 2026 AI Index reports that AI capability is still climbing fast: performance on the SWE-bench Verified coding benchmark rose from 60% to near 100% in a single year, and generative AI reached 53% population adoption within three years [1][2]. The same report finds documented AI incidents rising to 362, from 233 in 2024, and a wide gap between expert and public expectations [2].",
@@ -817,7 +816,7 @@ export const NEWS: MediaStory[] = [
       "education policy",
     ],
     category: "Education",
-    datePublished: PUBLISHED,
+    datePublished: "2026-09-17",
     dateModified: REVISED,
     lede:
       "The OECD’s Education at a Glance 2026 finds that teacher shortages show up less as empty posts than as underqualified staff: unfilled vacancies were under 4% of the primary and secondary teaching workforce in all 20 systems with data in 2024/25, but 9.1% of teachers across OECD countries were not fully qualified [1][2]. Shortages are concentrated in mathematics and science and in rural, remote and disadvantaged schools [1].",
@@ -987,7 +986,7 @@ export const NEWS: MediaStory[] = [
       "productivity",
     ],
     category: "Business & Workplace Psychology",
-    datePublished: PUBLISHED,
+    datePublished: "2026-07-08",
     dateModified: REVISED,
     lede:
       "Gallup’s State of the Global Workplace 2026 report finds that only 20% of employees worldwide were engaged at work in 2025, the lowest level since 2020, at an estimated cost of $10 trillion in lost productivity [1]. The decline is driven by managers: manager engagement fell five points in a year, from 27% to 22% [2].",
@@ -1197,7 +1196,7 @@ export const NEWS: MediaStory[] = [
       "South Pole",
     ],
     category: "Research",
-    datePublished: PUBLISHED,
+    datePublished: "2026-10-07",
     dateModified: REVISED,
     lede:
       "The Royal Swedish Academy of Sciences awarded the 2026 Nobel Prize in Physics to Francis Halzen “for decisive contributions to the IceCube Neutrino Observatory and the discovery of high-energy neutrinos of astrophysical origin” [1][3]. Halzen first proposed using Antarctic ice as a neutrino detector in 1988; the completed observatory instruments a full cubic kilometre of ice at the South Pole [3].",
@@ -1382,7 +1381,7 @@ export const NEWS: MediaStory[] = [
       "fitness",
     ],
     category: "Health & Fitness",
-    datePublished: PUBLISHED,
+    datePublished: "2026-04-02",
     dateModified: REVISED,
     lede:
       "Global physical activity has not improved in two decades: about one in three adults and roughly 80% of adolescents worldwide still do not meet WHO activity guidelines, according to papers published in Nature Health and Nature Medicine in March 2026 [1][2]. Countries adopted far more physical-activity policies after 2004, the authors found, but implementation has remained weak [2].",
@@ -1554,7 +1553,7 @@ export const NEWS: MediaStory[] = [
       "small business",
     ],
     category: "Business & Entrepreneurship",
-    datePublished: PUBLISHED,
+    datePublished: "2026-08-12",
     dateModified: REVISED,
     lede:
       "The Global Entrepreneurship Monitor’s 2025/2026 Global Report, “From Uncertainty to Opportunity”, finds early-stage entrepreneurial activity at record highs in many of the 53 economies it surveys, while the progression from startup to established business, a firm older than 3.5 years, is stalling [1]. GEM calls this the “Survival Gap” [1].",
@@ -1740,7 +1739,7 @@ export const NEWS: MediaStory[] = [
       "Soai reaction",
     ],
     category: "Research",
-    datePublished: PUBLISHED,
+    datePublished: "2026-10-08",
     dateModified: REVISED,
     lede:
       "The 2026 Nobel Prize in Chemistry was awarded on 7 October 2026 to Henri B. Kagan and Kenso Soai “for the discovery of non-linear effects and autocatalysis in asymmetric organic synthesis” [1][2]. Their discoveries show how a small imbalance between mirror-image molecules can be amplified into an almost pure single form, a central clue to why living things use only one “hand” of key molecules [3].",
