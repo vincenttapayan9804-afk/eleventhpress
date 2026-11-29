@@ -588,7 +588,7 @@ export const OPEN_EDITION_ISSUES: OpenEditionIssue[] = [
     volume: 1,
     issueNumber: 1,
     year: 2026,
-    publishedAt: "2026-11-23",
+    publishedAt: "2026-10-19",
     title: "Learning,",
     titleItalic: "everywhere",
     coverLine: "Who teaches, who learns, and what helps",
