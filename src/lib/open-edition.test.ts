@@ -58,7 +58,7 @@ describe("Open Edition issues", () => {
 
       test("cover settings are complete", () => {
         expect(issue.coverLine.length).toBeGreaterThan(10);
-        if (issue.coverStyle === "frame") expect(issue.coverKicker?.length).toBeGreaterThan(3);
+        if (issue.coverStyle === "frame" || issue.coverStyle === "bleed") expect(issue.coverKicker?.length).toBeGreaterThan(3);
       });
 
       for (const p of issue.pieces) {

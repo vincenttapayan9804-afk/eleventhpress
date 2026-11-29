@@ -49,6 +49,24 @@ function pieceFromHash(issue: OpenEditionIssue): string | null {
 
 function IssueCover({ issue, className = "" }: { issue: OpenEditionIssue; className?: string }) {
   const label = `Cover of ${issue.series}, Vol. ${issue.volume}, No. ${issue.issueNumber}: ${issue.title} ${issue.titleItalic}`;
+  if (issue.coverStyle === "bleed") {
+    return (
+      <div className={`oe-cover oe-cover--bleed ${className}`} role="img" aria-label={label}>
+        <img src={issue.cover} alt="" />
+        <div className="oe-cover-shade" />
+        <div className="oe-cover-mast"><span>Eleventh Press</span><span>No. {String(issue.issueNumber).padStart(2, "0")}</span></div>
+        <div className="oe-cover-logo">Open<i>.</i></div>
+        <div className="oe-cover-title">{issue.title} <span>{issue.titleItalic}</span></div>
+        <div className="oe-cover-line">
+          {issue.coverKicker && <b>{issue.coverKicker}</b>}
+          {issue.coverLine}
+          <br />
+          Openly licensed, free to read
+        </div>
+        <div className="oe-cover-bar"><span>FREE · CC</span></div>
+      </div>
+    );
+  }
   if (issue.coverStyle === "frame") {
     return (
       <div className={`oe-cover oe-cover--frame ${className}`} role="img" aria-label={label}>

@@ -116,6 +116,17 @@ function isPublicDomain(label: string): boolean {
 }
 
 function cover(issue: OpenEditionIssue): string {
+  if (issue.coverStyle === "bleed") {
+    return `<section class="cover cover--bleed sheet" aria-label="Cover">
+  <img class="cover-photo" src="${photo(issue.cover)}" alt="${esc(issue.coverAlt)}">
+  <div class="cover-shade"></div>
+  <div class="cover-mast"><span>Eleventh Press</span><span>No. ${pad(issue.issueNumber)}</span></div>
+  <div class="cover-logo">Open<i>.</i></div>
+  <h1 class="cover-title">${esc(issue.title)} <span>${esc(issue.titleItalic)}</span></h1>
+  <p class="cover-line">${issue.coverKicker ? `<b>${esc(issue.coverKicker)}</b>` : ""}${esc(issue.coverLine)}<br>Openly licensed, free to read</p>
+  <div class="cover-bar"><span>FREE · CC</span></div>
+</section>`;
+  }
   if (issue.coverStyle === "frame") {
     return `<section class="cover cover--frame sheet" aria-label="Cover">
   <img class="cover-photo" src="${photo(issue.cover)}" alt="${esc(issue.coverAlt)}">
