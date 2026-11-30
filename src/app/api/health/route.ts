@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionFromHeaders } from "@/lib/auth";
 import { publicView, systemStatus } from "@/lib/system-status";
+import { recordStatusSample } from "@/lib/status-history";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,7 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(req: Request) {
   const full = await systemStatus();
+  await recordStatusSample(full);
   const status = getSessionFromHeaders(req.headers)?.role === "SUPER_ADMIN" ? full : publicView(full);
   return NextResponse.json(status, { status: status.overall === "down" ? 503 : 200, headers: { "Cache-Control": "no-store" } });
 }

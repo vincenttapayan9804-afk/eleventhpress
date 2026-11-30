@@ -2845,6 +2845,20 @@ model ResearchAssistantSettings {
 
 // One-time build maintenance steps that have completed (scripts/build-maintenance.ts),
 // so a backfill meant to run once is never re-applied on later deploys.
+// One recorded platform health check, for the history charts on /status.
+// Written when /status or /api/health is loaded, at most once every
+// 5 minutes; rows older than 90 days are pruned. States only, never
+// configuration values. `states` is a JSON object of component key -> state.
+model StatusSample {
+  id        String   @id @default(cuid())
+  checkedAt DateTime @default(now())
+  overall   String
+  dbMs      Int?
+  states    Json
+
+  @@index([checkedAt])
+}
+
 model MaintenanceRun {
   name        String   @id
   completedAt DateTime @default(now())
