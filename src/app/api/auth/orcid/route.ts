@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { signToken, hashPassword } from "@/lib/auth";
 import crypto from "crypto";
-import { simulationAllowed } from "@/lib/oauth-safety";
+import { orcidScope, simulationAllowed } from "@/lib/oauth-safety";
 
 /**
  * GET /api/auth/orcid
@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
     ? `${process.env.ORCID_ENV === "production" ? ORCID_AUTH_URL : ORCID_SANDBOX_AUTH_URL}?` +
       `client_id=${clientId}&` +
       `response_type=code&` +
-      `scope=/authenticate /read-limited /activities/update&` +
+      `scope=${encodeURIComponent(orcidScope())}&` +
       `redirect_uri=${encodeURIComponent(redirectUri)}&` +
       `state=${state}`
     : `${req.nextUrl.origin}/api/auth/orcid/callback?simulated=1&state=${state}`;

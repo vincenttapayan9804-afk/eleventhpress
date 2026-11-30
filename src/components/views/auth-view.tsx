@@ -48,8 +48,35 @@ export function AuthView() {
 
   // Optional sign-in methods this deployment offers, and errors from them.
   const [googleEnabled, setGoogleEnabled] = useState(false);
+  const [orcidEnabled, setOrcidEnabled] = useState(false);
+  // "Sign in with your institution": finds the institution's own sign-in from the email address.
+  const [instOpen, setInstOpen] = useState(false);
+  const [instEmail, setInstEmail] = useState("");
+  const [instBusy, setInstBusy] = useState(false);
+  const [instNote, setInstNote] = useState<string | null>(null);
+  async function continueWithInstitution(e: React.FormEvent) {
+    e.preventDefault();
+    setInstBusy(true);
+    setInstNote(null);
+    try {
+      const r = await apiFetch<{ provider: { name: string; startUrl: string } | null }>(`/api/auth/sso/discover?email=${encodeURIComponent(instEmail.trim())}`);
+      if (r.provider) {
+        window.location.href = r.provider.startUrl;
+        return;
+      }
+      setInstNote("Your institution hasn't connected its sign-in to this site yet. Use your email and password, or ask your institution's administrator to set it up under Dashboard → Integrations.");
+    } catch {
+      setInstNote("We couldn't check that address just now. Please try again.");
+    }
+    setInstBusy(false);
+  }
   useEffect(() => {
-    apiFetch<{ google: boolean }>("/api/auth/providers").then((r) => setGoogleEnabled(r.google)).catch(() => {});
+    apiFetch<{ google: boolean; orcid?: boolean }>("/api/auth/providers")
+      .then((r) => {
+        setGoogleEnabled(r.google);
+        setOrcidEnabled(!!r.orcid);
+      })
+      .catch(() => {});
     const err = new URLSearchParams(window.location.search).get("error");
     const messages: Record<string, string> = {
       google_2fa: "This account uses two-step sign-in. Sign in with your password or a passkey instead.",
@@ -60,6 +87,11 @@ export function AuthView() {
       google_unavailable: "Google sign-in isn't available here.",
       account_closed: "That account has been closed.",
       account_locked: "Sign-in is paused after failed attempts. Try again later.",
+      orcid_not_configured: "ORCID sign-in isn't available on this site yet. Sign in with your email and password instead.",
+      orcid_state_mismatch: "That ORCID sign-in link expired. Please try again.",
+      orcid_missing_code: "ORCID sign-in was cancelled. Please try again.",
+      orcid_token_failed: "ORCID sign-in didn't complete. Please try again.",
+      orcid_2fa: "This account uses two-step sign-in. Sign in with your password or a passkey instead.",
     };
     if (err && messages[err]) toast.error(messages[err]);
     const ssoErr = new URLSearchParams(window.location.search).get("sso_error");
@@ -467,6 +499,21 @@ export function AuthView() {
                   </Button>
                 </a>
               )}
+              <Button type="button" variant="outline" className="mb-2 w-full" onClick={() => { setInstOpen((v) => !v); setInstNote(null); if (!instEmail) setInstEmail(loginEmail); }} aria-expanded={instOpen} data-testid="institution-signin">
+                <Building2 className="mr-2 h-4 w-4" /> Sign in with your institution
+              </Button>
+              {instOpen && (
+                <form onSubmit={continueWithInstitution} className="mb-3 space-y-2 rounded-lg border border-border bg-muted/30 p-3">
+                  <Label htmlFor="inst-email" className="text-xs">Your institutional email address</Label>
+                  <div className="flex gap-2">
+                    <Input id="inst-email" type="email" required autoComplete="email" placeholder="name@university.edu" value={instEmail} onChange={(e) => setInstEmail(e.target.value)} className="h-9" />
+                    <Button type="submit" size="sm" disabled={instBusy}>{instBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Continue"}</Button>
+                  </div>
+                  {instNote && <p className="text-xs text-muted-foreground" role="status">{instNote}</p>}
+                </form>
+              )}
+              {orcidEnabled && (
+                <>
               <a href="/api/auth/orcid" className="block">
                 <Button type="button" variant="outline" className="w-full bg-[#a6ce39] text-[#373737] hover:bg-[#94c62f] hover:text-[#373737] border-[#a6ce39]">
                   <svg className="mr-2 h-4 w-4" viewBox="0 0 256 256" fill="currentColor">
@@ -478,6 +525,8 @@ export function AuthView() {
               <p className="mt-2 text-center text-[0.65rem] text-muted-foreground">
                 Auto-populates your profile from your ORCID record. Your publications are auto-synced on publication.
               </p>
+                </>
+              )}
             </div>
 
           </CardContent>

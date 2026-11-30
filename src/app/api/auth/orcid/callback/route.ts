@@ -66,8 +66,8 @@ export async function GET(req: NextRequest) {
     });
 
     if (!tokenRes.ok) {
-      const errText = await tokenRes.text();
-      return NextResponse.redirect(new URL(`/?error=orcid_token_failed&detail=${encodeURIComponent(errText.slice(0, 200))}`, req.url));
+      console.error("[orcid] token exchange failed", tokenRes.status, (await tokenRes.text()).slice(0, 300));
+      return NextResponse.redirect(new URL("/?error=orcid_token_failed", req.url));
     }
 
     const tokenData = await tokenRes.json();
@@ -88,7 +88,9 @@ export async function GET(req: NextRequest) {
     const fullName =
       record?.name?.["given-names"]?.value && record?.name?.["family-name"]?.value
         ? `${record.name["given-names"].value} ${record.name["family-name"].value}`
-        : `ORCID User ${orcidId.slice(-4)}`;
+        : typeof tokenData.name === "string" && tokenData.name.trim()
+          ? tokenData.name.trim()
+          : `ORCID User ${orcidId.slice(-4)}`;
 
     // Fetch employment (affiliations)
     let affiliation: string | null = null;
@@ -146,6 +148,11 @@ export async function GET(req: NextRequest) {
 
     if (isLocked(user.lockedUntil)) {
       return NextResponse.redirect(new URL("/?error=account_locked", req.url));
+    }
+    // Like Google sign-in: an account protected by two-step sign-in must use
+    // its password (or a passkey), so ORCID can't be used to skip the second step.
+    if (user.twoFactorEnabled) {
+      return NextResponse.redirect(new URL("/?error=orcid_2fa", req.url));
     }
 
     const epipToken = signToken({
