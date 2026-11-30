@@ -284,6 +284,15 @@ function PolicyRegister({ rows }: { rows: PublicRegisterRow[] }) {
                   <th scope="row" className="p-3 align-top font-display text-sm font-semibold">
                     {r.title}
                     <span className="block text-[11px] font-normal text-muted-foreground">{POLICY_CATEGORY_LABELS[r.category]}</span>
+                    {r.summary && (
+                      <details className="mt-1 font-sans" data-testid="policy-summary">
+                        <summary className="cursor-pointer text-[11px] font-medium text-primary underline-offset-2 hover:underline">What this covers</summary>
+                        <p className="mt-1 text-xs font-normal text-muted-foreground">{r.summary.covers}</p>
+                        <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs font-normal text-muted-foreground">
+                          {r.summary.commitments.map((c) => <li key={c}>{c}</li>)}
+                        </ul>
+                      </details>
+                    )}
                   </th>
                   <td className="p-3 align-top text-xs text-muted-foreground">{r.version}</td>
                   <td className="p-3 align-top text-xs text-muted-foreground">{fmtDate(r.lastReviewedAt)}</td>
@@ -410,7 +419,7 @@ export function TrustView() {
           id="policies"
           icon={ScrollText}
           title="Policy register"
-          intro="The written policies that govern how we run the platform, each reviewed at least once a year. Dates come from our own internal register. The policy texts are internal; the list shows only that each exists and when it was last reviewed."
+          intro="The written policies that govern how we run the platform, each reviewed at least once a year. Dates come from our own internal register. The full policy texts are internal because they describe how our defences work; each policy has a short public summary below, and the list shows when it was last reviewed."
         >
           {policyRows.length > 0 && <PolicyRegister rows={policyRows} />}
           {subprocessors.length > 0 && (

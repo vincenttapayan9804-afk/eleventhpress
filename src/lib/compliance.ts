@@ -1,3 +1,4 @@
+import { POLICY_PUBLIC_SUMMARIES } from "./policy-public-summaries";
 /**
  * Compliance Register: the private record of the platform's own security
  * and privacy governance (policy library, dated reviews, device checklist).
@@ -149,7 +150,10 @@ export function deviceState(
 }
 
 export interface PublicRegisterRow {
+  slug: string | null;
   title: string;
+  /** Short public summary, from policy-public-summaries.ts (never the policy text). */
+  summary: { covers: string; commitments: string[] } | null;
   category: PolicyCategory;
   version: number;
   adoptedAt: string | null;
@@ -161,6 +165,7 @@ export interface PublicRegisterRow {
 /** What the public Trust page may show: adopted, public policies; titles and dates only. */
 export function publicRegister(
   policies: {
+    slug?: string;
     title: string;
     category: string;
     version: number;
@@ -176,7 +181,9 @@ export function publicRegister(
     .filter((p) => p.status === "ADOPTED" && p.isPublic && p.adoptedAt)
     .sort((a, b) => a.title.localeCompare(b.title))
     .map((p) => ({
+      slug: p.slug ?? null,
       title: p.title,
+      summary: p.slug ? POLICY_PUBLIC_SUMMARIES[p.slug] ?? null : null,
       category: (POLICY_CATEGORIES as readonly string[]).includes(p.category) ? (p.category as PolicyCategory) : "GOVERNANCE",
       version: p.version,
       adoptedAt: p.adoptedAt!.toISOString(),

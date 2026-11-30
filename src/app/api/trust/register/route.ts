@@ -5,7 +5,7 @@ import { publicSubprocessors } from "@/lib/compliance-records";
 
 /**
  * GET /api/trust/register
- * Public. The Trust page's policy register: titles and dates of the policies
+ * Public. The Trust page's policy register: titles, dates and a short public summary of the policies
  * the owner has adopted and chosen to list. Never returns a draft, a retired
  * policy, a policy's text, or anything about devices.
  */

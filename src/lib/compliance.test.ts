@@ -76,7 +76,7 @@ describe("public register", () => {
       now
     );
     expect(rows.map((r) => r.title)).toEqual(["B adopted"]);
-    expect(Object.keys(rows[0]).sort()).toEqual(["adoptedAt", "category", "lastReviewedAt", "nextReviewDue", "state", "title", "version"]);
+    expect(Object.keys(rows[0]).sort()).toEqual(["adoptedAt", "category", "lastReviewedAt", "nextReviewDue", "slug", "state", "summary", "title", "version"]);
   });
   test("an overdue review is shown as overdue", () => {
     const rows = publicRegister([{ ...base, title: "Old", status: "ADOPTED", nextReviewDue: d("2026-06-01") }], now);
