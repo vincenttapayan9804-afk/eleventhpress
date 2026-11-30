@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
     : `${req.nextUrl.origin}/api/auth/blogger/callback?simulated=1&state=${state}`;
 
   const res = NextResponse.redirect(new URL(target));
-  res.cookies.set("blogger_oauth_state", state, { httpOnly: true, secure: false, sameSite: "lax", maxAge: 600, path: "/" });
-  res.cookies.set("blogger_oauth_user", session.userId, { httpOnly: true, secure: false, sameSite: "lax", maxAge: 600, path: "/" });
+  res.cookies.set("blogger_oauth_state", state, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", maxAge: 600, path: "/" });
+  res.cookies.set("blogger_oauth_user", session.userId, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", maxAge: 600, path: "/" });
   return res;
 }

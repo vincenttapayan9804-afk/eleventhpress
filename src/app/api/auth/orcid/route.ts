@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { signToken, hashPassword } from "@/lib/auth";
 import crypto from "crypto";
+import { simulationAllowed } from "@/lib/oauth-safety";
 
 /**
  * GET /api/auth/orcid
@@ -27,6 +28,9 @@ export async function GET(req: NextRequest) {
   const redirectUri = `${req.nextUrl.origin}/api/auth/orcid/callback`;
   const state = crypto.randomBytes(16).toString("hex");
 
+  if (!clientId && !simulationAllowed()) {
+    return NextResponse.redirect(new URL("/?error=orcid_not_configured", req.url));
+  }
   // Store state in a short-lived cookie for CSRF protection
   const target = clientId
     ? `${process.env.ORCID_ENV === "production" ? ORCID_AUTH_URL : ORCID_SANDBOX_AUTH_URL}?` +
@@ -40,7 +44,7 @@ export async function GET(req: NextRequest) {
   const res = NextResponse.redirect(new URL(target));
   res.cookies.set("orcid_oauth_state", state, {
     httpOnly: true,
-    secure: false,
+    secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     maxAge: 600,
     path: "/",

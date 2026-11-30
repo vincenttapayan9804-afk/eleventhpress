@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { signToken, hashPassword, SESSION_COOKIE_NAME, sessionCookieOptions } from "@/lib/auth";
 import { resolveTenantFromHeaders } from "@/lib/tenant";
 import crypto from "crypto";
+import { simulationAllowed, stateMatches } from "@/lib/oauth-safety";
 
 /**
  * GET /api/auth/orcid/callback
@@ -26,7 +27,7 @@ export async function GET(req: NextRequest) {
   const simulated = searchParams.get("simulated");
 
   const cookieState = req.cookies.get("orcid_oauth_state")?.value;
-  if (state && cookieState && state !== cookieState) {
+  if (!stateMatches(state, cookieState)) {
     return NextResponse.redirect(new URL("/?error=orcid_state_mismatch", req.url));
   }
 
@@ -34,10 +35,13 @@ export async function GET(req: NextRequest) {
   const clientSecret = process.env.ORCID_CLIENT_SECRET;
   const isSandbox = process.env.ORCID_ENV !== "production";
 
-  // --- SIMULATED MODE: create/link a demo ORCID user ---
+  // --- SIMULATED MODE: local development only. Never on a deployed site,
+  // where it would let anyone create a signed-in account without ORCID. ---
   if (simulated === "1" || !clientId || !clientSecret) {
+    if (!simulationAllowed()) return NextResponse.redirect(new URL("/?error=orcid_not_configured", req.url));
     return simulatedMode(req);
   }
+  if (!code) return NextResponse.redirect(new URL("/?error=orcid_missing_code", req.url));
 
   // --- REAL ORCID OAUTH ---
   const redirectUri = `${new URL(req.url).origin}/api/auth/orcid/callback`;
@@ -179,7 +183,7 @@ async function simulatedMode(req: NextRequest) {
     user = await db.user.create({
       data: {
         email: `${fakeOrcid}@orcid.org`,
-        passwordHash: hashPassword("orcid"),
+        passwordHash: hashPassword(crypto.randomBytes(32).toString("hex")),
         fullName,
         orcid: fakeOrcid,
         affiliation,
