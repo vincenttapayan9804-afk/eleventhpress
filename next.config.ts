@@ -20,7 +20,7 @@ const CSP = [
   // it does not enable arbitrary string-to-JS eval() the way
   // 'unsafe-eval' does, so it doesn't reopen the risk that keyword was
   // deliberately removed for.
-  "script-src 'self' 'wasm-unsafe-eval'",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
@@ -58,7 +58,6 @@ const LEGACY_HOSTS = ["eleventhpress.vercel.app", "eleventhpress-billia.vercel.a
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  experimental: { sri: { algorithm: "sha256" } },
   /* config options here */
   typescript: {
     ignoreBuildErrors: true,
