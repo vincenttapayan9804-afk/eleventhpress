@@ -40,6 +40,7 @@ const STEPS: Step[] = [
   { script: "purge-old-ip-addresses.ts", mode: "every" },
   { script: "purge-research-conversations.ts", mode: "every" },
   { script: "adopt-ready-policies.ts", mode: "once", productionOnly: true },
+  { script: "lock-simulated-orcid-accounts.ts", mode: "once", productionOnly: true },
 ];
 
 async function done(name: string) {

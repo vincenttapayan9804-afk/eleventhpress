@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { simulationAllowed, stateMatches } from "@/lib/oauth-safety";
+import { getSessionFromHeaders } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { exchangeCodeForTokens, fetchFirstBlog, isBloggerLiveMode } from "@/lib/blogger";
 
@@ -20,17 +22,22 @@ export async function GET(req: NextRequest) {
   const simulated = searchParams.get("simulated");
 
   const cookieState = req.cookies.get("blogger_oauth_state")?.value;
-  const userId = req.cookies.get("blogger_oauth_user")?.value;
+  // The account to link is the signed-in session's, never a value taken from
+  // a cookie the browser can set. The cookie only has to agree with it.
+  const session = getSessionFromHeaders(req.headers);
+  const userId = session?.userId;
+  const startedBy = req.cookies.get("blogger_oauth_user")?.value;
 
-  if (!userId) {
+  if (!userId || startedBy !== userId) {
     return NextResponse.redirect(new URL("/?error=blogger_session_expired", req.url));
   }
-  if (state && cookieState && state !== cookieState) {
+  if (!stateMatches(state, cookieState)) {
     return NextResponse.redirect(new URL("/?error=blogger_state_mismatch", req.url));
   }
 
-  // --- SIMULATED MODE ---
+  // --- SIMULATED MODE: local development only ---
   if (simulated === "1" || !isBloggerLiveMode()) {
+    if (!simulationAllowed()) return NextResponse.redirect(new URL("/?error=blogger_not_configured", req.url));
     const user = await db.user.update({
       where: { id: userId },
       data: {
