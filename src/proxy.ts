@@ -54,6 +54,11 @@ const CSRF_EXEMPT_PREFIXES = [
   // Co-author confirmation from the emailed link: authenticated by its
   // unguessable token, and the co-author may have no account at all.
   "/api/authorship/respond",
+  // SAML responses are POSTed by the institution's identity provider
+  // (verified by its signature and a one-time request id), and SCIM calls
+  // come from the institution's directory with a bearer token, not a cookie.
+  "/api/auth/sso/",
+  "/api/scim/",
 ];
 
 const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);

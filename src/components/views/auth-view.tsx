@@ -62,6 +62,8 @@ export function AuthView() {
       account_locked: "Sign-in is paused after failed attempts. Try again later.",
     };
     if (err && messages[err]) toast.error(messages[err]);
+    const ssoErr = new URLSearchParams(window.location.search).get("sso_error");
+    if (ssoErr) toast.error("Institutional sign-in didn't complete", { description: ssoErr });
   }, []);
 
   // Passkey sign-in (src/lib/passkeys.ts): Face ID, Touch ID, Windows Hello, phone or security key.
@@ -87,6 +89,18 @@ export function AuthView() {
 
   // Login form
   const [loginEmail, setLoginEmail] = useState("");
+  // Institutional sign-on (src/lib/sso.ts): offered when the address is at a domain an institution's provider covers on this site.
+  const [ssoProvider, setSsoProvider] = useState<{ name: string; startUrl: string; enforce: boolean } | null>(null);
+  useEffect(() => {
+    const email = loginEmail.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return;
+    const t = setTimeout(() => {
+      apiFetch<{ provider: { name: string; startUrl: string; enforce: boolean } | null }>(`/api/auth/sso/discover?email=${encodeURIComponent(email)}`)
+        .then((r) => setSsoProvider(r.provider))
+        .catch(() => {});
+    }, 400);
+    return () => clearTimeout(t);
+  }, [loginEmail]);
   const [loginPassword, setLoginPassword] = useState("");
 
   // "Forgot password?" — replaces the sign-in form in the same card.
@@ -145,6 +159,7 @@ export function AuthView() {
       if (enterWorkspaceIfNeeded(res.user)) return;
       openDashboard(takeReturnTab());
     } catch (e: any) {
+      if (e?.body?.sso?.startUrl) setSsoProvider({ name: e.body.sso.name, startUrl: e.body.sso.startUrl, enforce: true });
       toast.error("Sign in failed", { description: e.message });
     } finally {
       setLoading(false);
@@ -384,10 +399,25 @@ export function AuthView() {
                   type="email"
                   required
                   value={loginEmail}
-                  onChange={(e) => setLoginEmail(e.target.value)}
+                  onChange={(e) => {
+                    setLoginEmail(e.target.value);
+                    setSsoProvider(null);
+                  }}
                   className="h-10"
                 />
               </div>
+              {ssoProvider && (
+                <div className="rounded-lg border border-primary/30 bg-primary/5 p-3" data-testid="sso-offer">
+                  <a href={ssoProvider.startUrl} className="block">
+                    <Button type="button" className="w-full">
+                      <Building2 className="mr-2 h-4 w-4" /> Sign in with {ssoProvider.name}
+                    </Button>
+                  </a>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    {ssoProvider.enforce ? "Your institution asks you to sign in through its own system." : "Your institution offers its own sign-in. You can still use your password below."}
+                  </p>
+                </div>
+              )}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <Label htmlFor="li-pass" className="flex items-center gap-1.5">

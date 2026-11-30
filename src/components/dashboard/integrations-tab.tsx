@@ -11,6 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import { Check, Copy, Download, KeyRound, Loader2, RefreshCw, Send, Trash2, Webhook } from "lucide-react";
+import { SsoSettings } from "./sso-settings";
 import { EVENT_LABELS, SCOPE_LABELS, type ApiScope, type WebhookEvent } from "@/lib/integrations-shared";
 
 interface KeyRow { id: string; name: string; prefix: string; scopes: string; createdAt: string; lastUsedAt: string | null; expiresAt: string | null; revokedAt: string | null }
@@ -96,7 +97,7 @@ export function IntegrationsTab() {
     <div className="space-y-6">
       <div>
         <h2 className="font-display text-2xl font-semibold">Integrations</h2>
-        <p className="text-sm text-muted-foreground">Connect your own systems: API keys for reading your data, webhooks that tell your systems when something changes, and your audit log as a download.</p>
+        <p className="text-sm text-muted-foreground">Connect your own systems: API keys for reading your data, webhooks that tell your systems when something changes, sign-in with your institution's accounts, and your audit log as a download.</p>
       </div>
 
       {shown && <CopyBox {...shown} />}
@@ -291,6 +292,8 @@ export function IntegrationsTab() {
           )}
         </CardContent>
       </Card>
+
+      <SsoSettings onSecret={setShown} />
 
       {/* Audit export */}
       <Card>

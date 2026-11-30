@@ -5,6 +5,7 @@ import { signToken, hashPassword, SESSION_COOKIE_NAME, sessionCookieOptions } fr
 import { resolveTenantFromHeaders } from "@/lib/tenant";
 import crypto from "crypto";
 import { simulationAllowed, stateMatches } from "@/lib/oauth-safety";
+import { isLocked } from "@/lib/account-lockout";
 
 /**
  * GET /api/auth/orcid/callback
@@ -141,6 +142,10 @@ export async function GET(req: NextRequest) {
           orcidLastSync: new Date(),
         },
       });
+    }
+
+    if (isLocked(user.lockedUntil)) {
+      return NextResponse.redirect(new URL("/?error=account_locked", req.url));
     }
 
     const epipToken = signToken({

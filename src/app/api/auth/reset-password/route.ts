@@ -1,3 +1,4 @@
+import { isDeactivated } from "@/lib/scim";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -34,7 +35,7 @@ async function userForToken(token: string) {
   if (!claims) return null;
   const user = await db.user.findUnique({
     where: { id: claims.userId },
-    select: { id: true, email: true, fullName: true, passwordHash: true, deletedAt: true, emailVerifiedAt: true, twoFactorEnabled: true, tenantId: true },
+    select: { id: true, email: true, fullName: true, passwordHash: true, deletedAt: true, lockedUntil: true, emailVerifiedAt: true, twoFactorEnabled: true, tenantId: true },
   });
   if (!user || user.deletedAt || passwordFingerprint(user.passwordHash) !== claims.fp) return null;
   return user;
@@ -73,6 +74,11 @@ export async function POST(req: NextRequest) {
   try {
     const user = await userForToken(token);
     if (!user) return NextResponse.json({ error: INVALID_LINK, invalidLink: true }, { status: 400 });
+
+    // An account switched off by the institution's directory (SCIM) stays off.
+    if (isDeactivated(user.lockedUntil)) {
+      return NextResponse.json({ error: "This account has been switched off by your institution. Contact its administrator." }, { status: 403 });
+    }
 
     if (await isPasswordBreached(password)) {
       return NextResponse.json(

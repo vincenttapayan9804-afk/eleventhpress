@@ -97,6 +97,18 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid email or password" }, { status: 401 });
     }
 
+    // An institution that enforces its own sign-on: people at its domains
+    // sign in through it, not with a password (administrators excepted).
+    // Checked only after the password is right, so it reveals nothing.
+    if (user.tenantId) {
+      const { passwordBlocked } = await import("@/lib/sso");
+      const providers = await db.identityProvider.findMany({ where: { tenantId: user.tenantId, enabled: true, enforce: true } });
+      const p = providers.find((x) => passwordBlocked(user, x));
+      if (p) {
+        return NextResponse.json({ error: `Please use “Sign in with ${p.name}”.`, sso: { id: p.id, name: p.name, startUrl: `/api/auth/sso/start/${p.id}` } }, { status: 403 });
+      }
+    }
+
     // Successful login clears any accumulated failure history.
     if (user.failedLoginCount > 0 || user.lockedUntil) {
       await db.user.update({ where: { id: user.id }, data: { failedLoginCount: 0, lockedUntil: null } }).catch(() => {});
