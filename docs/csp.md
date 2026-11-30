@@ -90,3 +90,19 @@ middleware`). It must live at `src/proxy.ts` in this project specifically
 (co-located with `src/app`), not at the repo root — confirmed empirically:
 a root-level file silently never ran (no compile log line, no effect on
 any response) until moved.
+
+## Re-tested 30 November 2026: experimental SRI does not remove the need for `'unsafe-inline'`
+
+Built a production standalone bundle with `experimental.sri` (sha256) and
+`script-src 'self' 'wasm-unsafe-eval'` (no `'unsafe-inline'`), then loaded
+/, /status, /trust, /login and /browse in Chromium. SRI did add `integrity`
+attributes to every external chunk, but each page still raised 11 to 14
+"Executing inline script violates … script-src" errors: the App Router's
+inline page-data scripts (`self.__next_f.push(…)`) carry different content
+on every page, so no fixed list of hashes can allow them. SRI was therefore
+not adopted, and `'unsafe-inline'` stays until the site moves to nonces with
+dynamic rendering (a cost and speed decision for the owner).
+
+Adopted at the same time, with no effect on scripts: `object-src 'none'`,
+`upgrade-insecure-requests`, `Referrer-Policy: same-origin` and
+`Cross-Origin-Opener-Policy: same-origin-allow-popups`.

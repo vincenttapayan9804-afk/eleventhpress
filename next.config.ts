@@ -44,6 +44,10 @@ const CSP = [
   // remote media.
   "media-src 'self' blob:",
   "frame-ancestors 'none'",
+  // No plugins (<object>/<embed>) anywhere on the site.
+  "object-src 'none'",
+  // Any stray http:// asset is fetched over https instead of being blocked.
+  "upgrade-insecure-requests",
   "base-uri 'self'",
   "form-action 'self'",
 ].join("; ");
@@ -129,7 +133,11 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Other sites never learn which page a visitor came from.
+          { key: "Referrer-Policy", value: "same-origin" },
+          // Our pages get their own browsing-context group; popups we open
+          // (payment and sign-in windows) keep working.
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
           { key: "Content-Security-Policy", value: CSP },
