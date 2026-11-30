@@ -25,3 +25,11 @@ describe("simulated sign-in", () => {
     expect(simulationAllowed({ NODE_ENV: "test" })).toBe(true);
   });
 });
+
+describe("ORCID permissions", () => {
+  test("the free Public API asks only for /authenticate", async () => {
+    const { orcidScope } = await import("./oauth-safety");
+    expect(orcidScope({})).toBe("/authenticate");
+    expect(orcidScope({ ORCID_MEMBER_API: "1" })).toBe("/authenticate /read-limited /activities/update");
+  });
+});
