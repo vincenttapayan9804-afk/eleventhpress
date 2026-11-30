@@ -1,7 +1,7 @@
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
 import { clipText, MAX_DESCRIPTION, MAX_TITLE } from "@/lib/seo-text";
 import type { Metadata } from "next";
-import { Inter, Fraunces, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { APP_BASE_URL, DOI_REGISTRAR } from "@/lib/site";
@@ -14,25 +14,32 @@ import { ContactDialog } from "@/components/contact/contact-dialog";
 import { UiSoundEffects } from "@/components/ui-sound";
 import { POWERED_BY_CREDIT } from "@/lib/powered-by";
 
-const inter = Inter({
+// Fonts are served from the @fontsource-variable packages (the same font
+// files Google Fonts serves) instead of next/font/google, which downloads them
+// from Google during every build: two production builds on 30 November 2026
+// failed when that download did. Variable fonts cover every weight used.
+const inter = localFont({
   variable: "--font-sans",
-  subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  src: [
+    { path: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2", weight: "100 900", style: "normal" },
+    { path: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-italic.woff2", weight: "100 900", style: "italic" },
+  ],
 });
 
-const fraunces = Fraunces({
+const fraunces = localFont({
   variable: "--font-serif",
-  subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "900"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2", weight: "100 900", style: "normal" },
+    { path: "../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2", weight: "100 900", style: "italic" },
+  ],
 });
 
-const jetbrains = JetBrains_Mono({
+const jetbrains = localFont({
   variable: "--font-mono",
-  subsets: ["latin"],
   display: "swap",
+  src: [{ path: "../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2", weight: "100 800", style: "normal" }],
 });
 
 const DEFAULT_TITLE = "Eleventh Press International Publishing™ — Full-Stack Peer Reviewed Press & Syndication Network";
