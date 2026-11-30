@@ -48,6 +48,9 @@ const rawClient =
 
 if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = rawClient
 
+/** The client without the extensions below, for code that runs inside them (webhooks). */
+export const rawDb = rawClient
+
 /**
  * Field-level encryption for User's OAuth token columns
  * (src/lib/field-encryption.ts) — transparent to every existing call
@@ -57,7 +60,7 @@ if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = rawClient
  * sites that read/write these fields individually, so no route code
  * needed to change.
  */
-export const db = rawClient.$extends({
+const baseDb = rawClient.$extends({
   name: 'field-encryption',
   query: {
     user: {
@@ -106,6 +109,42 @@ export const db = rawClient.$extends({
           data.tenantId = await resolveAuditTenantId(data.articleId, data.userId)
         }
         return query(args)
+      },
+    },
+  },
+})
+
+/**
+ * Enterprise webhooks (src/lib/webhooks.ts): an article whose status changes
+ * through db.article.create/update sends the matching event to the tenant's
+ * subscribed endpoints. Done here, like the audit tenant tagging above, so no
+ * route has to remember to call it. updateMany is not covered (it has no
+ * single article); no route changes article status that way today.
+ */
+export const db = baseDb.$extends({
+  name: 'article-webhook-events',
+  query: {
+    article: {
+      async update({ args, query }) {
+        const next = (args.data as { status?: unknown }).status
+        if (typeof next !== 'string') return query(args)
+        const before = await rawClient.article.findUnique({ where: args.where, select: { id: true, status: true } }).catch(() => null)
+        const result = await query(args)
+        if (before && before.status !== next) {
+          const { emitArticleEvent } = await import('./webhooks')
+          await emitArticleEvent(before.id, next)
+        }
+        return result
+      },
+      async create({ args, query }) {
+        const result = await query(args)
+        const status = (args.data as { status?: unknown }).status
+        const id = (result as { id?: string }).id
+        if (typeof status === 'string' && id) {
+          const { emitArticleEvent } = await import('./webhooks')
+          await emitArticleEvent(id, status)
+        }
+        return result
       },
     },
   },

@@ -20,6 +20,7 @@ import { sendComplianceReminders } from "@/lib/compliance-reminders";
 import { runSecurityAlerts } from "@/lib/security-alerts";
 import { sweepExpiredRoles } from "@/lib/role-expiry";
 import { reencryptStoredTokens } from "@/lib/field-key-rotation";
+import { deliverPending } from "@/lib/webhooks";
 
 /**
  * GET /api/cron/sweep-all
@@ -44,6 +45,7 @@ import { reencryptStoredTokens } from "@/lib/field-key-rotation";
  */
 const SWEEPS = [
   { name: "altText", run: sweepStuckAltTextJobs },
+  { name: "webhooks", run: () => deliverPending({ limit: 500 }) },
   { name: "malwareScan", run: sweepStuckMalwareScans },
   { name: "book", run: sweepStuckBookProductionJobs },
   { name: "magazine", run: sweepStuckMagazineIssueProductionJobs },

@@ -511,10 +511,10 @@ model Article {
   // an editor confirms or changes them. Only CONFIRMED goals are ever shown
   // publicly or sent to metadata feeds. CONFIRMED with an empty list means
   // an editor decided no goal applies. NONE | PROPOSED | CONFIRMED
-  sdgGoals         String? // JSON array of goal numbers 1–17
-  sdgStatus        String    @default("NONE")
-  sdgConfirmedAt   DateTime?
-  sdgConfirmedById String?
+  sdgGoals             String? // JSON array of goal numbers 1–17
+  sdgStatus            String    @default("NONE")
+  sdgConfirmedAt       DateTime?
+  sdgConfirmedById     String?
   statisticalFlags     String? // JSON array of {flag, severity, explanation}
   statisticalCheckedAt DateTime?
   styleFlags           String? // JSON array of {flag, severity, explanation} — house-style consistency, see checkHouseStyle()
@@ -2761,7 +2761,7 @@ model ResearchMessage {
 // Kept for RESEARCH_FEEDBACK_RETENTION_DAYS (default 730). No IP address is
 // stored; userId is set only when the reader was signed in.
 model ResearchFeedback {
-  id         String   @id @default(cuid())
+  id         String    @id @default(cuid())
   userId     String?
   // The institution (tenant) whose assistant gave the answer.
   tenantId   String?
@@ -2776,12 +2776,12 @@ model ResearchFeedback {
   articleIds String?
   model      String?
   // For ISSUE: "OPEN" | "RESOLVED"
-  status     String   @default("OPEN")
+  status     String    @default("OPEN")
   // Editor's note when resolving a report.
   resolution String?
   resolvedAt DateTime?
   resolvedBy String?
-  createdAt  DateTime @default(now())
+  createdAt  DateTime  @default(now())
 
   @@index([rating, createdAt])
   @@index([createdAt])
@@ -3097,18 +3097,18 @@ model ComplianceReview {
 }
 
 model ComplianceDevice {
-  id             String    @id @default(cuid())
-  label          String
+  id            String    @id @default(cuid())
+  label         String
   // OWNER | CONTRACTOR | OTHER
-  kind           String    @default("OWNER")
+  kind          String    @default("OWNER")
   // JSON object of check key -> boolean (see DEVICE_CHECKS in compliance.ts)
-  checks         String    @default("{}")
-  notes          String?
-  lastCheckedAt  DateTime?
-  nextCheckDue   DateTime?
-  retiredAt      DateTime?
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
+  checks        String    @default("{}")
+  notes         String?
+  lastCheckedAt DateTime?
+  nextCheckDue  DateTime?
+  retiredAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 
   @@index([retiredAt, nextCheckDue])
 }
@@ -3117,22 +3117,93 @@ model ComplianceDevice {
 // risk, assessment, supplier, key, access review or exercise. The per-kind
 // fields live in `data` (JSON) and are defined in src/lib/compliance-records.ts.
 model ComplianceRecord {
-  id            String    @id @default(cuid())
+  id             String    @id @default(cuid())
   // RISK | ASSESSMENT | SUPPLIER | KEY | ACCESS_REVIEW | EXERCISE
-  kind          String
-  title         String
+  kind           String
+  title          String
   // DRAFT | ACTIVE | RETIRED
-  status        String    @default("DRAFT")
-  data          String    @default("{}")
+  status         String    @default("DRAFT")
+  data           String    @default("{}")
   // Only a complete, active supplier can be listed publicly.
-  isPublic      Boolean   @default(false)
-  intervalMonths Int      @default(12)
+  isPublic       Boolean   @default(false)
+  intervalMonths Int       @default(12)
   // When the owner last reviewed / rotated / held it, and when it is next due.
-  lastDoneAt    DateTime?
-  nextDue       DateTime?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  lastDoneAt     DateTime?
+  nextDue        DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
   @@index([kind, status])
   @@index([status, nextDue])
+}
+
+// ---------------------------------------------------------------------------
+// Enterprise integrations (Part B, December 2026). Per-tenant API keys and
+// signed outbound webhooks. See src/lib/api-keys.ts and src/lib/webhooks.ts.
+// ---------------------------------------------------------------------------
+
+// A key a tenant's own systems use to call /api/v1. Only a SHA-256 hash of the
+// key is stored; the key itself is shown once, when it is created.
+model ApiKey {
+  id          String    @id @default(cuid())
+  tenantId    String
+  name        String
+  // First characters after "ep_", shown in lists so a key can be recognised.
+  prefix      String    @unique
+  keyHash     String    @unique
+  // Space-separated scopes, e.g. "articles:read audit:read".
+  scopes      String
+  createdById String?
+  createdAt   DateTime  @default(now())
+  lastUsedAt  DateTime?
+  expiresAt   DateTime?
+  revokedAt   DateTime?
+
+  @@index([tenantId])
+}
+
+// A tenant's HTTPS address that receives signed event notifications.
+model WebhookEndpoint {
+  id                  String    @id @default(cuid())
+  tenantId            String
+  url                 String
+  description         String?
+  // Signing secret, encrypted with the field-encryption key.
+  secretEnc           String
+  // Space-separated event names, e.g. "article.published article.retracted".
+  events              String
+  active              Boolean   @default(true)
+  createdById         String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  consecutiveFailures Int       @default(0)
+  lastSuccessAt       DateTime?
+  lastFailureAt       DateTime?
+  // Set when the endpoint is switched off automatically after repeated failures.
+  disabledReason      String?
+
+  deliveries WebhookDelivery[]
+
+  @@index([tenantId])
+}
+
+// One event sent (or still to be sent) to one endpoint.
+model WebhookDelivery {
+  id             String    @id @default(cuid())
+  endpointId     String
+  event          String
+  payload        Json
+  // PENDING | DELIVERED | FAILED
+  status         String    @default("PENDING")
+  attempts       Int       @default(0)
+  nextAttemptAt  DateTime? @default(now())
+  responseStatus Int?
+  error          String?
+  createdAt      DateTime  @default(now())
+  deliveredAt    DateTime?
+
+  endpoint WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([status, nextAttemptAt])
+  @@index([endpointId, createdAt])
 }
