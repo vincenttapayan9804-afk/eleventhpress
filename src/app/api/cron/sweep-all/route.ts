@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { db } from "@/lib/db";
+import { DAILY_RUN_MARKER } from "@/lib/system-status";
 import { sweepStuckAltTextJobs } from "@/lib/alt-text";
 import { sweepStuckMalwareScans } from "@/lib/malware-scan-job";
 import { sweepStuckBookProductionJobs } from "@/lib/book-production";
@@ -108,6 +110,10 @@ export async function GET(req: NextRequest) {
     )
   );
   const failed = settled.filter((o) => o.status === "rejected").length;
+  // Mark the run as finished, for the "Scheduled jobs" row on /status.
+  await db.maintenanceRun
+    .upsert({ where: { name: DAILY_RUN_MARKER }, update: { completedAt: new Date() }, create: { name: DAILY_RUN_MARKER } })
+    .catch((e) => console.error("[sweep-all] could not record the run", e));
 
   return NextResponse.json({ ok: failed === 0, failedSweeps: failed, results });
 }
