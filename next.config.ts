@@ -20,7 +20,7 @@ const CSP = [
   // it does not enable arbitrary string-to-JS eval() the way
   // 'unsafe-eval' does, so it doesn't reopen the risk that keyword was
   // deliberately removed for.
-  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
+  "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
@@ -44,6 +44,10 @@ const CSP = [
   // remote media.
   "media-src 'self' blob:",
   "frame-ancestors 'none'",
+  // No plugins (<object>/<embed>) anywhere on the site.
+  "object-src 'none'",
+  // Any stray http:// asset is fetched over https instead of being blocked.
+  "upgrade-insecure-requests",
   "base-uri 'self'",
   "form-action 'self'",
 ].join("; ");
@@ -54,6 +58,7 @@ const LEGACY_HOSTS = ["eleventhpress.vercel.app", "eleventhpress-billia.vercel.a
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  experimental: { sri: { algorithm: "sha256" } },
   /* config options here */
   typescript: {
     ignoreBuildErrors: true,
@@ -129,7 +134,11 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Other sites never learn which page a visitor came from.
+          { key: "Referrer-Policy", value: "same-origin" },
+          // Our pages get their own browsing-context group; popups we open
+          // (payment and sign-in windows) keep working.
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
           { key: "Content-Security-Policy", value: CSP },
