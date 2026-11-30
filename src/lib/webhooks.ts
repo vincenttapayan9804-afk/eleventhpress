@@ -22,30 +22,8 @@ import net from "net";
  * Receivers should recompute it and reject requests older than 5 minutes.
  */
 
-export const WEBHOOK_EVENTS = [
-  "article.submitted",
-  "article.under_review",
-  "article.revisions_requested",
-  "article.accepted",
-  "article.rejected",
-  "article.published",
-  "article.retracted",
-  "article.withdrawn",
-  "webhook.test",
-] as const;
-export type WebhookEvent = (typeof WEBHOOK_EVENTS)[number];
-
-export const EVENT_LABELS: Record<WebhookEvent, string> = {
-  "article.submitted": "A manuscript is submitted",
-  "article.under_review": "A manuscript goes to peer review",
-  "article.revisions_requested": "Revisions are requested",
-  "article.accepted": "A manuscript is accepted",
-  "article.rejected": "A manuscript is rejected",
-  "article.published": "An article is published",
-  "article.retracted": "An article is retracted",
-  "article.withdrawn": "A manuscript is withdrawn",
-  "webhook.test": "Test message (sent from the dashboard)",
-};
+import { WEBHOOK_EVENTS, type WebhookEvent } from "./integrations-shared";
+export { WEBHOOK_EVENTS, EVENT_LABELS, type WebhookEvent } from "./integrations-shared";
 
 /** Article status → event. Statuses not listed send nothing. */
 const STATUS_EVENTS: Record<string, WebhookEvent> = {

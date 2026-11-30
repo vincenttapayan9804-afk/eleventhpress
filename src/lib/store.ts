@@ -88,7 +88,8 @@ export type DashboardTab =
   | "rankings"
   | "researchDashboard"
   | "researchAssistant"
-  | "compliance";
+  | "compliance"
+  | "integrations";
 
 interface SessionUser {
   id: string;

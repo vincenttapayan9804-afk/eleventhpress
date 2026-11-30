@@ -31,6 +31,7 @@ import {
   Search,
   Share2,
   ShieldCheck,
+  Plug,
   UserCircle,
   Users,
   Users2,
@@ -198,9 +199,11 @@ export const TABS: DashboardTabDef[] = [
   // group; the SUPER_ADMIN sees the same tabs under Platform Administration.
   { key: "branding", label: "Branding & profile", icon: Palette, roles: ["TENANT_ADMIN"], group: "Institution Administration" },
   { key: "team", label: "Team & access", icon: Users2, roles: ["TENANT_ADMIN"], group: "Institution Administration" },
+  { key: "integrations", label: "Integrations", icon: Plug, roles: ["TENANT_ADMIN"], group: "Institution Administration" },
   { key: "branding", label: "Branding", icon: Palette, roles: ["SUPER_ADMIN"], group: "Platform Administration" },
   { key: "tenants", label: "Tenants", icon: Globe, roles: ["SUPER_ADMIN"], group: "Platform Administration", platformOnly: true },
   { key: "admin", label: "Admin & audit", icon: Users, roles: ["SUPER_ADMIN"], group: "Platform Administration" },
+  { key: "integrations", label: "Integrations", icon: Plug, roles: ["SUPER_ADMIN"], group: "Platform Administration" },
   { key: "compliance", label: "Compliance Register", icon: ShieldCheck, roles: ["SUPER_ADMIN"], group: "Platform Administration", platformOnly: true },
 ];
 

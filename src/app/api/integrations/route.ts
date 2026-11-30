@@ -60,7 +60,10 @@ export async function GET(req: NextRequest) {
         select: { id: true, endpointId: true, event: true, status: true, attempts: true, responseStatus: true, error: true, createdAt: true, deliveredAt: true, nextAttemptAt: true },
       })
     : [];
-  return NextResponse.json({ tenantId: ctx.tenantId, scopes: API_SCOPES, events: WEBHOOK_EVENTS.filter((e) => e !== "webhook.test"), keys, endpoints, deliveries });
+  const isPlatform = !!(await db.tenant.findUnique({ where: { id: ctx.tenantId }, select: { isPlatform: true } }))?.isPlatform;
+  // security.alert is about the whole platform, so only the platform itself can subscribe to it.
+  const events = WEBHOOK_EVENTS.filter((e) => e !== "webhook.test" && (isPlatform || e !== "security.alert"));
+  return NextResponse.json({ tenantId: ctx.tenantId, scopes: API_SCOPES, events, keys, endpoints, deliveries });
 }
 
 const Action = z.discriminatedUnion("action", [
@@ -79,6 +82,11 @@ const Action = z.discriminatedUnion("action", [
 export async function POST(req: NextRequest) {
   const ctx = await context(req);
   if ("error" in ctx) return ctx.error;
+  // Keys and webhooks hand data to outside systems: only accounts with
+  // two-step sign-in switched on may change them (the dashboard enforces this
+  // on screen; this enforces it for direct API calls too).
+  const me = await db.user.findUnique({ where: { id: ctx.session.userId }, select: { twoFactorEnabled: true } });
+  if (!me?.twoFactorEnabled) return NextResponse.json({ error: "Turn on two-step sign-in for your account first." }, { status: 403 });
   const parsed = await parseBody(req, Action);
   if (!parsed.ok) return parsed.response;
   const body = parsed.data;
@@ -109,7 +117,8 @@ export async function POST(req: NextRequest) {
     case "create_endpoint": {
       const problem = webhookUrlProblem(body.url);
       if (problem) return NextResponse.json({ error: problem }, { status: 400 });
-      const events = cleanEvents(body.events);
+      const isPlatform = !!(await db.tenant.findUnique({ where: { id: tenantId }, select: { isPlatform: true } }))?.isPlatform;
+      const events = cleanEvents(body.events).filter((e) => isPlatform || e !== "security.alert");
       if (!events.length) return NextResponse.json({ error: "Choose at least one event" }, { status: 400 });
       if ((await db.webhookEndpoint.count({ where: { tenantId } })) >= MAX_ENDPOINTS) {
         return NextResponse.json({ error: `You can have up to ${MAX_ENDPOINTS} webhook addresses.` }, { status: 400 });

@@ -88,6 +88,7 @@ import {
   ResearchIntegrityTab,
   BrandingTab,
   TeamTab,
+  IntegrationsTab,
   TenantsTab,
   DepartmentsTab,
   EthicsTab,
@@ -361,6 +362,7 @@ export function DashboardView() {
           {dashboardTab === "researchLab" && <ResearchLabTab />}
           {dashboardTab === "researchLabActivity" && <ResearchLabAuditTab />}
           {dashboardTab === "compliance" && visibleTabs.some((t) => t.key === "compliance") && <ComplianceTab />}
+          {dashboardTab === "integrations" && visibleTabs.some((t) => t.key === "integrations") && <IntegrationsTab />}
           {dashboardTab === "admin" && <AdminTab audit={data.recentAudit || []} stats={data.stats} currentRole={user.role} />}
         </div>
       </div>

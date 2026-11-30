@@ -8,13 +8,8 @@ import crypto from "crypto";
  * SHA-256 hash. Keys carry 32 random bytes, so a fast hash is enough: there is
  * nothing to guess. The full key is shown once, when it is created.
  */
-export const API_SCOPES = ["articles:read", "audit:read"] as const;
-export type ApiScope = (typeof API_SCOPES)[number];
-
-export const SCOPE_LABELS: Record<ApiScope, string> = {
-  "articles:read": "Read your manuscripts and articles (titles, status, dates, DOIs)",
-  "audit:read": "Read your audit log",
-};
+import { API_SCOPES, type ApiScope } from "./integrations-shared";
+export { API_SCOPES, SCOPE_LABELS, type ApiScope } from "./integrations-shared";
 
 const KEY_RE = /^ep_([a-z0-9]{10})_([A-Za-z0-9_-]{43})$/;
 

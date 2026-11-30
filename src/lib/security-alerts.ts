@@ -80,5 +80,16 @@ export async function runSecurityAlerts(now = new Date()): Promise<{ anomalies: 
     await notify({ userId: o.id, type: "WARNING", title: "Unusual activity on the platform", message: alertMessage(found), link: "/dashboard/compliance" });
   }
   await db.auditLog.create({ data: { userId: null, action: "SECURITY_ALERT_SENT", entityType: "COMPLIANCE", entityId: "alerts", metadata: JSON.stringify({ rules: found.map((f) => f.rule) }) } });
+  // Also to the platform's own security tools, if a webhook subscribes to security.alert (counts only, never addresses).
+  try {
+    const platform = await db.tenant.findFirst({ where: { isPlatform: true }, select: { id: true } });
+    if (platform) {
+      const { enqueueEvent, deliverPending } = await import("./webhooks");
+      const ids = await enqueueEvent(platform.id, "security.alert", { since: since.toISOString(), anomalies: found.map((f) => ({ rule: f.rule, count: f.count, message: f.message })) });
+      if (ids.length) await deliverPending({ ids });
+    }
+  } catch (e) {
+    console.error("[security-alerts] could not send the webhook", e);
+  }
   return { anomalies: found.length, sent: owners.length };
 }
