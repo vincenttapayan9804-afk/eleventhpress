@@ -3207,3 +3207,67 @@ model WebhookDelivery {
   @@index([status, nextAttemptAt])
   @@index([endpointId, createdAt])
 }
+
+// ---------------------------------------------------------------------------
+// Institutional sign-on (Part D, December 2026). One identity provider (OIDC
+// or SAML) per tenant, accounts linked by the provider's subject, and SCIM
+// provisioning. See src/lib/sso.ts and docs/sso.md.
+// ---------------------------------------------------------------------------
+model IdentityProvider {
+  id              String   @id @default(cuid())
+  tenantId        String
+  // OIDC | SAML
+  type            String
+  // Shown on the sign-in button: "Sign in with <name>".
+  name            String
+  enabled         Boolean  @default(false)
+  // Space-separated email domains this provider vouches for. Accounts are only
+  // created or linked for addresses at these domains.
+  emailDomains    String
+  // Role for accounts the provider creates: READER | AUTHOR | REVIEWER.
+  defaultRole     String   @default("AUTHOR")
+  autoCreate      Boolean  @default(true)
+  // When true, people at these domains must use institutional sign-on (no password sign-in).
+  enforce         Boolean  @default(false)
+  // OIDC
+  issuer          String?
+  clientId        String?
+  clientSecretEnc String?
+  // SAML
+  samlEntryPoint  String?
+  samlIdpIssuer   String?
+  samlIdpCert     String?
+  // SCIM provisioning token (hash only; the token is shown once).
+  scimTokenPrefix String?  @unique
+  scimTokenHash   String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  identities ExternalIdentity[]
+
+  @@index([tenantId])
+}
+
+model ExternalIdentity {
+  id          String    @id @default(cuid())
+  providerId  String
+  // The provider's stable id for the person (OIDC "sub", SAML NameID, or SCIM externalId).
+  subject     String
+  userId      String
+  createdAt   DateTime  @default(now())
+  lastLoginAt DateTime?
+
+  provider IdentityProvider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, subject])
+  @@index([userId])
+}
+
+// Short-lived, single-use sign-in state (OIDC state/nonce/PKCE verifier, SAML request ids).
+model SsoRequest {
+  key       String   @id
+  value     String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
