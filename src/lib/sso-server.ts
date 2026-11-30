@@ -84,7 +84,9 @@ export async function oidcConfigFor(p: Provider): Promise<oidc.Configuration> {
   const key = `${p.id}:${p.updatedAt.getTime()}`;
   const hit = oidcConfigs.get(key);
   if (hit && Date.now() - hit.at < 3_600_000) return hit.config;
-  const config = await oidc.discovery(new URL(p.issuer!), p.clientId!, p.clientSecretEnc ? decryptField(p.clientSecretEnc) : undefined);
+  // Test-only: lets a local mock provider on http:// be used. Never active in production builds.
+  const insecureTest = process.env.NODE_ENV !== "production" && process.env.SSO_ALLOW_INSECURE_TEST === "1";
+  const config = await oidc.discovery(new URL(p.issuer!), p.clientId!, p.clientSecretEnc ? decryptField(p.clientSecretEnc) : undefined, undefined, insecureTest ? { execute: [oidc.allowInsecureRequests] } : undefined);
   oidcConfigs.set(key, { at: Date.now(), config });
   return config;
 }
