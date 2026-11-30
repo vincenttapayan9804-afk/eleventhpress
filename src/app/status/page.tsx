@@ -28,7 +28,7 @@ export default async function StatusPage() {
       <div className="mx-auto max-w-5xl">
         <a href="/" className="text-sm font-medium text-primary hover:underline">← Home</a>
         <h1 className="mt-6 font-display text-4xl font-semibold tracking-tight">Platform status</h1>
-        <StatusDashboard initial={s} history={history} admin={admin} lastDailyRun={lastRun?.completedAt.toISOString() ?? null} />
+        <StatusDashboard initial={s} history={history} admin={admin} lastDailyRun={admin ? (lastRun?.completedAt.toISOString() ?? null) : null} />
       </div>
     </main>
   );

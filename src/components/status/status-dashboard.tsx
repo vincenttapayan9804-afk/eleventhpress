@@ -131,9 +131,13 @@ export function StatusDashboard({ initial, history, admin, lastDailyRun }: { ini
 
       <motion.div {...fade(1)} className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Kpi icon={ShieldCheck} label="Uptime, 30 days" value={history.overallUptime == null ? "—" : `${history.overallUptime}%`} note={history.totalChecks ? `From ${history.totalChecks.toLocaleString("en-GB")} recorded checks` : "No checks recorded yet"} />
-        <Kpi icon={Gauge} label="Database response" value={db?.ms != null ? `${db.ms} ms` : db?.state === "down" ? "—" : "—"} note="Measured just now" />
+        <Kpi icon={Gauge} label="Database response" value={db?.ms != null ? `${db.ms} ms` : "—"} note="Measured just now" />
         <Kpi icon={Activity} label="Parts monitored" value={String(s.components.length)} note={`${s.components.filter((c) => c.state === "operational").length} fully operational`} />
-        <Kpi icon={Clock} label="Daily maintenance" value={lastDailyRun ? fmtDay(lastDailyRun.slice(0, 10)) : "—"} note={lastDailyRun ? "Last finished run (UTC)" : "No run recorded yet"} />
+        {admin ? (
+          <Kpi icon={Clock} label="Daily maintenance" value={lastDailyRun ? fmtDay(lastDailyRun.slice(0, 10)) : "—"} note={lastDailyRun ? "Last finished run (UTC)" : "No run recorded yet"} />
+        ) : (
+          <Kpi icon={Clock} label="History kept" value={`${history.days.length} days`} note={history.firstCheck ? `Since ${fmtDay(history.firstCheck.slice(0, 10))}` : "Starts with the first check"} />
+        )}
       </motion.div>
 
       <motion.section {...fade(2)} className="mt-6 overflow-hidden rounded-2xl border border-border bg-card" aria-labelledby="uptime-h">
@@ -198,7 +202,7 @@ export function StatusDashboard({ initial, history, admin, lastDailyRun }: { ini
 
       {admin && (
         <p className="mt-4 rounded-lg border border-border bg-muted/40 px-4 py-3 text-xs text-muted-foreground">
-          You&apos;re signed in as a platform administrator, so internal rows (payments, sign-in protection, malware scanning, similarity checks) and setup notes are shown. Visitors see a shorter list without them, and the charts show public parts only.
+          You&apos;re signed in as a platform administrator, so internal rows (payments, sign-in protection, malware scanning, similarity checks, scheduled jobs) and per-feature timings and setup notes are shown. Visitors see a shorter list without them, and the charts show public parts only.
         </p>
       )}
       <p className="mt-4 text-xs text-muted-foreground">

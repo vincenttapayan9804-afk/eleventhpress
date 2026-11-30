@@ -7,9 +7,9 @@
  * Every bar is a real recorded check; days or hours with no check are drawn as
  * flat grey tiles, never as up or down.
  */
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Html, OrbitControls, RoundedBox } from "@react-three/drei";
-import { Suspense, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import type * as THREE from "three";
 import { sceneDpr } from "@/components/three-d/discipline-analytics-shared";
 import type { HistorySummary } from "@/lib/status-history";
@@ -67,18 +67,35 @@ function GrowingBar({
         }}
         onPointerOut={() => onHover(false)}
       >
-        <meshStandardMaterial color={color} roughness={0.32} metalness={0.35} emissive={color} emissiveIntensity={active ? 0.55 : 0.12} />
+        <meshStandardMaterial color={color} roughness={0.45} metalness={0.1} emissive={color} emissiveIntensity={active ? 0.6 : 0.22} />
       </RoundedBox>
     </group>
   );
 }
 
-function Stage({ children, camera, autoRotate }: { children: React.ReactNode; camera: [number, number, number]; autoRotate: boolean }) {
+/** Pull the camera back on narrow screens so the whole chart (fitWidth wide) stays in view. */
+function FitCamera({ base, fitWidth }: { base: [number, number, number]; fitWidth: number }) {
+  const { camera, size } = useThree();
+  useEffect(() => {
+    const cam = camera as THREE.PerspectiveCamera;
+    const aspect = size.width / Math.max(1, size.height);
+    const hfov = 2 * Math.atan(Math.tan(((cam.fov ?? 36) * Math.PI) / 360) * aspect);
+    const need = (fitWidth / 2) / Math.tan(hfov / 2) * 1.08;
+    const len = Math.hypot(...base);
+    const k = Math.max(1, need / len);
+    cam.position.set(base[0] * k, base[1] * k, base[2] * k);
+    cam.updateProjectionMatrix();
+  }, [camera, size, base, fitWidth]);
+  return null;
+}
+
+function Stage({ children, camera, autoRotate, fitWidth }: { children: React.ReactNode; camera: [number, number, number]; autoRotate: boolean; fitWidth: number }) {
   return (
-    <Canvas camera={{ position: camera, fov: 40 }} dpr={sceneDpr()} gl={{ antialias: true, alpha: true }} style={{ background: "transparent", touchAction: "pan-y" }}>
+    <Canvas camera={{ position: camera, fov: 36 }} dpr={sceneDpr()} gl={{ antialias: true, alpha: true }} style={{ background: "transparent", touchAction: "pan-y" }}>
       <ambientLight intensity={0.55} />
       <directionalLight position={[6, 10, 6]} intensity={1.05} />
       <directionalLight position={[-6, 4, -4]} intensity={0.35} color="#9D5BC4" />
+      <FitCamera base={camera} fitWidth={fitWidth} />
       <Suspense fallback={null}>{children}</Suspense>
       <OrbitControls
         enablePan={false}
@@ -115,7 +132,7 @@ export function UptimeLandscape3D({ history }: { history: HistorySummary }) {
       history.rows.flatMap((r, ri) =>
         r.cells.map((c, ci) => {
           // 90 % or less sits near the floor; 100 % is full height.
-          const h = c.uptime == null ? 0.03 : 0.12 + Math.max(0, c.uptime - 90) / 10 * 1.5;
+          const h = c.uptime == null ? 0.03 : 0.12 + (Math.max(0, c.uptime - 90) / 10) * 1.1;
           return { id: `${r.key}:${c.date}`, r, c, ri, ci, h, color: c.uptime == null ? NO_DATA : uptimeColor(c.uptime, c.worst) };
         })
       ),
@@ -123,8 +140,8 @@ export function UptimeLandscape3D({ history }: { history: HistorySummary }) {
   );
   const hovered = cells.find((x) => x.id === hover);
   return (
-    <Stage camera={[0, 4.2, 7.4]} autoRotate={!still && !hover}>
-      <group position={[0, -0.9, 0]}>
+    <Stage camera={[0, 6.2, 9.6]} autoRotate={!still && !hover} fitWidth={Math.hypot(cols * gap, rows * 0.5) + 0.8}>
+      <group position={[0, -0.7, 0]}>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.005, 0]}>
           <planeGeometry args={[cols * gap + 0.8, rows * 0.5 + 0.8]} />
           <meshStandardMaterial color={ROYAL_DEEP} transparent opacity={0.08} />
@@ -166,7 +183,7 @@ export function LatencySkyline3D({ history }: { history: HistorySummary }) {
   const x0 = -((history.hours.length - 1) * gap) / 2;
   const h = hover == null ? null : history.hours[hover];
   return (
-    <Stage camera={[0, 2.4, 6.6]} autoRotate={false}>
+    <Stage camera={[0, 2.4, 6.6]} autoRotate={false} fitWidth={history.hours.length * gap + 0.6}>
       <group position={[0, -1.0, 0]}>
         {history.hours.map((hr, i) => {
           const height = hr.avgMs == null ? 0.03 : 0.1 + (hr.avgMs / max) * 2.1;

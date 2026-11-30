@@ -80,3 +80,22 @@ describe("public view of the new rows", () => {
     expect(text).not.toMatch(/configured|key|iThenticate|internal/i);
   });
 });
+
+describe("everything a visitor sees is safe", () => {
+  test("public status shows no internal rows, no per-feature timings and no configuration words", () => {
+    const components: ComponentStatus[] = [
+      { key: "database", name: "Database", state: "operational", detail: "Responding in 9 ms", ms: 9 },
+      { key: "accounts", name: "Sign-in and accounts", state: "operational", detail: "Accounts can sign in", ms: 7 },
+      { key: "email", name: "Email delivery", state: "limited", detail: "Email sending isn't configured" },
+      { key: "payments", name: "Payments", state: "limited", detail: "Running in test mode", internal: true },
+      { key: "security", name: "Sign-in protection", state: "limited", detail: "Rate limiting isn't configured", internal: true },
+      { key: "jobs", name: "Scheduled jobs", state: "operational", detail: "Daily maintenance ran in the last day", internal: true },
+    ];
+    const v = publicView({ overall: "operational" as const, checkedAt: "", components });
+    expect(v.components.map((c) => c.key)).toEqual(["database", "accounts", "email"]);
+    expect(v.components.find((c) => c.key === "accounts")).not.toHaveProperty("ms");
+    expect(v.components.find((c) => c.key === "database")?.ms).toBe(9);
+    const visible = v.components.map((c) => `${c.name} ${c.detail}`).join(" ");
+    expect(visible).not.toMatch(/configured|test mode|rate limit|key|token|secret|provider|stripe|paypal|resend|vercel|neon|upstash|virustotal|ithenticate|openrouter|anthropic|cron/i);
+  });
+});
