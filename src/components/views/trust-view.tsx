@@ -60,6 +60,7 @@ const SECURITY: Row[] = [
   { standard: "OWASP ASVS 5.0 · Level 2", what: "Application security requirements checked area by area: input handling and output encoding, authentication, sessions, access control, cryptography, secure communication, data protection, configuration and logging.", status: "internally-assessed" },
   { standard: "NIST Cybersecurity Framework 2.0", what: "Controls organised under Govern, Identify, Protect, Detect, Respond and Recover — see the breakdown below.", status: "internally-assessed" },
   { standard: "CIS Critical Security Controls v8 · IG1", what: "The essential-hygiene safeguards: software inventory, secure configuration, account and access management, data protection, audit logs, malware and vulnerability management, incident response.", status: "internally-assessed" },
+  { standard: "HSTS preload", what: "Browsers are told to use only secure (HTTPS) connections to eleventhpress.com and all its subdomains for two years. We have asked for the domain to be built into browsers' preload list, so even a first visit is secure; until browsers include it, the same rule applies from the first page a visitor loads.", status: "rolling-out" },
   { standard: "RFC 9116 security.txt", what: "A published, machine-readable contact for reporting vulnerabilities at /.well-known/security.txt.", status: "in-place" },
   { standard: "CycloneDX SBOM", what: "A software bill of materials generated automatically on every change, listing every component and version shipped.", status: "in-place" },
   { standard: "Automated code scanning", what: "Static analysis (Semgrep), secret scanning (Gitleaks) and dependency updates (Dependabot) run on every change and block a release when they fail.", status: "in-place" },
@@ -72,7 +73,7 @@ const SECURITY: Row[] = [
 const CSF: { fn: string; items: string }[] = [
   { fn: "Govern", items: "Published security, privacy, accessibility and AI policies; role-based permissions; each whitelabel portal's data isolated by Postgres row-level security." },
   { fn: "Identify", items: "Software bill of materials, automated dependency inventory and updates, a documented data inventory and cookie inventory." },
-  { fn: "Protect", items: "TLS everywhere with HSTS preload, a strict Content-Security-Policy, bcrypt password hashing, TOTP two-factor and passkeys (WebAuthn), AES-256-GCM encryption for sensitive fields, CSRF tokens, HTTP-only session cookies and rate limiting." },
+  { fn: "Protect", items: "TLS everywhere with HSTS (browser preload requested), a Content-Security-Policy, bcrypt password hashing, TOTP two-factor and passkeys (WebAuthn), AES-256-GCM encryption for sensitive fields, CSRF tokens, HTTP-only session cookies and rate limiting." },
   { fn: "Detect", items: "Code and secret scanning on every change, audit logs of privileged actions, a daily rule check of those logs that alerts the owner, and continuous health checks on the public status page." },
   { fn: "Respond", items: "The incident response plan below, an incident register, and a public vulnerability-disclosure contact." },
   { fn: "Recover", items: "Managed Postgres with provider backups and point-in-time recovery, a documented restore runbook, and recovery targets below." },
@@ -360,7 +361,7 @@ export function TrustView() {
       </div>
 
       <Section id="security" icon={ShieldCheck} title="Security" intro="Free, widely recognised frameworks that institutional security reviews ask about.">
-        <RowList rows={SECURITY} />
+        <RowList rows={isWhitelabel(branding) ? SECURITY.filter((r) => r.standard !== "HSTS preload") : SECURITY} />
         <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-muted-foreground">NIST CSF 2.0 at a glance</p>
         <div className="mt-2">
           <PairList keyLabel="Function" rows={CSF.map((c) => ({ a: c.fn, b: c.items }))} />
