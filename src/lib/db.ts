@@ -133,6 +133,7 @@ export const db = baseDb.$extends({
         if (before && before.status !== next) {
           const { emitArticleEvent } = await import('./webhooks')
           await emitArticleEvent(before.id, next)
+          if (next === 'PUBLISHED') scheduleSocialPost(before.id)
         }
         return result
       },
@@ -149,6 +150,20 @@ export const db = baseDb.$extends({
     },
   },
 })
+
+/** Posts a newly published article to the connected social accounts, after the response (or straight away outside a request). */
+function scheduleSocialPost(articleId: string) {
+  const run = () => import('./social-posting').then((m) => m.postPublishedArticle(articleId)).catch((e) => console.error('[social] could not post', e))
+  import('next/server')
+    .then(({ after }) => {
+      try {
+        after(run)
+      } catch {
+        void run()
+      }
+    })
+    .catch(() => void run())
+}
 
 async function resolveAuditTenantId(articleId?: string | null, userId?: string | null): Promise<string | null> {
   if (articleId) {

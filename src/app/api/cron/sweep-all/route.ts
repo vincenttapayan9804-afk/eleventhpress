@@ -21,6 +21,7 @@ import { runSecurityAlerts } from "@/lib/security-alerts";
 import { sweepExpiredRoles } from "@/lib/role-expiry";
 import { reencryptStoredTokens } from "@/lib/field-key-rotation";
 import { deliverPending } from "@/lib/webhooks";
+import { retryFailedSocialPosts } from "@/lib/social-posting";
 
 /**
  * GET /api/cron/sweep-all
@@ -46,6 +47,7 @@ import { deliverPending } from "@/lib/webhooks";
 const SWEEPS = [
   { name: "altText", run: sweepStuckAltTextJobs },
   { name: "webhooks", run: () => deliverPending({ limit: 500 }) },
+  { name: "socialPosts", run: retryFailedSocialPosts },
   { name: "malwareScan", run: sweepStuckMalwareScans },
   { name: "book", run: sweepStuckBookProductionJobs },
   { name: "magazine", run: sweepStuckMagazineIssueProductionJobs },

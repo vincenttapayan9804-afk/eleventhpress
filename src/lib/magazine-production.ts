@@ -13,6 +13,7 @@
 import { db } from "@/lib/db";
 import { putObject } from "@/lib/storage";
 import { escapeXml, htmlToPlainText, renderMinimalErrorPdf } from "@/lib/galley";
+import { checkEpub } from "@/lib/epub-a11y-check";
 import { buildEpub as buildEpubZip, type EpubChapter } from "@/lib/epub-builder";
 import { bookBrandFor, type BookBrand } from "@/lib/book-production";
 import { POWERED_BY_CREDIT } from "@/lib/powered-by";
@@ -192,7 +193,7 @@ export async function runMagazineIssueProductionJob(
 
     await db.magazineIssue.update({
       where: { id: issue.id },
-      data: { epubKey, pdfKey },
+      data: { epubKey, pdfKey, epubA11yReport: JSON.parse(JSON.stringify(checkEpub(epubBuffer))) },
     });
 
     await db.magazineIssueProductionJob.update({

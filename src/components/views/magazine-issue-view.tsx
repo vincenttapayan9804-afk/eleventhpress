@@ -12,6 +12,7 @@ import { ContentDataTables } from "@/components/data-tables/content-data-tables"
 import { getOpenEditionIssue } from "@/lib/open-edition";
 import { OpenEditionIssueView } from "@/components/views/open-edition-issue-view";
 import { FigureZoom } from "@/components/figure-zoom";
+import { EpubA11ySummary, type A11yReportLite } from "@/components/epub-a11y-summary";
 
 interface Piece {
   id: string;
@@ -39,6 +40,7 @@ interface IssueDetail {
   theme: string | null;
   coverImageUrl: string | null;
   epubUrl: string | null;
+  epubA11yReport?: A11yReportLite | null;
   pdfUrl: string | null;
   publishedAt: string | null;
   pieces: Piece[];
@@ -181,6 +183,7 @@ function DbMagazineIssueView() {
             </a>
           </Button>
         </div>
+        {issue.epubUrl && <div className="mx-auto mt-2 max-w-md text-left"><EpubA11ySummary report={issue.epubA11yReport} /></div>}
       </div>
 
       {/* Cover story hero */}

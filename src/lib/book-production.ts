@@ -17,6 +17,7 @@
  * src/lib/galley-job.ts — same durability guarantee, same reasoning, just
  * against BookProductionJob/Book instead of GalleyJob/Article.
  */
+import { checkEpub } from "@/lib/epub-a11y-check";
 import { db } from "@/lib/db";
 import { getObject, putObject } from "@/lib/storage";
 import { extractManuscriptBody, escapeXml, htmlToPlainText, renderMinimalErrorPdf } from "@/lib/galley";
@@ -249,9 +250,10 @@ export async function runBookProductionJob(
     await putObject(epubKey, epubBuffer, "application/epub+zip");
     await putObject(pdfKey, pdfBuffer, "application/pdf");
 
+    const epubA11yReport = JSON.parse(JSON.stringify(checkEpub(epubBuffer)));
     await db.book.update({
       where: { id: book.id },
-      data: { epubKey, pdfKey },
+      data: { epubKey, pdfKey, epubA11yReport },
     });
 
     await db.bookProductionJob.update({

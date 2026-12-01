@@ -1530,10 +1530,12 @@ model Book {
 
   correspondingAuthorId String?
 
-  coverImageKey String?
-  manuscriptKey String? // MONOGRAPH only — source manuscript for production
-  epubKey       String? // published EPUB
-  pdfKey        String? // published print-ready PDF
+  coverImageKey  String?
+  manuscriptKey  String? // MONOGRAPH only — source manuscript for production
+  epubKey        String? // published EPUB
+  // EPUB Accessibility 1.1 automated check result (src/lib/epub-a11y-check.ts), set when the EPUB is produced.
+  epubA11yReport Json?
+  pdfKey         String? // published print-ready PDF
 
   // Workflow state machine — deliberately mirrors Article.status so the
   // same editorial mental model (and AuditLog action vocabulary) applies:
@@ -2468,16 +2470,18 @@ model Magazine {
 // acceptance step) since every piece is staff-assigned: DRAFT (assembling
 // pieces) -> IN_PRODUCTION (compiling) -> PUBLISHED.
 model MagazineIssue {
-  id            String  @id @default(cuid())
-  magazineId    String
-  volume        Int
-  issueNumber   Int
-  year          Int
-  title         String?
-  theme         String?
-  coverImageKey String?
-  epubKey       String? // compiled EPUB, produced by MagazineIssueProductionJob
-  pdfKey        String? // compiled print-ready PDF
+  id             String  @id @default(cuid())
+  magazineId     String
+  volume         Int
+  issueNumber    Int
+  year           Int
+  title          String?
+  theme          String?
+  coverImageKey  String?
+  epubKey        String? // compiled EPUB, produced by MagazineIssueProductionJob
+  // EPUB Accessibility 1.1 automated check result (src/lib/epub-a11y-check.ts), set when the EPUB is produced.
+  epubA11yReport Json?
+  pdfKey         String? // compiled print-ready PDF
 
   status      String    @default("DRAFT") // DRAFT | IN_PRODUCTION | PUBLISHED
   publishedAt DateTime?
@@ -3270,4 +3274,23 @@ model SsoRequest {
   createdAt DateTime @default(now())
 
   @@index([createdAt])
+}
+
+// One automatic social-media post about a published article (src/lib/social-posting.ts).
+model SocialPost {
+  id        String    @id @default(cuid())
+  articleId String
+  // BLUESKY | MASTODON
+  network   String
+  // POSTED | FAILED
+  status    String
+  attempts  Int       @default(0)
+  remoteId  String?
+  url       String?
+  error     String?
+  createdAt DateTime  @default(now())
+  postedAt  DateTime?
+
+  @@unique([articleId, network])
+  @@index([status])
 }

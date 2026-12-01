@@ -8,6 +8,7 @@ import { API_SCOPES, cleanScopes, generateApiKey } from "@/lib/api-keys";
 import { WEBHOOK_EVENTS, cleanEvents, deliverPending, enqueueEvent, newWebhookSecret, webhookUrlProblem } from "@/lib/webhooks";
 import { auditWhereForTenant, integrationTenantId } from "@/lib/integrations-server";
 import { auditRowsToCsv, parseAuditQuery } from "@/lib/audit-export";
+import { configuredNetworks } from "@/lib/social-posting";
 
 export const dynamic = "force-dynamic";
 
@@ -63,7 +64,14 @@ export async function GET(req: NextRequest) {
   const isPlatform = !!(await db.tenant.findUnique({ where: { id: ctx.tenantId }, select: { isPlatform: true } }))?.isPlatform;
   // security.alert is about the whole platform, so only the platform itself can subscribe to it.
   const events = WEBHOOK_EVENTS.filter((e) => e !== "webhook.test" && (isPlatform || e !== "security.alert"));
-  return NextResponse.json({ tenantId: ctx.tenantId, scopes: API_SCOPES, events, keys, endpoints, deliveries });
+  // Automatic social posts are the platform's own accounts, so only the platform sees them.
+  const social = isPlatform
+    ? {
+        networks: configuredNetworks(),
+        recent: await db.socialPost.findMany({ orderBy: { createdAt: "desc" }, take: 10, select: { articleId: true, network: true, status: true, url: true, error: true, attempts: true, createdAt: true } }),
+      }
+    : null;
+  return NextResponse.json({ tenantId: ctx.tenantId, scopes: API_SCOPES, events, keys, endpoints, deliveries, social });
 }
 
 const Action = z.discriminatedUnion("action", [

@@ -10,6 +10,7 @@
 import { createHash } from "node:crypto";
 import { buildZip, type ZipEntry } from "@/lib/zip-writer";
 import { ARTICLE_LANGUAGE, JOURNAL_IDENTITY } from "@/lib/site";
+import { documentProblems } from "./epub-a11y-check";
 
 export interface EpubChapter {
   title: string;
@@ -48,6 +49,10 @@ export function toXhtml(html: string): string {
  * only asserted when every image actually carries a non-empty alt.
  */
 export function epubAccessibilityMetadata(chapters: EpubChapter[], certifier: string): string {
+  // The chapter documents as they will be written (see buildEpub), checked the same way the finished EPUB is.
+  const structureOk = chapters.every(
+    (c, i) => documentProblems(`chapter-${i + 1}.xhtml`, `<html lang="${ARTICLE_LANGUAGE}"><head><title>${escapeXml(c.title)}</title></head><body><h1>${escapeXml(c.title)}</h1>${c.html}</body></html>`).length === 0
+  );
   const imgs = chapters.flatMap((c) => c.html.match(/<img\b[^>]*>/gi) ?? []);
   const hasImages = imgs.length > 0;
   const allAlt = imgs.every((tag) => /\balt\s*=\s*("[^"]*\S[^"]*"|'[^']*\S[^']*')/i.test(tag));
@@ -72,7 +77,8 @@ export function epubAccessibilityMetadata(chapters: EpubChapter[], certifier: st
         : "Reflowable text with a navigable table of contents, headings for every chapter and a logical reading order. Text can be resized and restyled. Some images do not yet have text alternatives. No flashing, sound or motion hazards."
     )}</meta>`,
   ];
-  if (!hasImages || allAlt) {
+  // Claimed only when every automated check passes (src/lib/epub-a11y-check.ts); self-assessed by the publisher named below.
+  if ((!hasImages || allAlt) && structureOk) {
     lines.push(
       `<meta property="dcterms:conformsTo">EPUB Accessibility 1.1 - WCAG 2.2 Level AA</meta>`,
       `<meta property="a11y:certifiedBy">${escapeXml(certifier)}</meta>`,

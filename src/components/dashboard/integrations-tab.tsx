@@ -17,7 +17,8 @@ import { EVENT_LABELS, SCOPE_LABELS, type ApiScope, type WebhookEvent } from "@/
 interface KeyRow { id: string; name: string; prefix: string; scopes: string; createdAt: string; lastUsedAt: string | null; expiresAt: string | null; revokedAt: string | null }
 interface EndpointRow { id: string; url: string; description: string | null; events: string; active: boolean; consecutiveFailures: number; lastSuccessAt: string | null; lastFailureAt: string | null; disabledReason: string | null }
 interface DeliveryRow { id: string; endpointId: string; event: string; status: string; attempts: number; responseStatus: number | null; error: string | null; createdAt: string; nextAttemptAt: string | null }
-interface Data { scopes: ApiScope[]; events: WebhookEvent[]; keys: KeyRow[]; endpoints: EndpointRow[]; deliveries: DeliveryRow[] }
+interface SocialRow { articleId: string; network: string; status: string; url: string | null; error: string | null; attempts: number; createdAt: string }
+interface Data { scopes: ApiScope[]; events: WebhookEvent[]; keys: KeyRow[]; endpoints: EndpointRow[]; deliveries: DeliveryRow[]; social: { networks: string[]; recent: SocialRow[] } | null }
 
 const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "—");
 
@@ -294,6 +295,43 @@ export function IntegrationsTab() {
       </Card>
 
       <SsoSettings onSecret={setShown} />
+
+      {data.social && (
+        <Card data-testid="social-posting">
+          <CardHeader className="pb-2">
+            <h3 className="flex items-center gap-2 font-semibold"><Send className="h-4 w-4" /> Automatic social posts</h3>
+            <p className="text-sm text-muted-foreground">
+              When an article in the platform&apos;s own journals is published, a short post with its title, authors and DOI link goes to the connected accounts (once per article; failed posts are retried daily, up to 3 times).
+            </p>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm">
+            <div className="flex flex-wrap gap-2">
+              {["BLUESKY", "MASTODON"].map((n) => (
+                <Badge key={n} variant={data.social!.networks.includes(n) ? "secondary" : "outline"}>
+                  {n === "BLUESKY" ? "Bluesky" : "Mastodon"}: {data.social!.networks.includes(n) ? "connected" : "not connected"}
+                </Badge>
+              ))}
+            </div>
+            {data.social.networks.length < 2 && (
+              <p className="text-xs text-muted-foreground">
+                To connect: Bluesky needs <code className="font-mono">BLUESKY_IDENTIFIER</code> and an app password in <code className="font-mono">BLUESKY_APP_PASSWORD</code>; Mastodon needs <code className="font-mono">MASTODON_INSTANCE</code> and an access token with only the write:statuses permission in <code className="font-mono">MASTODON_ACCESS_TOKEN</code>. Add them in the hosting settings (Production) and redeploy.
+              </p>
+            )}
+            {data.social.recent.length > 0 && (
+              <ul className="divide-y divide-border rounded-lg border border-border text-xs">
+                {data.social.recent.map((r) => (
+                  <li key={`${r.articleId}-${r.network}`} className="flex flex-wrap items-center gap-2 px-3 py-2">
+                    <Badge variant={r.status === "POSTED" ? "secondary" : "destructive"}>{r.network === "BLUESKY" ? "Bluesky" : "Mastodon"} · {r.status === "POSTED" ? "posted" : `failed (${r.attempts} tries)`}</Badge>
+                    <span className="text-muted-foreground">{when(r.createdAt)}</span>
+                    {r.url && <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">View post ↗</a>}
+                    {r.error && <span className="text-muted-foreground">{r.error}</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {/* Audit export */}
       <Card>
