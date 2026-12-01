@@ -76,7 +76,7 @@ function SectionHeading({ id, eyebrow, title, lead }: { id: string; eyebrow: str
   );
 }
 
-/** A–E format tabs: list on the left, detail on the right. */
+/** Learning-format tabs: list on the left, detail on the right. */
 function FormatTabs({ value, onValueChange, center }: { value: string; onValueChange: (v: string) => void; center?: AcademyCenter }) {
   return (
     <TabsPrimitive.Root value={value} onValueChange={onValueChange} orientation="vertical" className="grid gap-4 lg:grid-cols-[19rem_1fr] lg:gap-6">
@@ -94,13 +94,13 @@ function FormatTabs({ value, onValueChange, center }: { value: string; onValueCh
                 "data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground",
               )}
             >
-              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-current/25 font-display text-base font-semibold opacity-90">
-                {f.letter}
+              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-current/25 opacity-90">
+                <FIcon className="h-4 w-4" aria-hidden />
               </span>
               <span className="min-w-0">
                 <span className="block text-sm font-semibold leading-tight">{f.title}</span>
-                <span className="mt-0.5 flex items-center gap-1 text-xs opacity-75">
-                  <FIcon className="h-3 w-3" aria-hidden /> {f.mode}
+                <span className="mt-0.5 block text-xs opacity-75">
+                  {f.mode}
                 </span>
               </span>
             </TabsPrimitive.Trigger>
@@ -113,15 +113,12 @@ function FormatTabs({ value, onValueChange, center }: { value: string; onValueCh
         return (
           <TabsPrimitive.Content key={f.key} value={f.key} className="outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl">
             <div className="paper-card relative overflow-hidden rounded-2xl border border-border p-6 sm:p-8">
-              <span aria-hidden className="pointer-events-none absolute -right-4 -top-10 font-display text-[10rem] font-semibold leading-none text-primary/[0.06]">
-                {f.letter}
-              </span>
               <div className="relative">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <FIcon className="h-5 w-5" aria-hidden />
                   </span>
-                  <p className="eyebrow">Format {f.letter}</p>
+                  <p className="eyebrow">Learning format</p>
                   {center && (
                     <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-wider text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-200">
                       <Clock className="h-3 w-3" aria-hidden /> In preparation
@@ -299,7 +296,6 @@ function AccessMatrix() {
           {ACADEMY_FORMATS.map((f) => (
             <tr key={f.key} className="border-b border-border last:border-0">
               <th scope="row" className="px-4 py-4 text-left font-medium">
-                <span className="mr-2 font-display text-primary">{f.letter}</span>
                 {f.title}
               </th>
               {cell(true, "Free access")}
@@ -314,10 +310,10 @@ function AccessMatrix() {
 }
 
 const JOURNEY = [
-  { icon: BookOpen, title: "Learn", formats: "A · B · C", text: "Study at your own pace with open courses, expert masterclasses and downloadable resources." },
-  { icon: FlaskConical, title: "Practise", formats: "D", text: "Build skill in the learning laboratories with calculators, simulations and guided exercises." },
-  { icon: Layers, title: "Apply", formats: "E", text: "Follow a structured program with assessments and projects that put the learning to work." },
-  { icon: Award, title: "Certify", formats: "Optional", text: "Add an International CPD Accredited Certificate where one is offered, for a fee." },
+  { icon: BookOpen, title: "Learn", formats: "Courses · Masterclasses · Resources", text: "Study at your own pace with open courses, expert masterclasses and downloadable resources." },
+  { icon: FlaskConical, title: "Practise", formats: "Learning laboratories", text: "Build skill in the learning laboratories with calculators, simulations and guided exercises." },
+  { icon: Layers, title: "Apply", formats: "Professional programs", text: "Follow a structured program with assessments and projects that put the learning to work." },
+  { icon: Award, title: "Certify", formats: "Optional CPD certificate", text: "Add an International CPD Accredited Certificate where one is offered, for a fee." },
 ];
 
 export function AcademyView() {
@@ -366,8 +362,7 @@ export function AcademyView() {
                       onClick={() => { setFormat(f.key); scrollToId("academy-formats"); }}
                       className="flex w-full items-center gap-3 rounded-lg px-2 py-2.5 text-left transition-colors hover:bg-white/10"
                     >
-                      <span className="academy-gold w-5 font-display text-lg font-semibold">{f.letter}</span>
-                      <FIcon className="academy-muted h-4 w-4 flex-shrink-0" aria-hidden />
+                      <FIcon className="academy-gold h-4 w-4 flex-shrink-0" aria-hidden />
                       <span className="flex-1 text-sm font-medium">{f.title}</span>
                       <span className="academy-muted text-[0.65rem] font-semibold uppercase tracking-wider">{f.access === "free-premium" ? "Free + premium" : "Free"}</span>
                     </button>
@@ -450,7 +445,7 @@ export function AcademyView() {
                   <span className="font-display text-sm font-semibold text-muted-foreground">0{i + 1}</span>
                 </div>
                 <h3 className="mt-5 font-display text-xl font-semibold">{title}</h3>
-                <p className="mt-1 text-[0.7rem] font-semibold uppercase tracking-wider text-primary">Formats {formats}</p>
+                <p className="mt-1 text-[0.7rem] font-semibold uppercase tracking-wider text-primary">{formats}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
               </li>
             ))}
