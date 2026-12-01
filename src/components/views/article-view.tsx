@@ -934,7 +934,7 @@ export function ArticleView() {
                   <BoaiSignatoryLogo className="h-12" />
                   <span>
                     <span className="block text-sm font-semibold text-foreground">Open access</span>
-                    Eleventh Press has signed the Budapest Open Access Initiative. Free to read, no embargo. See how we follow it.
+                    Eleventh Press is an official international signatory of the Budapest Open Access Initiative. Free to read, no embargo. See how we follow it.
                   </span>
                 </a>
               )}
