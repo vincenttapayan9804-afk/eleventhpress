@@ -32,6 +32,7 @@ import {
   OPEN_EDITION_RIGHTS_DETAIL,
   OPEN_EDITION_ISSUES,
   openEditionCopyright,
+  openEditionTitle,
   readingMinutes,
   type OpenEditionIssue,
   type OpenEditionPiece,
@@ -55,7 +56,8 @@ const file = (p: string) => pathToFileURL(join(PUBLIC, p)).href;
 let photoDir = "";
 const photoMap = new Map<string, string>();
 async function preparePhotos(issue: OpenEditionIssue) {
-  const srcs = [issue.cover, ...issue.pieces.map((p) => p.image)];
+  const inline = issue.pieces.flatMap((p) => [...p.bodyHtml.matchAll(INLINE_IMG)].map((m) => m[1]));
+  const srcs = [issue.cover, ...issue.pieces.map((p) => p.image), ...inline];
   for (const src of new Set(srcs)) {
     const out = join(photoDir, `${photoMap.size}.jpg`);
     await sharp(join(PUBLIC, src)).resize({ width: 1800, withoutEnlargement: true }).flatten({ background: "#ffffff" }).jpeg({ quality: 80, mozjpeg: true }).toFile(out);
@@ -63,6 +65,10 @@ async function preparePhotos(issue: OpenEditionIssue) {
   }
 }
 const photo = (p: string) => photoMap.get(p) ?? file(p);
+/** Photos placed inside an article's text (src="/magazines/..."). */
+const INLINE_IMG = /src="(\/magazines\/[^"]+)"/g;
+/** An article body for print: local photo files, loaded eagerly. */
+const printBody = (html: string) => html.replace(INLINE_IMG, (_m, src: string) => `src="${photo(src)}"`).replace(/\sloading="lazy"/g, "");
 const pad = (n: number) => String(n).padStart(2, "0");
 
 function issueMonth(issue: OpenEditionIssue) {
@@ -116,6 +122,18 @@ function isPublicDomain(label: string): boolean {
 }
 
 function cover(issue: OpenEditionIssue): string {
+  if (issue.coverStyle === "horizon") {
+    return `<section class="cover cover--horizon sheet" aria-label="Cover">
+  <img class="cover-photo" src="${photo(issue.cover)}" alt="${esc(issue.coverAlt)}">
+  <div class="cover-shade"></div>
+  <div class="cover-mast"><span>Eleventh Press</span><span>No. ${pad(issue.issueNumber)}</span></div>
+  <div class="cover-logo">Open<i>.</i></div>
+  <h1 class="cover-title">${esc(openEditionTitle(issue))}</h1>
+  ${issue.coverSub ? `<p class="cover-subtitle">${esc(issue.coverSub)}</p>` : ""}
+  <p class="cover-line">${issue.coverKicker ? `<b>${esc(issue.coverKicker)}</b>` : ""}${esc(issue.coverLine)}</p>
+  <div class="cover-bar"><span>FREE · CC</span></div>
+</section>`;
+  }
   if (issue.coverStyle === "bleed") {
     return `<section class="cover cover--bleed sheet" aria-label="Cover">
   <img class="cover-photo" src="${photo(issue.cover)}" alt="${esc(issue.coverAlt)}">
@@ -181,7 +199,7 @@ function editorsNote(issue: OpenEditionIssue): string {
     <div class="note">${issue.editorsNote.map((p) => `<p>${esc(p)}</p>`).join("")}<p class="note-sign">The Editors</p></div>
     <aside class="colophon" aria-label="Colophon">
       <div class="mini-logo">Open<i>.</i></div>
-      <h3>Issue</h3><p>${esc(issue.series)}, Vol. ${issue.volume}, No. ${issue.issueNumber}<br>${esc(issue.title)} ${esc(issue.titleItalic)}<br>Published ${esc(issueMonth(issue))}</p>
+      <h3>Issue</h3><p>${esc(issue.series)}, Vol. ${issue.volume}, No. ${issue.issueNumber}<br>${esc(openEditionTitle(issue))}<br>Published ${esc(issueMonth(issue))}</p>
       <h3>Publisher</h3><p>${esc(OPEN_EDITION_PUBLISHER)}™</p>
       <h3>Editorial</h3><p>${esc(OPEN_EDITION_BYLINE)}</p>
       <h3>Read online</h3><p>eleventhpress.com/magazines/${esc(issue.id)}</p>
@@ -234,7 +252,7 @@ function article(issue: OpenEditionIssue, p: OpenEditionPiece, i: number): strin
     <figure class="hero"><img src="${photo(p.image)}" alt="${esc(p.imageAlt)}"><figcaption>${esc(p.imageCredit)}</figcaption></figure>
   </header>
   ${licence}
-  <div class="prose ${p.kind === "original" ? "dropcap" : ""}">${p.bodyHtml}</div>
+  <div class="prose ${p.kind === "original" ? "dropcap" : ""}">${printBody(p.bodyHtml)}</div>
   ${back}
 </article>`;
 }
@@ -290,7 +308,7 @@ function backCover(issue: OpenEditionIssue): string {
 function editionHtml(issue: OpenEditionIssue, pages: number[] | null): string {
   const css = readFileSync(join(import.meta.dir, "open-edition-pdf/print.css"), "utf8");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>${esc(`${issue.series} — ${issue.title} ${issue.titleItalic} (Vol. ${issue.volume}, No. ${issue.issueNumber})`)}</title>
+<title>${esc(`${issue.series} — ${openEditionTitle(issue)} (Vol. ${issue.volume}, No. ${issue.issueNumber})`)}</title>
 <meta name="author" content="${esc(OPEN_EDITION_PUBLISHER)}">
 <meta name="description" content="${esc(issue.description)}">
 <style>${fontFaces()}\n${css}\n${pageRules(issue)}</style></head><body>

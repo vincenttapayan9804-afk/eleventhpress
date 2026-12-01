@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import { useReveal } from "@/hooks/use-scroll-reveal";
 import { Newspaper, FileX, ArrowRight } from "lucide-react";
-import { OPEN_EDITION_ISSUES, readingMinutes, type OpenEditionIssue } from "@/lib/open-edition";
+import { OPEN_EDITION_ISSUES, openEditionTitle, readingMinutes, type OpenEditionIssue } from "@/lib/open-edition";
 import { OpenEditionCover, OpenEditionDownload } from "@/components/views/open-edition-issue-view";
 
 /** The latest Open Edition issue, featured at the top of /magazines. */
@@ -21,7 +21,7 @@ function OpenEditionFeature({ issue, onOpen }: { issue: OpenEditionIssue; onOpen
   return (
     <section aria-labelledby="oe-feature-h" className="mt-8 overflow-hidden rounded-2xl border border-foreground/10 bg-gradient-to-br from-[var(--gold-200)]/40 via-background to-[var(--royal-100)]/50 dark:from-[oklch(0.22_0.04_85)]/40 dark:to-[oklch(0.22_0.06_295)]/50">
       <div className="grid items-center gap-10 p-6 sm:p-10 md:grid-cols-[minmax(0,260px)_1fr] lg:gap-14 lg:p-12">
-        <button onClick={onOpen} aria-label={`Open ${issue.series}: ${issue.title} ${issue.titleItalic}`} className="cover-click-glow mx-auto block w-full max-w-[260px] transition-transform duration-500 hover:-translate-y-1">
+        <button onClick={onOpen} aria-label={`Open ${issue.series}: ${openEditionTitle(issue)}`} className="cover-click-glow mx-auto block w-full max-w-[260px] transition-transform duration-500 hover:-translate-y-1">
           <OpenEditionCover issue={issue} />
         </button>
         <div>
@@ -62,7 +62,7 @@ function OpenEditionBackIssues({ issues, onOpen }: { issues: OpenEditionIssue[];
       <ul className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
         {issues.map((issue) => (
           <li key={issue.id}>
-            <button onClick={() => onOpen(issue.id)} aria-label={`Open ${issue.series}: ${issue.title} ${issue.titleItalic}`} className="group block w-full text-left">
+            <button onClick={() => onOpen(issue.id)} aria-label={`Open ${issue.series}: ${openEditionTitle(issue)}`} className="group block w-full text-left">
               <span className="block transition-transform duration-500 group-hover:-translate-y-1">
                 <OpenEditionCover issue={issue} />
               </span>
