@@ -11,13 +11,13 @@
  *
  * Interactive parts: on the index, search and an audience filter over the
  * policies and a searchable standards index; on a policy page, a contents
- * list that follows the reader's position, print / save as PDF and copy link.
+ * list that follows the reader's position, the official branded PDF edition and copy link.
  */
 
 import { useEffect, useMemo, useState, type ComponentType } from "react";
 import {
   Accessibility, ArrowLeft, ArrowRight, BadgeCheck, CalendarClock, Check, ChevronDown, Copyright, Cpu, FileCheck,
-  Gavel, LayoutList, Link2, LockKeyhole, Mail, Printer, Quote, Scale, Search, ShieldCheck, UserCheck, Users, X,
+  Gavel, LayoutList, Link2, LockKeyhole, Mail, FileDown, Quote, Scale, Search, ShieldCheck, UserCheck, Users, X,
 } from "lucide-react";
 import { SpaLink } from "@/components/spa-link";
 import { useApp } from "@/lib/store";
@@ -25,7 +25,7 @@ import { openContact } from "@/lib/contact-store";
 import { cn } from "@/lib/utils";
 import { ACADEMY } from "@/lib/academy";
 import {
-  ACADEMY_POLICIES, ACADEMY_POLICY_FRAMEWORK, academyPolicyNextReview, getAcademyPolicy,
+  ACADEMY_POLICIES, ACADEMY_POLICY_FRAMEWORK, academyPolicyNextReview, academyPolicyPdfPath, getAcademyPolicy,
   type AcademyPolicy, type AcademyPolicyIcon, type PolicySection,
 } from "@/lib/academy-policies";
 
@@ -605,9 +605,14 @@ function PolicyPage({ policy }: { policy: AcademyPolicy }) {
               ))}
             </ul>
             <div className="flex flex-shrink-0 gap-2 print:hidden">
-              <button type="button" onClick={() => window.print()} className="academy-glass inline-flex h-9 items-center gap-2 rounded-full px-4 text-xs font-semibold transition-colors hover:bg-white/15">
-                <Printer className="h-3.5 w-3.5" aria-hidden /> Print or save as PDF
-              </button>
+              <a
+                href={academyPolicyPdfPath(policy.slug)}
+                download
+                className="academy-glass inline-flex h-9 items-center gap-2 rounded-full px-4 text-xs font-semibold transition-colors hover:bg-white/15"
+                data-testid="policy-pdf"
+              >
+                <FileDown className="h-3.5 w-3.5" aria-hidden /> Download PDF
+              </a>
               <button type="button" onClick={copyLink} className="academy-glass inline-flex h-9 items-center gap-2 rounded-full px-4 text-xs font-semibold transition-colors hover:bg-white/15">
                 {copied ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Link2 className="h-3.5 w-3.5" aria-hidden />}
                 <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
@@ -679,7 +684,12 @@ function PolicyPage({ policy }: { policy: AcademyPolicy }) {
               </SpaLink>
               .
             </p>
-            <div className="mt-6 print:hidden"><ContactButton policy={policy} /></div>
+            <div className="mt-6 space-y-3 print:hidden">
+              <ContactButton policy={policy} />
+              <a href={academyPolicyPdfPath(policy.slug)} download className="flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+                <FileDown className="h-4 w-4" aria-hidden /> Download the PDF edition
+              </a>
+            </div>
           </section>
         </article>
       </div>

@@ -1364,6 +1364,11 @@ export function academyPolicyPath(slug?: string | null): string {
   return slug ? `/academy/policies/${slug}` : "/academy/policies";
 }
 
+/** The official branded PDF edition of a policy. */
+export function academyPolicyPdfPath(slug: string): string {
+  return `${academyPolicyPath(slug)}/pdf`;
+}
+
 /** Plain-text description of a policy for metadata. */
 export function academyPolicyDescription(p: AcademyPolicy): string {
   return `${p.summary} Part of the policy framework of the Eleventh Press International Open Learning Resource Center.`;
