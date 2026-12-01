@@ -31,6 +31,18 @@ describe("Open Edition issues", () => {
         for (const p of issue.pieces) expect(existsSync(join(PUBLIC, p.image))).toBe(true);
       });
 
+      test("photos inside articles exist, with alt text and a credit", () => {
+        for (const p of issue.pieces) {
+          for (const m of p.bodyHtml.matchAll(/<figure class="oe-photo">(.*?)<\/figure>/g)) {
+            const src = /src="([^"]+)"/.exec(m[1])?.[1];
+            expect(src).toBeTruthy();
+            expect(existsSync(join(PUBLIC, src!))).toBe(true);
+            expect(/alt="([^"]{6,})"/.test(m[1])).toBe(true);
+            expect(m[1]).toContain('class="oe-photo-credit"');
+          }
+        }
+      });
+
       test("print edition PDF exists (run scripts/build-open-edition-pdf.ts)", () => {
         expect(issue.pdf).toMatch(/^\/magazines\/open-edition\/.+\.pdf$/);
         const pdf = join(PUBLIC, issue.pdf);
@@ -58,7 +70,8 @@ describe("Open Edition issues", () => {
 
       test("cover settings are complete", () => {
         expect(issue.coverLine.length).toBeGreaterThan(10);
-        if (issue.coverStyle === "frame" || issue.coverStyle === "bleed") expect(issue.coverKicker?.length).toBeGreaterThan(3);
+        if (issue.coverStyle === "frame" || issue.coverStyle === "bleed" || issue.coverStyle === "horizon") expect(issue.coverKicker?.length).toBeGreaterThan(3);
+        if (issue.coverStyle === "horizon") expect(issue.coverSub?.length).toBeGreaterThan(3);
       });
 
       for (const p of issue.pieces) {

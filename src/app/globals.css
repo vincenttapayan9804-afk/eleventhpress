@@ -1244,6 +1244,21 @@ body[data-tenant-font="system"] {
 .oe-cover--bleed .oe-cover-bar { background: oklch(0.99 0.003 295); color: oklch(0.18 0.03 280); }
 .oe-cover--bleed .oe-cover-bar::before { background: repeating-linear-gradient(90deg, oklch(0.18 0.03 280) 0 0.35cqw, transparent 0.35cqw 0.7cqw, oklch(0.18 0.03 280) 0.7cqw 1.4cqw, transparent 1.4cqw 1.75cqw, oklch(0.18 0.03 280) 1.75cqw 1.95cqw, transparent 1.95cqw 2.5cqw); }
 
+/* "horizon" covers: outlined title on the horizon line (Vol. 1, No. 4), as on the cover board. */
+.oe-cover--horizon { background: oklch(0.18 0.03 280); color: oklch(0.99 0.003 295); isolation: isolate; }
+.oe-cover--horizon img { inset: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; border-radius: 0; z-index: -2; }
+.oe-cover--horizon .oe-cover-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(30 10 40 / 0.45), transparent 30%, transparent 60%, rgb(30 10 5 / 0.75)); }
+.oe-cover--horizon .oe-cover-mast { letter-spacing: 0.22em; align-items: baseline; }
+.oe-cover--horizon .oe-cover-mast span:last-child { font-size: 2.4cqw; letter-spacing: 0.14em; }
+.oe-cover--horizon .oe-cover-logo { font-weight: 900; color: inherit; }
+.oe-cover--horizon .oe-cover-logo i { font-weight: 300; }
+.oe-cover--horizon .oe-cover-title { left: 0; right: 0; top: 51cqw; text-align: center; font-size: 23cqw; font-weight: 900; line-height: 0.9; letter-spacing: -0.01em; color: transparent; -webkit-text-stroke: 0.45cqw oklch(0.99 0.003 295); }
+.oe-cover--horizon .oe-cover-sub { position: absolute; left: 0; right: 0; top: 79cqw; text-align: center; font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 6cqw; line-height: 1.1; }
+.oe-cover--horizon .oe-cover-line { right: auto; width: 60cqw; font-family: var(--font-sans); line-height: 1.35; }
+.oe-cover--horizon .oe-cover-line b { display: block; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 2.4cqw; margin-bottom: 0.6cqw; }
+.oe-cover--horizon .oe-cover-bar { background: oklch(0.99 0.003 295); color: oklch(0.18 0.03 280); }
+.oe-cover--horizon .oe-cover-bar::before { background: repeating-linear-gradient(90deg, oklch(0.18 0.03 280) 0 0.35cqw, transparent 0.35cqw 0.7cqw, oklch(0.18 0.03 280) 0.7cqw 1.4cqw, transparent 1.4cqw 1.75cqw, oklch(0.18 0.03 280) 1.75cqw 1.95cqw, transparent 1.95cqw 2.5cqw); }
+
 .oe-serif { font-family: var(--oe-serif); }
 .oe-note p { font-family: var(--oe-serif); font-size: 1.15rem; line-height: 1.7; margin: 0 0 1em; font-variant-numeric: oldstyle-nums proportional-nums; hanging-punctuation: first; text-wrap: pretty; }
 .oe-note p:first-child::first-letter { font-family: var(--font-serif); font-weight: 700; float: left; font-size: 3.4em; line-height: 0.8; padding: 0.08em 0.1em 0 0; color: var(--oe-accent); }
@@ -1275,6 +1290,11 @@ body[data-tenant-font="system"] {
 .oe-prose .oe-figure h4::before { content: "Figure " counter(oe-fig) ". "; color: var(--oe-accent); }
 .oe-prose .oe-figure svg { display: block; width: 100%; height: auto; overflow: visible; }
 .oe-prose .oe-figure figcaption { font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.5; color: var(--oe-ink-soft); margin-top: 0.85rem; }
+/* Inline photographs inside an article (Vol. 1, No. 4 onward). */
+.oe-prose .oe-photo { margin: 2.2em auto; }
+.oe-prose .oe-photo img { display: block; width: 100%; height: auto; max-height: 34rem; object-fit: cover; border-radius: 4px; background: var(--oe-rule); }
+.oe-prose .oe-photo figcaption { margin-top: 0.7rem; padding-left: 0.75rem; border-left: 2px solid var(--oe-gold); font-family: var(--font-sans); font-size: 0.86rem; line-height: 1.5; color: var(--oe-ink-soft); font-variant-numeric: lining-nums; }
+.oe-prose .oe-photo .oe-photo-credit { display: block; margin-top: 0.25rem; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.02em; }
 @media (max-width: 640px) {
   .oe-prose { font-size: 1.09rem; line-height: 1.68; }
   .oe-prose .oe-pull { font-size: 1.35rem; }

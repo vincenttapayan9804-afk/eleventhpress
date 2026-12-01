@@ -17,6 +17,7 @@
  */
 
 import { CONNECTED_WORLD_PIECES } from "./open-edition-connected-world";
+import { HARVEST_PIECES } from "./open-edition-harvest";
 import { BLUE_PLANET_PIECES } from "./open-edition-blue-planet";
 
 export type VerificationStatus = "source" | "document" | "reported";
@@ -84,8 +85,12 @@ export interface OpenEditionIssue {
    * "frame": full-bleed photo inside a gold frame, with a kicker line.
    * "bleed": classic full-bleed photo, italic/gold title above the cover
    * lines, as on the Open Edition cover board.
+   * "horizon": outlined title across the horizon line with an italic
+   * subtitle (coverSub), as on the cover board.
    */
-  coverStyle?: "paper" | "frame" | "bleed";
+  coverStyle?: "paper" | "frame" | "bleed" | "horizon";
+  /** Italic line under the title ("horizon" covers). */
+  coverSub?: string;
   /** Small caps line above the cover line ("frame" and "bleed" covers). */
   coverKicker?: string;
   description: string;
@@ -655,7 +660,37 @@ export const OPEN_EDITION_ISSUES: OpenEditionIssue[] = [
     ],
     pieces: BLUE_PLANET_PIECES,
   },
+  {
+    id: "open-edition-harvest",
+    series: "Open Edition",
+    volume: 1,
+    issueNumber: 4,
+    year: 2026,
+    publishedAt: "2026-12-01",
+    title: "Harvest",
+    titleItalic: "",
+    coverLine: "Agriculture · Rural education · Climate",
+    coverStyle: "horizon",
+    coverKicker: "Inside",
+    coverSub: "Food, land and livelihoods",
+    description:
+      "Open Edition's fourth issue: seven original, fully sourced features on global hunger, El Niño and the harvest, heat and food prices, land degradation, school meals, food waste and the women who feed the world, alongside seven openly licensed reprints.",
+    cover: "/magazines/open-edition/04/cover.webp",
+    coverAlt: "A golden wheat field at sunset, the low sun bursting through on the horizon",
+    pdf: "/magazines/open-edition/04/open-edition-vol1-no4-harvest.pdf",
+    editorsNote: [
+      "Our fourth issue is about food: who grows it, who goes without it, and what happens to the land and the people in between. In 2025 global hunger fell for a third year running, to about 645 million people. That is real progress. But the same year saw two famines, record acute hunger in conflict zones and the steepest fall in food aid funding in a decade, and 2026 brought a strengthening El Niño and a shock to fuel and fertilizer prices.",
+      "The issue follows the harvest from the field outwards. It opens with the year’s hunger figures and the El Niño now reaching the world’s most fragile farms, then turns to heat, prices and the degraded land beneath it all. It ends with the people at the heart of the food system: the women who do so much of its work, the food we waste, and the children for whom a school lunch can decide whether they learn.",
+      "As in every issue, each figure in our features links to its source and is logged in a verification table, and every reprint carries its licence. Our seven reprints come from researchers in Malawi, Nigeria, South Africa, India, Australia and the United Kingdom, writing for The Conversation. Photographs are from Unsplash, chosen by Eleventh Press. Our original articles are the copyright of Eleventh Press International Publishing; the reprints remain free to share under the terms their publishers chose.",
+    ],
+    pieces: HARVEST_PIECES,
+  },
 ];
+
+/** The issue's display title ("The Blue Planet", "Harvest"). */
+export function openEditionTitle(issue: Pick<OpenEditionIssue, "title" | "titleItalic">): string {
+  return `${issue.title} ${issue.titleItalic}`.trim();
+}
 
 export function getOpenEditionIssue(id: string | null | undefined): OpenEditionIssue | undefined {
   return id ? OPEN_EDITION_ISSUES.find((i) => i.id === id) : undefined;

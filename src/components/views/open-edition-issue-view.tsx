@@ -10,6 +10,7 @@ import {
   OPEN_EDITION_PRINCIPLES,
   OPEN_EDITION_RIGHTS_DETAIL,
   openEditionCopyright,
+  openEditionTitle,
   readingMinutes,
   type OpenEditionIssue,
   type OpenEditionPiece,
@@ -48,7 +49,24 @@ function pieceFromHash(issue: OpenEditionIssue): string | null {
 }
 
 function IssueCover({ issue, className = "" }: { issue: OpenEditionIssue; className?: string }) {
-  const label = `Cover of ${issue.series}, Vol. ${issue.volume}, No. ${issue.issueNumber}: ${issue.title} ${issue.titleItalic}`;
+  const label = `Cover of ${issue.series}, Vol. ${issue.volume}, No. ${issue.issueNumber}: ${openEditionTitle(issue)}`;
+  if (issue.coverStyle === "horizon") {
+    return (
+      <div className={`oe-cover oe-cover--horizon ${className}`} role="img" aria-label={label}>
+        <img src={issue.cover} alt="" />
+        <div className="oe-cover-shade" />
+        <div className="oe-cover-mast"><span>Eleventh Press</span><span>No. {String(issue.issueNumber).padStart(2, "0")}</span></div>
+        <div className="oe-cover-logo">Open<i>.</i></div>
+        <div className="oe-cover-title">{openEditionTitle(issue)}</div>
+        {issue.coverSub && <div className="oe-cover-sub">{issue.coverSub}</div>}
+        <div className="oe-cover-line">
+          {issue.coverKicker && <b>{issue.coverKicker}</b>}
+          {issue.coverLine}
+        </div>
+        <div className="oe-cover-bar"><span>FREE · CC</span></div>
+      </div>
+    );
+  }
   if (issue.coverStyle === "bleed") {
     return (
       <div className={`oe-cover oe-cover--bleed ${className}`} role="img" aria-label={label}>
@@ -501,7 +519,7 @@ export function OpenEditionIssueView({ issue }: { issue: OpenEditionIssue }) {
     const base = "Eleventh Press";
     document.title = piece
       ? `${piece.title} — ${issue.series} — ${base}`
-      : `${issue.series}: ${issue.title} ${issue.titleItalic} — Magazines — ${base}`;
+      : `${issue.series}: ${openEditionTitle(issue)} — Magazines — ${base}`;
   }, [issue, piece]);
 
   const open = useCallback((next: string) => {

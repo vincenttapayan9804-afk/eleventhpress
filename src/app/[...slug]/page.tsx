@@ -6,7 +6,7 @@ import { getCurrentTenant } from "@/lib/tenant";
 import { APP_BASE_URL } from "@/lib/site";
 import { SHARE_IMAGES } from "@/lib/share-image";
 import { PLATFORM_FAQS } from "@/lib/faqs";
-import { getOpenEditionIssue, openEditionCopyright } from "@/lib/open-edition";
+import { getOpenEditionIssue, openEditionCopyright, openEditionTitle } from "@/lib/open-edition";
 
 /**
  * Every page of the single-page site other than "/" — /articles, /about,
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
   const base = (await parent).title?.absolute || siteName || "Eleventh Press International Publishing™";
   const openEdition = route.view === "magazineIssue" ? getOpenEditionIssue(route.magazineIssueId) : undefined;
   if (openEdition) {
-    const title = `${openEdition.series}: ${openEdition.title} ${openEdition.titleItalic} — Magazines — ${base}`;
+    const title = `${openEdition.series}: ${openEditionTitle(openEdition)} — Magazines — ${base}`;
     const url = `${APP_BASE_URL}${pathOf(slug)}`;
     const images = [{ url: `${APP_BASE_URL}${openEdition.cover}`, alt: openEdition.coverAlt }];
     return {
@@ -137,7 +137,7 @@ function openEditionJsonLd(issue: NonNullable<ReturnType<typeof getOpenEditionIs
     "@type": "PublicationIssue",
     "@id": `${url}#issue`,
     url,
-    name: `${issue.title} ${issue.titleItalic}`,
+    name: openEditionTitle(issue),
     issueNumber: String(issue.issueNumber),
     datePublished: issue.publishedAt,
     description: issue.description,
