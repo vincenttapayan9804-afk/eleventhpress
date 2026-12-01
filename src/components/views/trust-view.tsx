@@ -54,6 +54,9 @@ interface Row {
   standard: string;
   what: string;
   status: Status;
+  /** Optional public evidence, shown as a link under the description. */
+  href?: string;
+  hrefLabel?: string;
 }
 
 const SECURITY: Row[] = [
@@ -61,6 +64,7 @@ const SECURITY: Row[] = [
   { standard: "NIST Cybersecurity Framework 2.0", what: "Controls organised under Govern, Identify, Protect, Detect, Respond and Recover — see the breakdown below.", status: "internally-assessed" },
   { standard: "CIS Critical Security Controls v8 · IG1", what: "The essential-hygiene safeguards: software inventory, secure configuration, account and access management, data protection, audit logs, malware and vulnerability management, incident response.", status: "internally-assessed" },
   { standard: "HSTS preload", what: "Browsers are told to use only secure (HTTPS) connections to eleventhpress.com and all its subdomains for two years. We have asked for the domain to be built into browsers' preload list, so even a first visit is secure; until browsers include it, the same rule applies from the first page a visitor loads.", status: "rolling-out" },
+  { standard: "CSA STAR Level 1 (self-assessment)", what: "Our answers to the Cloud Security Alliance's Consensus Assessments Initiative Questionnaire (CAIQ v4.1) are published in the CSA STAR Registry, listed since 30 November 2026 and renewed each year. Level 1 is a self-assessment listing: it is not a certification or an independent audit.", status: "in-place", href: "https://cloudsecurityalliance.org/star/registry/eleventh-press-international-publishing/services/eleventh-press-international-publishing", hrefLabel: "Our STAR Registry listing" },
   { standard: "RFC 9116 security.txt", what: "A published, machine-readable contact for reporting vulnerabilities at /.well-known/security.txt.", status: "in-place" },
   { standard: "CycloneDX SBOM", what: "A software bill of materials generated automatically on every change, listing every component and version shipped.", status: "in-place" },
   { standard: "Automated code scanning", what: "Static analysis (Semgrep), secret scanning (Gitleaks) and dependency updates (Dependabot) run on every change and block a release when they fail.", status: "in-place" },
@@ -180,6 +184,11 @@ function RowList({ rows }: { rows: Row[] }) {
             <div className="min-w-0">
               <p className="font-display text-sm font-semibold">{r.standard}</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{r.what}</p>
+              {r.href && (
+                <a href={r.href} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs font-medium text-primary underline-offset-2 hover:underline">
+                  {r.hrefLabel ?? "View"} ↗
+                </a>
+              )}
             </div>
             <StatusBadge status={r.status} />
           </div>

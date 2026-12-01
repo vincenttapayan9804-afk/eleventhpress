@@ -41,6 +41,7 @@ const STEPS: Step[] = [
   { script: "purge-research-conversations.ts", mode: "every" },
   { script: "adopt-ready-policies.ts", mode: "once", productionOnly: true },
   { script: "lock-simulated-orcid-accounts.ts", mode: "once", productionOnly: true },
+  { script: "set-owner-orcid.ts", mode: "once", productionOnly: true },
 ];
 
 async function done(name: string) {

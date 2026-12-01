@@ -16,6 +16,8 @@
  * In simulation mode (no ZENODO_TOKEN), creates a local record with a
  * mock DOI so the full UI flow works end-to-end.
  */
+import { APP_BASE_URL } from "./site";
+import { zenodoRelatedForArticle, zenodoRelatedForReview } from "./scholarly-links";
 import { db } from "@/lib/db";
 import { getObject } from "@/lib/storage";
 import { resealArticleProvenanceSafely } from "@/lib/article-provenance-server";
@@ -277,6 +279,10 @@ export interface ZenodoArticleDepositInput {
   fileBuffer: Buffer;
   fileName: string;
   fileContentType: string;
+  /** Zenodo publication_type; "article" when not given. */
+  publicationType?: "article" | "peerreview" | "preprint";
+  /** DataCite links to related works (datasets, code, the reviewed article…). */
+  relatedIdentifiers?: { identifier: string; relation: string; scheme?: string; resource_type?: string }[];
 }
 
 export interface ZenodoArticleDepositOutput {
@@ -387,7 +393,8 @@ export async function depositArticleToZenodo(
           title: input.title,
           description: input.abstract,
           upload_type: "publication",
-          publication_type: "article",
+          publication_type: input.publicationType ?? "article",
+          ...(input.relatedIdentifiers?.length ? { related_identifiers: input.relatedIdentifiers } : {}),
           publication_date: input.publicationDate,
           creators: input.creators.map((c) => ({
             name: c.name,
@@ -502,8 +509,10 @@ export async function depositPublishedArticleToZenodo(
   }
 
   const authors = parseAuthors(article.authors);
+  const dataLinks = await db.datasetLink.findMany({ where: { articleId: article.id }, orderBy: { createdAt: "asc" } });
   const deposit = await depositArticleToZenodo({
     articleId: article.id,
+    relatedIdentifiers: zenodoRelatedForArticle(dataLinks, article.reviewReportDoi),
     title: article.title,
     abstract: article.abstract,
     creators: authors.map((a) => ({ name: a.name, affiliation: a.affiliation, orcid: a.orcid })),
@@ -730,6 +739,8 @@ export async function depositReviewReportToZenodo(articleId: string): Promise<Ze
   const journalName = article.journal?.name || "Eleventh Press International Publishing™";
   const deposit = await depositArticleToZenodo({
     articleId: article.id,
+    publicationType: "peerreview",
+    relatedIdentifiers: zenodoRelatedForReview(article.doi, `${APP_BASE_URL}/article/${article.id}`),
     title: `Peer Review Report: "${article.title}"`,
     abstract: `Anonymized peer-review report (${completedReviews.length} review${completedReviews.length === 1 ? "" : "s"}) for the article "${article.title}", published by ${journalName} under its transparent Review History policy.`,
     // Reviewer identities are withheld by design (see review-history
