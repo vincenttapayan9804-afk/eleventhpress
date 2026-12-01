@@ -81,7 +81,7 @@ export function SiteHeader() {
       items: [
         { label: t("academyOverview"), view: "academy" },
         ...ACADEMY_CENTERS.map((c, i) => ({
-          label: `${c.number} · ${c.name.replace(/^Center of /, "")}`,
+          label: c.name,
           view: "academyCenter" as NavView,
           center: c.slug,
           section: i === 0 ? t("academyCenters") : undefined,

@@ -121,7 +121,7 @@ function FormatTabs({ value, onValueChange, center }: { value: string; onValueCh
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <FIcon className="h-5 w-5" aria-hidden />
                   </span>
-                  <p className="eyebrow">Format {f.letter}{center ? ` · Center ${center.number}` : ""}</p>
+                  <p className="eyebrow">Format {f.letter}</p>
                   {center && (
                     <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-wider text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-200">
                       <Clock className="h-3 w-3" aria-hidden /> In preparation
@@ -182,9 +182,8 @@ function CenterCard({ center }: { center: AcademyCenter }) {
       className="academy-card paper-card group flex h-full flex-col rounded-2xl border border-border p-6 outline-none focus-visible:ring-2 focus-visible:ring-primary"
       data-testid={`academy-center-${center.slug}`}
     >
-      <div className="flex items-start justify-between gap-3">
-        <span className="font-display text-4xl font-semibold leading-none text-royal-gradient">{center.number}</span>
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+      <div className="flex items-start gap-3">
+        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
           <Icon className="h-5 w-5" aria-hidden />
         </span>
       </div>
@@ -548,14 +547,13 @@ export function AcademyCenterView() {
               Academy
             </SpaLink>
             <span aria-hidden>/</span>
-            <span className="text-white/95" aria-current="page">Center {center.number}</span>
+            <span className="text-white/95" aria-current="page">{center.name.replace(/^Center of /, "")}</span>
           </nav>
 
           <div className="mt-10 grid gap-8 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-12">
-            <div className="flex items-center gap-5">
-              <span className="academy-gold font-display text-7xl font-semibold leading-none sm:text-8xl">{center.number}</span>
-              <span className="academy-glass flex h-14 w-14 items-center justify-center rounded-2xl">
-                <Icon className="h-7 w-7" aria-hidden />
+            <div className="flex items-center">
+              <span className="academy-glass academy-gold flex h-20 w-20 items-center justify-center rounded-3xl sm:h-24 sm:w-24">
+                <Icon className="h-10 w-10 sm:h-12 sm:w-12" aria-hidden />
               </span>
             </div>
             <div>
@@ -600,7 +598,6 @@ export function AcademyCenterView() {
                       current ? "border-primary font-semibold text-foreground" : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
                     )}
                   >
-                    <span className="w-5 flex-shrink-0 font-display tabular-nums">{c.number}</span>
                     <span>{c.name.replace(/^Center of /, "")}</span>
                   </SpaLink>
                 </li>
@@ -618,7 +615,7 @@ export function AcademyCenterView() {
             onNavigate={() => go(prev.slug)}
             className="academy-card group rounded-2xl border border-border bg-card p-5"
           >
-            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Previous · {prev.number}</span>
+            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Previous Center</span>
             <span className="mt-1.5 block font-display text-lg font-semibold">{prev.name}</span>
           </SpaLink>
         ) : <span className="hidden sm:block" />}
@@ -628,7 +625,7 @@ export function AcademyCenterView() {
             onNavigate={() => go(next.slug)}
             className="academy-card group rounded-2xl border border-border bg-card p-5 sm:text-right"
           >
-            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground sm:justify-end">Next · {next.number} <ArrowRight className="h-3.5 w-3.5" aria-hidden /></span>
+            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground sm:justify-end">Next Center <ArrowRight className="h-3.5 w-3.5" aria-hidden /></span>
             <span className="mt-1.5 block font-display text-lg font-semibold">{next.name}</span>
           </SpaLink>
         ) : (
