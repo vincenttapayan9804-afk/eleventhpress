@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
         select: {
           id: true, title: true, subtitle: true, authors: true, description: true,
           category: true, format: true, isbn: true, coverImageKey: true,
-          epubKey: true, pdfKey: true, publishedAt: true,
+          epubKey: true, pdfKey: true, publishedAt: true, epubA11yReport: true,
         },
       })
     );

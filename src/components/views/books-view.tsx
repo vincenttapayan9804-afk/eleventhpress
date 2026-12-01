@@ -13,6 +13,7 @@ import {
 import { useReveal } from "@/hooks/use-scroll-reveal";
 import { OpenResourcesSection } from "@/components/open-resources-section";
 import { Search, BookMarked, FileX, FileText, Download } from "lucide-react";
+import { EpubA11ySummary, type A11yReportLite } from "@/components/epub-a11y-summary";
 
 const FORMAT_LABELS: Record<string, string> = {
   MONOGRAPH: "Monograph",
@@ -31,6 +32,7 @@ interface BookItem {
   isbn?: string | null;
   coverImageUrl: string | null;
   epubUrl: string | null;
+  epubA11yReport?: A11yReportLite | null;
   pdfUrl: string | null;
   publishedAt: string | null;
 }
@@ -179,6 +181,7 @@ export function BooksView() {
                       </Button>
                     )}
                   </div>
+                  {b.epubUrl && <EpubA11ySummary report={b.epubA11yReport} />}
                 </div>
               </div>
             );
