@@ -14,6 +14,7 @@
  */
 
 import type { DashboardTab, ViewKey } from "./store";
+import { ACADEMY, ACADEMY_CENTERS } from "./academy";
 
 export const DASHBOARD_TABS: DashboardTab[] = [
   "overview", "secondBrain", "library", "authorAnalytics", "expertDashboard", "profile", "submit", "myArticles", "invoices",
@@ -34,6 +35,7 @@ export interface RouteState {
   magazineIssueId?: string | null;
   mediaPostId?: string | null;
   departmentSlug?: string | null;
+  academyCenterSlug?: string | null;
   dashboardTab?: DashboardTab;
   reviewId?: string | null;
   resourcesTab?: string;
@@ -65,6 +67,7 @@ const STATIC_PATHS: Partial<Record<ViewKey, string>> = {
   media: "/media",
   departments: "/departments",
   pricing: "/pricing",
+  academy: "/academy",
 };
 
 const PATH_TO_VIEW: Record<string, ViewKey> = Object.fromEntries(
@@ -128,6 +131,8 @@ export function pathForState(s: RouteState): string | null {
       return s.mediaPostId ? `/media/${encodeURIComponent(s.mediaPostId)}` : "/media";
     case "department":
       return s.departmentSlug ? `/departments/${encodeURIComponent(s.departmentSlug)}` : "/departments";
+    case "academyCenter":
+      return s.academyCenterSlug ? `/academy/${encodeURIComponent(s.academyCenterSlug)}` : "/academy";
     case "resources":
       return s.resourcesTab && s.resourcesTab !== "trainings"
         ? `/resources?tab=${encodeURIComponent(s.resourcesTab)}`
@@ -166,6 +171,10 @@ export function stateForPath(pathname: string, search = ""): RouteState | null {
   if (head === "article" && parts.length === 2) return { view: "article", articleId: articleIdFromSegment(a) };
   if (head === "magazines" && parts.length === 2) return { view: "magazineIssue", magazineIssueId: safeDecode(a) };
   if (head === "media" && parts.length === 2) return { view: "mediaPost", mediaPostId: safeDecode(a) };
+  if (head === "academy" && parts.length === 2) {
+    const slug = safeDecode(a);
+    return ACADEMY_CENTERS.some((c) => c.slug === slug) ? { view: "academyCenter", academyCenterSlug: slug } : null;
+  }
   if (head === "departments" && parts.length === 2) return { view: "department", departmentSlug: safeDecode(a) };
   if (head === "dashboard") {
     if (parts.length === 1) return { view: "dashboard", dashboardTab: "overview" };
@@ -204,6 +213,7 @@ export const VIEW_META: Partial<Record<ViewKey, { title: string; description: st
   podcasts: { title: "Podcasts", description: "Research conversations and podcast episodes from {site}: authors and editors discussing new peer-reviewed work, methods and open scholarship." },
   media: { title: "Media", description: "News, video and media from {site}: announcements, editorial updates and coverage of the research published in our open-access journal." },
   departments: { title: "Departments", description: "Academic departments on {site}: browse the peer-reviewed, open-access research we publish, organised by department and academic field." },
+  academy: { title: "Academy", description: `${ACADEMY.name}: ${ACADEMY.tagline} Ten Centers offering open courses, masterclasses, educational resources, learning laboratories and professional development programs.` },
   pricing: { title: "Pricing", description: "Reader plans, author fees and how billing works — every article is free to read." },
   resources: { title: "Resources", description: "Trainings, webinars, blog posts, guides, official forms and books for researchers, authors, reviewers and editors publishing with {site}." },
   login: { title: "Sign in", description: "Sign in to your account.", index: false },
@@ -221,4 +231,5 @@ export function viewDescription(description: string, siteName: string | null | u
 export const SITEMAP_PATHS: string[] = Object.entries(STATIC_PATHS)
   .filter(([view]) => VIEW_META[view as ViewKey]?.index !== false && view !== "home")
   .map(([, path]) => path)
-  .concat("/resources");
+  .concat("/resources")
+  .concat(ACADEMY_CENTERS.map((c) => `/academy/${c.slug}`));

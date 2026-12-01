@@ -7,6 +7,7 @@ import { APP_BASE_URL } from "@/lib/site";
 import { SHARE_IMAGES } from "@/lib/share-image";
 import { PLATFORM_FAQS } from "@/lib/faqs";
 import { getOpenEditionIssue, openEditionCopyright, openEditionTitle } from "@/lib/open-edition";
+import { ACADEMY, getAcademyCenter, type AcademyCenter } from "@/lib/academy";
 
 /**
  * Every page of the single-page site other than "/" — /articles, /about,
@@ -56,6 +57,19 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
       twitter: { card: "summary_large_image", title, description: openEdition.description, images },
     };
   }
+  const center = route.view === "academyCenter" ? getAcademyCenter(route.academyCenterSlug) : undefined;
+  if (center) {
+    const title = `${center.name} — Academy — ${base}`;
+    const description = centerDescription(center);
+    const url = `${APP_BASE_URL}${pathOf(slug)}`;
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      openGraph: { title, description, url, images: SHARE_IMAGES },
+      twitter: { card: "summary_large_image", title, description, images: SHARE_IMAGES },
+    };
+  }
   const meta = VIEW_META[route.view];
   if (!meta) return { title: base, alternates: { canonical: `${APP_BASE_URL}${pathOf(slug)}` } };
   const description = viewDescription(meta.description, siteName);
@@ -84,7 +98,38 @@ const PAGE_TYPES: Partial<Record<string, string>> = {
   media: "CollectionPage",
   departments: "CollectionPage",
   resources: "CollectionPage",
+  academy: "CollectionPage",
 };
+
+function centerDescription(center: AcademyCenter): string {
+  return `${center.summary} ${center.focus.join(", ")}: open courses, masterclasses, educational resources, learning laboratories and professional development programs from the ${ACADEMY.name}.`;
+}
+
+/** WebPage + Home → Academy → Center breadcrumb for an Academy Center. */
+function academyCenterJsonLd(center: AcademyCenter, path: string): string {
+  const url = `${APP_BASE_URL}${path}`;
+  const page = {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: center.name,
+    description: centerDescription(center),
+    inLanguage: "en",
+    about: center.focus.map((name) => ({ "@type": "Thing", name })),
+    isPartOf: { "@type": "WebSite", "@id": `${APP_BASE_URL}/#website`, url: `${APP_BASE_URL}/`, name: "Eleventh Press International Publishing™" },
+    breadcrumb: { "@id": `${url}#breadcrumb` },
+  };
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${APP_BASE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Academy", item: `${APP_BASE_URL}/academy` },
+      { "@type": "ListItem", position: 3, name: center.name, item: url },
+    ],
+  };
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": [page, breadcrumb] }).replace(/</g, "\\u003c");
+}
 
 /**
  * Structured data for an indexable section page: what kind of page it is,
@@ -180,8 +225,11 @@ export default async function SpaRoutePage({ params, searchParams }: Props) {
   if (!route) notFound();
   // Only a section's own URL (/about, /faqs …), not deeper views like /magazines/<id>.
   const openEdition = route.view === "magazineIssue" ? getOpenEditionIssue(route.magazineIssueId) : undefined;
+  const center = route.view === "academyCenter" ? getAcademyCenter(route.academyCenterSlug) : undefined;
   const jsonLd = openEdition
     ? openEditionJsonLd(openEdition, path)
+    : center
+    ? academyCenterJsonLd(center, path)
     : slug.length === 1 ? await sectionJsonLd(path, route.view).catch(() => null) : null;
   return (
     <>

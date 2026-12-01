@@ -29,19 +29,22 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SoundToggle } from "@/components/ui-sound";
 import { useTenantBranding } from "@/lib/tenant-branding-context";
+import { ACADEMY_CENTERS } from "@/lib/academy";
+import type { RouteState } from "@/lib/spa-routes";
 
 export function SiteHeader() {
-  const { view, setView, user, logout, openDashboard, mobileNavOpen, setMobileNavOpen } = useApp();
+  const { view, setView, user, logout, openDashboard, openAcademyCenter, academyCenterSlug, mobileNavOpen, setMobileNavOpen } = useApp();
   const branding = useTenantBranding();
   const t = useTranslations("nav");
   const tHeader = useTranslations("header");
 
-  // The desktop bar holds five slots: Home, three dropdowns and Resources.
+  // The desktop bar holds six slots: Home, four dropdowns and Resources.
   // The same groups drive the mobile menu, with each group as a heading.
   type NavView = Parameters<typeof setView>[0];
   // An item is an SPA view, or a plain link (`href`) for server-rendered pages
   // such as the Cookie Policy. `section` starts a labelled block in the menu.
-  type NavItem = { label: string; view: NavView; href?: string; section?: string };
+  // `center` makes the item an Academy Center page (/academy/<slug>).
+  type NavItem = { label: string; view: NavView; href?: string; section?: string; center?: string };
   type NavGroup = { key: string; label: string; items: NavItem[]; active: boolean };
   const GROUPS: NavGroup[] = [
     {
@@ -73,6 +76,20 @@ export function SiteHeader() {
       active: view === "resources" || view === "resourcePage",
     },
     {
+      key: "academy",
+      label: t("academy"),
+      items: [
+        { label: t("academyOverview"), view: "academy" },
+        ...ACADEMY_CENTERS.map((c, i) => ({
+          label: `${c.number} · ${c.name.replace(/^Center of /, "")}`,
+          view: "academyCenter" as NavView,
+          center: c.slug,
+          section: i === 0 ? t("academyCenters") : undefined,
+        })),
+      ],
+      active: view === "academy" || view === "academyCenter",
+    },
+    {
       key: "about",
       label: t("about"),
       items: [
@@ -91,6 +108,11 @@ export function SiteHeader() {
       active: ["about", "globalImpact", "faqs", "contact", "charter", "policies", "trust", "accessibility", "terms", "privacy"].includes(view),
     },
   ];
+
+  const routeOf = (item: NavItem): RouteState =>
+    item.center ? { view: "academyCenter", academyCenterSlug: item.center } : { view: item.view };
+  const go = (item: NavItem) => (item.center ? openAcademyCenter(item.center) : setView(item.view));
+  const itemKey = (item: NavItem) => item.href ?? item.center ?? item.view;
 
   const initials = user?.fullName?.split(" ").map((s) => s[0]).slice(0, 2).join("") ?? "EP";
 
@@ -174,7 +196,7 @@ export function SiteHeader() {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start" className="min-w-52 border-border/60 bg-popover/[0.97] shadow-lg backdrop-blur-xl">
                     {group.items.map((item, i) => (
-                      <Fragment key={item.href ?? item.view}>
+                      <Fragment key={itemKey(item)}>
                         {item.section && (
                           <>
                             {i > 0 && <DropdownMenuSeparator />}
@@ -189,7 +211,12 @@ export function SiteHeader() {
                               {item.label}
                             </a>
                           ) : (
-                            <SpaLink to={{ view: item.view }} onNavigate={() => setView(item.view)} data-testid={`nav-${item.view}`}>
+                            <SpaLink
+                              to={routeOf(item)}
+                              onNavigate={() => go(item)}
+                              data-testid={`nav-${item.center ?? item.view}`}
+                              data-active={item.center ? view === "academyCenter" && academyCenterSlug === item.center : undefined}
+                            >
                               {item.label}
                             </SpaLink>
                           )}
@@ -341,7 +368,7 @@ export function SiteHeader() {
                           {group.label}
                         </p>
                         {group.items.map((item, i) => (
-                          <Fragment key={item.href ?? item.view}>
+                          <Fragment key={itemKey(item)}>
                             {item.section && i > 0 && (
                               <p className="mt-1 px-3 pl-5 text-[0.6rem] font-bold uppercase tracking-wider text-foreground/80">
                                 {item.section}
@@ -357,8 +384,8 @@ export function SiteHeader() {
                               </a>
                             ) : (
                               <SpaLink
-                                to={{ view: item.view }}
-                                onNavigate={() => { setView(item.view); setMobileNavOpen(false); }}
+                                to={routeOf(item)}
+                                onNavigate={() => { go(item); setMobileNavOpen(false); }}
                                 className="rounded-md px-3 py-2 pl-5 text-left font-sans text-sm font-medium hover:bg-[var(--royal-100)] transition-colors"
                               >
                                 {item.label}

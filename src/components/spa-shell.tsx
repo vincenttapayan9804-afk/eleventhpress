@@ -39,6 +39,8 @@ import {
   MediaPostView,
   DepartmentsView,
   DepartmentView,
+  AcademyView,
+  AcademyCenterView,
   PricingView,
 } from "@/components/views/lazy";
 import { Toaster } from "@/components/ui/sonner";
@@ -60,7 +62,7 @@ const CorpusChatWidget = dynamic(() => import("@/components/corpus-chat-widget")
 const SSR_SAFE_VIEWS = new Set([
   "home", "browse", "books", "about", "login", "register", "collections", "authors", "experts",
   "charter", "faqs", "policies", "privacy", "terms", "accessibility", "globalImpact", "trust", "contact", "magazines", "podcasts",
-  "media", "departments", "resources", "pricing",
+  "media", "departments", "resources", "pricing", "academy",
 ]);
 
 /**
@@ -227,6 +229,8 @@ export function SpaShell({ initialRoute }: { initialRoute?: RouteState }) {
               {renderView && view === "mediaPost" && <MediaPostView />}
               {renderView && view === "departments" && <DepartmentsView />}
               {renderView && view === "department" && <DepartmentView />}
+              {renderView && view === "academy" && <AcademyView />}
+              {renderView && view === "academyCenter" && <AcademyCenterView />}
               {renderView && view === "pricing" && <PricingView />}
             </motion.div>
           </AnimatePresence>
