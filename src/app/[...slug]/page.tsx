@@ -8,6 +8,10 @@ import { SHARE_IMAGES } from "@/lib/share-image";
 import { PLATFORM_FAQS } from "@/lib/faqs";
 import { getOpenEditionIssue, openEditionCopyright, openEditionTitle } from "@/lib/open-edition";
 import { ACADEMY, getAcademyCenter, type AcademyCenter } from "@/lib/academy";
+import {
+  ACADEMY_POLICIES, ACADEMY_POLICY_FRAMEWORK, academyPolicyDescription, academyPolicyPath, getAcademyPolicy,
+  type AcademyPolicy,
+} from "@/lib/academy-policies";
 
 /**
  * Every page of the single-page site other than "/" — /articles, /about,
@@ -70,6 +74,19 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
       twitter: { card: "summary_large_image", title, description, images: SHARE_IMAGES },
     };
   }
+  const policy = route.view === "academyPolicy" ? getAcademyPolicy(route.academyPolicySlug) : undefined;
+  if (policy) {
+    const title = `${policy.title} — Academy — ${base}`;
+    const description = academyPolicyDescription(policy);
+    const url = `${APP_BASE_URL}${pathOf(slug)}`;
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      openGraph: { title, description, url, type: "article", images: SHARE_IMAGES },
+      twitter: { card: "summary_large_image", title, description, images: SHARE_IMAGES },
+    };
+  }
   const meta = VIEW_META[route.view];
   if (!meta) return { title: base, alternates: { canonical: `${APP_BASE_URL}${pathOf(slug)}` } };
   const description = viewDescription(meta.description, siteName);
@@ -128,6 +145,53 @@ function academyCenterJsonLd(center: AcademyCenter, path: string): string {
       { "@type": "ListItem", position: 3, name: center.name, item: url },
     ],
   };
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": [page, breadcrumb] }).replace(/</g, "\\u003c");
+}
+
+/**
+ * Academy policies: the index as a CollectionPage listing every policy, a
+ * policy as a WebPage with its version and dates; both with a Home →
+ * Academy → Policies (→ policy) breadcrumb.
+ */
+function academyPolicyJsonLd(policy: AcademyPolicy | undefined): string {
+  const indexUrl = `${APP_BASE_URL}${academyPolicyPath()}`;
+  const url = policy ? `${APP_BASE_URL}${academyPolicyPath(policy.slug)}` : indexUrl;
+  const site = { "@type": "WebSite", "@id": `${APP_BASE_URL}/#website`, url: `${APP_BASE_URL}/`, name: "Eleventh Press International Publishing™" };
+  const page = policy
+    ? {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: policy.title,
+        description: academyPolicyDescription(policy),
+        inLanguage: "en",
+        version: ACADEMY_POLICY_FRAMEWORK.version,
+        datePublished: ACADEMY_POLICY_FRAMEWORK.effectiveIso,
+        publisher: { "@type": "Organization", name: ACADEMY.name },
+        isPartOf: site,
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      }
+    : {
+        "@type": "CollectionPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: "Academy Policies",
+        description: VIEW_META.academyPolicy?.description,
+        inLanguage: "en",
+        isPartOf: site,
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: ACADEMY_POLICIES.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.title, url: `${APP_BASE_URL}${academyPolicyPath(p.slug)}` })),
+        },
+      };
+  const crumbs = [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${APP_BASE_URL}/` },
+    { "@type": "ListItem", position: 2, name: "Academy", item: `${APP_BASE_URL}/academy` },
+    { "@type": "ListItem", position: 3, name: "Policies", item: indexUrl },
+    ...(policy ? [{ "@type": "ListItem", position: 4, name: policy.title, item: url }] : []),
+  ];
+  const breadcrumb = { "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: crumbs };
   return JSON.stringify({ "@context": "https://schema.org", "@graph": [page, breadcrumb] }).replace(/</g, "\\u003c");
 }
 
@@ -230,6 +294,8 @@ export default async function SpaRoutePage({ params, searchParams }: Props) {
     ? openEditionJsonLd(openEdition, path)
     : center
     ? academyCenterJsonLd(center, path)
+    : route.view === "academyPolicy"
+    ? academyPolicyJsonLd(getAcademyPolicy(route.academyPolicySlug))
     : slug.length === 1 ? await sectionJsonLd(path, route.view).catch(() => null) : null;
   return (
     <>

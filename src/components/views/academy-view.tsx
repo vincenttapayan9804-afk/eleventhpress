@@ -21,6 +21,7 @@ import {
   PenLine, PlayCircle, Route, Scale, School, Search, X,
 } from "lucide-react";
 import { SpaLink } from "@/components/spa-link";
+import { PolicyLinkGrid } from "@/components/views/academy-policies-view";
 import { useApp } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import {
@@ -317,7 +318,7 @@ const JOURNEY = [
 ];
 
 export function AcademyView() {
-  const { setView } = useApp();
+  const { setView, openAcademyPolicy } = useApp();
   const [format, setFormat] = useState<string>("courses");
 
   return (
@@ -461,6 +462,26 @@ export function AcademyView() {
             lead="Learning is free in every format. Certificates are optional: learners who want formal recognition can add a paid International CPD Accredited Certificate where one is offered."
           />
           <AccessMatrix />
+        </section>
+
+        {/* Policies */}
+        <section className="border-t border-border py-16 sm:py-20" aria-labelledby="academy-policies">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeading
+              id="academy-policies"
+              eyebrow="Governance & quality"
+              title="Policies you can rely on"
+              lead="Ten published policies, benchmarked against international standards, govern integrity, AI use, assessment, accessibility, privacy and how certificates are verified."
+            />
+            <SpaLink
+              to={{ view: "academyPolicy", academyPolicySlug: null }}
+              onNavigate={() => { openAcademyPolicy(null); window.scrollTo({ top: 0 }); }}
+              className="inline-flex h-10 w-fit flex-shrink-0 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-semibold transition-colors hover:border-primary/50 hover:text-primary"
+            >
+              The policy framework <ArrowRight className="h-4 w-4" aria-hidden />
+            </SpaLink>
+          </div>
+          <PolicyLinkGrid />
         </section>
       </div>
 

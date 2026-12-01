@@ -41,6 +41,7 @@ export type ViewKey =
   | "department"
   | "academy"
   | "academyCenter"
+  | "academyPolicy"
   | "pricing";
 
 export type DashboardTab =
@@ -132,6 +133,8 @@ interface AppState {
   departmentSlug: string | null;
   /** Center shown by the academyCenter view (src/lib/academy.ts). */
   academyCenterSlug: string | null;
+  /** Policy shown by the academyPolicy view (src/lib/academy-policies.ts); null is the policies index. */
+  academyPolicySlug: string | null;
   dashboardTab: DashboardTab;
   /** Dashboard tab a signed-out visitor asked for (a /dashboard/... link),
    * opened once they sign in. */
@@ -150,6 +153,7 @@ interface AppState {
   openDepartments: () => void;
   openDepartment: (slug: string) => void;
   openAcademyCenter: (slug: string) => void;
+  openAcademyPolicy: (slug?: string | null) => void;
   openDashboard: (tab?: DashboardTab) => void;
   openReviewerForm: (reviewId: string) => void;
 
@@ -190,6 +194,7 @@ export const useApp = create<AppState>()(
       mediaPostId: null,
       departmentSlug: null,
       academyCenterSlug: null,
+      academyPolicySlug: null,
       dashboardTab: "overview",
       returnTab: null,
       pendingPlan: null,
@@ -203,6 +208,7 @@ export const useApp = create<AppState>()(
       openDepartments: () => set({ view: "departments" }),
       openDepartment: (slug) => set({ view: "department", departmentSlug: slug }),
       openAcademyCenter: (slug) => set({ view: "academyCenter", academyCenterSlug: slug }),
+      openAcademyPolicy: (slug = null) => set({ view: "academyPolicy", academyPolicySlug: slug }),
       openDashboard: (tab = "overview") =>
         set({ view: "dashboard", dashboardTab: tab }),
       openReviewerForm: (reviewId) =>

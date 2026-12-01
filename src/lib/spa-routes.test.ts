@@ -31,6 +31,10 @@ describe("spa routes", () => {
     expect(stateForPath("/academy")).toEqual({ view: "academy" });
     expect(stateForPath("/academy/research-methodology")).toEqual({ view: "academyCenter", academyCenterSlug: "research-methodology" });
     expect(pathForState({ view: "academyCenter", academyCenterSlug: "law-international-studies" })).toBe("/academy/law-international-studies");
+    expect(stateForPath("/academy/policies")).toEqual({ view: "academyPolicy", academyPolicySlug: null });
+    expect(stateForPath("/academy/policies/responsible-ai")).toEqual({ view: "academyPolicy", academyPolicySlug: "responsible-ai" });
+    expect(pathForState({ view: "academyPolicy", academyPolicySlug: null })).toBe("/academy/policies");
+    expect(pathForState({ view: "academyPolicy", academyPolicySlug: "academic-integrity" })).toBe("/academy/policies/academic-integrity");
     expect(stateForPath("/resources", "?tab=blogs")).toEqual({ view: "resources", resourcesTab: "blogs" });
     expect(stateForPath("/resources", "?tab=evil")).toEqual({ view: "resources", resourcesTab: "trainings" });
   });
@@ -45,7 +49,7 @@ describe("spa routes", () => {
   });
 
   test("unknown paths are not pages", () => {
-    for (const p of ["/nope", "/dashboard/not-a-tab", "/about/extra", "/dashboard/reviewer-form", "/academy/not-a-center", "/academy/a/b"]) {
+    for (const p of ["/nope", "/dashboard/not-a-tab", "/about/extra", "/dashboard/reviewer-form", "/academy/not-a-center", "/academy/a/b", "/academy/policies/nope", "/academy/policies/academic-integrity/x"]) {
       expect(stateForPath(p)).toBeNull();
     }
   });

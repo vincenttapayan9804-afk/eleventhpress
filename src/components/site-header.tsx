@@ -33,7 +33,7 @@ import { ACADEMY_CENTERS } from "@/lib/academy";
 import type { RouteState } from "@/lib/spa-routes";
 
 export function SiteHeader() {
-  const { view, setView, user, logout, openDashboard, openAcademyCenter, academyCenterSlug, mobileNavOpen, setMobileNavOpen } = useApp();
+  const { view, setView, user, logout, openDashboard, openAcademyCenter, openAcademyPolicy, academyCenterSlug, mobileNavOpen, setMobileNavOpen } = useApp();
   const branding = useTenantBranding();
   const t = useTranslations("nav");
   const tHeader = useTranslations("header");
@@ -86,8 +86,9 @@ export function SiteHeader() {
           center: c.slug,
           section: i === 0 ? t("academyCenters") : undefined,
         })),
+        { label: t("policies"), view: "academyPolicy", section: t("sectionGovernance") },
       ],
-      active: view === "academy" || view === "academyCenter",
+      active: view === "academy" || view === "academyCenter" || view === "academyPolicy",
     },
     {
       key: "about",
@@ -109,9 +110,15 @@ export function SiteHeader() {
     },
   ];
 
+  // The Academy's Policies item always opens the policies index, not the last policy read.
   const routeOf = (item: NavItem): RouteState =>
-    item.center ? { view: "academyCenter", academyCenterSlug: item.center } : { view: item.view };
-  const go = (item: NavItem) => (item.center ? openAcademyCenter(item.center) : setView(item.view));
+    item.center
+      ? { view: "academyCenter", academyCenterSlug: item.center }
+      : item.view === "academyPolicy"
+      ? { view: "academyPolicy", academyPolicySlug: null }
+      : { view: item.view };
+  const go = (item: NavItem) =>
+    item.center ? openAcademyCenter(item.center) : item.view === "academyPolicy" ? openAcademyPolicy(null) : setView(item.view);
   const itemKey = (item: NavItem) => item.href ?? item.center ?? item.view;
 
   const initials = user?.fullName?.split(" ").map((s) => s[0]).slice(0, 2).join("") ?? "EP";

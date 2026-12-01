@@ -248,6 +248,15 @@ body[data-tenant-font="system"] {
     text-size-adjust: 100%;
     -webkit-text-size-adjust: 100%;
   }
+  /* Where supported, clip instead: the same clipping, without turning
+     html/body into scroll containers, which breaks every position: sticky
+     element (the site header, the Academy contents sidebars). */
+  @supports (overflow-x: clip) {
+    html, body {
+      overflow-x: clip;
+    }
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);

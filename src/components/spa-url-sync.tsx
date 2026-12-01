@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useApp } from "@/lib/store";
 import { ACADEMY_CENTERS, getAcademyCenter } from "@/lib/academy";
+import { ACADEMY_POLICIES, getAcademyPolicy } from "@/lib/academy-policies";
 import { pathForState, sameRoute, stateForPath, VIEW_META, type RouteState } from "@/lib/spa-routes";
 
 /** Fields of the store that make up the URL. */
@@ -14,6 +15,7 @@ function routeOf(s: ReturnType<typeof useApp.getState>): RouteState {
     mediaPostId: s.mediaPostId,
     departmentSlug: s.departmentSlug,
     academyCenterSlug: s.academyCenterSlug,
+    academyPolicySlug: s.academyPolicySlug,
     dashboardTab: s.dashboardTab,
     reviewId: s.reviewId,
     resourcesTab: s.resourcesTab,
@@ -23,7 +25,7 @@ function routeOf(s: ReturnType<typeof useApp.getState>): RouteState {
 /** Put a route described by a URL into the store. */
 export function applyRoute(route: RouteState) {
   const patch: Record<string, unknown> = { view: route.view };
-  for (const key of ["articleId", "magazineIssueId", "mediaPostId", "departmentSlug", "academyCenterSlug", "dashboardTab", "reviewId", "resourcesTab"] as const) {
+  for (const key of ["articleId", "magazineIssueId", "mediaPostId", "departmentSlug", "academyCenterSlug", "academyPolicySlug", "dashboardTab", "reviewId", "resourcesTab"] as const) {
     if (route[key] !== undefined) patch[key] = route[key];
   }
   useApp.setState(patch as any);
@@ -45,6 +47,7 @@ export function SpaUrlSync() {
     // view's URL (src/app/[...slug]) put in front of it.
     const prefixes = [
       ...ACADEMY_CENTERS.map((c) => `${c.name} — Academy`),
+      ...ACADEMY_POLICIES.map((p) => `${p.title} — Academy`),
       ...Object.values(VIEW_META).map((m) => m!.title),
       "Dashboard",
     ];
@@ -55,7 +58,9 @@ export function SpaUrlSync() {
     const setTitle = (s: RouteState) => {
       const meta = VIEW_META[s.view];
       const center = s.view === "academyCenter" ? getAcademyCenter(s.academyCenterSlug) : undefined;
+      const policy = s.view === "academyPolicy" ? getAcademyPolicy(s.academyPolicySlug) : undefined;
       if (s.view === "home") document.title = baseTitle;
+      else if (policy) document.title = `${policy.title} — Academy — ${baseTitle}`;
       else if (center) document.title = `${center.name} — Academy — ${baseTitle}`;
       else if (meta && s.view !== "dashboard") document.title = `${meta.title} — ${baseTitle}`;
       else if (s.view === "dashboard") document.title = `Dashboard — ${baseTitle}`;

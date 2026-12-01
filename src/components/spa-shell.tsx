@@ -41,6 +41,7 @@ import {
   DepartmentView,
   AcademyView,
   AcademyCenterView,
+  AcademyPolicyView,
   PricingView,
 } from "@/components/views/lazy";
 import { Toaster } from "@/components/ui/sonner";
@@ -62,7 +63,7 @@ const CorpusChatWidget = dynamic(() => import("@/components/corpus-chat-widget")
 const SSR_SAFE_VIEWS = new Set([
   "home", "browse", "books", "about", "login", "register", "collections", "authors", "experts",
   "charter", "faqs", "policies", "privacy", "terms", "accessibility", "globalImpact", "trust", "contact", "magazines", "podcasts",
-  "media", "departments", "resources", "pricing", "academy",
+  "media", "departments", "resources", "pricing", "academy", "academyPolicy",
 ]);
 
 /**
@@ -83,6 +84,10 @@ export function SpaShell({ initialRoute }: { initialRoute?: RouteState }) {
     // Only the route the page was loaded with; later changes come from the store.
   }, []);
   const view = routeApplied ? storeView : initialRoute!.view;
+  // The policy pages render on the server from the URL's slug (real text for crawlers),
+  // then follow the store once the route is applied.
+  const storePolicySlug = useApp((s) => s.academyPolicySlug);
+  const policySlug = routeApplied ? storePolicySlug : initialRoute?.academyPolicySlug ?? null;
   const renderView = routeApplied || SSR_SAFE_VIEWS.has(view);
   const setAuth = useApp((s) => s.setAuth);
   const logout = useApp((s) => s.logout);
@@ -231,6 +236,7 @@ export function SpaShell({ initialRoute }: { initialRoute?: RouteState }) {
               {renderView && view === "department" && <DepartmentView />}
               {renderView && view === "academy" && <AcademyView />}
               {renderView && view === "academyCenter" && <AcademyCenterView />}
+              {renderView && view === "academyPolicy" && <AcademyPolicyView slug={policySlug} />}
               {renderView && view === "pricing" && <PricingView />}
             </motion.div>
           </AnimatePresence>
