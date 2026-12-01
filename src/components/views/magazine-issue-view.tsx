@@ -11,6 +11,7 @@ import { MagazinePieceListenCard } from "@/components/narration/magazine-piece-l
 import { ContentDataTables } from "@/components/data-tables/content-data-tables";
 import { getOpenEditionIssue } from "@/lib/open-edition";
 import { OpenEditionIssueView } from "@/components/views/open-edition-issue-view";
+import { FigureZoom } from "@/components/figure-zoom";
 
 interface Piece {
   id: string;
@@ -58,6 +59,7 @@ function issueLabel(i: Pick<IssueDetail, "title" | "volume" | "issueNumber" | "y
 function PieceReader({ piece, onBack }: { piece: Piece; onBack: () => void }) {
   const t = useTranslations("magazines");
   const { openDashboard } = useApp();
+  const [zoom, setZoom] = useState(false);
   return (
     <div className="page-enter mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
       <button onClick={onBack} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground">
@@ -68,7 +70,12 @@ function PieceReader({ piece, onBack }: { piece: Piece; onBack: () => void }) {
       {piece.dek && <p className="mt-4 font-serif text-xl italic leading-relaxed text-muted-foreground">{piece.dek}</p>}
       <p className="mt-6 border-t border-foreground/10 pt-4 text-sm font-medium">{t("byAuthor", { name: authorNames(piece.authors) })}</p>
       {piece.heroImageUrl && (
-        <img src={piece.heroImageUrl} alt={piece.title} className="mt-8 w-full rounded-xl object-cover" />
+        <>
+          <button type="button" onClick={() => setZoom(true)} className="mt-8 block w-full cursor-zoom-in overflow-hidden rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Zoom: ${piece.title}`}>
+            <img src={piece.heroImageUrl} alt={piece.title} className="w-full object-cover" />
+          </button>
+          <FigureZoom src={zoom ? piece.heroImageUrl : null} label={piece.title} manifestUrl={`/api/iiif/magazine/${piece.id}/manifest`} onClose={() => setZoom(false)} />
+        </>
       )}
       <div className="prose prose-stone mt-8 max-w-none font-serif text-lg leading-relaxed" dangerouslySetInnerHTML={{ __html: piece.bodyHtml }} />
 
