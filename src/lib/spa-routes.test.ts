@@ -28,6 +28,9 @@ describe("spa routes", () => {
     expect(stateForPath("/magazines/abc")).toEqual({ view: "magazineIssue", magazineIssueId: "abc" });
     expect(stateForPath("/media/p1")).toEqual({ view: "mediaPost", mediaPostId: "p1" });
     expect(stateForPath("/departments/physics")).toEqual({ view: "department", departmentSlug: "physics" });
+    expect(stateForPath("/academy")).toEqual({ view: "academy" });
+    expect(stateForPath("/academy/research-methodology")).toEqual({ view: "academyCenter", academyCenterSlug: "research-methodology" });
+    expect(pathForState({ view: "academyCenter", academyCenterSlug: "law-international-studies" })).toBe("/academy/law-international-studies");
     expect(stateForPath("/resources", "?tab=blogs")).toEqual({ view: "resources", resourcesTab: "blogs" });
     expect(stateForPath("/resources", "?tab=evil")).toEqual({ view: "resources", resourcesTab: "trainings" });
   });
@@ -42,7 +45,7 @@ describe("spa routes", () => {
   });
 
   test("unknown paths are not pages", () => {
-    for (const p of ["/nope", "/dashboard/not-a-tab", "/about/extra", "/dashboard/reviewer-form"]) {
+    for (const p of ["/nope", "/dashboard/not-a-tab", "/about/extra", "/dashboard/reviewer-form", "/academy/not-a-center", "/academy/a/b"]) {
       expect(stateForPath(p)).toBeNull();
     }
   });

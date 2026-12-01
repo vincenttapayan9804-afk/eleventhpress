@@ -39,6 +39,8 @@ export type ViewKey =
   | "mediaPost"
   | "departments"
   | "department"
+  | "academy"
+  | "academyCenter"
   | "pricing";
 
 export type DashboardTab =
@@ -128,6 +130,8 @@ interface AppState {
   magazineIssueId: string | null;
   mediaPostId: string | null;
   departmentSlug: string | null;
+  /** Center shown by the academyCenter view (src/lib/academy.ts). */
+  academyCenterSlug: string | null;
   dashboardTab: DashboardTab;
   /** Dashboard tab a signed-out visitor asked for (a /dashboard/... link),
    * opened once they sign in. */
@@ -145,6 +149,7 @@ interface AppState {
   openMediaPost: (id: string) => void;
   openDepartments: () => void;
   openDepartment: (slug: string) => void;
+  openAcademyCenter: (slug: string) => void;
   openDashboard: (tab?: DashboardTab) => void;
   openReviewerForm: (reviewId: string) => void;
 
@@ -184,6 +189,7 @@ export const useApp = create<AppState>()(
       magazineIssueId: null,
       mediaPostId: null,
       departmentSlug: null,
+      academyCenterSlug: null,
       dashboardTab: "overview",
       returnTab: null,
       pendingPlan: null,
@@ -196,6 +202,7 @@ export const useApp = create<AppState>()(
       openMediaPost: (id) => set({ view: "mediaPost", mediaPostId: id }),
       openDepartments: () => set({ view: "departments" }),
       openDepartment: (slug) => set({ view: "department", departmentSlug: slug }),
+      openAcademyCenter: (slug) => set({ view: "academyCenter", academyCenterSlug: slug }),
       openDashboard: (tab = "overview") =>
         set({ view: "dashboard", dashboardTab: tab }),
       openReviewerForm: (reviewId) =>

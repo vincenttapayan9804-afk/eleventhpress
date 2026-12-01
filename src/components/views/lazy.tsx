@@ -111,3 +111,9 @@ export const PricingView = dynamic(() => import("./pricing-view").then((m) => m.
 export const DepartmentView = dynamic(() => import("./department-view").then((m) => m.DepartmentView), {
   loading: () => <ViewLoadingFallback />,
 });
+export const AcademyView = dynamic(() => import("./academy-view").then((m) => m.AcademyView), {
+  loading: () => <ViewLoadingFallback />,
+});
+export const AcademyCenterView = dynamic(() => import("./academy-view").then((m) => m.AcademyCenterView), {
+  loading: () => <ViewLoadingFallback />,
+});

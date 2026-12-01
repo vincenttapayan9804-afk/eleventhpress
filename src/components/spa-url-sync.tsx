@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useApp } from "@/lib/store";
+import { ACADEMY_CENTERS, getAcademyCenter } from "@/lib/academy";
 import { pathForState, sameRoute, stateForPath, VIEW_META, type RouteState } from "@/lib/spa-routes";
 
 /** Fields of the store that make up the URL. */
@@ -12,6 +13,7 @@ function routeOf(s: ReturnType<typeof useApp.getState>): RouteState {
     magazineIssueId: s.magazineIssueId,
     mediaPostId: s.mediaPostId,
     departmentSlug: s.departmentSlug,
+    academyCenterSlug: s.academyCenterSlug,
     dashboardTab: s.dashboardTab,
     reviewId: s.reviewId,
     resourcesTab: s.resourcesTab,
@@ -21,7 +23,7 @@ function routeOf(s: ReturnType<typeof useApp.getState>): RouteState {
 /** Put a route described by a URL into the store. */
 export function applyRoute(route: RouteState) {
   const patch: Record<string, unknown> = { view: route.view };
-  for (const key of ["articleId", "magazineIssueId", "mediaPostId", "departmentSlug", "dashboardTab", "reviewId", "resourcesTab"] as const) {
+  for (const key of ["articleId", "magazineIssueId", "mediaPostId", "departmentSlug", "academyCenterSlug", "dashboardTab", "reviewId", "resourcesTab"] as const) {
     if (route[key] !== undefined) patch[key] = route[key];
   }
   useApp.setState(patch as any);
@@ -41,14 +43,20 @@ export function SpaUrlSync() {
   useEffect(() => {
     // The site's own title, without a page prefix a direct visit to a
     // view's URL (src/app/[...slug]) put in front of it.
-    const prefixes = [...Object.values(VIEW_META).map((m) => m!.title), "Dashboard"];
+    const prefixes = [
+      ...ACADEMY_CENTERS.map((c) => `${c.name} — Academy`),
+      ...Object.values(VIEW_META).map((m) => m!.title),
+      "Dashboard",
+    ];
     const initialTitle = document.title;
     const prefix = prefixes.find((t) => initialTitle.startsWith(`${t} — `));
     const baseTitle = prefix ? initialTitle.slice(prefix.length + 3) : initialTitle;
 
     const setTitle = (s: RouteState) => {
       const meta = VIEW_META[s.view];
+      const center = s.view === "academyCenter" ? getAcademyCenter(s.academyCenterSlug) : undefined;
       if (s.view === "home") document.title = baseTitle;
+      else if (center) document.title = `${center.name} — Academy — ${baseTitle}`;
       else if (meta && s.view !== "dashboard") document.title = `${meta.title} — ${baseTitle}`;
       else if (s.view === "dashboard") document.title = `Dashboard — ${baseTitle}`;
     };

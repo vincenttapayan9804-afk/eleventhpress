@@ -1308,3 +1308,58 @@ body[data-tenant-font="system"] {
 .oe-sources li { scroll-margin-top: 96px; padding-left: 0.25em; margin-bottom: 0.55em; }
 .oe-sources li::marker { font-variant-numeric: tabular-nums; color: var(--oe-ink); font-weight: 600; }
 .oe-sources li:target { background: color-mix(in oklab, var(--gold-300) 30%, transparent); border-radius: 4px; }
+
+/* ── Academy (/academy, /academy/<center>) ─────────────────────────────
+   A deep royal band with a fine grid and a gold glow, fixed colours so it
+   reads the same in light and dark mode. */
+.academy-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: oklch(0.98 0.01 290);
+  background:
+    radial-gradient(60rem 28rem at 88% -10%, oklch(0.78 0.12 80 / 0.28), transparent 60%),
+    radial-gradient(40rem 30rem at -10% 110%, oklch(0.50 0.18 296 / 0.55), transparent 60%),
+    linear-gradient(160deg, oklch(0.22 0.09 292), oklch(0.30 0.13 293) 55%, oklch(0.25 0.10 290));
+}
+.academy-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(oklch(1 0 0 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, black, transparent 85%);
+}
+.academy-hero .academy-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: oklch(0.86 0.09 82);
+}
+.academy-hero .academy-muted { color: oklch(0.88 0.03 290 / 0.82); }
+.academy-hero .academy-gold { color: oklch(0.86 0.09 82); }
+.academy-glass {
+  background: oklch(1 0 0 / 0.07);
+  border: 1px solid oklch(1 0 0 / 0.14);
+  backdrop-filter: blur(10px);
+}
+.academy-rule {
+  height: 2px;
+  width: 3.5rem;
+  background: linear-gradient(90deg, oklch(0.78 0.12 80), oklch(0.68 0.13 75 / 0));
+}
+.academy-card {
+  transition: transform 0.35s var(--ease-luxury, ease), box-shadow 0.35s var(--ease-luxury, ease), border-color 0.35s;
+}
+.academy-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklch, var(--primary) 40%, transparent);
+  box-shadow: 0 18px 40px -22px color-mix(in oklch, var(--primary) 55%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .academy-card, .academy-card:hover { transition: none; transform: none; }
+}
