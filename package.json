@@ -96,6 +96,7 @@
     "next-themes": "^0.4.6",
     "onnxruntime-common": "1.21.0",
     "openid-client": "6.9.0",
+    "openseadragon": "6.1.1",
     "otplib": "^13.4.1",
     "pagedjs": "^0.4.3",
     "pdf-lib": "^1.17.1",

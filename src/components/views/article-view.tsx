@@ -1,6 +1,7 @@
 "use client";
 
 import { RELATION_LABELS } from "@/lib/scholarly-links";
+import { FigureZoom } from "@/components/figure-zoom";
 import { BoaiSignatoryLogo, CcLicenceBadge, DoraSignatoryBadge, OpenAccessIcon, OrcidIcon } from "@/components/badges/open-badges";
 import { AiLabel } from "@/components/ai-label";
 import { isWhitelabel, useTenantBranding } from "@/lib/tenant-branding-context";
@@ -188,6 +189,26 @@ export function ArticleView() {
   const [corrections, setCorrections] = useState<any[]>([]);
   const [references, setReferences] = useState<any[]>([]);
   const [bodyHtml, setBodyHtml] = useState<string | null>(null);
+  // Figures in the article body open in a zoom viewer (IIIF manifest: /api/iiif/article/<id>/manifest).
+  const [zoomFig, setZoomFig] = useState<{ src: string; label: string } | null>(null);
+  /** Makes every figure in the article body keyboard-focusable and labelled as a zoom button (idempotent). */
+  const enhanceFigures = (root: HTMLDivElement | null) => {
+    if (!root) return;
+    root.querySelectorAll("img").forEach((img, i) => {
+      if (img.dataset.zoom) return;
+      const caption = img.closest("figure")?.querySelector("figcaption")?.textContent?.trim();
+      const label = caption || img.alt || `Figure ${i + 1}`;
+      img.dataset.zoom = label;
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", `Zoom: ${label}`);
+      img.style.cursor = "zoom-in";
+    });
+  };
+  const openFigure = (target: EventTarget | null) => {
+    const img = target instanceof HTMLImageElement ? target : null;
+    if (img?.dataset.zoom) setZoomFig({ src: img.currentSrc || img.src, label: img.dataset.zoom });
+  };
   const [citationMetrics, setCitationMetrics] = useState<CitationMetrics | null>(null);
   const [pdfPreviewUrl, setPdfPreviewUrl] = useState<string | null>(null);
   const canIssueCorrection = !!user && ["EDITOR", "ASSOCIATE_EDITOR", "SUPER_ADMIN"].includes(user.role);
@@ -636,10 +657,25 @@ export function ArticleView() {
                   </div>
                 )}
 
+                <FigureZoom src={zoomFig?.src ?? null} label={zoomFig?.label ?? ""} manifestUrl={`/api/iiif/article/${article.id}/manifest`} onClose={() => setZoomFig(null)} />
                 <h2 className="mt-8 font-display text-xl font-semibold">Article body</h2>
+                {bodyHtml && /<img\b/i.test(bodyHtml) && (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Select any figure to zoom in. All figures are also available as an{" "}
+                    <a href={`/api/iiif/article/${article.id}/manifest`} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">IIIF manifest</a> for image viewers and archives.
+                  </p>
+                )}
                 {bodyHtml ? (
                   <div
                     id="article-body"
+                    ref={enhanceFigures}
+                    onClick={(e) => openFigure(e.target)}
+                    onKeyDown={(e) => {
+                      if ((e.key === "Enter" || e.key === " ") && e.target instanceof HTMLImageElement) {
+                        e.preventDefault();
+                        openFigure(e.target);
+                      }
+                    }}
                     className="mt-2 text-sm leading-relaxed text-foreground/80 [&_h1]:mt-6 [&_h1]:font-display [&_h1]:text-lg [&_h1]:font-semibold [&_h2]:mt-6 [&_h2]:font-display [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:mt-4 [&_h3]:font-semibold [&_p]:mt-2 [&_table]:mt-4 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:border-border [&_td]:p-1.5 [&_th]:border [&_th]:border-border [&_th]:bg-muted/50 [&_th]:p-1.5"
                     dangerouslySetInnerHTML={{ __html: bodyHtml }}
                   />
