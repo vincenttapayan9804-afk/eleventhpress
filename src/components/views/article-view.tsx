@@ -1,5 +1,6 @@
 "use client";
 
+import { RELATION_LABELS } from "@/lib/scholarly-links";
 import { BoaiSignatoryLogo, CcLicenceBadge, DoraSignatoryBadge, OpenAccessIcon, OrcidIcon } from "@/components/badges/open-badges";
 import { AiLabel } from "@/components/ai-label";
 import { isWhitelabel, useTenantBranding } from "@/lib/tenant-branding-context";
@@ -2209,7 +2210,12 @@ function SummaryStat({ label, value, icon: Icon, color = "text-primary" }: { lab
 // ---------------------------------------------------------------------------
 function DatasetsSection({ articleId }: { articleId: string }) {
   const [datasets, setDatasets] = useState<any[]>([]);
+  const [reviewDoi, setReviewDoi] = useState<string | null>(null);
+  const [canEdit, setCanEdit] = useState(false);
   const [showDeposit, setShowDeposit] = useState(false);
+  const [showLink, setShowLink] = useState(false);
+  const [linking, setLinking] = useState(false);
+  const [linkForm, setLinkForm] = useState({ title: "", url: "", doi: "", relationType: "isSupplementedBy" });
   const [depositing, setDepositing] = useState(false);
   const [form, setForm] = useState({
     title: "",
@@ -2219,13 +2225,48 @@ function DatasetsSection({ articleId }: { articleId: string }) {
     accessRight: "open",
   });
   const { user } = useApp();
-  const canDeposit = user && ["AUTHOR", "EDITOR", "ASSOCIATE_EDITOR", "SUPER_ADMIN"].includes(user.role);
+  const canDeposit = canEdit && !!user;
 
+  async function refresh() {
+    try {
+      const r = await apiFetch<{ links: any[]; reviewReportDoi: string | null; canEdit: boolean }>(`/api/articles/${articleId}/data-links`);
+      setDatasets(r.links);
+      setReviewDoi(r.reviewReportDoi);
+      setCanEdit(r.canEdit);
+    } catch {
+      // Unpublished and not yours: nothing to show.
+    }
+  }
   useEffect(() => {
-    apiFetch<{ datasets: any[] }>(`/api/datasets/zenodo?articleId=${articleId}`)
-      .then(({ datasets }) => setDatasets(datasets))
-      .catch(() => {});
-  }, [articleId]);
+    void Promise.resolve().then(refresh);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [articleId, user?.id]);
+
+  async function addLink(e: React.FormEvent) {
+    e.preventDefault();
+    setLinking(true);
+    try {
+      await apiFetch(`/api/articles/${articleId}/data-links`, { method: "POST", body: JSON.stringify({ ...linkForm, doi: linkForm.doi || undefined }) });
+      toast.success("Link added");
+      setLinkForm({ title: "", url: "", doi: "", relationType: "isSupplementedBy" });
+      setShowLink(false);
+      await refresh();
+    } catch (err: any) {
+      toast.error(String(err.message || "Couldn't add the link").replace(/^\w+: /, ""));
+    } finally {
+      setLinking(false);
+    }
+  }
+
+  async function removeLink(id: string) {
+    if (!confirm("Remove this link from the article?")) return;
+    try {
+      await apiFetch(`/api/articles/${articleId}/data-links?linkId=${encodeURIComponent(id)}`, { method: "DELETE" });
+      await refresh();
+    } catch (err: any) {
+      toast.error(err.message || "Couldn't remove the link");
+    }
+  }
 
   async function deposit() {
     setDepositing(true);
@@ -2242,9 +2283,7 @@ function DatasetsSection({ articleId }: { articleId: string }) {
         toast.success("Dataset deposited", { description: res.message });
         setShowDeposit(false);
         setForm({ title: "", description: "", keywords: "", license: "CC-BY-4.0", accessRight: "open" });
-        // Refresh
-        const { datasets } = await apiFetch<{ datasets: any[] }>(`/api/datasets/zenodo?articleId=${articleId}`);
-        setDatasets(datasets);
+        await refresh();
       } else {
         toast.error("Deposit failed", { description: res.message });
       }
@@ -2259,18 +2298,62 @@ function DatasetsSection({ articleId }: { articleId: string }) {
     <section className="mt-12 border-t border-border pt-8">
       <div className="flex items-center justify-between">
         <div>
-          <p className="eyebrow">Linked datasets</p>
-          <h2 className="mt-1 font-display text-2xl font-semibold">Research data</h2>
+          <p className="eyebrow">Data, code and review</p>
+          <h2 className="mt-1 font-display text-2xl font-semibold">Research data and code</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Datasets deposited on Zenodo, OSF, Dryad, or Figshare and linked from this article page (also deposited as Crossref <code className="font-mono text-xs">isSupplementedBy</code> relations once a Crossref membership is active).
+            Datasets and code behind this article, wherever they are kept (Zenodo, OSF, Dryad, Figshare, Dataverse, GitHub, Software Heritage…), and its open peer-review report. The same links go into the DOI records and our public{" "}
+            <a href={`/api/scholix?articleId=${articleId}`} className="text-primary hover:underline">Scholix feed</a>, so indexes can follow them.
           </p>
         </div>
         {canDeposit && (
-          <Button variant="outline" size="sm" onClick={() => setShowDeposit(!showDeposit)}>
-            <Database className="mr-1.5 h-3.5 w-3.5" /> Deposit dataset
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" size="sm" onClick={() => { setShowLink(!showLink); setShowDeposit(false); }}>
+              <ExternalLink className="mr-1.5 h-3.5 w-3.5" /> Link data or code
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => { setShowDeposit(!showDeposit); setShowLink(false); }}>
+              <Database className="mr-1.5 h-3.5 w-3.5" /> Deposit dataset
+            </Button>
+          </div>
         )}
       </div>
+
+      {showLink && (
+        <Card className="paper-card mt-4">
+          <CardContent className="p-5">
+            <form onSubmit={addLink} className="space-y-3" data-testid="data-link-form">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="space-y-1">
+                  <Label htmlFor="dl-title" className="text-xs">Title</Label>
+                  <Input id="dl-title" required maxLength={300} value={linkForm.title} onChange={(e) => setLinkForm({ ...linkForm, title: e.target.value })} placeholder="Survey responses, 2024–2025" className="h-9" />
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="dl-url" className="text-xs">Address (https://)</Label>
+                  <Input id="dl-url" type="url" required value={linkForm.url} onChange={(e) => setLinkForm({ ...linkForm, url: e.target.value })} placeholder="https://doi.org/10.5281/zenodo.… or https://github.com/…" className="h-9" />
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="dl-doi" className="text-xs">DOI (if it has one)</Label>
+                  <Input id="dl-doi" value={linkForm.doi} onChange={(e) => setLinkForm({ ...linkForm, doi: e.target.value })} placeholder="10.5061/dryad.…" className="h-9" />
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-xs">How it relates to this article</Label>
+                  <Select value={linkForm.relationType} onValueChange={(v) => setLinkForm({ ...linkForm, relationType: v })}>
+                    <SelectTrigger className="h-9"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      {Object.entries(RELATION_LABELS).map(([k, label]) => (
+                        <SelectItem key={k} value={k}>{label}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <div className="flex justify-end gap-2">
+                <Button type="button" variant="ghost" size="sm" onClick={() => setShowLink(false)}>Cancel</Button>
+                <Button type="submit" size="sm" disabled={linking}>{linking && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}Add link</Button>
+              </div>
+            </form>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Deposit form */}
       {showDeposit && (
@@ -2327,7 +2410,7 @@ function DatasetsSection({ articleId }: { articleId: string }) {
       <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
         {datasets.length === 0 ? (
           <p className="col-span-2 py-6 text-center text-sm text-muted-foreground">
-            No datasets linked. {canDeposit ? "Click \"Deposit dataset\" to deposit on Zenodo." : ""}
+            No data or code linked yet. {canDeposit ? "Use “Link data or code”, or deposit a dataset on Zenodo." : ""}
           </p>
         ) : (
           datasets.map((d) => (
@@ -2335,23 +2418,33 @@ function DatasetsSection({ articleId }: { articleId: string }) {
               <CardContent className="p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <Badge variant="outline" className="text-[0.6rem]">{d.repository}</Badge>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant="outline" className="text-[0.6rem]">{d.kind === "SOFTWARE" ? "Code" : "Data"} · {d.repository}</Badge>
+                      <span className="text-[0.65rem] text-muted-foreground">{RELATION_LABELS[d.relationType as keyof typeof RELATION_LABELS] ?? ""}</span>
                       {d.datasetDoi && (
                         <code className="font-mono text-[0.6rem] text-muted-foreground">{d.datasetDoi}</code>
                       )}
                     </div>
                     <p className="mt-2 font-display text-sm font-semibold">{d.datasetTitle}</p>
-                    <a href={d.datasetUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs text-primary hover:underline">
-                      <ExternalLink className="h-3 w-3" /> {d.datasetUrl}
+                    <a href={d.datasetDoi ? `https://doi.org/${d.datasetDoi}` : d.datasetUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 break-all text-xs text-primary hover:underline">
+                      <ExternalLink className="h-3 w-3 shrink-0" /> {d.datasetDoi ? `https://doi.org/${d.datasetDoi}` : d.datasetUrl}
                     </a>
                   </div>
+                  {canEdit && (
+                    <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={() => removeLink(d.id)}>Remove</Button>
+                  )}
                 </div>
               </CardContent>
             </Card>
           ))
         )}
       </div>
+      {reviewDoi && (
+        <p className="mt-4 text-sm">
+          <span className="font-medium">Open peer-review report:</span>{" "}
+          <a href={`https://doi.org/${reviewDoi}`} target="_blank" rel="noreferrer" className="font-mono text-primary hover:underline">https://doi.org/{reviewDoi}</a>
+        </p>
+      )}
     </section>
   );
 }
