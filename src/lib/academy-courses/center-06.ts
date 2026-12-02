@@ -1,0 +1,243 @@
+import type { CenterCurriculum } from "../academy-courses";
+
+/** Center 06 · Economics & Public Policy · courses 051–060. */
+export const CENTER_06: CenterCurriculum = {
+  center: "economics-public-policy",
+  school: "School of Economics & Public Policy",
+  mandate:
+    "Build understanding of economic systems, public institutions, development, policy formulation, governance, and quantitative policy evaluation.",
+  frameworks: ["oecd-policy", "world-bank", "imf", "un-sdgs", "oecd-frascati", "public-admin-literature"],
+  audience: ["Students and graduates building a foundation in economics", "Public servants, policy analysts and programme managers", "Development practitioners in NGOs and international organisations", "Researchers, journalists and advisers who work with economic evidence"],
+  courses: [
+    {
+      number: "051",
+      photo: "1488459716781-31db52582fe9",
+      slug: "principles-of-microeconomics-and-market-systems",
+      title: "Principles of Microeconomics & Market Systems",
+      level: "Foundation",
+      summary: "How individuals, firms and markets make choices, and when markets fail.",
+      description:
+        "The foundation course of the School of Economics. Learners begin with scarcity, opportunity cost and economic choice, then model supply, demand, elasticity and market equilibrium. They study consumer behaviour, production and cost structures, and finish by comparing market structures, analysing externalities and assessing welfare to judge when markets work and when they need correcting.",
+      outcomes: [
+        "Explain scarcity, opportunity cost and the logic of economic choice.",
+        "Use supply, demand and elasticity to analyse market outcomes.",
+        "Describe consumer behaviour, production and cost structures.",
+        "Compare market structures and assess externalities and welfare.",
+      ],
+      modules: [
+        { photo: "1532629345422-7515f3d16bb6", title: "Choice and scarcity", topics: "Scarcity, opportunity cost and economic choice.", description: "Introduces the economic way of thinking about scarcity, trade-offs and choice." },
+        { photo: "1542838132-92c53300491e", title: "Supply and demand", topics: "Supply, demand, elasticity and market equilibrium.", description: "Models how supply and demand set prices and how responsive buyers and sellers are." },
+        { photo: "1556740738-b6a63e27c4df", title: "Consumers and firms", topics: "Consumer behavior, production and cost structures.", description: "Studies how consumers choose and how firms combine inputs and face costs." },
+        { photo: "1473341304170-971dccb5ac1e", title: "Markets and welfare", topics: "Market structures, externalities and welfare analysis.", description: "Compares competition and monopoly, analyses externalities and measures welfare." },
+      ],
+      frameworks: ["oecd-policy", "public-admin-literature", "world-bank"],
+    },
+    {
+      number: "052",
+      photo: "1542744094-3a31f272c490",
+      slug: "macroeconomics-monetary-systems-and-global-economic-dynamics",
+      title: "Macroeconomics, Monetary Systems & Global Economic Dynamics",
+      level: "Intermediate",
+      summary: "How whole economies grow, fluctuate and interact, and what policy can do about it.",
+      description:
+        "This course looks at the economy as a whole. Learners measure national income and GDP and read the main economic indicators, then analyse inflation, unemployment and the business cycle. They study monetary and fiscal policy and the financial system, and finish with international trade, exchange rates and recent global economic developments, using IMF and OECD data throughout.",
+      outcomes: [
+        "Measure national income and interpret key economic indicators.",
+        "Explain inflation, unemployment and the business cycle.",
+        "Analyse monetary and fiscal policy and the role of the financial system.",
+        "Interpret trade, exchange rates and global economic developments.",
+      ],
+      modules: [
+        { photo: "1477959858617-67f85cf4f1df", title: "Measuring the economy", topics: "National income, GDP and economic indicators.", description: "Explains how GDP and national income are measured and how to read the main indicators." },
+        { photo: "1611974789855-9c2a0a7236a3", title: "Cycles and prices", topics: "Inflation, unemployment and business cycles.", description: "Analyses the causes and costs of inflation and unemployment across the business cycle." },
+        { photo: "1593672715438-d88a70629abe", title: "Policy and finance", topics: "Monetary policy, fiscal policy and financial systems.", description: "Examines central banks, fiscal policy and how the financial system transmits them." },
+        { photo: "1621981386829-9b458a2cddde", title: "The global economy", topics: "International trade, exchange rates and global economic developments.", description: "Connects the domestic economy to trade, exchange rates and global developments." },
+      ],
+      frameworks: ["imf", "oecd-policy", "world-bank"],
+    },
+    {
+      number: "053",
+      photo: "1489493887464-892be6d1daae",
+      slug: "development-economics-and-sustainable-development",
+      title: "Development Economics & Sustainable Development",
+      level: "Intermediate",
+      summary: "Why some economies develop and others stall, and how growth can be inclusive and sustainable.",
+      description:
+        "A course in the economics of development. Learners compare the main development theories and patterns of economic transformation, then examine poverty, inequality and human development. They analyse the role of infrastructure and institutions in inclusive growth, and finish by using the Sustainable Development Goals and development indicators to assess sustainable development strategies.",
+      outcomes: [
+        "Compare the main theories of development and structural transformation.",
+        "Analyse poverty, inequality and human development with appropriate measures.",
+        "Explain how infrastructure and institutions shape inclusive growth.",
+        "Use the SDGs and development indicators to assess strategies.",
+      ],
+      modules: [
+        { photo: "1496568816309-51d7c20e3b21", title: "Theories of development", topics: "Development theories and economic transformation.", description: "Compares the main development theories and how economies transform over time." },
+        { photo: "1559027615-cd4628902d4a", title: "Poverty and inequality", topics: "Poverty, inequality and human development.", description: "Measures poverty and inequality and examines human development beyond income." },
+        { photo: "1621905251189-08b45d6a269e", title: "Inclusive growth", topics: "Infrastructure, institutions and inclusive growth.", description: "Analyses how infrastructure and institutions enable growth that reaches everyone." },
+        { photo: "1497435334941-8c899ee9e8e9", title: "Sustainable strategies", topics: "SDGs, development indicators and sustainable development strategies.", description: "Uses the SDGs and their indicators to assess sustainable development strategies." },
+      ],
+      frameworks: ["world-bank", "un-sdgs", "public-admin-literature"],
+    },
+    {
+      number: "054",
+      photo: "1523292562811-8fa7962a78c8",
+      slug: "public-policy-analysis-and-program-evaluation",
+      title: "Public Policy Analysis & Program Evaluation",
+      level: "Intermediate",
+      summary: "Defining policy problems, comparing options and finding out what actually works.",
+      description:
+        "This course follows a policy from problem to evaluation. Learners define policy problems, study how issues reach the agenda and analyse stakeholders, then formulate options and choose policy instruments. They plan implementation, monitoring and evaluation, and finish with cost-benefit analysis and impact evaluation to produce clear, evidence-based policy recommendations.",
+      outcomes: [
+        "Define a policy problem and analyse its stakeholders.",
+        "Formulate policy alternatives and select appropriate instruments.",
+        "Plan the implementation, monitoring and evaluation of a programme.",
+        "Apply cost-benefit analysis and impact evaluation to make recommendations.",
+      ],
+      modules: [
+        { photo: "1495020689067-958852a7765e", title: "Problems and agendas", topics: "Policy problems, agenda setting and stakeholder analysis.", description: "Defines policy problems, explains agenda setting and maps the stakeholders involved." },
+        { photo: "1511578314322-379afb476865", title: "Options and instruments", topics: "Policy formulation, instruments and alternatives.", description: "Formulates alternatives and compares the instruments governments can use." },
+        { photo: "1432888498266-38ffec3eaf0a", title: "Implementation and M&E", topics: "Implementation, monitoring and evaluation.", description: "Plans how a policy is delivered, monitored and evaluated." },
+        { photo: "1633158829585-23ba8f7c8caf", title: "Evidence and advice", topics: "Cost-benefit analysis, impact evaluation and policy recommendations.", description: "Applies cost-benefit analysis and impact evaluation to write sound recommendations." },
+      ],
+      frameworks: ["oecd-policy", "world-bank", "public-admin-literature"],
+    },
+    {
+      number: "055",
+      photo: "1575320181282-9afab399332c",
+      slug: "public-administration-governance-and-institutional-management",
+      title: "Public Administration, Governance & Institutional Management",
+      level: "Intermediate",
+      summary: "How public institutions are organised, financed, held to account and reformed.",
+      description:
+        "A course in the workings of the public sector. Learners study the theories of public administration and the institutions of government, then examine public sector governance and accountability. They analyse public financial management and the delivery of public services, and finish by assessing institutional performance and transparency and designing administrative reform.",
+      outcomes: [
+        "Explain the main theories of public administration and government institutions.",
+        "Analyse governance and accountability arrangements in the public sector.",
+        "Describe public financial management and service delivery.",
+        "Assess institutional performance and propose administrative reform.",
+      ],
+      modules: [
+        { photo: "1555848962-6e79363ec58f", title: "Theories and institutions", topics: "Public administration theories and institutions.", description: "Introduces the theories of public administration and the institutions of government." },
+        { photo: "1540910419892-4a36d2c3266c", title: "Governance and accountability", topics: "Public sector governance and accountability.", description: "Examines how public bodies are governed and held to account." },
+        { photo: "1520607162513-77705c0f0d4a", title: "Finance and services", topics: "Public financial management and service delivery.", description: "Analyses how public money is managed and turned into services." },
+        { photo: "1497215728101-856f4ea42174", title: "Performance and reform", topics: "Institutional performance, transparency and administrative reform.", description: "Assesses performance and transparency and designs practical administrative reform." },
+      ],
+      frameworks: ["public-admin-literature", "oecd-policy", "imf"],
+    },
+    {
+      number: "056",
+      photo: "1535320903710-d993d3d77d29",
+      slug: "econometrics-and-applied-economic-research",
+      title: "Econometrics & Applied Economic Research",
+      level: "Advanced",
+      summary: "Estimating economic relationships from data and reporting them honestly.",
+      description:
+        "This course gives learners the tools of applied econometrics. They start with economic data and the foundations of econometrics, then estimate regressions and test hypotheses. They check model assumptions and run diagnostics, learn the main strategies for causal inference, and finish by interpreting applied results and reporting them in policy research that others can trust and reproduce.",
+      outcomes: [
+        "Prepare economic data and explain the foundations of econometrics.",
+        "Estimate regression models and test hypotheses.",
+        "Check assumptions, run diagnostics and apply causal inference methods.",
+        "Interpret results and report applied research for policy audiences.",
+      ],
+      modules: [
+        { photo: "1590859808308-3d2d9c515b1a", title: "Data and foundations", topics: "Economic data and econometric foundations.", description: "Introduces the types of economic data and the foundations of econometric analysis." },
+        { photo: "1516116216624-53e697fedbea", title: "Regression and testing", topics: "Regression, estimation and hypothesis testing.", description: "Estimates regression models and tests hypotheses about economic relationships." },
+        { photo: "1504639725590-34d0984388bd", title: "Diagnostics and causality", topics: "Model assumptions, diagnostics and causal inference.", description: "Checks model assumptions, runs diagnostics and applies methods for causal inference." },
+        { photo: "1638913662252-70efce1e60a7", title: "Interpreting and reporting", topics: "Applied econometric interpretation and policy research reporting.", description: "Interprets applied results and reports them transparently for policy audiences." },
+      ],
+      frameworks: ["methods-literature", "oecd-policy", "research-ethics"],
+    },
+    {
+      number: "057",
+      photo: "1605745341112-85968b19335b",
+      slug: "international-trade-globalization-and-economic-integration",
+      title: "International Trade, Globalization & Economic Integration",
+      level: "Intermediate",
+      summary: "Why countries trade, how trade is governed and how global value chains reshape economies.",
+      description:
+        "A course in the economics of trade and globalisation. Learners compare classical and modern trade theories, then examine trade policy, tariffs and the institutions that govern trade. They analyse global value chains, foreign direct investment and regional integration, and finish by analysing trade data and international competitiveness to inform economic policy.",
+      outcomes: [
+        "Compare classical and modern theories of international trade.",
+        "Analyse trade policy instruments and the institutions that govern trade.",
+        "Explain global value chains, foreign investment and regional integration.",
+        "Analyse trade and competitiveness to inform economic policy.",
+      ],
+      modules: [
+        { photo: "1526778548025-fa2f459cd5c1", title: "Trade theory", topics: "Classical and modern trade theories.", description: "Compares comparative advantage with modern theories of trade and firms." },
+        { photo: "1494961104209-3c223057bd26", title: "Trade policy", topics: "Trade policy, tariffs and trade institutions.", description: "Analyses tariffs and other instruments and the institutions that govern trade." },
+        { photo: "1494412574643-ff11b0a5c1c3", title: "Value chains and integration", topics: "Global value chains, foreign investment and regional integration.", description: "Examines global value chains, foreign direct investment and regional agreements." },
+        { photo: "1580519542036-c47de6196ba5", title: "Competitiveness and policy", topics: "Trade analysis, international competitiveness and economic policy.", description: "Analyses trade data and competitiveness to shape economic policy." },
+      ],
+      frameworks: ["world-bank", "imf", "oecd-policy"],
+    },
+    {
+      number: "058",
+      photo: "1526304640581-d334cdbbf45e",
+      slug: "public-finance-taxation-and-fiscal-policy",
+      title: "Public Finance, Taxation & Fiscal Policy",
+      level: "Advanced",
+      summary: "How governments raise and spend money, and how to keep public finances sustainable.",
+      description:
+        "This course covers the economics of the public purse. Learners study public revenue and expenditure, then the principles and design of tax systems and their equity. They examine budgeting, fiscal deficits and public debt, and finish by assessing fiscal sustainability, analysing public expenditure and evaluating fiscal policy, drawing on IMF and OECD frameworks.",
+      outcomes: [
+        "Explain the structure of public revenue and expenditure.",
+        "Evaluate tax systems against principles of efficiency and equity.",
+        "Analyse budgets, fiscal deficits and public debt.",
+        "Assess fiscal sustainability and evaluate public expenditure and policy.",
+      ],
+      modules: [
+        { photo: "1553729459-efe14ef6055d", title: "Revenue and spending", topics: "Public revenue and expenditure.", description: "Examines where public money comes from and what governments spend it on." },
+        { photo: "1604594849809-dfedbc827105", title: "Taxation", topics: "Taxation principles, systems and equity.", description: "Evaluates tax systems against the principles of efficiency, equity and simplicity." },
+        { photo: "1563013544-824ae1b704d3", title: "Budgets and debt", topics: "Budgeting, fiscal deficits and public debt.", description: "Analyses the budget process, fiscal deficits and the dynamics of public debt." },
+        { photo: "1607863680198-23d4b2565df0", title: "Sustainability and evaluation", topics: "Fiscal sustainability, public expenditure analysis and policy evaluation.", description: "Assesses fiscal sustainability and evaluates spending and fiscal policy." },
+      ],
+      frameworks: ["imf", "oecd-policy", "public-admin-literature"],
+    },
+    {
+      number: "059",
+      photo: "1529107386315-e1a2ed48a620",
+      slug: "political-economy-and-institutional-economics",
+      title: "Political Economy & Institutional Economics",
+      level: "Advanced",
+      summary: "How institutions and political incentives shape economic outcomes.",
+      description:
+        "A course at the meeting point of economics and politics. Learners study the foundations of political economy, then the role of institutions, property rights and transaction costs. They analyse political incentives, governance and how resources are distributed, and finish with institutional analysis and comparative political economy to explain differences in development outcomes.",
+      outcomes: [
+        "Explain the foundations and main approaches of political economy.",
+        "Analyse institutions, property rights and transaction costs.",
+        "Assess how political incentives and governance distribute resources.",
+        "Use institutional and comparative analysis to explain development outcomes.",
+      ],
+      modules: [
+        { photo: "1451187580459-43490279c0fa", title: "Foundations", topics: "Foundations of political economy.", description: "Introduces the classical and modern foundations of political economy." },
+        { photo: "1523741543316-beb7fc7023d8", title: "Institutions and rights", topics: "Institutions, property rights and transaction costs.", description: "Examines how institutions, property rights and transaction costs shape exchange." },
+        { photo: "1587825140708-dfaf72ae4b04", title: "Incentives and distribution", topics: "Political incentives, governance and distribution of resources.", description: "Analyses how political incentives and governance decide who gets what." },
+        { photo: "1446776811953-b23d57bd21aa", title: "Comparative analysis", topics: "Institutional analysis, comparative political economy and development outcomes.", description: "Compares institutions across countries to explain differences in development." },
+      ],
+      frameworks: ["public-admin-literature", "world-bank", "ssh-scholarship"],
+    },
+    {
+      number: "060",
+      photo: "1466611653911-95081537e5b7",
+      slug: "international-development-policy-and-project-management",
+      title: "International Development Policy & Project Management",
+      level: "Advanced",
+      summary: "Designing, managing and evaluating development projects that deliver lasting results.",
+      description:
+        "This course prepares learners to work on international development projects. They study the institutions and frameworks of international development, then design projects with a clear theory of change. They apply logical frameworks, results-based management and monitoring, and finish by evaluating development impact, reporting to stakeholders and planning for sustainability after the project ends.",
+      outcomes: [
+        "Explain the institutions and frameworks of international development.",
+        "Design a development project with a coherent theory of change.",
+        "Apply logical frameworks, results-based management and monitoring.",
+        "Evaluate impact, report results and plan for sustainability.",
+      ],
+      modules: [
+        { photo: "1436491865332-7a61a109cc05", title: "Institutions and frameworks", topics: "International development institutions and frameworks.", description: "Introduces the multilateral, bilateral and civil society actors and the frameworks they use." },
+        { photo: "1531538606174-0f90ff5dce83", title: "Design and theory of change", topics: "Development project design and theory of change.", description: "Designs a project from a clear problem analysis and theory of change." },
+        { photo: "1509391366360-2e959784a276", title: "Logframes and RBM", topics: "Logical frameworks, results-based management and monitoring.", description: "Builds a logical framework and manages for results with a monitoring plan." },
+        { photo: "1532601224476-15c79f2f7a51", title: "Impact and sustainability", topics: "Development impact evaluation, reporting and sustainability.", description: "Evaluates impact, reports results and plans for benefits that last." },
+      ],
+      frameworks: ["un-sdgs", "world-bank", "pm-methods"],
+    },
+  ],
+};

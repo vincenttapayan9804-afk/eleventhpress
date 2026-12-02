@@ -1,0 +1,243 @@
+import type { CenterCurriculum } from "../academy-courses";
+
+/** Center 05 · Business & Management · courses 041–050. */
+export const CENTER_05: CenterCurriculum = {
+  center: "business-management",
+  school: "School of Business & Management",
+  mandate:
+    "Develop analytical, strategic, managerial, entrepreneurial, and organizational capabilities.",
+  frameworks: ["aacsb", "iso-9001", "strategy-literature", "coso", "oecd-rbc", "pm-methods"],
+  audience: ["Managers and team leaders stepping into wider responsibility", "Entrepreneurs and founders building new ventures", "Professionals moving into business, finance, HR or operations roles", "Public, non-profit and development staff who manage programmes and budgets"],
+  courses: [
+    {
+      number: "041",
+      photo: "1573164574572-cb89e39749b4",
+      slug: "foundations-of-business-administration-and-management",
+      title: "Foundations of Business Administration & Management",
+      level: "Foundation",
+      summary: "The core ideas of management and how an organisation fits together.",
+      description:
+        "The foundation course of the School of Business & Management. Learners study the principles and theories that explain how organisations are managed, then work through the four functions of planning, organising, leading and controlling. They examine the business functions, structures and governance arrangements of real organisations and finish by bringing these together in managerial decisions grounded in integrated business analysis.",
+      outcomes: [
+        "Explain the main management principles and organisational theories.",
+        "Apply planning, organising, leading and controlling to a working unit.",
+        "Describe how business functions, structures and governance connect.",
+        "Make and justify managerial decisions using integrated business analysis.",
+      ],
+      modules: [
+        { photo: "1551135049-8a33b5883817", title: "Principles and theories", topics: "Management principles and organizational theories.", description: "Introduces the classical, behavioural and contemporary theories that explain how organisations work." },
+        { photo: "1435527173128-983b87201f4d", title: "The management functions", topics: "Planning, organizing, leading and controlling.", description: "Works through the four functions of management and how managers use them day to day." },
+        { photo: "1531973576160-7125cd663d86", title: "Functions, structures, governance", topics: "Business functions, structures and governance.", description: "Maps the core business functions, common organisational structures and the governance that oversees them." },
+        { photo: "1553484771-371a605b060b", title: "Decisions and analysis", topics: "Managerial decision-making and integrated business analysis.", description: "Brings the course together in structured managerial decisions supported by integrated analysis." },
+      ],
+      frameworks: ["aacsb", "strategy-literature", "iso-9001"],
+    },
+    {
+      number: "042",
+      photo: "1504607798333-52a30db54a5d",
+      slug: "strategic-management-and-competitive-advantage",
+      title: "Strategic Management & Competitive Advantage",
+      level: "Intermediate",
+      summary: "How organisations analyse their environment, choose a strategy and sustain an advantage.",
+      description:
+        "This course covers the full strategy cycle. Learners develop strategic thinking and analyse the external environment, applying SWOT, PESTLE and Porter's Five Forces to real industries. They examine the resource-based view and dynamic capabilities to explain why some firms outperform others, then formulate and implement a strategy, measure its performance and plan a structured strategic review.",
+      outcomes: [
+        "Analyse an organisation's environment and industry with recognised tools.",
+        "Explain competitive advantage through resources, capabilities and positioning.",
+        "Formulate a coherent strategy and plan its implementation.",
+        "Measure strategic performance and lead a strategic review.",
+      ],
+      modules: [
+        { photo: "1462899006636-339e08d1844e", title: "Strategic thinking", topics: "Strategic thinking and environmental analysis.", description: "Builds the habits of strategic thinking and a disciplined reading of the wider environment." },
+        { photo: "1512758017271-d7b84c2113f1", title: "Industry analysis", topics: "SWOT, PESTLE, Porter's Five Forces and industry analysis.", description: "Applies SWOT, PESTLE and the Five Forces to judge the attractiveness of an industry." },
+        { photo: "1563906267088-b029e7101114", title: "Sources of advantage", topics: "Resource-Based View, dynamic capabilities and competitive positioning.", description: "Explains advantage through resources, dynamic capabilities and a clear competitive position." },
+        { photo: "1518186285589-2f7649de83e0", title: "Formulation to review", topics: "Strategy formulation, implementation, performance measurement and strategic review.", description: "Turns analysis into a strategy, an implementation plan, performance measures and a review cycle." },
+      ],
+      frameworks: ["strategy-literature", "aacsb", "pm-methods"],
+    },
+    {
+      number: "043",
+      photo: "1472851294608-062f824d29cc",
+      slug: "entrepreneurship-innovation-and-new-venture-development",
+      title: "Entrepreneurship, Innovation & New Venture Development",
+      level: "Intermediate",
+      summary: "From an idea and a customer problem to a tested, fundable venture.",
+      description:
+        "A practical course in building new ventures. Learners practise recognising opportunities and thinking entrepreneurially, then design business models and value propositions through customer discovery. They write a business plan with explicit financial assumptions, validate the market, and evaluate how the venture can innovate and scale, using evidence rather than optimism to decide what to do next.",
+      outcomes: [
+        "Recognise and assess entrepreneurial opportunities.",
+        "Design a business model and value proposition from customer evidence.",
+        "Build a business plan with clear, testable financial assumptions.",
+        "Validate a market and evaluate a venture's capacity to innovate and scale.",
+      ],
+      modules: [
+        { photo: "1460467820054-c87ab43e9b59", title: "Opportunity and mindset", topics: "Opportunity recognition and entrepreneurial thinking.", description: "Develops entrepreneurial thinking and the skill of spotting and screening opportunities." },
+        { photo: "1572021335469-31706a17aaef", title: "Models and customers", topics: "Business models, customer discovery and value propositions.", description: "Designs a business model and value proposition by talking to real customers." },
+        { photo: "1535957998253-26ae1ef29506", title: "Planning the venture", topics: "Business planning, financial assumptions and venture development.", description: "Writes a business plan whose financial assumptions are explicit and testable." },
+        { photo: "1590402494610-2c378a9114c6", title: "Validation and scale", topics: "Market validation, innovation, scaling and business model evaluation.", description: "Validates demand, evaluates the business model and plans for innovation and growth." },
+      ],
+      frameworks: ["strategy-literature", "oecd-oslo", "aacsb"],
+    },
+    {
+      number: "044",
+      photo: "1559589689-577aabd1db4f",
+      slug: "financial-management-accounting-and-business-analysis",
+      title: "Financial Management, Accounting & Business Analysis",
+      level: "Intermediate",
+      summary: "Reading the numbers, costing decisions and planning the finances of an organisation.",
+      description:
+        "This course gives managers a working command of the numbers. Learners read and interpret financial statements, then use management accounting for costing and budgeting. They analyse performance with financial ratios and cash flow, appraise investments, and finish by building a financial plan, analysing its risks and reporting clearly to management.",
+      outcomes: [
+        "Read and interpret the main financial statements.",
+        "Use costing and budgeting to support management decisions.",
+        "Analyse ratios and cash flow and appraise investment options.",
+        "Prepare a financial plan, assess its risks and report to management.",
+      ],
+      modules: [
+        { photo: "1556155092-490a1ba16284", title: "Financial accounting", topics: "Financial accounting and financial statements.", description: "Explains how transactions become the income statement, balance sheet and cash flow statement." },
+        { photo: "1561414927-6d86591d0c4f", title: "Management accounting", topics: "Management accounting, costing and budgeting.", description: "Uses costing methods and budgets to plan and control the work of an organisation." },
+        { photo: "1534951009808-766178b47a4f", title: "Analysis and appraisal", topics: "Financial ratios, cash flow and investment appraisal.", description: "Analyses performance through ratios and cash flow and appraises investments with discounted methods." },
+        { photo: "1569025743873-ea3a9ade89f9", title: "Planning and reporting", topics: "Financial planning, risk analysis and management reporting.", description: "Builds a financial plan, tests its risks and reports the results clearly to decision-makers." },
+      ],
+      frameworks: ["aacsb", "coso", "strategy-literature"],
+    },
+    {
+      number: "045",
+      photo: "1534452203293-494d7ddbf7e0",
+      slug: "marketing-strategy-consumer-behavior-and-market-research",
+      title: "Marketing Strategy, Consumer Behavior & Market Research",
+      level: "Intermediate",
+      summary: "Understanding customers, positioning a brand and measuring what marketing achieves.",
+      description:
+        "A course in evidence-based marketing. Learners study marketing fundamentals and the psychology of consumer behaviour, then segment markets, choose targets and build a distinctive position and brand. They design market research, use customer analytics and select channels, and finish by writing a marketing strategy with performance measures and evaluating a campaign against them.",
+      outcomes: [
+        "Explain marketing fundamentals and the drivers of consumer behaviour.",
+        "Segment a market, select targets and define a position and brand.",
+        "Design market research and use customer analytics to choose channels.",
+        "Write a marketing strategy and evaluate campaign performance.",
+      ],
+      modules: [
+        { photo: "1601598851547-4302969d0614", title: "Customers and markets", topics: "Marketing fundamentals and consumer behavior.", description: "Introduces the marketing concept and how consumers search, choose and buy." },
+        { photo: "1555529669-e69e7aa0ba9a", title: "Position and brand", topics: "Segmentation, targeting, positioning and branding.", description: "Segments a market, selects targets and builds a clear position and brand." },
+        { photo: "1533750349088-cd871a92f312", title: "Research and channels", topics: "Market research, customer analytics and marketing channels.", description: "Designs research, reads customer data and chooses the channels that reach the target." },
+        { photo: "1614028674026-a65e31bfd27c", title: "Strategy and evaluation", topics: "Marketing strategy, performance measurement and campaign evaluation.", description: "Brings the work into a marketing strategy, with measures to evaluate each campaign." },
+      ],
+      frameworks: ["aacsb", "strategy-literature", "research-ethics"],
+    },
+    {
+      number: "046",
+      photo: "1622675363311-3e1904dc1885",
+      slug: "human-resource-management-and-organizational-development",
+      title: "Human Resource Management & Organizational Development",
+      level: "Intermediate",
+      summary: "Planning, recruiting, developing and rewarding people, and shaping the organisation they work in.",
+      description:
+        "This course covers the people side of management. Learners connect HR strategy to workforce planning and job analysis, then design fair recruitment, selection and development. They study performance management, employee relations and reward, and finish with organisational development, culture change and the use of HR analytics to support strategic decisions.",
+      outcomes: [
+        "Link HR strategy to workforce planning and job analysis.",
+        "Design fair recruitment, selection and development processes.",
+        "Manage performance, employee relations and reward responsibly.",
+        "Lead organisational development and use HR analytics strategically.",
+      ],
+      modules: [
+        { photo: "1531545514256-b1400bc00f31", title: "HR strategy and planning", topics: "HR strategy, workforce planning and job analysis.", description: "Aligns HR strategy with the organisation and plans the workforce it needs." },
+        { photo: "1559223607-a43c990c692c", title: "Attract and develop", topics: "Recruitment, selection, learning and development.", description: "Designs fair, valid recruitment and selection and plans learning and development." },
+        { photo: "1565688534245-05d6b5be184a", title: "Performance and reward", topics: "Performance management, employee relations and rewards.", description: "Manages performance, maintains good employee relations and designs fair reward." },
+        { photo: "1568992687947-868a62a9f521", title: "Development and analytics", topics: "Organizational development, culture and strategic HR analytics.", description: "Leads organisational change and culture work, informed by strategic HR analytics." },
+      ],
+      frameworks: ["aacsb", "oecd-rbc", "testing-standards"],
+    },
+    {
+      number: "047",
+      photo: "1513828583688-c52646db42da",
+      slug: "operations-management-quality-and-process-improvement",
+      title: "Operations Management, Quality & Process Improvement",
+      level: "Intermediate",
+      summary: "Designing processes that deliver quality reliably, and improving them continuously.",
+      description:
+        "A course in how work gets done well. Learners link operations strategy to process design, then map processes, manage workflow and plan capacity. They apply quality management principles, the PDCA cycle and the fundamentals of Lean and Six Sigma, and finish by measuring operational performance and building a culture of continuous improvement and operational excellence.",
+      outcomes: [
+        "Connect operations strategy to the design of processes.",
+        "Map processes, manage workflow and plan capacity.",
+        "Apply quality principles, PDCA, Lean and Six Sigma fundamentals.",
+        "Measure operational performance and lead continuous improvement.",
+      ],
+      modules: [
+        { photo: "1504917595217-d4dc5ebe6122", title: "Strategy and design", topics: "Operations strategy and process design.", description: "Links operations strategy to the design of processes that deliver it." },
+        { photo: "1586528116311-ad8dd3c8310d", title: "Mapping and capacity", topics: "Process mapping, workflow management and capacity planning.", description: "Maps processes end to end, manages workflow and matches capacity to demand." },
+        { photo: "1586528116493-a029325540fa", title: "Quality and Lean", topics: "Quality management, PDCA, Lean and Six Sigma fundamentals.", description: "Applies ISO 9001 quality principles, the PDCA cycle and Lean and Six Sigma tools." },
+        { photo: "1553413077-190dd305871c", title: "Continuous improvement", topics: "Performance measurement, continuous improvement and operational excellence.", description: "Measures performance and builds the routines of continuous improvement." },
+      ],
+      frameworks: ["iso-9001", "iso-ms", "aacsb"],
+    },
+    {
+      number: "048",
+      photo: "1591115765373-5207764f72e7",
+      slug: "project-management-and-program-governance",
+      title: "Project Management & Program Governance",
+      level: "Intermediate",
+      summary: "Running projects from scope to closure, and governing programmes that hold them together.",
+      description:
+        "This course covers the full project lifecycle. Learners define scope and manage stakeholders, then build schedules and budgets, allocate resources and manage risk. They compare agile, predictive and hybrid approaches and choose one to suit the work, and finish with project governance, monitoring and evaluation, a disciplined closure and the capture of lessons learned.",
+      outcomes: [
+        "Define a project's scope and manage its stakeholders.",
+        "Build a schedule and budget and manage resources and risk.",
+        "Choose an agile, predictive or hybrid approach to suit the work.",
+        "Govern, monitor and close a project and capture lessons learned.",
+      ],
+      modules: [
+        { photo: "1521737711867-e3b97375f902", title: "Lifecycle and scope", topics: "Project lifecycle, scope and stakeholder management.", description: "Introduces the project lifecycle, defines scope and maps and manages stakeholders." },
+        { photo: "1600132806370-bf17e65e942f", title: "Plan, budget, risk", topics: "Scheduling, budgeting, resources and risk.", description: "Builds the schedule and budget, plans resources and manages risk." },
+        { photo: "1541746972996-4e0b0f43e02a", title: "Choosing an approach", topics: "Agile, predictive and hybrid project approaches.", description: "Compares agile, predictive and hybrid delivery and when each fits." },
+        { photo: "1497366811353-6870744d04b2", title: "Governance and closure", topics: "Governance, monitoring, evaluation, project closure and lessons learned.", description: "Sets up governance, monitors and evaluates progress, and closes the project well." },
+      ],
+      frameworks: ["pm-methods", "iso-ms", "coso"],
+    },
+    {
+      number: "049",
+      photo: "1488229297570-58520851e868",
+      slug: "business-analytics-data-driven-decisions-and-performance-management",
+      title: "Business Analytics, Data-Driven Decisions & Performance Management",
+      level: "Advanced",
+      summary: "Turning business data into sound decisions and a performance system people trust.",
+      description:
+        "A course in analytics for managers. Learners start from business data and the analytical questions worth asking, then apply descriptive, diagnostic and predictive analytics. They design KPIs, dashboards and performance frameworks, and finish by using business intelligence to support evidence-based decisions and writing analytical reports that decision-makers can act on.",
+      outcomes: [
+        "Frame analytical questions and prepare business data to answer them.",
+        "Apply descriptive, diagnostic and predictive analytics.",
+        "Design KPIs, dashboards and a coherent performance framework.",
+        "Support evidence-based decisions with clear analytical reporting.",
+      ],
+      modules: [
+        { photo: "1544197150-b99a580bb7a8", title: "Data and questions", topics: "Business data foundations and analytical questions.", description: "Builds the foundations of business data and frames the questions analysis should answer." },
+        { photo: "1590283603385-17ffb3a7f29f", title: "Types of analytics", topics: "Descriptive, diagnostic and predictive analytics.", description: "Applies descriptive, diagnostic and predictive methods to real business problems." },
+        { photo: "1642790106117-e829e14a795f", title: "KPIs and dashboards", topics: "KPI design, dashboards and performance frameworks.", description: "Designs meaningful KPIs and dashboards within a coherent performance framework." },
+        { photo: "1491975474562-1f4e30bc9468", title: "Decisions and reporting", topics: "Business intelligence, evidence-based decisions and analytical reporting.", description: "Uses business intelligence to support decisions and reports findings clearly." },
+      ],
+      frameworks: ["aacsb", "strategy-literature", "methods-literature"],
+    },
+    {
+      number: "050",
+      photo: "1486406146926-c627a92ad1ab",
+      slug: "corporate-governance-enterprise-risk-and-business-sustainability",
+      title: "Corporate Governance, Enterprise Risk & Business Sustainability",
+      level: "Advanced",
+      summary: "Governing organisations well, managing risk across the enterprise and doing business responsibly.",
+      description:
+        "This course covers how organisations are directed and held to account. Learners study governance structures, accountability and ethics, then apply enterprise risk management and internal control using the COSO frameworks. They examine sustainability, ESG concepts and responsible business conduct, and finish by preparing governance reporting, assessing enterprise risk and shaping a corporate sustainability strategy.",
+      outcomes: [
+        "Explain governance structures, accountability and ethical duties.",
+        "Apply enterprise risk management and internal control frameworks.",
+        "Analyse sustainability and ESG issues and responsible business conduct.",
+        "Prepare governance reporting, risk assessments and a sustainability strategy.",
+      ],
+      modules: [
+        { photo: "1507679799987-c73779587ccf", title: "Governance and ethics", topics: "Governance structures, accountability and ethics.", description: "Examines boards, accountability and the ethical duties of those who direct organisations." },
+        { photo: "1460794418188-1bb7dba2720d", title: "Risk and control", topics: "Enterprise risk management and internal controls.", description: "Applies COSO enterprise risk management and internal control to an organisation." },
+        { photo: "1569163139599-0f4517e36f51", title: "Responsible business", topics: "Sustainability, ESG concepts and responsible business.", description: "Introduces sustainability, ESG and the OECD expectations of responsible business conduct." },
+        { photo: "1508514177221-188b1cf16e9d", title: "Reporting and strategy", topics: "Governance reporting, risk assessment and corporate sustainability strategy.", description: "Brings together governance reporting, risk assessment and a sustainability strategy." },
+      ],
+      frameworks: ["coso", "oecd-rbc", "un-sdgs"],
+    },
+  ],
+};
