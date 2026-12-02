@@ -1,0 +1,243 @@
+import type { CenterCurriculum } from "../academy-courses";
+
+/** Center 04 · Psychology & Behavioral Sciences · courses 031–040. */
+export const CENTER_04: CenterCurriculum = {
+  center: "psychology-behavioral-sciences",
+  school: "School of Psychology & Behavioral Sciences",
+  mandate:
+    "Provide scientific education in human behavior, cognition, psychological theory, behavioral research, organizational behavior, and applied behavioral science.",
+  frameworks: ["apa-education", "testing-standards", "psych-literature", "biopsychosocial", "cognitive-behavioral", "research-ethics"],
+  audience: ["Students and graduates building a foundation in psychology", "Educators, counsellors and helping professionals", "HR, people and organisational practitioners", "Researchers in the behavioural and social sciences"],
+  courses: [
+    {
+      number: "031",
+      photo: "1515187029135-18ee286d815b",
+      slug: "foundations-of-general-psychology-and-behavioral-science",
+      title: "Foundations of General Psychology & Behavioral Science",
+      level: "Foundation",
+      summary: "A scientific introduction to mind and behaviour, from its history to current research.",
+      description:
+        "The foundation course of the School of Psychology. Learners trace psychology from its historical roots through its major schools of thought, then examine the biological, cognitive and social foundations of behaviour. They study learning, motivation, emotion and personality, and finish by reading contemporary psychological research and seeing how it is applied in education, health, work and everyday life.",
+      outcomes: [
+        "Describe the history and major schools of psychology.",
+        "Explain behaviour in biological, cognitive and social terms.",
+        "Apply core concepts of learning, motivation, emotion and personality.",
+        "Read contemporary psychological research critically and identify its applications.",
+      ],
+      modules: [
+        { photo: "1519452635265-7b1fbfd1e4e0", title: "History and schools", topics: "Historical foundations and major schools of psychology.", description: "Traces psychology from philosophy and early laboratories through its major schools of thought." },
+        { photo: "1530497610245-94d3c16cda28", title: "Foundations of behaviour", topics: "Biological, cognitive and social foundations of behavior.", description: "Examines how biology, cognition and social context together shape behaviour." },
+        { photo: "1499209974431-9dddcece7f88", title: "Learning, motivation and emotion", topics: "Learning, motivation, emotion and personality.", description: "Introduces how people learn, what moves them to act, how emotions work and how personality differs." },
+        { photo: "1531482615713-2afd69097998", title: "Research and applications", topics: "Contemporary psychological research and applications.", description: "Reads current research and follows its application in education, health and work." },
+      ],
+      frameworks: ["apa-education", "psych-literature", "biopsychosocial"],
+    },
+    {
+      number: "032",
+      photo: "1474631245212-32dc3c8310c6",
+      slug: "cognitive-psychology-learning-and-memory",
+      title: "Cognitive Psychology, Learning & Memory",
+      level: "Intermediate",
+      summary: "How people attend, perceive, remember, reason and decide.",
+      description:
+        "This course explores the mind as an information-processing system. Learners study attention and perception, the systems of memory and how information is encoded and retrieved, and the processes behind language, reasoning, problem-solving and decision-making. They evaluate cognitive models against the research evidence and apply them to improve learning.",
+      outcomes: [
+        "Explain the processes of attention, perception and information processing.",
+        "Distinguish memory systems and the conditions for encoding and retrieval.",
+        "Analyse reasoning, problem-solving and decision-making, including common biases.",
+        "Evaluate cognitive models and apply them to learning.",
+      ],
+      modules: [
+        { photo: "1507413245164-6160d8298b31", title: "Attention and perception", topics: "Attention, perception and information processing.", description: "Examines how people select, perceive and process information from the world." },
+        { photo: "1470790376778-a9fbc86d70e2", title: "Memory", topics: "Memory systems, encoding and retrieval.", description: "Distinguishes the systems of memory and what helps or hinders encoding and retrieval." },
+        { photo: "1521737604893-d14cc237f11d", title: "Thinking and deciding", topics: "Language, reasoning, problem-solving and decision-making.", description: "Studies language, reasoning and problem-solving, and the heuristics and biases in decisions." },
+        { photo: "1553877522-43269d4ea984", title: "Models and applications", topics: "Cognitive models, learning applications and research evaluation.", description: "Evaluates cognitive models against evidence and applies them to learning." },
+      ],
+      frameworks: ["cognitive-behavioral", "psych-literature", "apa-education"],
+    },
+    {
+      number: "033",
+      photo: "1503919545889-aef636e10ad4",
+      slug: "developmental-psychology-across-the-lifespan",
+      title: "Developmental Psychology Across the Lifespan",
+      level: "Intermediate",
+      summary: "How people grow and change, from early childhood to later life.",
+      description:
+        "A lifespan view of human development. Learners compare the major developmental theories, then follow cognitive, social and emotional development through childhood, adolescence, adulthood and ageing. They examine how family, culture and other contexts shape development, account for individual differences, and apply developmental research to practice.",
+      outcomes: [
+        "Compare the major theories of human development.",
+        "Describe cognitive, social and emotional development at each life stage.",
+        "Explain how contexts and individual differences shape development.",
+        "Apply developmental research to education, care and policy.",
+      ],
+      modules: [
+        { photo: "1441974231531-c6227db76b6e", title: "Theories of development", topics: "Major theories of human development.", description: "Compares the major theories that explain how people develop." },
+        { photo: "1511632765486-a01980e01a18", title: "Domains of development", topics: "Cognitive, social and emotional development.", description: "Follows the growth of thinking, relationships and emotional life." },
+        { photo: "1516589178581-6cd7833ae3b2", title: "Across the lifespan", topics: "Development across childhood, adolescence, adulthood and aging.", description: "Traces the changes and transitions of each stage of life, from childhood to ageing." },
+        { photo: "1517486808906-6ca8b3f04846", title: "Contexts and differences", topics: "Developmental contexts, individual differences and research applications.", description: "Examines the contexts and individual differences that shape development and applies the research." },
+      ],
+      frameworks: ["biopsychosocial", "psych-literature", "research-ethics"],
+    },
+    {
+      number: "034",
+      photo: "1529156069898-49953e39b3ac",
+      slug: "social-psychology-and-interpersonal-behavior",
+      title: "Social Psychology & Interpersonal Behavior",
+      level: "Intermediate",
+      summary: "How people think about, influence and relate to one another.",
+      description:
+        "This course examines behaviour in its social setting. Learners study how people explain others' actions and form attitudes, how social influence, conformity and group processes work, and how identity, relationships, prejudice and intergroup relations develop. They read classic and contemporary social psychological research and apply it to real-world problems.",
+      outcomes: [
+        "Explain social cognition, attribution and the formation of attitudes.",
+        "Analyse social influence, conformity and group processes.",
+        "Examine identity, relationships, prejudice and intergroup behaviour.",
+        "Apply social psychological research to real-world problems.",
+      ],
+      modules: [
+        { photo: "1491438590914-bc09fcaaf77a", title: "Social cognition", topics: "Social cognition, attribution and attitudes.", description: "Examines how people perceive others, explain behaviour and form attitudes." },
+        { photo: "1560439514-4e9645039924", title: "Influence and groups", topics: "Social influence, conformity and group processes.", description: "Studies persuasion, conformity, obedience and the dynamics of groups." },
+        { photo: "1544027993-37dbfe43562a", title: "Identity and relationships", topics: "Identity, relationships, prejudice and intergroup behavior.", description: "Explores identity, close relationships, prejudice and relations between groups." },
+        { photo: "1528605248644-14dd04022da1", title: "Research and application", topics: "Social psychological research and real-world applications.", description: "Reads social psychological research and applies it to health, work and community issues." },
+      ],
+      frameworks: ["psych-literature", "research-ethics", "apa-education"],
+    },
+    {
+      number: "035",
+      photo: "1455642305367-68834a1da7ab",
+      slug: "personality-psychology-and-individual-differences",
+      title: "Personality Psychology & Individual Differences",
+      level: "Intermediate",
+      summary: "The theories, measures and limits of how we understand personality.",
+      description:
+        "A course on what makes people different and how psychology studies it. Learners examine the conceptual foundations of personality, compare trait, psychodynamic, humanistic and social-cognitive perspectives, and learn how personality and other individual differences are measured. They interpret personality research carefully, with attention to culture, context and the limits of what measures can tell us.",
+      outcomes: [
+        "Explain the conceptual foundations of personality psychology.",
+        "Compare trait, psychodynamic, humanistic and social-cognitive perspectives.",
+        "Describe how personality and individual differences are measured.",
+        "Interpret personality research with attention to context and limitations.",
+      ],
+      modules: [
+        { photo: "1474418397713-7ede21d49118", title: "Theories and concepts", topics: "Personality theories and conceptual foundations.", description: "Introduces what personality is and the questions personality theories try to answer." },
+        { photo: "1493836512294-502baa1986e2", title: "Major perspectives", topics: "Trait, psychodynamic, humanistic and social-cognitive perspectives.", description: "Compares the four major perspectives on personality and their evidence." },
+        { photo: "1586473219010-2ffc57b0d282", title: "Measurement", topics: "Personality measurement and individual differences.", description: "Examines how personality and other individual differences are assessed." },
+        { photo: "1518173946687-a4c8892bbd9f", title: "Interpretation and limits", topics: "Personality research, interpretation and contextual limitations.", description: "Interprets personality findings with care for culture, context and the limits of measurement." },
+      ],
+      frameworks: ["testing-standards", "psych-literature", "apa-education"],
+    },
+    {
+      number: "036",
+      photo: "1556484687-30636164638b",
+      slug: "behavioral-science-learning-theory-and-behavior-analysis",
+      title: "Behavioral Science, Learning Theory & Behavior Analysis",
+      level: "Intermediate",
+      summary: "The principles of behaviour and how to apply them ethically.",
+      description:
+        "This course introduces the science of behaviour and its applications. Learners study the foundations of behavioural science, classical and operant conditioning, and observational learning, reinforcement and the measurement of behaviour. They then consider how behavioural principles can be applied ethically in educational and organisational settings, with respect for autonomy and dignity.",
+      outcomes: [
+        "Explain the foundations and methods of behavioural science.",
+        "Distinguish classical and operant conditioning and their effects.",
+        "Measure behaviour and apply principles of reinforcement and observational learning.",
+        "Apply behavioural principles ethically in educational and organisational settings.",
+      ],
+      modules: [
+        { photo: "1469571486292-0ba58a3f068b", title: "Foundations", topics: "Foundations of behavioral science.", description: "Introduces the assumptions, methods and history of behavioural science." },
+        { photo: "1505576399279-565b52d4ac71", title: "Conditioning", topics: "Classical and operant conditioning.", description: "Examines how associations and consequences shape behaviour." },
+        { photo: "1529333166437-7750a6dd5a70", title: "Reinforcement and measurement", topics: "Observational learning, reinforcement and behavioral measurement.", description: "Studies learning by observation, schedules of reinforcement and how behaviour is measured." },
+        { photo: "1600880292203-757bb62b4baf", title: "Ethical application", topics: "Ethical applications of behavioral principles in educational and organizational contexts.", description: "Applies behavioural principles in schools and workplaces with attention to ethics and consent." },
+      ],
+      frameworks: ["cognitive-behavioral", "research-ethics", "psych-literature"],
+    },
+    {
+      number: "037",
+      photo: "1508830524289-0adcbe822b40",
+      slug: "psychological-research-measurement-and-assessment-literacy",
+      title: "Psychological Research, Measurement & Assessment Literacy",
+      level: "Advanced",
+      summary: "Designing psychological research and reading tests and scores responsibly.",
+      description:
+        "A course in the methods behind psychological knowledge. Learners design ethical psychological research, study psychometrics, test construction and measurement theory, and learn how reliability, validity and norms determine what a score means. They finish by considering responsible assessment practice, cultural fairness and the limitations every test carries.",
+      outcomes: [
+        "Design psychological research that meets ethical standards.",
+        "Explain psychometric principles and how tests are constructed.",
+        "Interpret reliability, validity and norms when reading scores.",
+        "Use and report assessments responsibly, with attention to culture and limitations.",
+      ],
+      modules: [
+        { photo: "1554475901-4538ddfbccc2", title: "Research design and ethics", topics: "Psychological research design and ethics.", description: "Plans psychological studies and the ethical protections they require." },
+        { photo: "1503676260728-1c00da094a0b", title: "Psychometrics", topics: "Psychometrics, test construction and measurement theory.", description: "Introduces measurement theory and the stages of building a psychological test." },
+        { photo: "1517048676732-d65bc937f952", title: "Reliability and validity", topics: "Reliability, validity, norms and interpretation.", description: "Shows how reliability, validity and norms determine what a score can mean." },
+        { photo: "1540575467063-178a50c2df87", title: "Responsible assessment", topics: "Responsible assessment, cultural considerations and limitations.", description: "Considers fairness across cultures, appropriate use and the limits of assessment." },
+      ],
+      frameworks: ["testing-standards", "research-ethics", "apa-education"],
+    },
+    {
+      number: "038",
+      photo: "1564325724739-bae0bd08762c",
+      slug: "neuroscience-brain-and-human-behavior",
+      title: "Neuroscience, Brain & Human Behavior",
+      level: "Advanced",
+      summary: "How the nervous system gives rise to thought, emotion and behaviour.",
+      description:
+        "This course connects behaviour to its biological basis. Learners study how the nervous system is organised and how neurons communicate, how brain systems support cognition and emotion, and how neuroplasticity underlies learning and memory. They close with contemporary behavioural neuroscience and a critical look at how its findings are applied and reported.",
+      outcomes: [
+        "Describe the organisation of the nervous system and neural communication.",
+        "Relate brain systems to cognition and emotion.",
+        "Explain neuroplasticity and its role in learning and memory.",
+        "Evaluate contemporary neuroscience research and its applications.",
+      ],
+      modules: [
+        { photo: "1576319155264-99536e0be1ee", title: "Neural communication", topics: "Nervous system organization and neural communication.", description: "Introduces the structure of the nervous system and how neurons signal." },
+        { photo: "1559757148-5c350d0d3c56", title: "Brain systems", topics: "Brain systems, cognition and emotion.", description: "Relates the major brain systems to thinking, feeling and acting." },
+        { photo: "1520206183501-b80df61043c2", title: "Plasticity and memory", topics: "Neuroplasticity, learning and memory.", description: "Explains how the brain changes with experience and consolidates learning, including during sleep." },
+        { photo: "1576091160399-112ba8d25d1d", title: "Contemporary neuroscience", topics: "Contemporary behavioral neuroscience and research applications.", description: "Reviews current behavioural neuroscience and evaluates how it is applied." },
+      ],
+      frameworks: ["biopsychosocial", "psych-literature", "research-ethics"],
+    },
+    {
+      number: "039",
+      photo: "1606857521015-7f9fcf423740",
+      slug: "industrial-organizational-psychology-and-workplace-behavior",
+      title: "Industrial-Organizational Psychology & Workplace Behavior",
+      level: "Intermediate",
+      summary: "Applying psychology to motivation, leadership, teams and work design.",
+      description:
+        "A course in psychology applied to work. Learners study the theories of organisational psychology and how workplaces operate as systems, then examine motivation, job attitudes and employee behaviour. They explore leadership, teams, organisational culture and change, and apply evidence to work design, organisational assessment and human resource practice.",
+      outcomes: [
+        "Explain organisational psychology theories and workplace systems.",
+        "Analyse motivation, job attitudes and employee behaviour.",
+        "Assess leadership, team dynamics, culture and change.",
+        "Apply evidence to work design, organisational assessment and HR practice.",
+      ],
+      modules: [
+        { photo: "1497366216548-37526070297c", title: "Workplace systems", topics: "Organizational psychology theories and workplace systems.", description: "Introduces I-O psychology and the workplace as a system of people, tasks and structures." },
+        { photo: "1515169067868-5387ec356754", title: "Motivation and attitudes", topics: "Motivation, job attitudes and employee behavior.", description: "Examines motivation, satisfaction, commitment and how employees behave at work." },
+        { photo: "1521791136064-7986c2920216", title: "Leadership and culture", topics: "Leadership, teams, organizational culture and change.", description: "Studies leadership, team effectiveness, organisational culture and change." },
+        { photo: "1600267175161-cfaa711b4a81", title: "Work design and HR", topics: "Work design, organizational assessment and evidence-based HR applications.", description: "Applies the evidence to job design, organisational assessment and HR decisions." },
+      ],
+      frameworks: ["psych-literature", "testing-standards", "research-ethics"],
+    },
+    {
+      number: "040",
+      photo: "1544367567-0f2fcb009e0b",
+      slug: "mental-health-literacy-wellbeing-and-psychological-science",
+      title: "Mental Health Literacy, Wellbeing & Psychological Science",
+      level: "Foundation",
+      summary: "Understanding mental health and wellbeing, and knowing the limits and where to refer.",
+      description:
+        "A course in mental health literacy grounded in psychological science. Learners build an accurate understanding of mental health and wellbeing, study stress, coping, resilience and psychosocial factors, and examine how mental health is promoted, problems prevented and people supported. It closes with evaluating evidence, respecting ethical boundaries, knowing when and how to refer, and strengthening community wellbeing. It is educational and does not train clinicians or replace professional care.",
+      outcomes: [
+        "Explain core concepts of mental health, wellbeing and psychological literacy.",
+        "Describe stress, coping, resilience and the psychosocial factors involved.",
+        "Outline approaches to promotion, prevention and support.",
+        "Evaluate claims, respect ethical boundaries and know when and where to refer.",
+      ],
+      modules: [
+        { photo: "1506126613408-eca07ce68773", title: "Mental health and wellbeing", topics: "Mental health concepts, wellbeing and psychological literacy.", description: "Builds an accurate, stigma-free understanding of mental health and wellbeing." },
+        { photo: "1541199249251-f713e6145474", title: "Stress and resilience", topics: "Stress, coping, resilience and psychosocial factors.", description: "Examines stress, ways of coping, resilience and the psychosocial factors involved." },
+        { photo: "1564121211835-e88c852648ab", title: "Promotion and support", topics: "Mental health promotion, prevention and support systems.", description: "Outlines how mental health is promoted, problems prevented and people supported." },
+        { photo: "1505455184862-554165e5f6ba", title: "Boundaries and community", topics: "Evidence evaluation, ethical boundaries, referral awareness and community wellbeing.", description: "Evaluates claims, sets ethical boundaries, explains referral and strengthens community wellbeing." },
+      ],
+      frameworks: ["biopsychosocial", "research-ethics", "apa-education"],
+    },
+  ],
+};

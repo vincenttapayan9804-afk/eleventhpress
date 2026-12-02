@@ -1,0 +1,243 @@
+import type { CenterCurriculum } from "../academy-courses";
+
+/** Center 03 · Education & Teaching · courses 021–030. */
+export const CENTER_03: CenterCurriculum = {
+  center: "education-teaching",
+  school: "School of Education & Teaching",
+  mandate:
+    "Prepare educators, instructional designers, curriculum developers, educational researchers, and lifelong learners to design, deliver, and evaluate quality learning experiences.",
+  frameworks: ["unesco-ict-cft", "unesco-ai-cft", "unesco-gced", "oecd-compass", "blooms-revised", "udl", "teacher-standards"],
+  audience: ["Teachers and lecturers at every level", "Instructional designers and curriculum developers", "School and academic leaders", "Educational researchers and teacher educators"],
+  courses: [
+    {
+      number: "021",
+      photo: "1509869175650-a1d97972541a",
+      slug: "foundations-of-educational-theory-and-learning-sciences",
+      title: "Foundations of Educational Theory & Learning Sciences",
+      level: "Foundation",
+      summary: "The ideas about learning that every teaching decision rests on.",
+      description:
+        "The foundation course of the School of Education. Learners trace how philosophy and sociology have shaped what schools are for, then work through the major theories of learning, from behaviourism and cognitivism to constructivism and social learning. They examine how learners develop, what motivates them and how they regulate their own thinking, and finish with the contemporary learning sciences and what the evidence says about effective teaching.",
+      outcomes: [
+        "Explain the philosophical and social purposes that shape education systems.",
+        "Compare the major theories of learning and what each implies for teaching.",
+        "Apply concepts of cognitive development, motivation and metacognition to learners.",
+        "Use findings from the learning sciences to justify teaching choices.",
+      ],
+      modules: [
+        { photo: "1472173148041-00294f0814a2", title: "Philosophy and sociology", topics: "Philosophy and sociology of education.", description: "Examines the aims of education and how schooling reflects and reshapes society." },
+        { photo: "1524178232363-1fb2b075b655", title: "Theories of learning", topics: "Behaviorism, cognitivism, constructivism and social learning.", description: "Compares the major learning theories and the classroom practices that follow from each." },
+        { photo: "1516534775068-ba3e7458af70", title: "Development and motivation", topics: "Cognitive development, motivation and metacognition.", description: "Explores how learners develop, what drives their effort and how they monitor their own understanding." },
+        { photo: "1596495577886-d920f1fb7238", title: "The learning sciences", topics: "Contemporary learning sciences and evidence-informed teaching.", description: "Reviews current research on how people learn and turns it into principles for teaching." },
+      ],
+      frameworks: ["oecd-compass", "blooms-revised", "teacher-standards"],
+    },
+    {
+      number: "022",
+      photo: "1506784983877-45594efa4cbe",
+      slug: "curriculum-design-development-and-evaluation",
+      title: "Curriculum Design, Development & Evaluation",
+      level: "Intermediate",
+      summary: "Designing coherent curricula, from learning outcomes to continuous improvement.",
+      description:
+        "A practical course in building a curriculum that holds together. Learners study curriculum theory and models, analyse needs and standards, and write competencies and learning outcomes that can be taught and assessed. They map and sequence content so that teaching, learning activities and assessment align, then plan how a curriculum will be implemented, evaluated and improved over time.",
+      outcomes: [
+        "Select and justify a curriculum model for a given context.",
+        "Translate needs and standards into clear competencies and learning outcomes.",
+        "Map and sequence a curriculum so that outcomes, activities and assessment align.",
+        "Design an evaluation and improvement plan for a curriculum in use.",
+      ],
+      modules: [
+        { photo: "1498243691581-b145c3f54a5a", title: "Curriculum theory", topics: "Curriculum theory, models and design principles.", description: "Surveys the main curriculum traditions and models and the principles of good design." },
+        { photo: "1454165804606-c3d57bc86b40", title: "Needs and outcomes", topics: "Needs analysis, standards, competencies and learning outcomes.", description: "Moves from needs and standards to measurable competencies and learning outcomes." },
+        { photo: "1557804506-669a67965ba0", title: "Mapping and alignment", topics: "Curriculum mapping, sequencing and instructional alignment.", description: "Maps outcomes across a programme and sequences content so that teaching and assessment align." },
+        { photo: "1519389950473-47ba0277781c", title: "Evaluation and improvement", topics: "Curriculum evaluation, implementation and continuous improvement.", description: "Plans implementation and uses evaluation evidence to improve a curriculum over time." },
+      ],
+      frameworks: ["blooms-revised", "oecd-compass", "teacher-standards"],
+    },
+    {
+      number: "023",
+      photo: "1499951360447-b19be8fe80f5",
+      slug: "instructional-design-and-learning-experience-development",
+      title: "Instructional Design & Learning Experience Development",
+      level: "Intermediate",
+      summary: "Designing, building and testing learning experiences that work.",
+      description:
+        "This course takes learners through the full instructional design process. Starting from ADDIE and core design principles, they analyse learners, write objectives and choose instructional strategies. They then develop learning materials and multimedia with assessment built in, prototype their designs, test them with real users and evaluate whether the learning experience achieves its aims.",
+      outcomes: [
+        "Apply ADDIE and established design principles to a learning need.",
+        "Analyse learners and write objectives that drive strategy choices.",
+        "Develop materials and multimedia with integrated assessment.",
+        "Prototype, usability-test and evaluate a learning experience.",
+      ],
+      modules: [
+        { photo: "1512314889357-e157c22f938d", title: "Design principles and ADDIE", topics: "Instructional design principles and ADDIE.", description: "Introduces systematic instructional design and the phases of the ADDIE model." },
+        { photo: "1530099486328-e021101a494a", title: "Learners and strategies", topics: "Learner analysis, objectives and instructional strategies.", description: "Analyses learners and their context and matches objectives to instructional strategies." },
+        { photo: "1478720568477-152d9b164e26", title: "Materials and multimedia", topics: "Learning materials, multimedia and assessment integration.", description: "Develops learning materials and multimedia and builds assessment into the design." },
+        { photo: "1590402494682-cd3fb53b1f70", title: "Prototyping and testing", topics: "Prototyping, usability testing and instructional evaluation.", description: "Builds prototypes, tests them with learners and evaluates their effectiveness." },
+      ],
+      frameworks: ["blooms-revised", "udl", "unesco-ict-cft"],
+    },
+    {
+      number: "024",
+      photo: "1580582932707-520aed937b7b",
+      slug: "educational-assessment-measurement-and-evaluation",
+      title: "Educational Assessment, Measurement & Evaluation",
+      level: "Intermediate",
+      summary: "Assessment that is valid, reliable and useful for improving learning.",
+      description:
+        "A rigorous introduction to how learning is measured and judged. Learners study the principles of validity and reliability, compare formative, summative, diagnostic and authentic assessment, and build rubrics and tests whose items they can analyse. The course closes with learning analytics: how to interpret assessment evidence responsibly and turn it into plans for improvement.",
+      outcomes: [
+        "Evaluate assessments against principles of validity, reliability and fairness.",
+        "Choose formative, summative, diagnostic or authentic assessment for a purpose.",
+        "Construct rubrics and tests and interpret item-analysis results.",
+        "Interpret assessment and analytics data to plan improvement.",
+      ],
+      modules: [
+        { photo: "1453928582365-b6ad33cbcf64", title: "Assessment principles", topics: "Assessment principles, validity and reliability.", description: "Sets out what makes an assessment valid, reliable and fair." },
+        { photo: "1610484826967-09c5720778c7", title: "Types of assessment", topics: "Formative, summative, diagnostic and authentic assessment.", description: "Compares the purposes and designs of the main forms of assessment." },
+        { photo: "1494172961521-33799ddd43a5", title: "Rubrics and tests", topics: "Rubric development, test construction and item analysis.", description: "Builds rubrics and tests and uses item analysis to improve them." },
+        { photo: "1580894908361-967195033215", title: "Analytics and improvement", topics: "Learning analytics, assessment interpretation and improvement planning.", description: "Interprets assessment and learning analytics data and turns findings into action." },
+      ],
+      frameworks: ["testing-standards", "blooms-revised", "teacher-standards"],
+    },
+    {
+      number: "025",
+      photo: "1531206715517-5c0ba140b2b8",
+      slug: "inclusive-education-accessibility-and-universal-design-for-learning",
+      title: "Inclusive Education, Accessibility & Universal Design for Learning",
+      level: "Intermediate",
+      summary: "Designing teaching and institutions so that every learner can take part.",
+      description:
+        "This course equips educators to remove barriers to learning. Learners examine inclusion, equity and access as principles and as policy, then apply the Universal Design for Learning framework to make instruction accessible from the start. They practise differentiation and learner support, design inclusive assessment, and evaluate accessibility across a course or institution.",
+      outcomes: [
+        "Explain inclusion, equity and access and identify barriers to learning.",
+        "Apply UDL principles to design accessible instruction.",
+        "Plan differentiated instruction and appropriate learner support.",
+        "Design inclusive assessment and evaluate accessibility at institutional level.",
+      ],
+      modules: [
+        { photo: "1564981797816-1043664bf78d", title: "Inclusion and equity", topics: "Inclusion, equity and educational access.", description: "Examines inclusion and equity as principles and the barriers that limit access to education." },
+        { photo: "1498050108023-c5249f4df085", title: "Universal Design for Learning", topics: "UDL principles and accessible instructional design.", description: "Applies the UDL principles to design instruction that is accessible from the outset." },
+        { photo: "1522881193457-37ae97c905bf", title: "Differentiation and support", topics: "Differentiated instruction and learner support.", description: "Adapts content, process and support to the needs of individual learners." },
+        { photo: "1562774053-701939374585", title: "Inclusive institutions", topics: "Inclusive assessment, accessibility evaluation and institutional implementation.", description: "Designs inclusive assessment and evaluates and improves accessibility across an institution." },
+      ],
+      frameworks: ["udl", "unesco-gced", "teacher-standards"],
+    },
+    {
+      number: "026",
+      photo: "1521587760476-6c12a4b040da",
+      slug: "educational-research-and-evidence-based-teaching",
+      title: "Educational Research & Evidence-Based Teaching",
+      level: "Advanced",
+      summary: "Investigating teaching and learning, and using the evidence to improve practice.",
+      description:
+        "A course for educators who want to research their own practice and use research well. Learners frame questions within the main educational research paradigms, design classroom inquiry, action research and programme evaluation, and collect and interpret educational data. They finish by turning evidence into instructional improvement and sharing what they have learned with colleagues and the wider profession.",
+      outcomes: [
+        "Frame educational research questions within an appropriate paradigm.",
+        "Design classroom inquiry, action research or programme evaluation.",
+        "Collect and interpret educational data with appropriate care.",
+        "Use evidence to improve instruction and disseminate findings.",
+      ],
+      modules: [
+        { photo: "1515378791036-0648a3ef77b2", title: "Paradigms and questions", topics: "Educational research paradigms and questions.", description: "Introduces the research paradigms used in education and how to frame good questions." },
+        { photo: "1542744173-8e7e53415bb0", title: "Inquiry and evaluation", topics: "Classroom inquiry, action research and program evaluation.", description: "Designs practitioner inquiry, cycles of action research and programme evaluations." },
+        { photo: "1559526324-4b87b5e36e44", title: "Data and interpretation", topics: "Educational data collection and interpretation.", description: "Collects qualitative and quantitative educational data and interprets it soundly." },
+        { photo: "1475721027785-f74eccf877e2", title: "Improvement and dissemination", topics: "Evidence-based instructional improvement and research dissemination.", description: "Turns findings into changes in practice and communicates them to others." },
+      ],
+      frameworks: ["research-ethics", "methods-literature", "teacher-standards"],
+    },
+    {
+      number: "027",
+      photo: "1543269664-56d93c1b41a6",
+      slug: "educational-technology-and-digital-pedagogy",
+      title: "Educational Technology & Digital Pedagogy",
+      level: "Intermediate",
+      summary: "Using digital tools with purpose, from the LMS to technology-enhanced feedback.",
+      description:
+        "This course helps educators integrate technology in ways that improve learning rather than decorate it. Learners design digital learning environments, work with learning management systems, digital content and collaborative tools, and use technology to assess learners and give feedback. They then evaluate digital pedagogy for effectiveness and accessibility and plan responsible innovation.",
+      outcomes: [
+        "Design a digital learning environment that serves clear pedagogical aims.",
+        "Use an LMS, digital content and collaboration tools effectively.",
+        "Apply technology to assessment and feedback.",
+        "Evaluate digital pedagogy for effectiveness, accessibility and innovation.",
+      ],
+      modules: [
+        { photo: "1527689368864-3a821dbccc34", title: "Digital learning environments", topics: "Digital learning environments and technology integration.", description: "Designs digital learning environments and integrates technology with a pedagogical purpose." },
+        { photo: "1522071820081-009f0129c71c", title: "LMS and collaboration", topics: "LMS, digital content and collaborative learning.", description: "Builds courses in a learning management system and supports online collaboration." },
+        { photo: "1486312338219-ce68d2c6f44d", title: "Assessment and feedback", topics: "Technology-enhanced assessment and feedback.", description: "Uses digital tools to assess learning and give timely, useful feedback." },
+        { photo: "1559136555-9303baea8ebd", title: "Evaluation and innovation", topics: "Digital pedagogy evaluation, accessibility and learning innovation.", description: "Evaluates digital pedagogy, checks accessibility and plans considered innovation." },
+      ],
+      frameworks: ["unesco-ict-cft", "udl", "digcomp"],
+    },
+    {
+      number: "028",
+      photo: "1677442136019-21780ecad995",
+      slug: "artificial-intelligence-in-teaching-and-learning",
+      title: "Artificial Intelligence in Teaching & Learning",
+      level: "Advanced",
+      summary: "Using AI in education with competence, ethics and human agency.",
+      description:
+        "An applied course on artificial intelligence for educators. Learners build a working understanding of AI and its educational uses, study the UNESCO AI competencies for teachers and the ethics of human agency, and use AI to support instructional design, assessment and feedback. The course closes with governance: protecting learner privacy, evaluating AI tools and implementing them responsibly.",
+      outcomes: [
+        "Explain how AI systems work and where they help or harm learning.",
+        "Apply the UNESCO AI competencies and keep human judgement central.",
+        "Use AI to support instructional design, assessment and feedback.",
+        "Plan governance, privacy safeguards and evaluation for AI in education.",
+      ],
+      modules: [
+        { photo: "1655720828018-edd2daec9349", title: "AI foundations", topics: "AI foundations and educational applications.", description: "Introduces how AI systems work and the ways they are used in education." },
+        { photo: "1485827404703-89b55fcc595e", title: "Competencies and ethics", topics: "UNESCO AI competencies, ethics and human agency.", description: "Works through the UNESCO AI competencies for teachers and the ethics of human agency." },
+        { photo: "1620712943543-bcc4688e7485", title: "AI-assisted teaching", topics: "AI-assisted instructional design, assessment and feedback.", description: "Uses AI tools to support design, assessment and feedback while checking their output." },
+        { photo: "1617791160505-6f00504e3519", title: "Governance and privacy", topics: "AI governance, learner privacy, evaluation and responsible implementation.", description: "Sets policies for privacy, evaluation and the responsible adoption of AI." },
+      ],
+      frameworks: ["unesco-ai-cft", "unesco-ai-ethics", "unesco-ict-cft"],
+    },
+    {
+      number: "029",
+      photo: "1525921429624-479b6a26d84d",
+      slug: "educational-leadership-governance-and-institutional-improvement",
+      title: "Educational Leadership, Governance & Institutional Improvement",
+      level: "Advanced",
+      summary: "Leading schools and institutions through planning, quality assurance and change.",
+      description:
+        "A course for current and aspiring academic leaders. Learners study theories of educational leadership and the structures that govern institutions, then practise strategic planning, management and resource allocation. They design quality assurance and institutional evaluation with stakeholders in mind, and lead change and organisational development through a credible improvement plan.",
+      outcomes: [
+        "Analyse leadership approaches and governance structures in education.",
+        "Develop a strategic plan with realistic resource allocation.",
+        "Design quality assurance and institutional evaluation processes.",
+        "Lead change through an evidence-based improvement plan.",
+      ],
+      modules: [
+        { photo: "1492538368677-f6e0afe31dcc", title: "Leadership and governance", topics: "Educational leadership theories and governance structures.", description: "Examines leadership theories and how educational institutions are governed." },
+        { photo: "1522202176988-66273c2fd55f", title: "Planning and management", topics: "Strategic planning, school management and resource allocation.", description: "Builds strategic plans and allocates people, time and budget to deliver them." },
+        { photo: "1556761175-b413da4baf72", title: "Quality and stakeholders", topics: "Quality assurance, institutional evaluation and stakeholder engagement.", description: "Designs quality assurance and evaluation processes that engage stakeholders." },
+        { photo: "1558403194-611308249627", title: "Change and improvement", topics: "Change management, organizational development and improvement planning.", description: "Leads change and organisational development through a structured improvement plan." },
+      ],
+      frameworks: ["teacher-standards", "oecd-compass", "iso-ms"],
+    },
+    {
+      number: "030",
+      photo: "1541339907198-e08756dedf3f",
+      slug: "teaching-practicum-design-and-professional-development",
+      title: "Teaching Practicum Design & Professional Development",
+      level: "Intermediate",
+      summary: "Growing as a teacher through practice, observation, mentoring and reflection.",
+      description:
+        "This course supports teachers in developing their practice in a structured way. Learners map professional teaching competencies and adopt habits of reflective practice, plan and facilitate lessons, and observe and are observed. They take part in mentoring, coaching and professional learning communities and build a teaching portfolio that uses evidence to plan their continuing development.",
+      outcomes: [
+        "Assess their practice against professional teaching competencies.",
+        "Plan and facilitate lessons and learn from structured observation.",
+        "Use mentoring, coaching and professional learning communities.",
+        "Build a teaching portfolio and an evidence-based development plan.",
+      ],
+      modules: [
+        { photo: "1489533119213-66a5cd877091", title: "Competencies and reflection", topics: "Professional teaching competencies and reflective practice.", description: "Maps professional teaching competencies and builds habits of reflective practice." },
+        { photo: "1544531586-fde5298cdd40", title: "Planning and observation", topics: "Lesson planning, classroom facilitation and instructional observation.", description: "Plans and facilitates lessons and uses observation to improve them." },
+        { photo: "1529070538774-1843cb3265df", title: "Mentoring and communities", topics: "Mentoring, coaching and professional learning communities.", description: "Draws on mentoring, coaching and peer communities to develop practice." },
+        { photo: "1546410531-bb4caa6b424d", title: "Portfolio and development", topics: "Teaching portfolio development, evidence-based reflection and professional development planning.", description: "Assembles a teaching portfolio and plans further development from the evidence." },
+      ],
+      frameworks: ["teacher-standards", "unesco-ict-cft", "blooms-revised"],
+    },
+  ],
+};
