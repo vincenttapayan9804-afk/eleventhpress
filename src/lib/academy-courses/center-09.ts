@@ -1,0 +1,243 @@
+import type { CenterCurriculum } from "../academy-courses";
+
+/** Center 09 · Law & International Studies · courses 081–090. */
+export const CENTER_09: CenterCurriculum = {
+  center: "law-international-studies",
+  school: "School of Law & International Studies",
+  mandate:
+    "Develop legal literacy, legal research capabilities, understanding of international legal systems, institutional governance, human rights, and regulatory analysis.",
+  frameworks: ["udhr", "un-charter", "intl-treaties", "ilc", "uncitral", "ihl", "national-legal"],
+  audience: ["Learners building a first understanding of law and legal systems", "Researchers, analysts and students preparing legal or policy work", "Public servants, compliance officers and NGO staff who apply legal rules", "Professionals working across borders who need to read international law"],
+  courses: [
+    {
+      number: "081",
+      photo: "1436450412740-6b988f486c6b",
+      slug: "foundations-of-legal-systems-and-jurisprudence",
+      title: "Foundations of Legal Systems & Jurisprudence",
+      level: "Foundation",
+      summary: "What law is, where it comes from and how legal systems reason.",
+      description:
+        "The foundation course of the School of Law & International Studies. Learners examine the nature, sources and functions of law, then compare the world's main legal families: civil law, common law and mixed systems. They study the great schools of jurisprudence, from natural law and legal positivism to legal realism, and finish by analysing how courts and other legal institutions interpret rules and reason comparatively.",
+      outcomes: [
+        "Explain the nature, sources and social functions of law.",
+        "Compare civil law, common law and mixed legal systems.",
+        "Distinguish the main schools of jurisprudence and their arguments.",
+        "Analyse how legal institutions interpret and apply rules.",
+      ],
+      modules: [
+        { photo: "1589829545856-d10d557cf95f", title: "Nature and sources of law", topics: "Nature, sources and functions of law.", description: "Explores what makes a rule a legal rule, where law comes from and the functions it serves in society." },
+        { photo: "1488747279002-c8523379faaa", title: "The world's legal systems", topics: "Civil law, common law and mixed legal systems.", description: "Compares the structure, sources and methods of civil law, common law and mixed legal systems." },
+        { photo: "1479142506502-19b3a3b7ff33", title: "Schools of jurisprudence", topics: "Legal positivism, natural law, legal realism and jurisprudence.", description: "Examines legal positivism, natural law, legal realism and the debates that divide them." },
+        { photo: "1589578527966-fdac0f44566c", title: "Interpretation and comparison", topics: "Legal institutions, interpretation and comparative legal reasoning.", description: "Studies legal institutions, methods of interpretation and the techniques of comparative legal reasoning." },
+      ],
+      frameworks: ["national-legal", "udhr", "un-charter"],
+    },
+    {
+      number: "082",
+      photo: "1505664063603-28e48ca204eb",
+      slug: "legal-research-case-analysis-and-academic-legal-writing",
+      title: "Legal Research, Case Analysis & Academic Legal Writing",
+      level: "Intermediate",
+      summary: "Find the law, read it closely and write about it with precision.",
+      description:
+        "A practical course in the core skills of legal scholarship. Learners frame researchable legal questions and build search strategies, then work with statutes, case law, regulations and secondary authorities. They brief cases, follow judicial reasoning and carry out doctrinal analysis, and finish by producing properly cited research memoranda and academic legal writing.",
+      outcomes: [
+        "Frame legal research questions and plan a research strategy.",
+        "Locate and weigh primary and secondary legal authorities.",
+        "Brief cases and analyse legal reasoning and doctrine.",
+        "Write cited research memoranda and academic legal papers.",
+      ],
+      modules: [
+        { photo: "1611348586804-61bf6c080437", title: "Research questions and strategy", topics: "Legal research questions, sources and research strategies.", description: "Turns a legal problem into a researchable question and plans how to find the authorities that answer it." },
+        { photo: "1544377193-33dcf4d68fb5", title: "Primary and secondary authorities", topics: "Statutes, case law, regulations and secondary authorities.", description: "Works with statutes, case law and regulations, and uses commentaries and journals to interpret them." },
+        { photo: "1575505586569-646b2ca898fc", title: "Case briefing and doctrine", topics: "Case briefing, legal reasoning and doctrinal analysis.", description: "Practises briefing judgments, tracing the court's reasoning and analysing legal doctrine." },
+        { photo: "1521791055366-0d553872125f", title: "Citation and legal writing", topics: "Legal citation, research memoranda and academic legal writing.", description: "Covers legal citation, the research memorandum and the conventions of academic legal writing." },
+      ],
+      frameworks: ["national-legal", "intl-treaties", "chicago"],
+    },
+    {
+      number: "083",
+      photo: "1516738901171-8eb4fc13bd20",
+      slug: "international-public-law-and-global-legal-institutions",
+      title: "International Public Law & Global Legal Institutions",
+      level: "Advanced",
+      summary: "The rules, actors and institutions that govern relations between states.",
+      description:
+        "An advanced study of public international law. Learners work through its sources and general principles, then examine statehood, jurisdiction, sovereignty and the responsibility of states for wrongful acts. They study international organisations, the law of treaties and peaceful dispute settlement, and finish by interpreting international legal texts and analysing contemporary cases.",
+      outcomes: [
+        "Identify the sources and general principles of international law.",
+        "Analyse statehood, jurisdiction, sovereignty and state responsibility.",
+        "Explain how treaties, international organisations and tribunals work.",
+        "Interpret international legal texts and analyse current cases.",
+      ],
+      modules: [
+        { photo: "1589216532372-1c2a367900d9", title: "Sources and principles", topics: "Sources and principles of public international law.", description: "Studies treaties, custom, general principles and the subsidiary means of determining international law." },
+        { photo: "1529655683826-aba9b3e77383", title: "States and responsibility", topics: "Statehood, jurisdiction, sovereignty and responsibility.", description: "Examines statehood, jurisdiction and sovereignty, and when states are responsible for wrongful acts." },
+        { photo: "1499856871958-5b9627545d1a", title: "Organisations and dispute settlement", topics: "International organizations, treaties and dispute settlement.", description: "Covers international organisations, the law of treaties and courts, tribunals and other means of settling disputes." },
+        { photo: "1506973035872-a4ec16b8e8d9", title: "Interpretation and case analysis", topics: "International legal interpretation and contemporary case analysis.", description: "Applies the rules of treaty interpretation to contemporary international legal cases." },
+      ],
+      frameworks: ["un-charter", "ilc", "intl-treaties", "ihl"],
+    },
+    {
+      number: "084",
+      photo: "1582213782179-e0d53f98f2ca",
+      slug: "human-rights-law-and-international-human-rights-systems",
+      title: "Human Rights Law & International Human Rights Systems",
+      level: "Intermediate",
+      summary: "How human rights are defined, protected and enforced around the world.",
+      description:
+        "A course on the law and practice of human rights. Learners study the concepts and moral foundations of human rights, then the universal and regional instruments that codify them. They examine treaty bodies, special procedures and other accountability mechanisms, and finish by researching human rights questions and analysing the challenges of putting rights into practice.",
+      outcomes: [
+        "Explain the concepts and normative foundations of human rights.",
+        "Navigate the universal and regional human rights instruments.",
+        "Describe how treaty bodies and monitoring mechanisms hold states to account.",
+        "Research human rights problems and assess implementation.",
+      ],
+      modules: [
+        { photo: "1574482620826-40685ca5ebd2", title: "Concepts and foundations", topics: "Human rights concepts and normative foundations.", description: "Explores dignity, universality and the philosophical and historical foundations of human rights." },
+        { photo: "1509356843151-3e7d96241e11", title: "Universal and regional instruments", topics: "Universal and regional human rights instruments.", description: "Surveys the International Bill of Human Rights, the core treaties and the regional systems." },
+        { photo: "1526666923127-b2970f64b422", title: "Monitoring and accountability", topics: "Treaty bodies, monitoring mechanisms and accountability.", description: "Examines treaty bodies, periodic review, special procedures and regional courts." },
+        { photo: "1507209696998-3c532be9b2b5", title: "Research and implementation", topics: "Human rights research, policy analysis and implementation challenges.", description: "Researches human rights questions and analyses the policy challenges of implementation." },
+      ],
+      frameworks: ["udhr", "un-human-rights", "intl-treaties", "ihl"],
+    },
+    {
+      number: "085",
+      photo: "1605371924599-2d0365da1ae0",
+      slug: "international-trade-commercial-law-and-regulatory-frameworks",
+      title: "International Trade, Commercial Law & Regulatory Frameworks",
+      level: "Intermediate",
+      summary: "The law that moves goods, services and contracts across borders.",
+      description:
+        "An introduction to commercial and international trade law. Learners study the foundations of commercial law and the institutions of the world trading system, then international sales contracts and harmonised commercial rules. They examine commercial regulation, compliance and cross-border transactions, and finish by comparing trade law regimes and analysing international commercial cases.",
+      outcomes: [
+        "Explain the foundations of commercial and international trade law.",
+        "Analyse international sales contracts and the institutions of trade.",
+        "Identify the regulatory and compliance issues in cross-border transactions.",
+        "Compare trade law regimes through international commercial cases.",
+      ],
+      modules: [
+        { photo: "1580674285054-bed31e145f59", title: "Commercial and trade law foundations", topics: "Foundations of commercial and international trade law.", description: "Introduces the principles of commercial law and the architecture of the international trading system." },
+        { photo: "1566576721346-d4a3b4eaeb55", title: "Sales, contracts and institutions", topics: "International sales, contracts and trade institutions.", description: "Studies international sales and contracts, harmonised rules and the institutions that govern trade." },
+        { photo: "1519003722824-194d4455a60c", title: "Regulation and cross-border deals", topics: "Commercial regulation, compliance and cross- border transactions.", description: "Covers commercial regulation, compliance obligations and the legal structure of cross-border transactions." },
+        { photo: "1593113598332-cd288d649433", title: "Comparative commercial cases", topics: "Comparative trade law and international commercial case analysis.", description: "Compares trade law regimes and analyses international commercial disputes." },
+      ],
+      frameworks: ["uncitral", "intl-treaties", "national-legal"],
+    },
+    {
+      number: "086",
+      photo: "1453945619913-79ec89a82c51",
+      slug: "constitutional-law-public-institutions-and-administrative-governance",
+      title: "Constitutional Law, Public Institutions & Administrative Governance",
+      level: "Intermediate",
+      summary: "How constitutions organise power and how public institutions are held to account.",
+      description:
+        "A study of constitutional and administrative law. Learners examine constitutionalism, state structures and the separation of powers, then fundamental rights and the methods of constitutional interpretation. They study administrative institutions, public accountability and judicial review, and finish by comparing constitutional systems and researching questions of governance.",
+      outcomes: [
+        "Explain constitutionalism, state structures and the separation of powers.",
+        "Analyse fundamental rights and approaches to constitutional interpretation.",
+        "Assess how administrative action is controlled through accountability and review.",
+        "Compare constitutional systems and research governance questions.",
+      ],
+      modules: [
+        { photo: "1589994965851-a8f479c573a9", title: "Constitutional structures", topics: "Constitutionalism, state structures and separation of powers.", description: "Examines constitutionalism, forms of state and how constitutions separate and balance power." },
+        { photo: "1500937386664-56d1dfef3854", title: "Rights and interpretation", topics: "Fundamental rights and constitutional interpretation.", description: "Studies fundamental rights and the competing methods courts use to interpret constitutions." },
+        { photo: "1593115057322-e94b77572f20", title: "Administrative accountability", topics: "Administrative institutions, public accountability and judicial review.", description: "Covers administrative institutions, public accountability and the judicial review of government action." },
+        { photo: "1520939817895-060bdaf4fe1b", title: "Comparative constitutional research", topics: "Comparative constitutional analysis and governance research.", description: "Compares constitutional systems and develops research on governance and institutions." },
+      ],
+      frameworks: ["national-legal", "udhr", "public-admin-literature"],
+    },
+    {
+      number: "087",
+      photo: "1585776245991-cf89dd7fc73a",
+      slug: "intellectual-property-copyright-and-digital-rights",
+      title: "Intellectual Property, Copyright & Digital Rights",
+      level: "Intermediate",
+      summary: "Who owns ideas, creative works and data, and how they can be shared.",
+      description:
+        "A course on intellectual property and digital rights. Learners study the principles and categories of intellectual property, then copyright, authorship and licensing in depth. They examine trademarks, patents, digital works and the ownership of research, and finish by analysing IP governance, open licensing and the rights that shape scholarly publishing.",
+      outcomes: [
+        "Explain the principles and main categories of intellectual property.",
+        "Apply copyright, authorship and licensing rules to creative works.",
+        "Distinguish trademarks, patents and rights in digital and research outputs.",
+        "Analyse open licensing and publishing-related rights.",
+      ],
+      modules: [
+        { photo: "1566127444979-b3d2b654e3d7", title: "Principles and categories", topics: "Intellectual property principles and legal categories.", description: "Introduces the purposes of intellectual property and its main legal categories." },
+        { photo: "1559523161-0fc0d8b38a7a", title: "Copyright and licensing", topics: "Copyright, authorship and licensing.", description: "Studies copyright, authorship, exceptions and how licences grant permission to use works." },
+        { photo: "1590069261209-f8e9b8642343", title: "Trademarks, patents and digital works", topics: "Trademarks, patents, digital works and research ownership.", description: "Covers trademarks and patents, rights in digital works and who owns research outputs." },
+        { photo: "1531403009284-440f080d1e12", title: "Open licensing and publishing rights", topics: "IP governance, open licensing and publishing- related rights analysis.", description: "Analyses IP governance, open licences such as Creative Commons and rights in scholarly publishing." },
+      ],
+      frameworks: ["intl-treaties", "creative-commons", "open-access", "national-legal"],
+    },
+    {
+      number: "088",
+      photo: "1502602898657-3e91760cbb34",
+      slug: "international-relations-diplomacy-and-treaty-studies",
+      title: "International Relations, Diplomacy & Treaty Studies",
+      level: "Intermediate",
+      summary: "How states negotiate, make treaties and cooperate through diplomacy.",
+      description:
+        "A course at the meeting point of law and international relations. Learners trace diplomatic history and the main theories of international relations, then study how treaties are formed, interpreted and implemented. They examine diplomatic negotiation, international cooperation and multilateral institutions, and finish by researching treaties and analysing diplomatic case studies.",
+      outcomes: [
+        "Relate diplomatic history to the main theories of international relations.",
+        "Explain how treaties are formed, interpreted and implemented.",
+        "Analyse negotiation and cooperation in multilateral institutions.",
+        "Research treaties and evaluate diplomatic case studies.",
+      ],
+      modules: [
+        { photo: "1543832923-44667a44c804", title: "Diplomacy and international relations", topics: "Diplomatic history and international relations.", description: "Traces the history of diplomacy and the theories that explain relations between states." },
+        { photo: "1520175480921-4edfa2983e0f", title: "The life of a treaty", topics: "Treaty formation, interpretation and implementation.", description: "Follows treaties from negotiation and signature through interpretation and implementation." },
+        { photo: "1531058020387-3be344556be6", title: "Negotiation and multilateralism", topics: "Diplomatic negotiations, international cooperation and multilateral institutions.", description: "Examines diplomatic negotiation, international cooperation and the work of multilateral institutions." },
+        { photo: "1542382257-80dedb725088", title: "Treaty research and case studies", topics: "Treaty research, international policy and diplomatic case studies.", description: "Researches treaty practice and analyses diplomatic and international policy case studies." },
+      ],
+      frameworks: ["intl-treaties", "un-charter", "ilc"],
+    },
+    {
+      number: "089",
+      photo: "1548337138-e87d889cc369",
+      slug: "environmental-law-climate-governance-and-sustainability-regulation",
+      title: "Environmental Law, Climate Governance & Sustainability Regulation",
+      level: "Intermediate",
+      summary: "The law protecting the environment and governing the response to climate change.",
+      description:
+        "A course on environmental law and climate governance. Learners study the foundations and principles of environmental law, then the international environmental agreements and the climate regime. They examine environmental regulation, compliance and the responsibilities of institutions, and finish by analysing environmental policy and the design of sustainable governance.",
+      outcomes: [
+        "Explain the foundations and principles of environmental law.",
+        "Describe the main international environmental and climate agreements.",
+        "Analyse environmental regulation, compliance and institutional roles.",
+        "Evaluate environmental policies and sustainable governance options.",
+      ],
+      modules: [
+        { photo: "1418065460487-3e41a6c84dc5", title: "Environmental law foundations", topics: "Environmental law foundations and principles.", description: "Introduces the principles of environmental law, including prevention, precaution and polluter pays." },
+        { photo: "1621451537084-482c73073a0f", title: "Environmental agreements and climate", topics: "International environmental agreements and climate governance.", description: "Surveys the multilateral environmental agreements and the international climate regime." },
+        { photo: "1611284446314-60a58ac0deb9", title: "Regulation and compliance", topics: "Environmental regulation, compliance and institutional responsibilities.", description: "Covers environmental regulation, enforcement, compliance and the duties of public institutions." },
+        { photo: "1497440001374-f26997328c1b", title: "Policy and sustainable governance", topics: "Environmental policy analysis and sustainable governance.", description: "Analyses environmental policy instruments and models of sustainable governance." },
+      ],
+      frameworks: ["intl-treaties", "un-sdgs", "national-legal"],
+    },
+    {
+      number: "090",
+      photo: "1589391886645-d51941baf7fb",
+      slug: "comparative-law-legal-ethics-and-regulatory-compliance",
+      title: "Comparative Law, Legal Ethics & Regulatory Compliance",
+      level: "Advanced",
+      summary: "Compare legal systems, uphold professional ethics and manage regulatory risk.",
+      description:
+        "An advanced capstone in comparative law and legal governance. Learners apply comparative legal methodology across legal systems, then study legal ethics, professional responsibility and conflicts of interest. They examine compliance frameworks, regulatory governance and institutional risk, and finish by carrying out comparative regulatory analysis and legal governance case studies.",
+      outcomes: [
+        "Apply comparative legal methodology across legal systems.",
+        "Analyse duties of legal ethics, professional responsibility and conflicts of interest.",
+        "Design compliance frameworks that address regulatory and institutional risk.",
+        "Conduct comparative regulatory analysis and governance case studies.",
+      ],
+      modules: [
+        { photo: "1519677100203-a0e668c92439", title: "Comparative legal method", topics: "Comparative legal methodology and legal systems.", description: "Develops rigorous methods for comparing rules, institutions and outcomes across legal systems." },
+        { photo: "1554774853-719586f82d77", title: "Legal ethics and responsibility", topics: "Legal ethics, professional responsibility and conflicts of interest.", description: "Examines professional responsibility, confidentiality and the management of conflicts of interest." },
+        { photo: "1586892477838-2b96e85e0f96", title: "Compliance and regulatory risk", topics: "Compliance frameworks, regulatory governance and institutional risk.", description: "Covers compliance frameworks, regulatory governance and how institutions manage legal risk." },
+        { photo: "1449157291145-7efd050a4d0e", title: "Comparative regulatory cases", topics: "Comparative regulatory analysis and legal governance case studies.", description: "Applies comparative analysis to regulatory regimes and legal governance case studies." },
+      ],
+      frameworks: ["national-legal", "coso", "oecd-rbc"],
+    },
+  ],
+};

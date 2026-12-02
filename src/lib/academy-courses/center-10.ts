@@ -1,0 +1,243 @@
+import type { CenterCurriculum } from "../academy-courses";
+
+/** Center 10 · Professional & Digital Development · courses 091–100. */
+export const CENTER_10: CenterCurriculum = {
+  center: "professional-digital-development",
+  school: "School of Professional & Digital Development",
+  mandate:
+    "Develop transferable competencies for professional effectiveness, digital transformation, knowledge work, leadership, productivity, and lifelong learning.",
+  frameworks: ["unesco-ict-cft", "unesco-ai-cf", "oecd-compass", "digcomp", "pm-methods", "iso-ms", "pd-literature"],
+  audience: ["Professionals building digital and workplace skills", "Researchers and knowledge workers who want to work more effectively", "Team leaders and managers guiding people through change", "Lifelong learners returning to study or changing careers"],
+  courses: [
+    {
+      number: "091",
+      photo: "1423666639041-f56000c27a9a",
+      slug: "digital-literacy-information-literacy-and-knowledge-management",
+      title: "Digital Literacy, Information Literacy & Knowledge Management",
+      level: "Foundation",
+      summary: "Find, judge and organise information well in a digital world.",
+      description:
+        "The foundation course of the School of Professional & Digital Development. Learners build confidence in digital environments and information literacy, then practise evaluating information, verifying sources and reading data. They organise and document knowledge for collaboration, and finish by studying knowledge management systems and the governance of information in organisations.",
+      outcomes: [
+        "Navigate digital environments with confidence and good judgement.",
+        "Evaluate information, verify sources and read basic data.",
+        "Organise, document and share knowledge with colleagues.",
+        "Explain how knowledge management systems and information governance work.",
+      ],
+      modules: [
+        { photo: "1593642702821-c8da6771f0c6", title: "Digital and information literacy", topics: "Digital environments and information literacy.", description: "Builds the skills to work safely and effectively in digital environments and to find information well." },
+        { photo: "1579532537598-459ecdaf39cc", title: "Evaluation and verification", topics: "Information evaluation, source verification and data literacy.", description: "Practises judging the quality of information, verifying sources and reading data critically." },
+        { photo: "1587614382346-4ec70e388b28", title: "Organising and sharing knowledge", topics: "Digital knowledge organization, documentation and collaboration.", description: "Covers digital organisation, documentation and tools for collaborative work." },
+        { photo: "1484417894907-623942c8ee29", title: "Knowledge management and governance", topics: "Knowledge management systems and information governance.", description: "Introduces knowledge management systems and the policies that govern information." },
+      ],
+      frameworks: ["digcomp", "unesco-ict-cft", "iso-ms"],
+    },
+    {
+      number: "092",
+      photo: "1528747045269-390fe33c19f2",
+      slug: "professional-communication-technical-writing-and-documentation",
+      title: "Professional Communication, Technical Writing & Documentation",
+      level: "Intermediate",
+      summary: "Write and speak at work with clarity, structure and purpose.",
+      description:
+        "A practical course in professional communication. Learners study the principles of effective workplace communication, then business writing, reports and correspondence. They produce technical documentation, standard operating procedures and knowledge articles, and finish by planning presentations and communication strategy and assembling a professional portfolio.",
+      outcomes: [
+        "Apply the principles of clear, audience-centred workplace communication.",
+        "Write effective business reports and professional correspondence.",
+        "Produce technical documentation, SOPs and knowledge articles.",
+        "Plan presentations and build a professional portfolio.",
+      ],
+      modules: [
+        { photo: "1573167243872-43c6433b9d40", title: "Workplace communication", topics: "Workplace communication principles.", description: "Introduces audience, purpose and channel as the foundations of clear communication at work." },
+        { photo: "1609252925148-b0f1b515e111", title: "Business writing and reports", topics: "Business writing, reports and professional correspondence.", description: "Practises structured reports, emails and professional correspondence." },
+        { photo: "1586339949216-35c2747cc36d", title: "Technical documentation", topics: "Technical documentation, SOPs and knowledge articles.", description: "Covers technical writing, standard operating procedures and knowledge base articles." },
+        { photo: "1540317580384-e5d43616b9aa", title: "Presentation and portfolio", topics: "Presentation, communication strategy and professional portfolio development.", description: "Develops presentation skills, a communication strategy and a professional portfolio." },
+      ],
+      frameworks: ["pd-literature", "iso-ms", "chicago"],
+    },
+    {
+      number: "093",
+      photo: "1497493292307-31c376b6e479",
+      slug: "leadership-strategic-thinking-and-decision-making",
+      title: "Leadership, Strategic Thinking & Decision-Making",
+      level: "Advanced",
+      summary: "Lead people, think strategically and make sound decisions under uncertainty.",
+      description:
+        "An advanced course in leadership and strategic thinking. Learners compare the major leadership theories and management approaches, then apply systems thinking, strategic reasoning and formal decision models. They practise stakeholder management, negotiation and organisational influence, and finish with a personal leadership development and ethical decision-making plan.",
+      outcomes: [
+        "Compare leadership theories and management approaches.",
+        "Use systems thinking and decision models to reason strategically.",
+        "Manage stakeholders, negotiate and build organisational influence.",
+        "Create a leadership development plan grounded in ethical decision-making.",
+      ],
+      modules: [
+        { photo: "1447752875215-b2761acb3c5d", title: "Leadership and management", topics: "Leadership theories and management approaches.", description: "Surveys leadership theories and management approaches and what the evidence says about them." },
+        { photo: "1508385082359-f38ae991e8f2", title: "Strategic reasoning and decisions", topics: "Systems thinking, strategic reasoning and decision models.", description: "Applies systems thinking, strategic analysis and structured decision models." },
+        { photo: "1528901166007-3784c7dd3653", title: "Stakeholders and influence", topics: "Stakeholder management, negotiation and organizational influence.", description: "Practises stakeholder mapping, principled negotiation and influence within organisations." },
+        { photo: "1454496522488-7a8e488e8606", title: "Leadership development", topics: "Leadership development, ethical decision-making and action planning.", description: "Builds an action plan for ethical decision-making and personal leadership growth." },
+      ],
+      frameworks: ["pd-literature", "oecd-compass", "strategy-literature"],
+    },
+    {
+      number: "094",
+      photo: "1506784365847-bbad939e9335",
+      slug: "professional-project-and-workflow-management",
+      title: "Professional Project & Workflow Management",
+      level: "Intermediate",
+      summary: "Plan, run and improve the workflows and projects of modern work.",
+      description:
+        "A practical course in project and workflow management. Learners analyse workflows, plan work and set priorities, then manage tasks, schedules and resources. They introduce process automation, collaboration tools and performance tracking, and finish by evaluating and optimising workflows and documenting projects.",
+      outcomes: [
+        "Analyse workflows and set clear plans and priorities.",
+        "Schedule tasks and allocate resources effectively.",
+        "Use automation and collaboration tools to track performance.",
+        "Evaluate, optimise and document workflows and projects.",
+      ],
+      modules: [
+        { photo: "1600508774634-4e11d34730e2", title: "Workflow analysis and planning", topics: "Workflow analysis, planning and prioritization.", description: "Maps how work flows, identifies bottlenecks and plans and prioritises effectively." },
+        { photo: "1495364141860-b0d03eccd065", title: "Tasks, schedules and resources", topics: "Task management, scheduling and resource allocation.", description: "Covers task management, scheduling methods and the allocation of people and resources." },
+        { photo: "1593720213428-28a5b9e94613", title: "Automation and tracking", topics: "Process automation, collaboration and performance tracking.", description: "Introduces process automation, collaboration tools and performance indicators." },
+        { photo: "1591696205602-2f950c417cb9", title: "Evaluation and documentation", topics: "Workflow evaluation, optimization and project documentation.", description: "Evaluates and optimises workflows and records projects for review and reuse." },
+      ],
+      frameworks: ["pm-methods", "iso-ms", "digcomp"],
+    },
+    {
+      number: "095",
+      photo: "1542831371-29b0f74f9713",
+      slug: "artificial-intelligence-literacy-and-responsible-ai-adoption",
+      title: "Artificial Intelligence Literacy & Responsible AI Adoption",
+      level: "Intermediate",
+      summary: "Understand AI, use it well and adopt it responsibly.",
+      description:
+        "A course in AI literacy for professionals. Learners study the foundations, terminology and capabilities of artificial intelligence, then practise using generative AI with good prompting and careful verification. They examine ethics, privacy, bias, security and human oversight, and finish by planning responsible AI adoption and governance in an organisation.",
+      outcomes: [
+        "Explain AI concepts, terminology and capabilities accurately.",
+        "Use generative AI effectively and verify what it produces.",
+        "Identify ethical, privacy, bias and security risks and keep humans in control.",
+        "Plan responsible AI adoption and governance in an organisation.",
+      ],
+      modules: [
+        { photo: "1525338078858-d762b5e32f2c", title: "AI foundations", topics: "AI foundations, terminology and capabilities.", description: "Introduces what AI is, the key terms and what current systems can and cannot do." },
+        { photo: "1559526323-cb2f2fe2591b", title: "Generative AI in practice", topics: "Generative AI, prompting, verification and practical applications.", description: "Practises prompting, verifying outputs and applying generative AI to real tasks." },
+        { photo: "1555949963-aa79dcee981c", title: "Ethics, privacy and oversight", topics: "AI ethics, privacy, bias, security and human oversight.", description: "Examines bias, privacy, security and the role of human oversight in AI use." },
+        { photo: "1520333789090-1afc82db536a", title: "Responsible adoption", topics: "Organizational AI adoption, governance and responsible implementation.", description: "Plans organisational AI adoption with clear governance and responsible implementation." },
+      ],
+      frameworks: ["unesco-ai-cf", "unesco-ai-ethics", "digcomp"],
+    },
+    {
+      number: "096",
+      photo: "1618477388954-7852f32655ec",
+      slug: "data-literacy-spreadsheet-analytics-and-digital-reporting",
+      title: "Data Literacy, Spreadsheet Analytics & Digital Reporting",
+      level: "Intermediate",
+      summary: "Turn raw data into clear analysis and honest reports.",
+      description:
+        "A practical course in data literacy and spreadsheet analysis. Learners study data concepts, data types and data quality, then organise spreadsheets, write formulas and clean data. They build analytical summaries, charts and dashboards, and finish by interpreting results and telling clear, honest stories with data.",
+      outcomes: [
+        "Explain data concepts, data types and dimensions of data quality.",
+        "Organise spreadsheets, use formulas and clean data reliably.",
+        "Build summaries, charts and dashboards that support decisions.",
+        "Interpret data and report findings clearly and honestly.",
+      ],
+      modules: [
+        { photo: "1526379095098-d400fd0bf935", title: "Data concepts and quality", topics: "Data concepts, types and quality.", description: "Introduces types of data and how to judge completeness, accuracy and consistency." },
+        { photo: "1492724441997-5dc865305da7", title: "Spreadsheets and cleaning", topics: "Spreadsheet organization, formulas and data cleaning.", description: "Practises spreadsheet structure, formulas and data cleaning techniques." },
+        { photo: "1527066579998-dbbae57f45ce", title: "Summaries, charts and dashboards", topics: "Analytical summaries, charts and dashboards.", description: "Builds analytical summaries, effective charts and simple dashboards." },
+        { photo: "1504253163759-c23fccaebb55", title: "Data storytelling", topics: "Data storytelling, interpretation and reporting.", description: "Interprets results and communicates them in clear, honest reports." },
+      ],
+      frameworks: ["digcomp", "oecd-compass", "fair"],
+    },
+    {
+      number: "097",
+      photo: "1607082348824-0a96f2a4b9da",
+      slug: "digital-entrepreneurship-and-online-business-development",
+      title: "Digital Entrepreneurship & Online Business Development",
+      level: "Intermediate",
+      summary: "Build, launch and grow a sustainable online business.",
+      description:
+        "A course in digital entrepreneurship. Learners analyse digital business models and market opportunities, then develop digital products and value propositions. They study e-commerce, customer acquisition and online operations, and finish by using business analytics, managing digital risk and planning for sustainable growth.",
+      outcomes: [
+        "Evaluate digital business models and market opportunities.",
+        "Develop digital products with clear value propositions.",
+        "Plan e-commerce, customer acquisition and online operations.",
+        "Use analytics and risk management to plan sustainable growth.",
+      ],
+      modules: [
+        { photo: "1605792657660-596af9009e82", title: "Digital business models", topics: "Digital business models and market opportunities.", description: "Analyses how digital businesses create value and spot market opportunities." },
+        { photo: "1524758631624-e2822e304c36", title: "Products and value propositions", topics: "Digital product development and value propositions.", description: "Develops digital products and tests the value they offer customers." },
+        { photo: "1556745757-8d76bdb6984b", title: "E-commerce and operations", topics: "E-commerce, customer acquisition and online operations.", description: "Covers online sales, customer acquisition and the day-to-day running of an online business." },
+        { photo: "1557234195-bd9f290f0e4d", title: "Analytics, risk and growth", topics: "Business analytics, digital risk and sustainable growth.", description: "Uses business analytics, manages digital risk and plans for sustainable growth." },
+      ],
+      frameworks: ["digcomp", "strategy-literature", "oecd-rbc"],
+    },
+    {
+      number: "098",
+      photo: "1434494878577-86c23bcb06b9",
+      slug: "personal-productivity-self-management-and-lifelong-learning",
+      title: "Personal Productivity, Self-Management & Lifelong Learning",
+      level: "Intermediate",
+      summary: "Manage yourself, learn effectively and keep growing throughout your career.",
+      description:
+        "A course in personal productivity and lifelong learning. Learners set goals, prioritise and practise self-regulation, then study evidence-based learning strategies, metacognition and retention. They design time management and task systems with digital tools, and finish with reflective practice and a personal learning plan for continuous development.",
+      outcomes: [
+        "Set meaningful goals, prioritise and regulate your own work.",
+        "Apply evidence-based learning strategies and metacognition.",
+        "Design time management and task systems that work for you.",
+        "Reflect on practice and build a personal learning plan.",
+      ],
+      modules: [
+        { photo: "1447452001602-7090c7ab2db3", title: "Goals and self-regulation", topics: "Goal-setting, prioritization and self-regulation.", description: "Practises goal-setting, prioritisation and the habits of self-regulation." },
+        { photo: "1593642632559-0c6d3fc62b89", title: "Learning how to learn", topics: "Learning strategies, metacognition and knowledge retention.", description: "Applies learning strategies, metacognition and techniques for lasting retention." },
+        { photo: "1508962914676-134849a727f0", title: "Time and task systems", topics: "Time management, task systems and digital productivity.", description: "Designs time management routines and digital task systems." },
+        { photo: "1414609245224-afa02bfb3fda", title: "Reflection and learning plans", topics: "Reflective practice, personal learning plans and continuous development.", description: "Uses reflective practice to build a personal plan for continuous development." },
+      ],
+      frameworks: ["oecd-compass", "pd-literature", "psych-literature"],
+    },
+    {
+      number: "099",
+      photo: "1586023492125-27b2c045efd7",
+      slug: "professional-ethics-governance-and-workplace-accountability",
+      title: "Professional Ethics, Governance & Workplace Accountability",
+      level: "Intermediate",
+      summary: "Act with integrity and accountability in the modern workplace.",
+      description:
+        "A course in professional ethics and workplace governance. Learners examine professional values, integrity and accountability, then workplace ethics, conflicts of interest and responsible conduct. They study data privacy, information security and professional obligations, and finish by working with governance structures, organisational policies and ethical decision-making.",
+      outcomes: [
+        "Explain professional values, integrity and accountability.",
+        "Recognise and manage conflicts of interest and ethical dilemmas at work.",
+        "Meet obligations for data privacy and information security.",
+        "Apply organisational policies and ethical decision-making frameworks.",
+      ],
+      modules: [
+        { photo: "1502082553048-f009c37129b9", title: "Values and integrity", topics: "Professional values, integrity and accountability.", description: "Explores the values, integrity and accountability expected of professionals." },
+        { photo: "1526948128573-703ee1aeb6fa", title: "Workplace ethics", topics: "Workplace ethics, conflicts of interest and responsible conduct.", description: "Examines conflicts of interest, responsible conduct and everyday ethical dilemmas." },
+        { photo: "1633265486064-086b219458ec", title: "Privacy and security", topics: "Data privacy, information security and professional obligations.", description: "Covers data privacy, information security and the obligations they place on professionals." },
+        { photo: "1491336477066-31156b5e4f35", title: "Governance and policy", topics: "Governance, organizational policies and ethical decision-making.", description: "Applies governance structures, organisational policies and ethical decision-making." },
+      ],
+      frameworks: ["pd-literature", "iso-ms", "coso"],
+    },
+    {
+      number: "100",
+      photo: "1444723121867-7a241cacace9",
+      slug: "digital-transformation-innovation-and-organizational-change",
+      title: "Digital Transformation, Innovation & Organizational Change",
+      level: "Advanced",
+      summary: "Lead digital transformation and organisational change that lasts.",
+      description:
+        "The advanced capstone of the School of Professional & Digital Development. Learners assess digital transformation concepts and organisational readiness, then study technology adoption, process redesign and business architecture. They lead change management, stakeholder engagement and digital culture, and finish by building a transformation roadmap with performance indicators and continuous improvement.",
+      outcomes: [
+        "Assess an organisation's readiness for digital transformation.",
+        "Redesign processes and business architecture around new technology.",
+        "Lead change management, stakeholder engagement and digital culture.",
+        "Build a transformation roadmap with indicators and continuous improvement.",
+      ],
+      modules: [
+        { photo: "1534237710431-e2fc698436d0", title: "Transformation and readiness", topics: "Digital transformation concepts and organizational readiness.", description: "Introduces digital transformation and how to assess an organisation's readiness for it." },
+        { photo: "1542903660-eedba2cda473", title: "Adoption and process redesign", topics: "Technology adoption, process redesign and business architecture.", description: "Covers technology adoption, process redesign and business architecture." },
+        { photo: "1574958269340-fa927503f3dd", title: "Change and digital culture", topics: "Change management, stakeholder engagement and digital culture.", description: "Leads change management, stakeholder engagement and the shift to a digital culture." },
+        { photo: "1470252649378-9c29740c9fa8", title: "Roadmaps and improvement", topics: "Transformation roadmaps, performance indicators and continuous improvement.", description: "Builds transformation roadmaps, performance indicators and continuous improvement cycles." },
+      ],
+      frameworks: ["digcomp", "pm-methods", "iso-ms", "oecd-compass"],
+    },
+  ],
+};
