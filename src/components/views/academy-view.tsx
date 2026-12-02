@@ -184,11 +184,10 @@ function CenterCard({ center }: { center: AcademyCenter }) {
       data-testid={`academy-center-${center.slug}`}
     >
       <CourseArt center={center} className="h-36 flex-shrink-0" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw">
-        <div className="flex h-full items-end justify-between p-4 text-white">
+        <div className="flex h-full items-end p-4 text-white">
           <span className="academy-glass flex h-11 w-11 items-center justify-center rounded-xl text-[oklch(0.86_0.09_82)]">
             <Icon className="h-5 w-5" aria-hidden />
           </span>
-          <span className="font-display text-3xl font-semibold text-white/90">{center.number}</span>
         </div>
       </CourseArt>
       <div className="flex flex-1 flex-col p-6 pt-5">
@@ -474,14 +473,11 @@ export function AcademyView() {
         <section className="border-t border-border py-16 sm:py-20" aria-labelledby="academy-journey">
           <SectionHeading id="academy-journey" eyebrow="Your learning journey" title="Learn, practise, apply, certify" />
           <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4" role="list">
-            {JOURNEY.map(({ icon: JIcon, title, formats, text }, i) => (
+            {JOURNEY.map(({ icon: JIcon, title, formats, text }) => (
               <li key={title} className="relative rounded-2xl border border-border bg-card p-6">
-                <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                    <JIcon className="h-5 w-5" aria-hidden />
-                  </span>
-                  <span className="font-display text-sm font-semibold text-muted-foreground">0{i + 1}</span>
-                </div>
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                  <JIcon className="h-5 w-5" aria-hidden />
+                </span>
                 <h3 className="mt-5 font-display text-xl font-semibold">{title}</h3>
                 <p className="mt-1 text-[0.7rem] font-semibold uppercase tracking-wider text-primary">{formats}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>

@@ -199,11 +199,11 @@ export function CourseCard({ course, showCenter = true }: { course: CatalogCours
             <span className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-[0.65rem] font-semibold backdrop-blur">{course.level}</span>
           </div>
           {/* Modules preview, revealed on hover or focus */}
-          <ol className="course-card-modules space-y-1 text-[0.72rem] leading-snug" aria-hidden>
-            {course.modules.map((m, i) => (
-              <li key={m.title} className="flex gap-2"><span className="font-semibold text-[oklch(0.86_0.09_82)]">{i + 1}</span> {m.title}</li>
+          <ul className="course-card-modules space-y-1 text-[0.72rem] leading-snug" aria-hidden>
+            {course.modules.map((m) => (
+              <li key={m.title} className="flex items-start gap-2"><span className="mt-[0.4em] h-1 w-1 flex-shrink-0 rounded-full bg-[oklch(0.86_0.09_82)]" /> {m.title}</li>
             ))}
-          </ol>
+          </ul>
         </div>
       </CourseArt>
       <div className="flex flex-1 flex-col p-5">
@@ -277,7 +277,7 @@ export function CenterCurriculumSection({ center }: { center: AcademyCenter }) {
             </div>
             <p className="mt-2 text-sm leading-relaxed text-foreground/85">{fw.description}</p>
             <p className="mt-3 text-xs font-semibold text-foreground/80">
-              {linked.length ? `Highlighted in ${linked.length} course${linked.length > 1 ? "s" : ""}: ${linked.map((c) => c.number).join(", ")}` : "A reference for the Center's curriculum as a whole."}
+              {linked.length ? `Highlighted in ${linked.length} course${linked.length > 1 ? "s" : ""}: ${linked.map((c) => courseCode(c)).join(", ")}` : "A reference for the Center's curriculum as a whole."}
             </p>
             {fw.url && (
               <a href={fw.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline">
@@ -396,8 +396,7 @@ export function AcademyCoursesView() {
                 >
                   <CourseArt center={c} className="h-24" interactive={false} sizes="200px">
                     <div className="flex h-full flex-col justify-end p-3 text-white">
-                      <span className="text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-[oklch(0.86_0.09_82)]">Center {c.number}</span>
-                      <span className="text-xs font-semibold leading-tight">{shortCenter(c)}</span>
+                                            <span className="text-xs font-semibold leading-tight">{shortCenter(c)}</span>
                     </div>
                   </CourseArt>
                   <span className="block bg-card px-3 py-1.5 text-[0.65rem] font-medium text-muted-foreground">
@@ -554,7 +553,7 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
             <ul className="mt-6 flex flex-wrap gap-2 text-xs font-semibold" role="list">
               <li className="academy-glass rounded-full px-3.5 py-1.5">{course.level}</li>
               <li className="academy-glass rounded-full px-3.5 py-1.5">4 modules</li>
-              <li className="academy-glass rounded-full px-3.5 py-1.5">Center {center.number} · {shortCenter(center)}</li>
+              <li className="academy-glass rounded-full px-3.5 py-1.5">{shortCenter(center)}</li>
               <li className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/60 bg-amber-200/15 px-3.5 py-1.5 text-amber-100">
                 <Clock className="h-3 w-3" aria-hidden /> Enrolment in preparation
               </li>
@@ -749,7 +748,7 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
                         current ? "border-primary font-semibold text-foreground" : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
                       )}
                     >
-                      <span className="font-mono text-[0.7rem] opacity-70">{s.number}</span>
+                      <span className="font-mono text-[0.7rem] opacity-70">{courseCode(s)}</span>
                       <span>{s.title}</span>
                     </SpaLink>
                   </li>
@@ -776,13 +775,13 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
       <nav className="mx-auto grid max-w-7xl gap-4 border-t border-border px-4 py-10 sm:grid-cols-2 sm:px-6 lg:px-8" aria-label="Previous and next course">
         {prev ? (
           <SpaLink to={{ view: "academyCourse", academyCourseSlug: prev.slug }} onNavigate={() => open(prev.slug)} className="academy-card group rounded-2xl border border-border bg-card p-5">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Previous course · {prev.number}</span>
+            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Previous course · {courseCode(prev)}</span>
             <span className="mt-1.5 block font-display text-lg font-semibold">{prev.title}</span>
           </SpaLink>
         ) : <span className="hidden sm:block" />}
         {next ? (
           <SpaLink to={{ view: "academyCourse", academyCourseSlug: next.slug }} onNavigate={() => open(next.slug)} className="academy-card group rounded-2xl border border-border bg-card p-5 sm:text-right">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground sm:justify-end">Next course · {next.number} <ArrowRight className="h-3.5 w-3.5" aria-hidden /></span>
+            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground sm:justify-end">Next course · {courseCode(next)} <ArrowRight className="h-3.5 w-3.5" aria-hidden /></span>
             <span className="mt-1.5 block font-display text-lg font-semibold">{next.title}</span>
           </SpaLink>
         ) : (
