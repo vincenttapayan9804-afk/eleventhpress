@@ -199,11 +199,11 @@ export function CourseCard({ course, showCenter = true }: { course: CatalogCours
             <span className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-[0.65rem] font-semibold backdrop-blur">{course.level}</span>
           </div>
           {/* Modules preview, revealed on hover or focus */}
-          <ul className="course-card-modules space-y-1 text-[0.72rem] leading-snug" aria-hidden>
-            {course.modules.map((m) => (
-              <li key={m.title} className="flex items-start gap-2"><span className="mt-[0.4em] h-1 w-1 flex-shrink-0 rounded-full bg-[oklch(0.86_0.09_82)]" /> {m.title}</li>
+          <ol className="course-card-modules space-y-1 text-[0.72rem] leading-snug" aria-hidden>
+            {course.modules.map((m, i) => (
+              <li key={m.title} className="flex gap-2"><span className="font-semibold text-[oklch(0.86_0.09_82)]">{i + 1}</span> {m.title}</li>
             ))}
-          </ul>
+          </ol>
         </div>
       </CourseArt>
       <div className="flex flex-1 flex-col p-5">
