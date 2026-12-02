@@ -1,0 +1,243 @@
+import type { CenterCurriculum } from "../academy-courses";
+
+/** Center 08 · Social Sciences & Humanities · courses 071–080. */
+export const CENTER_08: CenterCurriculum = {
+  center: "social-sciences-humanities",
+  school: "School of Social Sciences & Humanities",
+  mandate:
+    "Develop understanding of human societies, cultures, institutions, communication, historical processes, social structures, and human development.",
+  frameworks: ["unesco-gced", "unesco-shs", "un-human-rights", "interdisciplinary", "ssh-scholarship"],
+  audience: ["Learners beginning study in the social sciences and humanities", "Public servants, journalists and NGO staff who analyse society and policy", "Educators, researchers and cultural professionals deepening their discipline", "Community and development practitioners who work with people and places"],
+  courses: [
+    {
+      number: "071",
+      photo: "1517732306149-e8f829eb588a",
+      slug: "foundations-of-sociology-and-social-theory",
+      title: "Foundations of Sociology & Social Theory",
+      level: "Foundation",
+      summary: "Seeing society sociologically and explaining how it holds together and changes.",
+      description:
+        "The foundation course of the School of Social Sciences & Humanities. Learners develop the sociological imagination and meet the foundational thinkers of the discipline, then compare functionalism, conflict theory, symbolic interactionism and contemporary theories. They study social institutions, stratification and social change, and finish by applying sociological research to contemporary social problems.",
+      outcomes: [
+        "Use the sociological imagination to connect personal life and social structure.",
+        "Compare the main classical and contemporary sociological theories.",
+        "Analyse social institutions, stratification and social change.",
+        "Apply sociological research to a contemporary social problem.",
+      ],
+      modules: [
+        { photo: "1461360370896-922624d12aa1", title: "Sociological imagination", topics: "Sociological imagination and foundational thinkers.", description: "Introduces the sociological way of seeing and the thinkers who founded the discipline." },
+        { photo: "1528819622765-d6bcf132f793", title: "Theories of society", topics: "Functionalism, conflict theory, symbolic interactionism and contemporary theories.", description: "Compares functionalism, conflict theory, symbolic interactionism and later theories." },
+        { photo: "1519501025264-65ba15a82390", title: "Institutions and change", topics: "Social institutions, stratification and social change.", description: "Examines social institutions, inequality and stratification, and how societies change." },
+        { photo: "1517457373958-b7bdd4587205", title: "Research and problems", topics: "Sociological research, contemporary social problems and applied analysis.", description: "Applies sociological research methods to pressing contemporary social problems." },
+      ],
+      frameworks: ["ssh-scholarship", "unesco-shs", "methods-literature"],
+    },
+    {
+      number: "072",
+      photo: "1477587458883-47145ed94245",
+      slug: "anthropology-culture-and-human-societies",
+      title: "Anthropology, Culture & Human Societies",
+      level: "Intermediate",
+      summary: "Understanding human diversity through culture, kinship, belief and fieldwork.",
+      description:
+        "This course introduces cultural anthropology. Learners explore human diversity and the concept of culture, then study social organisation, kinship, identity and belief systems. They learn the methods of ethnography, interpretation and field research ethics, and finish by examining globalisation, cultural transformation and the questions of contemporary anthropology.",
+      outcomes: [
+        "Explain the concept of culture and the range of human diversity.",
+        "Analyse social organisation, kinship, identity and belief.",
+        "Describe ethnographic methods and the ethics of field research.",
+        "Assess how globalisation transforms cultures today.",
+      ],
+      modules: [
+        { photo: "1518105779142-d975f22f1b0a", title: "Culture and diversity", topics: "Cultural anthropology and human diversity.", description: "Introduces cultural anthropology and the diversity of human ways of life." },
+        { photo: "1528181304800-259b08848526", title: "Kinship, identity, belief", topics: "Social organization, kinship, identity and belief systems.", description: "Examines social organisation, kinship, identity and systems of belief." },
+        { photo: "1504609773096-104ff2c73ba4", title: "Ethnography and ethics", topics: "Ethnography, cultural interpretation and field research ethics.", description: "Covers ethnographic fieldwork, cultural interpretation and research ethics." },
+        { photo: "1540959733332-eab4deabeeaf", title: "Globalisation and change", topics: "Globalization, cultural transformation and contemporary anthropology.", description: "Analyses globalisation, cultural transformation and contemporary anthropology." },
+      ],
+      frameworks: ["ssh-scholarship", "research-ethics", "unesco-gced"],
+    },
+    {
+      number: "073",
+      photo: "1486299267070-83823f5448dd",
+      slug: "political-science-comparative-politics-and-governance",
+      title: "Political Science, Comparative Politics & Governance",
+      level: "Intermediate",
+      summary: "How states, institutions and citizens shape political power and accountability.",
+      description:
+        "A course in political science and comparative politics. Learners study political theory, the state and political institutions, then compare political systems, ideologies and forms of government. They examine political participation, public opinion and institutional accountability, and finish by carrying out a comparative political analysis of a contemporary governance challenge.",
+      outcomes: [
+        "Explain core political theory and the nature of states and institutions.",
+        "Compare political systems, ideologies and forms of government.",
+        "Analyse participation, public opinion and accountability.",
+        "Conduct a comparative analysis of a contemporary governance challenge.",
+      ],
+      modules: [
+        { photo: "1519452575417-564c1401ecc0", title: "Theory, states, institutions", topics: "Political theory, states and political institutions.", description: "Introduces political theory, the modern state and its institutions." },
+        { photo: "1515542622106-78bda8ba0e5b", title: "Systems and ideologies", topics: "Political systems, ideologies and comparative government.", description: "Compares political systems, ideologies and forms of government around the world." },
+        { photo: "1515168833906-d2a3b82b302a", title: "Participation and accountability", topics: "Political participation, public opinion and institutional accountability.", description: "Examines political participation, public opinion and how institutions are held to account." },
+        { photo: "1532375810709-75b1da00537c", title: "Comparative analysis", topics: "Comparative political analysis and contemporary governance challenges.", description: "Applies comparative methods to contemporary governance challenges." },
+      ],
+      frameworks: ["ssh-scholarship", "un-human-rights", "public-admin-literature"],
+    },
+    {
+      number: "074",
+      photo: "1524661135-423995f22d0b",
+      slug: "international-relations-and-global-affairs",
+      title: "International Relations & Global Affairs",
+      level: "Advanced",
+      summary: "The theories, institutions and forces that shape relations between states.",
+      description:
+        "An advanced course in international relations. Learners compare realism, liberalism, constructivism and other theories, then study international organisations, diplomacy and multilateralism. They analyse global security, cooperation and international political economy, and finish by analysing an international case and writing a policy brief on a question of global governance.",
+      outcomes: [
+        "Compare the main theories of international relations.",
+        "Explain the role of international organisations, diplomacy and multilateralism.",
+        "Analyse global security, cooperation and international political economy.",
+        "Write a policy brief on a global governance case.",
+      ],
+      modules: [
+        { photo: "1529699211952-734e80c4d42b", title: "Theories of IR", topics: "Realism, liberalism, constructivism and international theory.", description: "Compares realism, liberalism, constructivism and other theories of international politics." },
+        { photo: "1508804185872-d7badad00f7d", title: "Organisations and diplomacy", topics: "International organizations, diplomacy and multilateralism.", description: "Examines international organisations, diplomacy and multilateral cooperation." },
+        { photo: "1494412651409-8963ce7935a7", title: "Security and political economy", topics: "Global security, cooperation and international political economy.", description: "Analyses global security, cooperation and the international political economy." },
+        { photo: "1478860409698-8707f313ee8b", title: "Governance and briefing", topics: "Global governance, international case analysis and policy briefing.", description: "Studies global governance through cases and writes concise policy briefs." },
+      ],
+      frameworks: ["un-charter", "ssh-scholarship", "un-sdgs"],
+    },
+    {
+      number: "075",
+      photo: "1539650116574-8efeb43e2750",
+      slug: "history-historical-research-and-historiography",
+      title: "History, Historical Research & Historiography",
+      level: "Intermediate",
+      summary: "Thinking historically, working with sources and writing evidence-based history.",
+      description:
+        "This course trains learners in the historian's craft. They develop historical thinking, work with sources and study how historiography has shaped the discipline. They evaluate primary and secondary sources, use archives and historical methods to interpret evidence, and finish by building historical arguments, considering heritage preservation and writing scholarly history.",
+      outcomes: [
+        "Apply historical thinking and explain the development of historiography.",
+        "Evaluate primary and secondary sources critically.",
+        "Use archives and historical methods to interpret evidence.",
+        "Construct a historical argument in scholarly writing.",
+      ],
+      modules: [
+        { photo: "1555993539-1732b0258235", title: "Historical thinking", topics: "Historical thinking, sources and historiography.", description: "Introduces historical thinking, the nature of sources and the schools of historiography." },
+        { photo: "1554907984-15263bfd63bd", title: "Evaluating sources", topics: "Primary and secondary source evaluation.", description: "Evaluates primary and secondary sources for origin, purpose and reliability." },
+        { photo: "1564399579883-451a5d44ec08", title: "Archives and methods", topics: "Historical methods, archives and evidence interpretation.", description: "Works with archives and historical methods to interpret evidence." },
+        { photo: "1548013146-72479768bada", title: "Argument and writing", topics: "Historical argumentation, preservation and scholarly historical writing.", description: "Builds historical arguments, considers preservation and writes scholarly history." },
+      ],
+      frameworks: ["ssh-scholarship", "chicago", "methods-literature"],
+    },
+    {
+      number: "076",
+      photo: "1478737270239-2f02b77fc618",
+      slug: "communication-media-and-information-studies",
+      title: "Communication, Media & Information Studies",
+      level: "Intermediate",
+      summary: "How communication works, how media systems shape information and how to study them.",
+      description:
+        "A course in communication and media studies. Learners study the major theories and models of communication, then media systems, journalism and information ecosystems. They examine digital media, audience behaviour and media literacy, and finish by planning strategic communication, analysing media content and designing a piece of communication research.",
+      outcomes: [
+        "Explain the major theories and models of communication.",
+        "Analyse media systems, journalism and information ecosystems.",
+        "Assess digital media, audience behaviour and media literacy.",
+        "Plan strategic communication and design communication research.",
+      ],
+      modules: [
+        { photo: "1577563908411-5077b6dc7624", title: "Theories and models", topics: "Communication theories and models.", description: "Introduces the major theories and models that explain human communication." },
+        { photo: "1590602847861-f357a9332bbc", title: "Media and journalism", topics: "Media systems, journalism and information ecosystems.", description: "Examines media systems, journalism and how information circulates." },
+        { photo: "1586953208448-b95a79798f07", title: "Digital media and audiences", topics: "Digital media, audience behavior and media literacy.", description: "Studies digital media, audience behaviour and the skills of media literacy." },
+        { photo: "1556761175-129418cb2dfe", title: "Strategy and research", topics: "Strategic communication, media analysis and communication research.", description: "Plans strategic communication and carries out media analysis and research." },
+      ],
+      frameworks: ["ssh-scholarship", "unesco-gced", "methods-literature"],
+    },
+    {
+      number: "077",
+      photo: "1529148482759-b35b25c5f217",
+      slug: "philosophy-logic-and-critical-reasoning",
+      title: "Philosophy, Logic & Critical Reasoning",
+      level: "Intermediate",
+      summary: "The great questions of philosophy and the tools of rigorous reasoning.",
+      description:
+        "This course introduces philosophy and the discipline of reasoning well. Learners explore major philosophical traditions and foundational questions, then study formal and informal logic and the structure of arguments. They examine epistemology, ethics and the philosophy of science, and finish by evaluating arguments and applying philosophical reasoning to contemporary questions.",
+      outcomes: [
+        "Explain the major philosophical traditions and their foundational questions.",
+        "Analyse arguments using formal and informal logic.",
+        "Discuss key problems in epistemology, ethics and philosophy of science.",
+        "Evaluate arguments and apply philosophy to contemporary issues.",
+      ],
+      modules: [
+        { photo: "1503152394-c571994fd383", title: "Traditions and questions", topics: "Major philosophical traditions and foundational questions.", description: "Introduces major philosophical traditions and the foundational questions they ask." },
+        { photo: "1520699049698-acd2fccb8cc8", title: "Logic and arguments", topics: "Formal logic, informal logic and argument structures.", description: "Studies formal and informal logic and how arguments are structured." },
+        { photo: "1419242902214-272b3f66ee7a", title: "Knowledge, ethics, science", topics: "Epistemology, ethics and philosophy of science.", description: "Examines epistemology, ethics and the philosophy of science." },
+        { photo: "1515191107209-c28698631303", title: "Argument in practice", topics: "Critical evaluation, philosophical argumentation and contemporary applications.", description: "Evaluates arguments critically and applies philosophy to contemporary questions." },
+      ],
+      frameworks: ["ssh-scholarship", "interdisciplinary", "unesco-gced"],
+    },
+    {
+      number: "078",
+      photo: "1528360983277-13d401cdc186",
+      slug: "cultural-studies-identity-and-globalization",
+      title: "Cultural Studies, Identity & Globalization",
+      level: "Intermediate",
+      summary: "How culture represents identity and power in a globalising world.",
+      description:
+        "A course in cultural studies. Learners study cultural theory and the politics of representation, then examine identity, language, power and social relations. They analyse globalisation, cultural exchange and the cultural industries, and finish by carrying out an interdisciplinary cultural analysis of a contemporary debate.",
+      outcomes: [
+        "Explain cultural theory and the politics of representation.",
+        "Analyse how identity, language and power shape social relations.",
+        "Assess globalisation, cultural exchange and the cultural industries.",
+        "Conduct an interdisciplinary cultural analysis of a contemporary debate.",
+      ],
+      modules: [
+        { photo: "1518998053901-5348d3961a04", title: "Theory and representation", topics: "Cultural theory and representation.", description: "Introduces cultural theory and how meaning is made through representation." },
+        { photo: "1533900298318-6b8da08a523e", title: "Identity, language, power", topics: "Identity, language, power and social relations.", description: "Examines identity, language and power in everyday social relations." },
+        { photo: "1481437156560-3205f6a55735", title: "Globalisation and industries", topics: "Globalization, cultural exchange and cultural industries.", description: "Analyses cultural exchange, globalisation and the cultural industries." },
+        { photo: "1493976040374-85c8e12f0c0e", title: "Cultural analysis", topics: "Cultural analysis, contemporary debates and interdisciplinary research.", description: "Applies interdisciplinary cultural analysis to contemporary debates." },
+      ],
+      frameworks: ["interdisciplinary", "ssh-scholarship", "unesco-gced"],
+    },
+    {
+      number: "079",
+      photo: "1534430480872-3498386e7856",
+      slug: "human-geography-population-and-urban-development",
+      title: "Human Geography, Population & Urban Development",
+      level: "Intermediate",
+      summary: "Space, place and people: how populations move and cities grow.",
+      description:
+        "This course introduces human geography. Learners develop geographic thinking about space and place, then study population dynamics, migration and demographic change. They examine urbanisation, regional development and spatial inequality, and finish by interpreting geographic data and applying it to sustainable cities and public policy.",
+      outcomes: [
+        "Apply geographic thinking about space and place.",
+        "Analyse population dynamics, migration and demographic change.",
+        "Explain urbanisation, regional development and spatial inequality.",
+        "Interpret geographic data to inform sustainable city policy.",
+      ],
+      modules: [
+        { photo: "1545569341-9eb8b30979d9", title: "Space and place", topics: "Geographic thinking, space and place.", description: "Introduces geographic thinking and the concepts of space, place and scale." },
+        { photo: "1449824913935-59a10b8d2000", title: "Population and migration", topics: "Population dynamics, migration and demographic change.", description: "Examines population dynamics, migration and demographic change." },
+        { photo: "1474181487882-5abf3f0ba6c2", title: "Cities and regions", topics: "Urbanization, regional development and spatial inequality.", description: "Analyses urbanisation, regional development and spatial inequality." },
+        { photo: "1513635269975-59663e0ac1ad", title: "Data and sustainable cities", topics: "Geographic data interpretation, sustainable cities and policy applications.", description: "Interprets geographic data and applies it to sustainable cities and policy." },
+      ],
+      frameworks: ["un-sdgs", "ssh-scholarship", "methods-literature"],
+    },
+    {
+      number: "080",
+      photo: "1506869640319-fe1a24fd76dc",
+      slug: "social-research-community-development-and-social-innovation",
+      title: "Social Research, Community Development & Social Innovation",
+      level: "Advanced",
+      summary: "Researching with communities and designing social change that can be measured.",
+      description:
+        "An advanced course in applied social research and community development. Learners study communities and participatory research, then carry out needs assessments and stakeholder analysis. They design social innovations with clear intervention logic and development plans, and finish by monitoring and evaluating social impact and reporting community research responsibly.",
+      outcomes: [
+        "Plan participatory research with communities.",
+        "Conduct a community needs assessment and stakeholder analysis.",
+        "Design a social innovation with clear intervention logic.",
+        "Monitor, evaluate and report the social impact of an intervention.",
+      ],
+      modules: [
+        { photo: "1464226184884-fa280b87c399", title: "Communities and participation", topics: "Community studies and participatory research.", description: "Introduces community studies and participatory approaches to research." },
+        { photo: "1520004434532-668416a08753", title: "Needs and stakeholders", topics: "Community needs assessment and stakeholder analysis.", description: "Assesses community needs and analyses the interests of stakeholders." },
+        { photo: "1500382017468-9049fed747ef", title: "Social innovation", topics: "Social innovation, intervention logic and development planning.", description: "Designs social innovations with a clear intervention logic and development plan." },
+        { photo: "1472214103451-9374bd1c798e", title: "Impact and reporting", topics: "Monitoring, evaluation, social impact and community research reporting.", description: "Monitors and evaluates social impact and reports community research." },
+      ],
+      frameworks: ["research-ethics", "un-sdgs", "pm-methods"],
+    },
+  ],
+};

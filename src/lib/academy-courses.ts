@@ -22,6 +22,8 @@ import { CENTER_03 } from "./academy-courses/center-03";
 import { CENTER_04 } from "./academy-courses/center-04";
 import { CENTER_05 } from "./academy-courses/center-05";
 import { CENTER_06 } from "./academy-courses/center-06";
+import { CENTER_07 } from "./academy-courses/center-07";
+import { CENTER_08 } from "./academy-courses/center-08";
 
 export type CourseLevel = "Foundation" | "Intermediate" | "Advanced";
 
@@ -68,7 +70,7 @@ export interface CenterCurriculum {
 }
 
 /** Curricula published so far, in Center order. */
-export const CENTER_CURRICULA: CenterCurriculum[] = [CENTER_01, CENTER_02, CENTER_03, CENTER_04, CENTER_05, CENTER_06];
+export const CENTER_CURRICULA: CenterCurriculum[] = [CENTER_01, CENTER_02, CENTER_03, CENTER_04, CENTER_05, CENTER_06, CENTER_07, CENTER_08];
 
 export interface CatalogCourse extends AcademyCourse {
   center: AcademyCenter;

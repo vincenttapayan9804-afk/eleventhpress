@@ -1,0 +1,243 @@
+import type { CenterCurriculum } from "../academy-courses";
+
+/** Center 07 · Science, Technology & Innovation · courses 061–070. */
+export const CENTER_07: CenterCurriculum = {
+  center: "science-technology-innovation",
+  school: "School of Science, Technology & Innovation",
+  mandate:
+    "Develop scientific literacy, technological understanding, research competence, innovation capabilities, and responsible technology adoption.",
+  frameworks: ["oecd-frascati", "oecd-oslo", "unesco-open-science", "unesco-ai-ethics", "unesco-ai-cf", "sci-eng-practice"],
+  audience: ["Learners building a foundation in science and technology", "Researchers, analysts and engineers extending their technical skills", "Managers and policymakers responsible for research, data or technology decisions", "Educators and public servants who need to judge scientific and technical evidence"],
+  courses: [
+    {
+      number: "061",
+      photo: "1518152006812-edab29b069ac",
+      slug: "foundations-of-scientific-literacy-and-natural-sciences",
+      title: "Foundations of Scientific Literacy & Natural Sciences",
+      level: "Foundation",
+      summary: "How science works, from first principles to the evidence behind a claim.",
+      description:
+        "The foundation course of the School of Science, Technology & Innovation. Learners study how scientific reasoning differs from other ways of knowing, then work through the core principles of physics, chemistry and biology. They practise measurement, observation and experimental design, and finish by evaluating evidence, communicating science clearly and connecting the natural sciences to real interdisciplinary problems.",
+      outcomes: [
+        "Explain how scientific reasoning builds and tests knowledge.",
+        "Describe the fundamental principles of physics, chemistry and biology.",
+        "Plan sound measurements, observations and simple experiments.",
+        "Evaluate scientific evidence and communicate it to non-specialists.",
+      ],
+      modules: [
+        { photo: "1462331940025-496dfbfc7564", title: "Scientific reasoning", topics: "Scientific reasoning and the natural sciences.", description: "Introduces hypotheses, theories and laws, and how the natural sciences test ideas against the world." },
+        { photo: "1496065187959-7f07b8353c55", title: "Physics, chemistry, biology", topics: "Fundamental principles of physics, chemistry and biology.", description: "Covers the fundamental principles of matter, energy and living systems across the three core sciences." },
+        { photo: "1576671081837-49000212a370", title: "Measurement and experiment", topics: "Scientific measurement, observation and experimentation.", description: "Practises accurate measurement, careful observation and the design of fair experiments." },
+        { photo: "1530026405186-ed1f139313f8", title: "Evidence and communication", topics: "Evidence evaluation, scientific communication and interdisciplinary applications.", description: "Weighs the quality of scientific evidence and communicates findings across disciplines." },
+      ],
+      frameworks: ["sci-eng-practice", "unesco-open-science", "oecd-frascati"],
+    },
+    {
+      number: "062",
+      photo: "1555255707-c07966088b7b",
+      slug: "artificial-intelligence-machine-learning-and-intelligent-systems",
+      title: "Artificial Intelligence, Machine Learning & Intelligent Systems",
+      level: "Intermediate",
+      summary: "What AI systems are, how they learn and how to govern them responsibly.",
+      description:
+        "A rigorous introduction to artificial intelligence. Learners trace the history and main types of AI systems, then study how machine learning models are built from data. They examine neural networks, generative AI and intelligent applications, and finish by evaluating models for accuracy, bias and explainability within the ethical and governance framework set out by UNESCO.",
+      outcomes: [
+        "Explain the foundations, history and main types of AI systems.",
+        "Describe how machine learning models are developed from data.",
+        "Explain how neural networks and generative AI produce their outputs.",
+        "Evaluate AI systems for bias and explainability and apply governance principles.",
+      ],
+      modules: [
+        { photo: "1523961131990-5ea7c61b2107", title: "Foundations and history", topics: "AI foundations, history and system types.", description: "Introduces the ideas, milestones and types of AI system, from symbolic AI to machine learning." },
+        { photo: "1495592822108-9e6261896da8", title: "Machine learning", topics: "Machine learning concepts, data and model development.", description: "Explains learning from data, training and validation, and the stages of model development." },
+        { photo: "1530973428-5bf2db2e4d71", title: "Neural and generative AI", topics: "Neural networks, generative AI and intelligent applications.", description: "Examines neural networks, generative models and the applications built on them." },
+        { photo: "1559757175-0eb30cd8c063", title: "Responsible AI", topics: "Evaluation, bias, explainability, responsible AI and governance.", description: "Evaluates models for bias and explainability and applies principles of responsible AI governance." },
+      ],
+      frameworks: ["unesco-ai-ethics", "unesco-ai-cf", "sci-eng-practice"],
+    },
+    {
+      number: "063",
+      photo: "1628348068343-c6a848d2b6dd",
+      slug: "data-science-computational-thinking-and-applied-analytics",
+      title: "Data Science, Computational Thinking & Applied Analytics",
+      level: "Intermediate",
+      summary: "Turning raw data into reliable analysis, models and clear findings.",
+      description:
+        "This course builds the working skills of a data analyst. Learners develop data literacy and computational thinking alongside programming foundations, then prepare, transform and explore real datasets. They build statistical models and visualisations, are introduced to machine learning, and finish with a reproducible analytical project whose results they communicate to decision-makers.",
+      outcomes: [
+        "Apply computational thinking and basic programming to data problems.",
+        "Prepare, transform and explore datasets systematically.",
+        "Build statistical models and visualisations and apply basic machine learning.",
+        "Deliver a reproducible analytical project and communicate its results.",
+      ],
+      modules: [
+        { photo: "1484807352052-23338990c6c6", title: "Literacy and programming", topics: "Data literacy, computational thinking and programming foundations.", description: "Builds data literacy, computational thinking and the programming foundations of analysis." },
+        { photo: "1581094794329-c8112a89af12", title: "Preparing and exploring", topics: "Data preparation, transformation and exploratory analysis.", description: "Cleans, transforms and explores data to reveal its structure and problems." },
+        { photo: "1612178991541-b48cc8e92a4d", title: "Modelling and visualisation", topics: "Statistical modeling, visualization and machine learning fundamentals.", description: "Builds statistical models and clear visualisations and introduces machine learning." },
+        { photo: "1507925921958-8a62f3d1a50d", title: "Reproducible projects", topics: "Reproducible workflows, analytical projects and communication of results.", description: "Organises reproducible workflows and communicates analytical results to an audience." },
+      ],
+      frameworks: ["sci-eng-practice", "fair", "methods-literature"],
+    },
+    {
+      number: "064",
+      photo: "1517694712202-14dd9538aa97",
+      slug: "research-computing-programming-and-scientific-software",
+      title: "Research Computing, Programming & Scientific Software",
+      level: "Intermediate",
+      summary: "Writing dependable code for research and making computational work reproducible.",
+      description:
+        "A course in programming for researchers. Learners start with programming fundamentals and computational logic, then study data structures, algorithms and scientific computing. They adopt research software practices including notebooks, version control and reproducible environments, and finish by documenting and testing software within a complete computational research project.",
+      outcomes: [
+        "Write correct programs using core programming constructs and logic.",
+        "Choose suitable data structures and algorithms for scientific problems.",
+        "Use notebooks, version control and reproducible research practices.",
+        "Document and test research software in a computational project.",
+      ],
+      modules: [
+        { photo: "1488590528505-98d2b5aba04b", title: "Programming fundamentals", topics: "Programming fundamentals and computational logic.", description: "Introduces variables, control flow, functions and the logic of computation." },
+        { photo: "1518770660439-4636190af475", title: "Algorithms and computing", topics: "Data structures, algorithms and scientific computing.", description: "Applies data structures, algorithms and numerical methods to scientific problems." },
+        { photo: "1587620962725-abab7fe55159", title: "Reproducible research software", topics: "Research software, notebooks, version control and reproducibility.", description: "Uses notebooks, version control and environments so others can reproduce results." },
+        { photo: "1555066931-4365d14bab8c", title: "Documentation and testing", topics: "Software documentation, testing and computational research projects.", description: "Documents and tests research code and delivers a computational research project." },
+      ],
+      frameworks: ["sci-eng-practice", "fair", "unesco-open-science"],
+    },
+    {
+      number: "065",
+      photo: "1614064641938-3bbee52942c7",
+      slug: "cybersecurity-digital-risk-and-information-assurance",
+      title: "Cybersecurity, Digital Risk & Information Assurance",
+      level: "Intermediate",
+      summary: "Understanding threats, protecting information and building organisational resilience.",
+      description:
+        "This course covers the essentials of cybersecurity for managers and practitioners. Learners study threats, vulnerabilities and digital risk, then examine security governance, access control and information protection. They address privacy, incident management and resilience, and finish by assessing security, reporting risk to leadership and designing an awareness programme.",
+      outcomes: [
+        "Explain cybersecurity concepts, common threats and digital risk.",
+        "Apply security governance, access control and information protection.",
+        "Plan privacy safeguards, incident response and organisational resilience.",
+        "Assess security, report risk and design an awareness programme.",
+      ],
+      modules: [
+        { photo: "1526374965328-7f61d4dc18c5", title: "Threats and risk", topics: "Cybersecurity concepts, threats and risk.", description: "Introduces core security concepts, the threat landscape and how digital risk is assessed." },
+        { photo: "1601597111158-2fceff292cdc", title: "Governance and protection", topics: "Security governance, access control and information protection.", description: "Covers security governance, access control and the protection of information assets." },
+        { photo: "1510511459019-5dda7724fd87", title: "Privacy and resilience", topics: "Privacy, incident management and organizational resilience.", description: "Addresses privacy, incident management and keeping the organisation running under attack." },
+        { photo: "1573164713988-8665fc963095", title: "Assessment and awareness", topics: "Security assessment, risk reporting and awareness program design.", description: "Assesses security posture, reports risk and designs staff awareness programmes." },
+      ],
+      frameworks: ["iso-ms", "sci-eng-practice", "oecd-rbc"],
+    },
+    {
+      number: "066",
+      photo: "1476231682828-37e571bc172f",
+      slug: "environmental-science-climate-change-and-sustainability",
+      title: "Environmental Science, Climate Change & Sustainability",
+      level: "Intermediate",
+      summary: "How environmental systems work, how the climate is changing and how to plan for sustainability.",
+      description:
+        "A science-based course on the environment. Learners study ecosystems, biodiversity and environmental systems, then the physical science of climate change and its impacts. They work with sustainability indicators, environmental policy and resource management, and finish by carrying out an environmental assessment and preparing adaptation and sustainability plans.",
+      outcomes: [
+        "Explain how ecosystems, biodiversity and environmental systems function.",
+        "Describe the science of climate change and its impacts.",
+        "Use sustainability indicators and assess environmental policy.",
+        "Conduct an environmental assessment and plan for adaptation.",
+      ],
+      modules: [
+        { photo: "1497250681960-ef046c08a56e", title: "Ecosystems and biodiversity", topics: "Ecosystems, biodiversity and environmental systems.", description: "Explains ecosystems, biodiversity and the cycles that link environmental systems." },
+        { photo: "1611273426858-450d8e3c9fce", title: "Climate science", topics: "Climate science, environmental change and impact.", description: "Covers the physical science of climate change and its environmental and social impacts." },
+        { photo: "1530587191325-3db32d826c18", title: "Indicators and policy", topics: "Sustainability indicators, environmental policy and resource management.", description: "Uses sustainability indicators and examines environmental policy and resource management." },
+        { photo: "1555400038-63f5ba517a47", title: "Assessment and adaptation", topics: "Environmental assessment, climate adaptation and sustainability planning.", description: "Assesses environmental impacts and plans climate adaptation and sustainability measures." },
+      ],
+      frameworks: ["un-sdgs", "sci-eng-practice", "oecd-policy"],
+    },
+    {
+      number: "067",
+      photo: "1579154204601-01588f351e67",
+      slug: "biotechnology-life-sciences-and-emerging-scientific-applications",
+      title: "Biotechnology, Life Sciences & Emerging Scientific Applications",
+      level: "Intermediate",
+      summary: "The science of living systems and the technologies, evidence and ethics built on it.",
+      description:
+        "This course introduces the life sciences behind modern biotechnology. Learners study cell biology, genetics and molecular biology, then the principles and research applications of biotechnology. They are introduced to bioinformatics and the evaluation of scientific evidence under research ethics, and finish by examining emerging life-science technologies, their governance and their implications for society.",
+      outcomes: [
+        "Explain the foundations of cell biology, genetics and molecular biology.",
+        "Describe biotechnology principles and their research applications.",
+        "Use bioinformatics resources and evaluate life-science evidence ethically.",
+        "Assess the governance and societal implications of emerging technologies.",
+      ],
+      modules: [
+        { photo: "1542601906990-b4d3fb778b09", title: "Cells, genes, molecules", topics: "Cell biology, genetics and molecular biology foundations.", description: "Introduces cell structure, inheritance and the molecular basis of life." },
+        { photo: "1631549916768-4119b2e5f926", title: "Biotechnology principles", topics: "Biotechnology principles and research applications.", description: "Explains the core techniques of biotechnology and how research applies them." },
+        { photo: "1592609931095-54a2168ae893", title: "Bioinformatics and ethics", topics: "Bioinformatics, scientific evidence and research ethics.", description: "Introduces bioinformatics and evaluates scientific evidence under research ethics." },
+        { photo: "1581595220892-b0739db3ba8c", title: "Emerging technologies", topics: "Emerging life-science technologies, governance and societal implications.", description: "Examines emerging life-science technologies, their governance and their effects on society." },
+      ],
+      frameworks: ["sci-eng-practice", "research-ethics", "unesco-open-science"],
+    },
+    {
+      number: "068",
+      photo: "1579621970563-ebec7560ff3e",
+      slug: "innovation-management-research-and-technology-commercialization",
+      title: "Innovation Management, Research & Technology Commercialization",
+      level: "Advanced",
+      summary: "Managing research and innovation and turning new technology into lasting value.",
+      description:
+        "An advanced course in innovation management. Learners study innovation theory and how technologies develop, then manage R&D and measure innovation with the OECD Frascati and Oslo Manuals. They examine intellectual property, technology transfer and commercialisation, and finish by managing an innovation portfolio and evaluating how technologies are adopted and what impact they have.",
+      outcomes: [
+        "Explain innovation theory and the stages of technology development.",
+        "Manage R&D and measure innovation with OECD methodologies.",
+        "Plan intellectual property, technology transfer and commercialisation.",
+        "Manage an innovation portfolio and evaluate adoption and impact.",
+      ],
+      modules: [
+        { photo: "1457364887197-9150188c107b", title: "Innovation and technology", topics: "Innovation theory and technology development.", description: "Introduces the main theories of innovation and how technologies develop and diffuse." },
+        { photo: "1556761175-4b46a572b786", title: "R&D and measurement", topics: "R&D management and innovation measurement.", description: "Manages research and development and measures innovation with the Frascati and Oslo Manuals." },
+        { photo: "1563770660941-20978e870e26", title: "IP and commercialisation", topics: "Intellectual property, technology transfer and commercialization.", description: "Covers intellectual property, technology transfer and routes to market." },
+        { photo: "1578575437130-527eed3abbec", title: "Portfolios and impact", topics: "Innovation portfolios, technology adoption and impact evaluation.", description: "Manages innovation portfolios and evaluates technology adoption and impact." },
+      ],
+      frameworks: ["oecd-oslo", "oecd-frascati", "strategy-literature"],
+    },
+    {
+      number: "069",
+      photo: "1504307651254-35680f356dfd",
+      slug: "engineering-principles-systems-thinking-and-design-innovation",
+      title: "Engineering Principles, Systems Thinking & Design Innovation",
+      level: "Intermediate",
+      summary: "Thinking in systems and designing, testing and improving engineered solutions.",
+      description:
+        "This course introduces how engineers think and work. Learners study engineering fundamentals and systems thinking, then apply design methodology, modelling and careful problem definition. They prototype, simulate and evaluate performance, and finish by examining sustainability, safety and standards through case studies of engineering innovation.",
+      outcomes: [
+        "Apply engineering fundamentals and systems thinking to a problem.",
+        "Define problems and use design methodology and modelling.",
+        "Prototype, simulate and evaluate the performance of a design.",
+        "Assess sustainability, safety and standards in engineering innovation.",
+      ],
+      modules: [
+        { photo: "1537462715879-360eeb61a0ad", title: "Fundamentals and systems", topics: "Engineering fundamentals and systems thinking.", description: "Introduces engineering fundamentals and the systems view of complex problems." },
+        { photo: "1503387762-592deb58ef4e", title: "Design and modelling", topics: "Design methodology, modeling and problem definition.", description: "Defines problems precisely and applies design methods and models to them." },
+        { photo: "1581092918056-0c4c3acd3789", title: "Prototype and evaluate", topics: "Prototyping, simulation and performance evaluation.", description: "Builds prototypes, runs simulations and measures performance against requirements." },
+        { photo: "1541888946425-d81bb19240f5", title: "Safety, standards, innovation", topics: "Sustainability, safety, standards awareness and engineering innovation case studies.", description: "Examines sustainability, safety and standards through engineering case studies." },
+      ],
+      frameworks: ["sci-eng-practice", "iso-ms", "un-sdgs"],
+    },
+    {
+      number: "070",
+      photo: "1454789548928-9efd52dc4031",
+      slug: "open-science-scientific-infrastructure-and-digital-research-innovation",
+      title: "Open Science, Scientific Infrastructure & Digital Research Innovation",
+      level: "Advanced",
+      summary: "Making research open, findable and reusable across a connected scientific system.",
+      description:
+        "An advanced course in open science and research infrastructure. Learners study the principles of open science set out in the UNESCO Recommendation and the infrastructure that supports research. They work with repositories, persistent identifiers and metadata, practise open data, open software and computational research, and finish by planning collaboration and interoperability for responsible research innovation.",
+      outcomes: [
+        "Explain the principles of open science and the role of research infrastructure.",
+        "Use repositories, persistent identifiers and metadata correctly.",
+        "Apply open data, open software and FAIR practices to research.",
+        "Plan interoperable collaboration and responsible research innovation.",
+      ],
+      modules: [
+        { photo: "1517077304055-6e89abbf09b0", title: "Principles and infrastructure", topics: "Open science principles and research infrastructure.", description: "Introduces the values of open science and the infrastructure that research depends on." },
+        { photo: "1531297484001-80022131f5a1", title: "Repositories and identifiers", topics: "Research repositories, persistent identifiers and metadata.", description: "Uses repositories, persistent identifiers and rich metadata to make outputs findable." },
+        { photo: "1516259762381-22954d7d3ad2", title: "Open data and software", topics: "Open data, open software and computational research.", description: "Applies open data, open software and FAIR practice to computational research." },
+        { photo: "1517976487492-5750f3195933", title: "Collaboration and interoperability", topics: "Scientific collaboration, interoperability and responsible research innovation.", description: "Plans collaboration across systems and responsible research innovation." },
+      ],
+      frameworks: ["unesco-open-science", "fair", "doi-metadata"],
+    },
+  ],
+};
