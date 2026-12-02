@@ -15,7 +15,7 @@ import { useMemo, useRef, useState, type CSSProperties, type PointerEvent, type 
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import {
   ArrowDown, ArrowLeft, ArrowRight, Award, BookOpenCheck, Check, Clock, ExternalLink, Filter, GraduationCap,
-  Landmark, Layers, Link2, Mail, Search, ShieldCheck, Sparkles, Target, Users, X,
+  Landmark, Layers, Link2, Mail, Route, Search, ShieldCheck, Target, Users, X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SpaLink } from "@/components/spa-link";
@@ -624,9 +624,8 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
                       "hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary data-[state=active]:border-border data-[state=active]:bg-card data-[state=active]:shadow-sm",
                     )}
                   >
-                    <span className="relative z-[1] flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-primary/30 bg-background font-display text-sm font-semibold text-white group-data-[state=active]:border-primary">
-                      <img src={moduleImage(course, n)} alt="" width={36} height={36} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-                      <span className="relative drop-shadow">{n + 1}</span>
+                    <span className="relative z-[1] flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border-2 border-primary/30 bg-background font-display text-sm font-semibold text-primary group-data-[state=active]:border-primary group-data-[state=active]:bg-primary group-data-[state=active]:text-primary-foreground">
+                      {n + 1}
                     </span>
                     <span className="min-w-0">
                       <span className="block text-[0.65rem] font-semibold uppercase tracking-wider text-muted-foreground">Module {n + 1}</span>
@@ -735,7 +734,7 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
           </div>
 
           <div className="rounded-2xl border border-border bg-card p-5">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground"><Sparkles className="h-3.5 w-3.5" aria-hidden /> Learning pathway</p>
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground"><Route className="h-3.5 w-3.5" aria-hidden /> Learning pathway</p>
             <ol className="mt-3 space-y-0.5 border-l border-border" role="list">
               {siblings.map((s) => {
                 const current = s.slug === course.slug;
@@ -767,7 +766,7 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
             <p className="mt-2">
               Cover photo:{" "}
               <a href="https://unsplash.com/?utm_source=eleventh_press&utm_medium=referral" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">Unsplash</a>
-              {" "}(Unsplash Licence). Module artwork: Eleventh Press.
+              {" "}(Unsplash Licence), as are the module photographs.
             </p>
           </div>
         </aside>

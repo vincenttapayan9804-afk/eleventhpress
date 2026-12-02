@@ -22,8 +22,8 @@ import { CENTER_02 } from "./academy-courses/center-02";
 export type CourseLevel = "Foundation" | "Intermediate" | "Advanced";
 
 export interface AcademyModule {
-  /** Lucide icon name: the module's emblem in its artwork. */
-  icon: string;
+  /** Unsplash photo id of the module image (Unsplash Licence). */
+  photo: string;
   /** Short module title. */
   title: string;
   /** The official module statement, verbatim from the portfolio. */
@@ -35,8 +35,6 @@ export interface AcademyModule {
 export interface AcademyCourse {
   /** Three-digit catalogue number, "001"–"100". */
   number: string;
-  /** Lucide icon name: the course's emblem in its cover artwork. */
-  icon: string;
   /** Unsplash photo id of the course cover (Unsplash Licence). */
   photo: string;
   slug: string;
@@ -101,8 +99,8 @@ export function academyCoursePath(course: Pick<CatalogCourse, "slug" | "center">
 export const ACADEMY_COURSES_PATH = "/academy/courses";
 
 /**
- * Cover artwork, unique to each course and each module, rendered by
- * scripts/generate-academy-art.ts into /public/academy/courses.
+ * Images, a different photograph for every course and every module, fetched
+ * from Unsplash by scripts/fetch-academy-photos.ts into /public/academy/courses.
  * Course: <n>.webp (1600×900) and <n>-640.webp; module k: <n>-m<k>.webp (800×450).
  */
 export function courseImage(course: Pick<AcademyCourse, "number">, size: "full" | "card" = "full"): string {

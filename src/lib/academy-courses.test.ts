@@ -1,8 +1,10 @@
 import { describe, expect, it } from "bun:test";
 import { ACADEMY_CENTERS } from "./academy";
 import {
-  ACADEMY_COURSES, CENTER_CURRICULA, FLAGSHIP_TOTAL, academyCoursePath, coursesOfCenter, getAcademyCourse,
+  ACADEMY_COURSES, CENTER_CURRICULA, FLAGSHIP_TOTAL, academyCoursePath, courseImage, coursesOfCenter, getAcademyCourse, moduleImage,
 } from "./academy-courses";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { ACADEMY_FRAMEWORKS } from "./academy-frameworks";
 import { pathForState, SITEMAP_PATHS, stateForPath } from "./spa-routes";
 
@@ -32,6 +34,17 @@ describe("academy flagship courses", () => {
       for (const k of c.frameworks) expect(ACADEMY_FRAMEWORKS[k]).toBeDefined();
     }
     for (const cur of CENTER_CURRICULA) for (const k of cur.frameworks) expect(ACADEMY_FRAMEWORKS[k]).toBeDefined();
+  });
+
+  it("gives every course and module its own photograph, with the image files in place", () => {
+    const photos = ACADEMY_COURSES.flatMap((c) => [c.photo, ...c.modules.map((m) => m.photo)]);
+    expect(new Set(photos).size).toBe(photos.length);
+    for (const p of photos) expect(p).toMatch(/^\d{10,13}-[0-9a-f]{12}$/);
+    for (const c of ACADEMY_COURSES) {
+      for (const f of [courseImage(c), courseImage(c, "card"), ...c.modules.map((_, k) => moduleImage(c, k))]) {
+        expect(existsSync(join(process.cwd(), "public", f))).toBe(true);
+      }
+    }
   });
 
   it("routes the catalogue and every course page both ways and lists them in the sitemap", () => {
