@@ -80,6 +80,7 @@ export function SiteHeader() {
       label: t("academy"),
       items: [
         { label: t("academyOverview"), view: "academy" },
+        { label: t("flagshipCourses"), view: "academyCourses" },
         ...ACADEMY_CENTERS.map((c, i) => ({
           label: c.name,
           view: "academyCenter" as NavView,
@@ -88,7 +89,7 @@ export function SiteHeader() {
         })),
         { label: t("policies"), view: "academyPolicy", section: t("sectionGovernance") },
       ],
-      active: view === "academy" || view === "academyCenter" || view === "academyPolicy",
+      active: view === "academy" || view === "academyCenter" || view === "academyPolicy" || view === "academyCourses" || view === "academyCourse",
     },
     {
       key: "about",

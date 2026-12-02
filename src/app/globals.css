@@ -1372,3 +1372,67 @@ body[data-tenant-font="system"] {
 @media (prefers-reduced-motion: reduce) {
   .academy-card, .academy-card:hover { transition: none; transform: none; }
 }
+
+/* Course art (src/components/views/academy-courses-view.tsx): the Center's
+   image under a royal gradient and a gold motif; layers drift with the
+   pointer through --mx / --my. */
+.course-art {
+  --mx: 0;
+  --my: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: oklch(0.22 0.09 292);
+}
+.course-art-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -14px), 0) scale(1.12);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.course-art-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(90% 70% at 100% 0%, oklch(0.78 0.12 80 / 0.22), transparent 60%),
+    linear-gradient(165deg, oklch(0.22 0.09 292 / 0.12), oklch(0.20 0.09 292 / 0.72) 82%);
+}
+.course-art-shade-photo {
+  background:
+    linear-gradient(180deg, oklch(0.20 0.09 292 / 0.28), oklch(0.20 0.09 292 / 0.05) 40%, oklch(0.18 0.09 292 / 0.55));
+}
+.course-art-motif {
+  position: absolute;
+  inset: -6%;
+  z-index: 1;
+  width: 112%;
+  height: 112%;
+  mix-blend-mode: screen;
+  transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 10px), 0);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.course-art-hero .course-art-shade {
+  background:
+    radial-gradient(60rem 30rem at 90% -10%, oklch(0.78 0.12 80 / 0.25), transparent 60%),
+    linear-gradient(90deg, oklch(0.20 0.09 292 / 0.95) 0%, oklch(0.22 0.09 292 / 0.78) 45%, oklch(0.24 0.10 292 / 0.22) 100%);
+}
+.course-card-modules {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s, transform 0.35s;
+}
+.group:hover .course-card-modules,
+.group:focus-visible .course-card-modules { opacity: 1; transform: none; }
+.group:hover .course-art-img { transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -14px), 0) scale(1.18); }
+@media (prefers-reduced-motion: reduce) {
+  .course-art-img, .course-art-motif, .course-card-modules { transition: none; }
+  .course-art-img, .group:hover .course-art-img { transform: scale(1.12); }
+  .course-art-motif { transform: none; }
+}
+@media (hover: none) {
+  .course-card-modules { display: none; }
+}

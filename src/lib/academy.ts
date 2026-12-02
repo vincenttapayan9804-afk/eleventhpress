@@ -32,6 +32,8 @@ export interface AcademyCenter {
   summary: string;
   icon: AcademyIcon;
   cluster: AcademyCluster;
+  /** Artwork for the Center, a path under /public without extension (.webp, -320.webp). */
+  image: string;
 }
 
 /** Subject groupings used to filter the Centers. */
@@ -52,6 +54,7 @@ export const ACADEMY_CENTERS: AcademyCenter[] = [
     summary: "How to plan, conduct and analyse rigorous research, from the first question to the final dataset.",
     icon: "microscope",
     cluster: ACADEMY_CLUSTERS[0],
+    image: "/disciplines/mathematics",
   },
   {
     number: "02",
@@ -61,6 +64,7 @@ export const ACADEMY_CENTERS: AcademyCenter[] = [
     summary: "Writing clearly for scholarly audiences and taking a manuscript through peer review to publication.",
     icon: "pen",
     cluster: ACADEMY_CLUSTERS[0],
+    image: "/disciplines/language-literature",
   },
   {
     number: "03",
@@ -70,6 +74,7 @@ export const ACADEMY_CENTERS: AcademyCenter[] = [
     summary: "Evidence-based teaching, curriculum design and assessment for educators at every level.",
     icon: "school",
     cluster: ACADEMY_CLUSTERS[1],
+    image: "/disciplines/education",
   },
   {
     number: "04",
@@ -79,6 +84,7 @@ export const ACADEMY_CENTERS: AcademyCenter[] = [
     summary: "How people think, learn and behave, as individuals and inside organizations.",
     icon: "brain",
     cluster: ACADEMY_CLUSTERS[1],
+    image: "/disciplines/psychology",
   },
   {
     number: "05",
@@ -88,6 +94,7 @@ export const ACADEMY_CENTERS: AcademyCenter[] = [
     summary: "Leading teams, building ventures and running organizations well.",
     icon: "briefcase",
     cluster: ACADEMY_CLUSTERS[2],
+    image: "/disciplines/business",
   },
   {
     number: "06",
@@ -97,6 +104,7 @@ export const ACADEMY_CENTERS: AcademyCenter[] = [
     summary: "Economic reasoning, public institutions and research that informs policy.",
     icon: "landmark",
     cluster: ACADEMY_CLUSTERS[2],
+    image: "/disciplines/economics",
   },
   {
     number: "07",
@@ -106,6 +114,7 @@ export const ACADEMY_CENTERS: AcademyCenter[] = [
     summary: "Understanding and applying AI, digital technologies and the scientific method.",
     icon: "cpu",
     cluster: ACADEMY_CLUSTERS[3],
+    image: "/disciplines/computer-science",
   },
   {
     number: "08",
@@ -115,6 +124,7 @@ export const ACADEMY_CENTERS: AcademyCenter[] = [
     summary: "Societies, cultures, histories and the ways people communicate.",
     icon: "book",
     cluster: ACADEMY_CLUSTERS[3],
+    image: "/disciplines/sociology",
   },
   {
     number: "09",
@@ -124,6 +134,7 @@ export const ACADEMY_CENTERS: AcademyCenter[] = [
     summary: "Legal research, international relations and the protection of human rights.",
     icon: "scale",
     cluster: ACADEMY_CLUSTERS[2],
+    image: "/disciplines/environmental-science",
   },
   {
     number: "10",
@@ -133,6 +144,7 @@ export const ACADEMY_CENTERS: AcademyCenter[] = [
     summary: "The digital and professional skills that make researchers and practitioners effective.",
     icon: "laptop",
     cluster: ACADEMY_CLUSTERS[3],
+    image: "/disciplines/technology",
   },
 ];
 

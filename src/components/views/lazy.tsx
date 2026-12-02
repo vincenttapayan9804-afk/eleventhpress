@@ -117,6 +117,12 @@ export const AcademyView = dynamic(() => import("./academy-view").then((m) => m.
 export const AcademyCenterView = dynamic(() => import("./academy-view").then((m) => m.AcademyCenterView), {
   loading: () => <ViewLoadingFallback />,
 });
+export const AcademyCoursesView = dynamic(() => import("./academy-courses-view").then((m) => m.AcademyCoursesView), {
+  loading: () => <ViewLoadingFallback />,
+});
+export const AcademyCourseView = dynamic(() => import("./academy-courses-view").then((m) => m.AcademyCourseView), {
+  loading: () => <ViewLoadingFallback />,
+});
 export const AcademyPolicyView = dynamic(() => import("./academy-policies-view").then((m) => m.AcademyPolicyView), {
   loading: () => <ViewLoadingFallback />,
 });

@@ -42,6 +42,8 @@ import {
   AcademyView,
   AcademyCenterView,
   AcademyPolicyView,
+  AcademyCoursesView,
+  AcademyCourseView,
   PricingView,
 } from "@/components/views/lazy";
 import { Toaster } from "@/components/ui/sonner";
@@ -63,7 +65,7 @@ const CorpusChatWidget = dynamic(() => import("@/components/corpus-chat-widget")
 const SSR_SAFE_VIEWS = new Set([
   "home", "browse", "books", "about", "login", "register", "collections", "authors", "experts",
   "charter", "faqs", "policies", "privacy", "terms", "accessibility", "globalImpact", "trust", "contact", "magazines", "podcasts",
-  "media", "departments", "resources", "pricing", "academy", "academyPolicy",
+  "media", "departments", "resources", "pricing", "academy", "academyPolicy", "academyCourses", "academyCourse",
 ]);
 
 /**
@@ -88,6 +90,9 @@ export function SpaShell({ initialRoute }: { initialRoute?: RouteState }) {
   // then follow the store once the route is applied.
   const storePolicySlug = useApp((s) => s.academyPolicySlug);
   const policySlug = routeApplied ? storePolicySlug : initialRoute?.academyPolicySlug ?? null;
+  // Course pages render on the server from the URL's slug too.
+  const storeCourseSlug = useApp((s) => s.academyCourseSlug);
+  const courseSlug = routeApplied ? storeCourseSlug : initialRoute?.academyCourseSlug ?? null;
   const renderView = routeApplied || SSR_SAFE_VIEWS.has(view);
   const setAuth = useApp((s) => s.setAuth);
   const logout = useApp((s) => s.logout);
@@ -237,6 +242,8 @@ export function SpaShell({ initialRoute }: { initialRoute?: RouteState }) {
               {renderView && view === "academy" && <AcademyView />}
               {renderView && view === "academyCenter" && <AcademyCenterView />}
               {renderView && view === "academyPolicy" && <AcademyPolicyView slug={policySlug} />}
+              {renderView && view === "academyCourses" && <AcademyCoursesView />}
+              {renderView && view === "academyCourse" && <AcademyCourseView slug={courseSlug} />}
               {renderView && view === "pricing" && <PricingView />}
             </motion.div>
           </AnimatePresence>

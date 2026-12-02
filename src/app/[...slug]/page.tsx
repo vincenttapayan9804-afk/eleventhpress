@@ -12,6 +12,10 @@ import {
   ACADEMY_POLICIES, ACADEMY_POLICY_FRAMEWORK, academyPolicyDescription, academyPolicyPath, getAcademyPolicy,
   type AcademyPolicy,
 } from "@/lib/academy-policies";
+import {
+  ACADEMY_COURSES, ACADEMY_COURSES_PATH, academyCoursePath, courseCode, courseDescription, courseImage, getAcademyCourse,
+  type CatalogCourse,
+} from "@/lib/academy-courses";
 
 /**
  * Every page of the single-page site other than "/" — /articles, /about,
@@ -72,6 +76,20 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
       alternates: { canonical: url },
       openGraph: { title, description, url, images: SHARE_IMAGES },
       twitter: { card: "summary_large_image", title, description, images: SHARE_IMAGES },
+    };
+  }
+  const course = route.view === "academyCourse" ? getAcademyCourse(route.academyCourseSlug) : undefined;
+  if (course) {
+    const title = `${course.title} — Academy — ${base}`;
+    const description = courseDescription(course);
+    const url = `${APP_BASE_URL}${academyCoursePath(course)}`;
+    const images = [{ url: `${APP_BASE_URL}${courseImage(course)}`, width: 1600, height: 900, alt: course.title }];
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      openGraph: { title, description, url, images },
+      twitter: { card: "summary_large_image", title, description, images },
     };
   }
   const policy = route.view === "academyPolicy" ? getAcademyPolicy(route.academyPolicySlug) : undefined;
@@ -146,6 +164,53 @@ function academyCenterJsonLd(center: AcademyCenter, path: string): string {
     ],
   };
   return JSON.stringify({ "@context": "https://schema.org", "@graph": [page, breadcrumb] }).replace(/</g, "\\u003c");
+}
+
+const ACADEMY_PROVIDER = { "@type": "EducationalOrganization", name: ACADEMY.name, url: `${APP_BASE_URL}/academy` };
+
+/** A course as a schema.org Course; the catalogue as an ItemList of them. Both with a breadcrumb. */
+function academyCourseJsonLd(course: CatalogCourse | undefined): string {
+  const catalogUrl = `${APP_BASE_URL}${ACADEMY_COURSES_PATH}`;
+  const crumbs = [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${APP_BASE_URL}/` },
+    { "@type": "ListItem", position: 2, name: "Academy", item: `${APP_BASE_URL}/academy` },
+  ];
+  if (!course) {
+    const list = {
+      "@type": "ItemList",
+      "@id": `${catalogUrl}#courses`,
+      name: "Flagship Courses",
+      itemListElement: ACADEMY_COURSES.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: `${APP_BASE_URL}${academyCoursePath(c)}`, name: c.title })),
+    };
+    const breadcrumb = { "@type": "BreadcrumbList", itemListElement: [...crumbs, { "@type": "ListItem", position: 3, name: "Flagship Courses", item: catalogUrl }] };
+    return JSON.stringify({ "@context": "https://schema.org", "@graph": [list, breadcrumb] }).replace(/</g, "\\u003c");
+  }
+  const url = `${APP_BASE_URL}${academyCoursePath(course)}`;
+  const centerUrl = `${APP_BASE_URL}/academy/${course.center.slug}`;
+  const data = {
+    "@type": "Course",
+    "@id": `${url}#course`,
+    url,
+    name: course.title,
+    courseCode: courseCode(course),
+    description: course.description,
+    educationalLevel: course.level,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    provider: ACADEMY_PROVIDER,
+    teaches: course.outcomes,
+    syllabusSections: course.modules.map((m) => ({ "@type": "Syllabus", name: m.title, description: m.topics })),
+    image: `${APP_BASE_URL}${courseImage(course)}`,
+  };
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      ...crumbs,
+      { "@type": "ListItem", position: 3, name: course.center.name, item: centerUrl },
+      { "@type": "ListItem", position: 4, name: course.title, item: url },
+    ],
+  };
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": [data, breadcrumb] }).replace(/</g, "\\u003c");
 }
 
 /**
@@ -296,6 +361,8 @@ export default async function SpaRoutePage({ params, searchParams }: Props) {
     ? academyCenterJsonLd(center, path)
     : route.view === "academyPolicy"
     ? academyPolicyJsonLd(getAcademyPolicy(route.academyPolicySlug))
+    : route.view === "academyCourse" || route.view === "academyCourses"
+    ? academyCourseJsonLd(route.view === "academyCourse" ? getAcademyCourse(route.academyCourseSlug) : undefined)
     : slug.length === 1 ? await sectionJsonLd(path, route.view).catch(() => null) : null;
   return (
     <>

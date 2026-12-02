@@ -1,0 +1,54 @@
+import { describe, expect, it } from "bun:test";
+import { ACADEMY_CENTERS } from "./academy";
+import {
+  ACADEMY_COURSES, CENTER_CURRICULA, FLAGSHIP_TOTAL, academyCoursePath, coursesOfCenter, getAcademyCourse,
+} from "./academy-courses";
+import { ACADEMY_FRAMEWORKS } from "./academy-frameworks";
+import { pathForState, SITEMAP_PATHS, stateForPath } from "./spa-routes";
+
+describe("academy flagship courses", () => {
+  it("publishes whole Centers, in order, ten courses each, numbered in sequence", () => {
+    CENTER_CURRICULA.forEach((cur, i) => {
+      expect(cur.center).toBe(ACADEMY_CENTERS[i].slug);
+      expect(cur.courses).toHaveLength(10);
+    });
+    ACADEMY_COURSES.forEach((c, i) => expect(c.number).toBe(String(i + 1).padStart(3, "0")));
+    expect(ACADEMY_COURSES.length).toBeLessThanOrEqual(FLAGSHIP_TOTAL);
+  });
+
+  it("gives every course unique slugs, four modules, outcomes and known frameworks", () => {
+    expect(new Set(ACADEMY_COURSES.map((c) => c.slug)).size).toBe(ACADEMY_COURSES.length);
+    for (const c of ACADEMY_COURSES) {
+      expect(c.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+      expect(c.modules).toHaveLength(4);
+      for (const m of c.modules) {
+        expect(m.title.length).toBeGreaterThan(3);
+        expect(m.topics).toMatch(/\.$/);
+        expect(m.description.length).toBeGreaterThan(40);
+      }
+      expect(c.outcomes.length).toBeGreaterThanOrEqual(4);
+      expect(c.description.length).toBeGreaterThan(200);
+      expect(c.frameworks.length).toBeGreaterThan(0);
+      for (const k of c.frameworks) expect(ACADEMY_FRAMEWORKS[k]).toBeDefined();
+    }
+    for (const cur of CENTER_CURRICULA) for (const k of cur.frameworks) expect(ACADEMY_FRAMEWORKS[k]).toBeDefined();
+  });
+
+  it("routes the catalogue and every course page both ways and lists them in the sitemap", () => {
+    expect(stateForPath("/academy/courses")).toEqual({ view: "academyCourses" });
+    expect(pathForState({ view: "academyCourses" })).toBe("/academy/courses");
+    for (const c of ACADEMY_COURSES) {
+      const path = academyCoursePath(c);
+      expect(stateForPath(path)).toEqual({ view: "academyCourse", academyCourseSlug: c.slug });
+      expect(pathForState({ view: "academyCourse", academyCourseSlug: c.slug })).toBe(path);
+      expect(SITEMAP_PATHS).toContain(path);
+      expect(getAcademyCourse(c.slug)).toBe(c);
+    }
+    // A course under the wrong Center is not a page.
+    const first = ACADEMY_COURSES[0];
+    const other = ACADEMY_CENTERS.find((c) => c.slug !== first.center.slug)!;
+    expect(stateForPath(`/academy/${other.slug}/${first.slug}`)).toBeNull();
+    expect(stateForPath("/academy/research-methodology/no-such-course")).toBeNull();
+    expect(coursesOfCenter(first.center.slug)).toHaveLength(10);
+  });
+});

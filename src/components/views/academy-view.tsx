@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import { SpaLink } from "@/components/spa-link";
 import { PolicyLinkGrid } from "@/components/views/academy-policies-view";
+import { CenterCurriculumSection, CourseArt, CourseCard } from "@/components/views/academy-courses-view";
+import { ACADEMY_COURSES, FLAGSHIP_TOTAL, coursesOfCenter, getCenterCurriculum } from "@/lib/academy-courses";
 import { useApp } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import {
@@ -173,19 +175,24 @@ function FormatTabs({ value, onValueChange, center }: { value: string; onValueCh
 function CenterCard({ center }: { center: AcademyCenter }) {
   const { openAcademyCenter } = useApp();
   const Icon = CENTER_ICONS[center.icon];
+  const courseCount = coursesOfCenter(center.slug).length;
   return (
     <SpaLink
       to={{ view: "academyCenter", academyCenterSlug: center.slug }}
       onNavigate={() => { openAcademyCenter(center.slug); window.scrollTo({ top: 0 }); }}
-      className="academy-card paper-card group flex h-full flex-col rounded-2xl border border-border p-6 outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="academy-card paper-card group flex h-full flex-col overflow-hidden rounded-2xl border border-border outline-none focus-visible:ring-2 focus-visible:ring-primary"
       data-testid={`academy-center-${center.slug}`}
     >
-      <div className="flex items-start gap-3">
-        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-          <Icon className="h-5 w-5" aria-hidden />
-        </span>
-      </div>
-      <p className="mt-5 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{center.cluster}</p>
+      <CourseArt center={center} className="h-36 flex-shrink-0" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw">
+        <div className="flex h-full items-end justify-between p-4 text-white">
+          <span className="academy-glass flex h-11 w-11 items-center justify-center rounded-xl text-[oklch(0.86_0.09_82)]">
+            <Icon className="h-5 w-5" aria-hidden />
+          </span>
+          <span className="font-display text-3xl font-semibold text-white/90">{center.number}</span>
+        </div>
+      </CourseArt>
+      <div className="flex flex-1 flex-col p-6 pt-5">
+      <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{center.cluster}</p>
       <h3 className="mt-1.5 font-display text-xl font-semibold leading-snug">{center.name}</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{center.summary}</p>
       <ul className="mt-4 flex flex-wrap gap-1.5" role="list" aria-label="Subject areas">
@@ -193,9 +200,11 @@ function CenterCard({ center }: { center: AcademyCenter }) {
           <li key={f} className="rounded-full bg-muted px-2.5 py-0.5 text-[0.7rem] font-medium text-foreground/80">{f}</li>
         ))}
       </ul>
-      <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primary">
-        Enter the Center <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+      <span className="mt-auto flex items-center justify-between pt-5 text-sm font-semibold text-primary">
+        <span className="text-xs font-medium text-muted-foreground">{courseCount ? `${courseCount} flagship courses` : "Curriculum publishing"}</span>
+        <span className="inline-flex items-center gap-1.5">Enter the Center <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></span>
       </span>
+      </div>
     </SpaLink>
   );
 }
@@ -208,7 +217,7 @@ function CenterExplorer() {
     return ACADEMY_CENTERS.filter(
       (c) =>
         (cluster === "all" || c.cluster === cluster) &&
-        (!q || [c.name, c.summary, ...c.focus].some((t) => t.toLowerCase().includes(q))),
+        (!q || [c.name, c.summary, ...c.focus, ...coursesOfCenter(c.slug).map((k) => k.title)].some((t) => t.toLowerCase().includes(q))),
     );
   }, [query, cluster]);
 
@@ -317,6 +326,11 @@ const JOURNEY = [
   { icon: Award, title: "Certify", formats: "Optional CPD certificate", text: "Add an International CPD Accredited Certificate where one is offered, for a fee." },
 ];
 
+/** One course from each published Center, first three, for the Academy page. */
+const FEATURED = [...new Set(ACADEMY_COURSES.map((c) => c.center.slug))]
+  .flatMap((slug) => coursesOfCenter(slug).slice(0, 2))
+  .slice(0, 3);
+
 export function AcademyView() {
   const { setView, openAcademyPolicy } = useApp();
   const [format, setFormat] = useState<string>("courses");
@@ -379,7 +393,7 @@ export function AcademyView() {
           <dl className="mx-auto grid max-w-7xl grid-cols-2 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
             {[
               { k: "Centers", v: String(ACADEMY_CENTERS.length), icon: Building2 },
-              { k: "Learning formats", v: String(ACADEMY_FORMATS.length), icon: Layers },
+              { k: "Flagship courses", v: String(FLAGSHIP_TOTAL), icon: GraduationCap },
               { k: "Access to learning", v: "Free", icon: Check },
               { k: "Individuals & institutions", v: "Worldwide", icon: Globe2 },
             ].map(({ k, v, icon: KIcon }, i) => (
@@ -418,6 +432,29 @@ export function AcademyView() {
             lead="Each Center brings together courses, masterclasses, resources, laboratories and programs in its field. Filter by subject or search for a topic."
           />
           <CenterExplorer />
+        </section>
+
+        {/* Flagship courses */}
+        <section className="border-t border-border py-16 sm:py-20" aria-labelledby="academy-flagship">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeading
+              id="academy-flagship"
+              eyebrow="Flagship curriculum"
+              title={`${FLAGSHIP_TOTAL} flagship courses`}
+              lead="Ten courses in every Center, each organised into four modules and benchmarked against international frameworks such as PRISMA 2020, COPE, UNESCO and OECD standards."
+            />
+            <SpaLink
+              to={{ view: "academyCourses" }}
+              onNavigate={() => { setView("academyCourses"); window.scrollTo({ top: 0 }); }}
+              className="inline-flex h-10 w-fit flex-shrink-0 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              data-testid="academy-course-catalogue-link"
+            >
+              Browse the course catalogue <ArrowRight className="h-4 w-4" aria-hidden />
+            </SpaLink>
+          </div>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" role="list">
+            {FEATURED.map((c) => <li key={c.slug}><CourseCard course={c} /></li>)}
+          </ul>
         </section>
 
         {/* Formats */}
@@ -548,6 +585,7 @@ export function AcademyCenterView() {
   }
 
   const Icon = CENTER_ICONS[center.icon];
+  const curriculum = getCenterCurriculum(center.slug);
   const index = ACADEMY_CENTERS.indexOf(center);
   const prev = ACADEMY_CENTERS[index - 1];
   const next = ACADEMY_CENTERS[index + 1];
@@ -557,7 +595,8 @@ export function AcademyCenterView() {
     <div data-testid="academy-center">
       {/* Hero */}
       <section className="academy-hero">
-        <div className="mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 lg:px-8">
+        <CourseArt center={center} priority className="course-art-hero absolute inset-0 -z-[1] opacity-90" sizes="100vw" />
+        <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 lg:px-8">
           <nav aria-label="Breadcrumb" className="academy-muted flex flex-wrap items-center gap-1.5 text-xs">
             <SpaLink to={{ view: "academy" }} onNavigate={() => setView("academy")} className="font-medium hover:text-white">
               Academy
@@ -583,10 +622,22 @@ export function AcademyCenterView() {
               <li key={f} className="academy-glass rounded-full px-3.5 py-1.5 text-xs font-medium">{f}</li>
             ))}
           </ul>
+          {curriculum && (
+            <button
+              type="button"
+              onClick={() => scrollToId("flagship-courses")}
+              className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-[oklch(0.86_0.09_82)] px-6 text-sm font-semibold text-[oklch(0.22_0.09_292)] shadow-lg shadow-black/20 transition-transform hover:-translate-y-0.5"
+            >
+              View the ten flagship courses <ArrowDown className="h-4 w-4" aria-hidden />
+            </button>
+          )}
         </div>
       </section>
 
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_17rem] lg:gap-12 lg:px-8 lg:py-16">
+        <div className="min-w-0 space-y-16">
+        <CenterCurriculumSection center={center} />
+
         {/* Formats */}
         <section aria-labelledby="center-formats" className="min-w-0">
           <p className="eyebrow">Learning formats</p>
@@ -596,6 +647,7 @@ export function AcademyCenterView() {
             <FormatTabs value={format} onValueChange={selectFormat} center={center} />
           </div>
         </section>
+        </div>
 
         {/* All Centers */}
         <aside aria-label="All Centers" className="lg:sticky lg:top-24 lg:self-start">
