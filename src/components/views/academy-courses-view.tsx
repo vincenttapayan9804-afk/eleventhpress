@@ -23,8 +23,8 @@ import { useApp } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { ACADEMY_CENTERS, type AcademyCenter } from "@/lib/academy";
 import {
-  ACADEMY_COURSES, CENTER_CURRICULA, FLAGSHIP_TOTAL, courseCode, courseImage, coursesOfCenter, getAcademyCourse, getCenterCurriculum,
-  moduleImage,
+  ACADEMY_COURSES, BENCHMARK_TYPES, CENTER_CURRICULA, CORE_MODULES, FLAGSHIP_TOTAL, MODULES_TOTAL, courseCode, courseImage, courseModules,
+  coursesOfCenter, getAcademyCourse, getCenterCurriculum, isExtendedModule, moduleCountWord, moduleImage,
   type CatalogCourse, type CourseLevel,
 } from "@/lib/academy-courses";
 import { FRAMEWORK_DISCLAIMER, getFramework, type AcademyFramework } from "@/lib/academy-frameworks";
@@ -200,9 +200,10 @@ export function CourseCard({ course, showCenter = true }: { course: CatalogCours
           </div>
           {/* Modules preview, revealed on hover or focus */}
           <ol className="course-card-modules space-y-1 text-[0.72rem] leading-snug" aria-hidden>
-            {course.modules.map((m, i) => (
+            {courseModules(course).slice(0, CORE_MODULES).map((m, i) => (
               <li key={m.title} className="flex gap-2"><span className="font-semibold text-[oklch(0.86_0.09_82)]">{i + 1}</span> {m.title}</li>
             ))}
+            {course.extended?.length ? <li className="pl-4 text-white/70">+ {course.extended.length} extended modules</li> : null}
           </ol>
         </div>
       </CourseArt>
@@ -214,7 +215,7 @@ export function CourseCard({ course, showCenter = true }: { course: CatalogCours
           {frameworksOf(course.frameworks).slice(0, 3).map((fw) => <li key={fw.key}><FrameworkChip fw={fw} /></li>)}
         </ul>
         <span className="mt-auto flex items-center justify-between pt-5 text-sm font-semibold text-primary">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><Layers className="h-3.5 w-3.5" aria-hidden /> 4 modules</span>
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><Layers className="h-3.5 w-3.5" aria-hidden /> {courseModules(course).length} modules</span>
           <span className="inline-flex items-center gap-1.5">View course <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></span>
         </span>
       </div>
@@ -321,7 +322,7 @@ export function AcademyCoursesView() {
         (center === "all" || c.center.slug === center) &&
         (level === "all" || c.level === level) &&
         (framework === "all" || c.frameworks.includes(framework)) &&
-        (!q || [c.title, c.summary, c.number, ...c.modules.flatMap((m) => [m.title, m.topics])].some((t) => t.toLowerCase().includes(q))),
+        (!q || [c.title, c.summary, c.number, ...courseModules(c).flatMap((m) => [m.title, m.topics]), ...(c.benchmarks ?? []).map((b) => b.name)].some((t) => t.toLowerCase().includes(q))),
     );
   }, [query, center, level, framework]);
 
@@ -349,7 +350,7 @@ export function AcademyCoursesView() {
               {FLAGSHIP_TOTAL} Flagship Courses
             </h1>
             <p className="academy-muted mt-5 max-w-2xl text-lg leading-relaxed">
-              Ten courses in each of the Academy&apos;s ten Centers. Every course is organised into four modules and designed against
+              Ten courses in each of the Academy&apos;s ten Centers. Every course is built on four core modules, with six extended modules added Center by Center, and designed against
               recognised international frameworks for research, scholarship, education and professional practice.
             </p>
             <button
@@ -364,7 +365,7 @@ export function AcademyCoursesView() {
             {[
               { k: "Courses published", v: `${published}${published < FLAGSHIP_TOTAL ? ` / ${FLAGSHIP_TOTAL}` : ""}`, icon: GraduationCap },
               { k: "Centers", v: String(ACADEMY_CENTERS.length), icon: Landmark },
-              { k: "Modules", v: String(published * 4), icon: Layers },
+              { k: "Modules", v: String(MODULES_TOTAL), icon: Layers },
               { k: "Benchmark frameworks", v: String(frameworkOptions.length), icon: ShieldCheck },
             ].map(({ k, v, icon: I }) => (
               <div key={k} className="bg-white/[0.03] p-5">
@@ -504,6 +505,8 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
   const open = useOpenCourse();
   const course = getAcademyCourse(slug);
   const [moduleTab, setModuleTab] = useState("0");
+  const [prevSlug, setPrevSlug] = useState(slug);
+  if (prevSlug !== slug) { setPrevSlug(slug); setModuleTab("0"); }
 
   if (!course) {
     return (
@@ -522,6 +525,8 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
   const prev = siblings[i - 1];
   const next = siblings[i + 1];
   const frameworks = frameworksOf(course.frameworks);
+  const modules = courseModules(course);
+  const benchmarks = course.benchmarks ?? [];
   const goCenter = () => { openAcademyCenter(center.slug); window.scrollTo({ top: 0 }); };
   const copyLink = async () => {
     try {
@@ -552,7 +557,7 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
             <p className="mt-5 text-lg leading-relaxed text-white/85">{course.summary}</p>
             <ul className="mt-6 flex flex-wrap gap-2 text-xs font-semibold" role="list">
               <li className="academy-glass rounded-full px-3.5 py-1.5">{course.level}</li>
-              <li className="academy-glass rounded-full px-3.5 py-1.5">4 modules</li>
+              <li className="academy-glass rounded-full px-3.5 py-1.5">{modules.length} modules</li>
               <li className="academy-glass rounded-full px-3.5 py-1.5">{shortCenter(center)}</li>
               <li className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/60 bg-amber-200/15 px-3.5 py-1.5 text-amber-100">
                 <Clock className="h-3 w-3" aria-hidden /> Enrolment in preparation
@@ -608,12 +613,16 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
           {/* Curriculum */}
           <section aria-labelledby="course-curriculum-title" id="course-curriculum" className="scroll-mt-24">
             <p className="eyebrow">Curriculum</p>
-            <h2 id="course-curriculum-title" className="mt-2 font-display text-3xl font-semibold">Four modules</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">Select a module to see its official statement and what it covers. Modules run in sequence, each building on the last.</p>
+            <h2 id="course-curriculum-title" className="mt-2 font-display text-3xl font-semibold">{moduleCountWord(modules.length)} modules</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              {modules.length > CORE_MODULES
+                ? `Four core modules from the official portfolio, then ${moduleCountWord(modules.length - CORE_MODULES).toLowerCase()} extended modules that take the subject further. Select a module to see what it covers.`
+                : "Select a module to see its official statement and what it covers. Modules run in sequence, each building on the last."}
+            </p>
             <TabsPrimitive.Root value={moduleTab} onValueChange={setModuleTab} orientation="vertical" className="mt-6 grid gap-4 md:grid-cols-[16rem_1fr]">
               <TabsPrimitive.List aria-label="Course modules" className="relative flex gap-2 overflow-x-auto pb-1 md:flex-col md:overflow-visible md:pb-0">
                 <span className="absolute bottom-6 left-[1.4rem] top-6 hidden w-px bg-border md:block" aria-hidden />
-                {course.modules.map((m, n) => (
+                {modules.map((m, n) => (
                   <TabsPrimitive.Trigger
                     key={m.title}
                     value={String(n)}
@@ -627,24 +636,24 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
                       {n + 1}
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[0.65rem] font-semibold uppercase tracking-wider text-muted-foreground">Module {n + 1}</span>
+                      <span className="block text-[0.65rem] font-semibold uppercase tracking-wider text-muted-foreground">Module {n + 1}{isExtendedModule(n) && <span className="text-primary"> · Extended</span>}</span>
                       <span className="block text-sm font-semibold leading-snug">{m.title}</span>
                     </span>
                   </TabsPrimitive.Trigger>
                 ))}
               </TabsPrimitive.List>
-              {course.modules.map((m, n) => (
+              {modules.map((m, n) => (
                 <TabsPrimitive.Content key={m.title} value={String(n)} className="rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-primary">
                   <div className="paper-card h-full overflow-hidden rounded-2xl border border-border">
                     <img src={moduleImage(course, n)} alt="" width={800} height={450} loading="lazy" decoding="async" className="aspect-[16/6] w-full object-cover" />
                     <div className="p-6 sm:p-8">
                     <div className="flex items-center justify-between gap-3">
-                      <p className="eyebrow">Module {n + 1} of 4</p>
+                      <p className="eyebrow">Module {n + 1} of {modules.length}{isExtendedModule(n) ? " · Extended" : ""}</p>
                       <BookOpenCheck className="h-5 w-5 text-primary" aria-hidden />
                     </div>
                     <h3 className="mt-3 font-display text-2xl font-semibold">{m.title}</h3>
                     <div className="mt-5 rounded-xl border-l-4 border-[oklch(0.78_0.12_80)] bg-muted/40 p-4">
-                      <p className="text-[0.65rem] font-semibold uppercase tracking-wider text-muted-foreground">Official module statement</p>
+                      <p className="text-[0.65rem] font-semibold uppercase tracking-wider text-muted-foreground">{isExtendedModule(n) ? "Module scope" : "Official module statement"}</p>
                       <p className="mt-1.5 text-sm font-medium leading-relaxed">{m.topics}</p>
                     </div>
                     <p className="mt-5 text-base leading-relaxed text-foreground/85">{m.description}</p>
@@ -653,9 +662,9 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
                         <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Module {n}
                       </button>
                       <div className="flex gap-1.5" aria-hidden>
-                        {course.modules.map((_, d) => <span key={d} className={cn("h-1.5 w-6 rounded-full", d <= n ? "bg-primary" : "bg-muted")} />)}
+                        {modules.map((_, d) => <span key={d} className={cn("h-1.5 rounded-full", modules.length > 6 ? "w-3" : "w-6", d <= n ? "bg-primary" : "bg-muted")} />)}
                       </div>
-                      <button type="button" disabled={n === 3} onClick={() => setModuleTab(String(n + 1))} className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary disabled:invisible">
+                      <button type="button" disabled={n === modules.length - 1} onClick={() => setModuleTab(String(n + 1))} className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary disabled:invisible">
                         Module {n + 2} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                       </button>
                     </div>
@@ -676,6 +685,26 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
             <ul className="mt-6 grid gap-4 sm:grid-cols-2" role="list">
               {frameworks.map((f) => <FrameworkCard key={f.key} fw={f} />)}
             </ul>
+            {benchmarks.length > 0 && (
+              <div className="mt-8 rounded-2xl border border-border bg-card p-5 sm:p-6" data-testid="course-benchmarks">
+                <h3 className="font-display text-xl font-semibold">Further benchmarks</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Standards, legal and regulatory bases, frameworks and models the extended modules draw on.</p>
+                <dl className="mt-5 grid gap-5 sm:grid-cols-2">
+                  {BENCHMARK_TYPES.filter((t) => benchmarks.some((b) => b.type === t)).map((t) => (
+                    <div key={t}>
+                      <dt className="text-[0.65rem] font-semibold uppercase tracking-wider text-primary">{t === "Model" ? "Models and concepts" : t === "Legal basis" ? "Legal and regulatory bases" : `${t}s`}</dt>
+                      <dd>
+                        <ul className="mt-2 space-y-1.5 text-sm leading-snug" role="list">
+                          {benchmarks.filter((b) => b.type === t).map((b) => (
+                            <li key={b.name} className="flex gap-2"><Check className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary" aria-hidden /> {b.name}</li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
             <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{FRAMEWORK_DISCLAIMER}</p>
           </section>
 
@@ -707,7 +736,7 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
                 ["Code", courseCode(course)],
                 ["Center", center.name],
                 ["Level", course.level],
-                ["Structure", "4 modules"],
+                ["Structure", modules.length > CORE_MODULES ? `${modules.length} modules (${CORE_MODULES} core, ${modules.length - CORE_MODULES} extended)` : `${modules.length} modules`],
                 ["Delivery", "Self-paced online"],
                 ["Access", "Free, with an optional paid International CPD Accredited Certificate"],
                 ["Status", "Curriculum published · enrolment in preparation"],

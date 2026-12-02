@@ -440,7 +440,7 @@ export function AcademyView() {
               id="academy-flagship"
               eyebrow="Flagship curriculum"
               title={`${FLAGSHIP_TOTAL} flagship courses`}
-              lead="Ten courses in every Center, each organised into four modules and benchmarked against international frameworks such as PRISMA 2020, COPE, UNESCO and OECD standards."
+              lead="Ten courses in every Center, each built on four core modules with six extended modules added Center by Center, and benchmarked against international frameworks such as PRISMA 2020, COPE, UNESCO and OECD standards."
             />
             <SpaLink
               to={{ view: "academyCourses" }}

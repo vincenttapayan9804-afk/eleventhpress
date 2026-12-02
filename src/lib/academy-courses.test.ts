@@ -1,7 +1,8 @@
 import { describe, expect, it } from "bun:test";
 import { ACADEMY_CENTERS } from "./academy";
 import {
-  ACADEMY_COURSES, CENTER_CURRICULA, FLAGSHIP_TOTAL, academyCoursePath, courseImage, coursesOfCenter, getAcademyCourse, moduleImage,
+  ACADEMY_COURSES, BENCHMARK_TYPES, CENTER_CURRICULA, EXTENDED_MODULES, FLAGSHIP_TOTAL, academyCoursePath, courseImage, courseModules, coursesOfCenter,
+  getAcademyCourse, moduleImage,
 } from "./academy-courses";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -18,12 +19,12 @@ describe("academy flagship courses", () => {
     expect(ACADEMY_COURSES.length).toBeLessThanOrEqual(FLAGSHIP_TOTAL);
   });
 
-  it("gives every course unique slugs, four modules, outcomes and known frameworks", () => {
+  it("gives every course unique slugs, four core modules, outcomes and known frameworks", () => {
     expect(new Set(ACADEMY_COURSES.map((c) => c.slug)).size).toBe(ACADEMY_COURSES.length);
     for (const c of ACADEMY_COURSES) {
       expect(c.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
       expect(c.modules).toHaveLength(4);
-      for (const m of c.modules) {
+      for (const m of courseModules(c)) {
         expect(m.title.length).toBeGreaterThan(3);
         expect(m.topics).toMatch(/\.$/);
         expect(m.description.length).toBeGreaterThan(40);
@@ -36,12 +37,31 @@ describe("academy flagship courses", () => {
     for (const cur of CENTER_CURRICULA) for (const k of cur.frameworks) expect(ACADEMY_FRAMEWORKS[k]).toBeDefined();
   });
 
+  it("extends whole Centers: six extended modules and further benchmarks on every course of an extended Center", () => {
+    for (const cur of CENTER_CURRICULA) {
+      const extended = cur.courses.filter((c) => c.extended);
+      expect([0, cur.courses.length]).toContain(extended.length);
+    }
+    for (const c of ACADEMY_COURSES) {
+      if (!c.extended) { expect(c.benchmarks).toBeUndefined(); continue; }
+      expect(c.extended).toHaveLength(EXTENDED_MODULES);
+      const titles = courseModules(c).map((m) => m.title);
+      expect(new Set(titles).size).toBe(titles.length);
+      expect(c.benchmarks!.length).toBeGreaterThanOrEqual(5);
+      for (const b of c.benchmarks!) {
+        expect(BENCHMARK_TYPES).toContain(b.type);
+        expect(b.name.length).toBeGreaterThan(3);
+      }
+      expect(new Set(c.benchmarks!.map((b) => b.name)).size).toBe(c.benchmarks!.length);
+    }
+  });
+
   it("gives every course and module its own photograph, with the image files in place", () => {
-    const photos = ACADEMY_COURSES.flatMap((c) => [c.photo, ...c.modules.map((m) => m.photo)]);
+    const photos = ACADEMY_COURSES.flatMap((c) => [c.photo, ...courseModules(c).map((m) => m.photo)]);
     expect(new Set(photos).size).toBe(photos.length);
     for (const p of photos) expect(p).toMatch(/^\d{10,13}-[0-9a-f]{12}$/);
     for (const c of ACADEMY_COURSES) {
-      for (const f of [courseImage(c), courseImage(c, "card"), ...c.modules.map((_, k) => moduleImage(c, k))]) {
+      for (const f of [courseImage(c), courseImage(c, "card"), ...courseModules(c).map((_, k) => moduleImage(c, k))]) {
         expect(existsSync(join(process.cwd(), "public", f))).toBe(true);
       }
     }

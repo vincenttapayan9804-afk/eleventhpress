@@ -13,7 +13,7 @@ import {
   type AcademyPolicy,
 } from "@/lib/academy-policies";
 import {
-  ACADEMY_COURSES, ACADEMY_COURSES_PATH, academyCoursePath, courseCode, courseDescription, courseImage, getAcademyCourse,
+  ACADEMY_COURSES, ACADEMY_COURSES_PATH, academyCoursePath, courseCode, courseDescription, courseImage, courseModules, getAcademyCourse,
   type CatalogCourse,
 } from "@/lib/academy-courses";
 
@@ -199,7 +199,7 @@ function academyCourseJsonLd(course: CatalogCourse | undefined): string {
     isAccessibleForFree: true,
     provider: ACADEMY_PROVIDER,
     teaches: course.outcomes,
-    syllabusSections: course.modules.map((m) => ({ "@type": "Syllabus", name: m.title, description: m.topics })),
+    syllabusSections: courseModules(course).map((m) => ({ "@type": "Syllabus", name: m.title, description: m.topics })),
     image: `${APP_BASE_URL}${courseImage(course)}`,
   };
   const breadcrumb = {

@@ -3,7 +3,7 @@
  * public/academy/courses (see courseImage / moduleImage in
  * src/lib/academy-courses.ts).
  *
- * Every course and every module has its own Unsplash photo (Unsplash
+ * Every course and every module (core and extended) has its own Unsplash photo (Unsplash
  * Licence: free to use, including commercially, without permission). Each
  * is fetched from the Unsplash CDN, cropped to 16:9 and self-hosted as WebP.
  * No photo is used twice.
@@ -15,7 +15,7 @@
 import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
-import { ACADEMY_COURSES } from "../src/lib/academy-courses";
+import { ACADEMY_COURSES, courseModules } from "../src/lib/academy-courses";
 
 const OUT = join(process.cwd(), "public/academy/courses");
 const FORCE = process.argv.includes("--force");
@@ -29,7 +29,7 @@ async function photo(id: string, width: number): Promise<Buffer> {
 
 async function main() {
   mkdirSync(OUT, { recursive: true });
-  const all = ACADEMY_COURSES.flatMap((c) => [c.photo, ...c.modules.map((m) => m.photo)]);
+  const all = ACADEMY_COURSES.flatMap((c) => [c.photo, ...courseModules(c).map((m) => m.photo)]);
   const dup = all.find((p, i) => all.indexOf(p) !== i);
   if (dup) throw new Error(`Photo ${dup} is used more than once`);
 
@@ -41,10 +41,11 @@ async function main() {
       await sharp(jpg).resize(640, 360, { fit: "cover" }).webp({ quality: 74, effort: 5 }).toFile(join(OUT, `${course.number}-640.webp`));
       made++;
     }
-    for (let k = 0; k < 4; k++) {
+    const modules = courseModules(course);
+    for (let k = 0; k < modules.length; k++) {
       const file = join(OUT, `${course.number}-m${k + 1}.webp`);
       if (!FORCE && existsSync(file)) continue;
-      const jpg = await photo(course.modules[k].photo, 800);
+      const jpg = await photo(modules[k].photo, 800);
       await sharp(jpg).resize(800, 450, { fit: "cover" }).webp({ quality: 76, effort: 5 }).toFile(file);
       made++;
     }

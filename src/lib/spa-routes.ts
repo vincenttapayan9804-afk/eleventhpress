@@ -234,7 +234,7 @@ export const VIEW_META: Partial<Record<ViewKey, { title: string; description: st
   media: { title: "Media", description: "News, video and media from {site}: announcements, editorial updates and coverage of the research published in our open-access journal." },
   departments: { title: "Departments", description: "Academic departments on {site}: browse the peer-reviewed, open-access research we publish, organised by department and academic field." },
   academy: { title: "Academy", description: `${ACADEMY.name}: ${ACADEMY.tagline} Ten Centers offering open courses, masterclasses, educational resources, learning laboratories and professional development programs.` },
-  academyCourses: { title: "Flagship Courses", description: `The ${FLAGSHIP_TOTAL} flagship courses of the ${ACADEMY.name}, ten in each Center, each organised into four modules and benchmarked against international frameworks.` },
+  academyCourses: { title: "Flagship Courses", description: `The ${FLAGSHIP_TOTAL} flagship courses of the ${ACADEMY.name}, ten in each Center, each built on four core modules plus extended modules, and benchmarked against international frameworks.` },
   academyPolicy: { title: "Academy Policies", description: `The policy framework of the ${ACADEMY.name}: academic integrity, responsible AI use, research and citation, course quality, assessment and appeals, accessibility, open licensing, privacy, instructors and credential verification.` },
   pricing: { title: "Pricing", description: "Reader plans, author fees and how billing works — every article is free to read." },
   resources: { title: "Resources", description: "Trainings, webinars, blog posts, guides, official forms and books for researchers, authors, reviewers and editors publishing with {site}." },

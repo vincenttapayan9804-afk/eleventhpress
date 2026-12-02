@@ -13,6 +13,11 @@
  * Honesty rule: these are published curriculum outlines. Enrolment, course
  * duration, credit and credential status are set in each course's master
  * syllabus and are shown as "in preparation" until then.
+ *
+ * Extended curriculum: beyond its four core modules, each course gains six
+ * extended modules and a list of further benchmarks (standards, legal and
+ * regulatory bases, frameworks and models), added Center by Center. These
+ * are the Academy's own additions, not part of the official portfolio.
  */
 
 import { ACADEMY_CENTERS, type AcademyCenter } from "./academy";
@@ -34,11 +39,22 @@ export interface AcademyModule {
   photo: string;
   /** Short module title. */
   title: string;
-  /** The official module statement, verbatim from the portfolio. */
+  /** The module statement: verbatim from the portfolio for core modules, the Academy's own for extended ones. */
   topics: string;
   /** What the module does, in one or two sentences. */
   description: string;
 }
+
+export type BenchmarkType = "Standard" | "Legal basis" | "Framework" | "Model";
+
+/** A further benchmark named in a course's extended curriculum. */
+export interface AcademyBenchmark {
+  type: BenchmarkType;
+  name: string;
+}
+
+/** Display order of benchmark types. */
+export const BENCHMARK_TYPES: BenchmarkType[] = ["Standard", "Legal basis", "Framework", "Model"];
 
 export interface AcademyCourse {
   /** Three-digit catalogue number, "001"–"100". */
@@ -54,7 +70,12 @@ export interface AcademyCourse {
   description: string;
   /** What a learner can do by the end. */
   outcomes: string[];
+  /** The four core modules of the official portfolio. */
   modules: [AcademyModule, AcademyModule, AcademyModule, AcademyModule];
+  /** The six extended modules, once the course's Center has been extended. */
+  extended?: AcademyModule[];
+  /** Further benchmarks for the extended curriculum. */
+  benchmarks?: AcademyBenchmark[];
   /** Keys into ACADEMY_FRAMEWORKS: the benchmarks this course draws on most. */
   frameworks: string[];
 }
@@ -85,6 +106,24 @@ export const ACADEMY_COURSES: CatalogCourse[] = CENTER_CURRICULA.flatMap((cur) =
 
 /** Total courses in the portfolio once every Center is published. */
 export const FLAGSHIP_TOTAL = 100;
+
+/** Core modules per course (the official portfolio). */
+export const CORE_MODULES = 4;
+/** Extended modules per course once its Center is extended. */
+export const EXTENDED_MODULES = 6;
+
+/** Every module of a course: the four core modules, then any extended ones. */
+export function courseModules(course: Pick<AcademyCourse, "modules" | "extended">): AcademyModule[] {
+  return [...course.modules, ...(course.extended ?? [])];
+}
+
+/** Whether module index k (0-based) is an extended module. */
+export function isExtendedModule(index: number): boolean {
+  return index >= CORE_MODULES;
+}
+
+/** Total modules across the published courses. */
+export const MODULES_TOTAL = ACADEMY_COURSES.reduce((n, c) => n + courseModules(c).length, 0);
 
 export function getCenterCurriculum(centerSlug: string | null | undefined): CenterCurriculum | undefined {
   return centerSlug ? CENTER_CURRICULA.find((c) => c.center === centerSlug) : undefined;
@@ -121,6 +160,12 @@ export function moduleImage(course: Pick<AcademyCourse, "number">, index: number
 /** Catalogue code shown on the course, e.g. "EPA 001". */
 export function courseCode(course: Pick<AcademyCourse, "number">): string {
   return `EPA ${course.number}`;
+}
+
+/** Number words for module counts in headings. */
+const NUMBER_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+export function moduleCountWord(n: number): string {
+  return NUMBER_WORDS[n] ?? String(n);
 }
 
 /** Meta description for a course page. */
