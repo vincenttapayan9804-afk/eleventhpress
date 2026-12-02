@@ -636,7 +636,7 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
                       {n + 1}
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[0.65rem] font-semibold uppercase tracking-wider text-muted-foreground">Module {n + 1}{isExtendedModule(n) && <span className="text-primary"> · Extended</span>}</span>
+                      <span className="block text-[0.65rem] font-semibold uppercase tracking-wider text-muted-foreground">Module {n + 1}</span>
                       <span className="block text-sm font-semibold leading-snug">{m.title}</span>
                     </span>
                   </TabsPrimitive.Trigger>
@@ -648,7 +648,7 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
                     <img src={moduleImage(course, n)} alt="" width={800} height={450} loading="lazy" decoding="async" className="aspect-[16/6] w-full object-cover" />
                     <div className="p-6 sm:p-8">
                     <div className="flex items-center justify-between gap-3">
-                      <p className="eyebrow">Module {n + 1} of {modules.length}{isExtendedModule(n) ? " · Extended" : ""}</p>
+                      <p className="eyebrow">Module {n + 1} of {modules.length}</p>
                       <BookOpenCheck className="h-5 w-5 text-primary" aria-hidden />
                     </div>
                     <h3 className="mt-3 font-display text-2xl font-semibold">{m.title}</h3>
