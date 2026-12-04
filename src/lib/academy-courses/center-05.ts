@@ -187,7 +187,7 @@ export const CENTER_05: CenterCurriculum = {
         { photo: "1614028674026-a65e31bfd27c", title: "Strategy and evaluation", topics: "Marketing strategy, performance measurement and campaign evaluation.", description: "Brings the work into a marketing strategy, with measures to evaluate each campaign." },
       ],
       extended: [
-        { photo: "1641355527446-232d7f1f2c10", title: "Digital and content marketing", topics: "Digital and content marketing.", description: "Plans search, social, email and content activity, and measures it through attribution and conversion." },
+        { photo: "1641355527446-232d7f1f2c10", title: "Digital and content marketing", topics: "Digital and content marketing.", description: "Plans search, social, email and content activity, and measures it through attribution and conversion. Customer analytics modelling is covered in EPA 049." },
         { photo: "1764543603830-0eb9fb26ed35", title: "Customer experience", topics: "Customer experience and journey mapping.", description: "Maps customer journeys and touchpoints, finds pain points and links experience to loyalty and lifetime value." },
         { photo: "1550989460-0adf9ea622e2", title: "Pricing and revenue", topics: "Pricing strategy and revenue management.", description: "Sets prices on value, cost and competition, and introduces dynamic pricing and yield management." },
         { photo: "1517472035548-6ce63a3a2214", title: "Brand equity", topics: "Brand management and brand equity.", description: "Builds brands with Keller's customer-based brand equity model and measures them using ISO 20671 brand evaluation." },
@@ -352,7 +352,7 @@ export const CENTER_05: CenterCurriculum = {
         { photo: "1663154438428-60cdc204f99b", title: "Customer analytics", topics: "Customer and marketing analytics.", description: "Segments customers, models churn and lifetime value, and evaluates campaigns through controlled tests." },
         { photo: "1730804518415-75297e8d2a41", title: "Prescriptive analytics", topics: "Prescriptive analytics and optimisation.", description: "Uses linear programming and simulation to choose the best plan under constraints." },
         { photo: "1787274507729-6172aaac0677", title: "Machine learning for business", topics: "AI and machine learning for business decisions.", description: "Follows the CRISP-DM process to frame, build and deploy machine learning models that support real decisions." },
-        { photo: "1568495341369-1066472c7a27", title: "Responsible analytics", topics: "Data ethics and responsible analytics.", description: "Examines privacy, bias and transparency in analytics, and how to communicate results honestly." },
+        { photo: "1568495341369-1066472c7a27", title: "Responsible analytics", topics: "Data ethics and responsible analytics.", description: "Applies data ethics to business reporting: privacy, bias, transparency and communicating results honestly. Data ethics in full is covered in EPA 063." },
       ],
       benchmarks: [
         { type: "Model", name: "CRISP-DM" },

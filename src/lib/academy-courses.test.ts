@@ -2,11 +2,12 @@ import { describe, expect, it } from "bun:test";
 import { ACADEMY_CENTERS } from "./academy";
 import {
   ACADEMY_COURSES, BENCHMARK_TYPES, CENTER_CURRICULA, CORE_MODULES, EXTENDED_MODULES, FLAGSHIP_TOTAL, academyCoursePath, courseImage, courseModules, coursesOfCenter,
-  getAcademyCourse, moduleImage,
+  getAcademyCourse, moduleImage, moduleOutcomes, outcomeModules,
 } from "./academy-courses";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { ACADEMY_FRAMEWORKS } from "./academy-frameworks";
+import { OUTCOME_MAP } from "./academy-outcome-map";
 import { pathForState, SITEMAP_PATHS, stateForPath } from "./spa-routes";
 
 describe("academy flagship courses", () => {
@@ -54,6 +55,28 @@ describe("academy flagship courses", () => {
       }
       expect(new Set(c.benchmarks!.map((b) => b.name)).size).toBe(c.benchmarks!.length);
     }
+  });
+
+  it("maps every module to at least one outcome and every outcome to a core and an extended module (PF-04)", () => {
+    for (const c of ACADEMY_COURSES) {
+      const mods = courseModules(c);
+      expect(OUTCOME_MAP[c.number]?.length).toBe(mods.length);
+      mods.forEach((_, k) => {
+        const os = moduleOutcomes(c, k);
+        expect(os.length).toBeGreaterThan(0);
+        for (const o of os) expect(o >= 1 && o <= c.outcomes.length).toBe(true);
+        if (k < 4) expect(os).toEqual([k + 1]);
+      });
+      c.outcomes.forEach((_, n) => expect(outcomeModules(c, n + 1)).toContain(n + 1));
+    }
+  });
+
+  it("names traceable sources: no generic literature placeholders in the reference frameworks (PF-10)", () => {
+    for (const f of Object.values(ACADEMY_FRAMEWORKS)) {
+      expect(f.name).not.toMatch(/^(Established|Applicable|National legal research)/);
+      expect(f.issuer).not.toBe("Scholarly literature");
+    }
+    expect(ACADEMY_FRAMEWORKS["digcomp"].name).toContain("3.0");
   });
 
   it("completes the curriculum: all 100 courses carry ten modules", () => {

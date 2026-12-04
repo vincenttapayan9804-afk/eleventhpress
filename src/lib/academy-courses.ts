@@ -31,6 +31,7 @@ import { CENTER_07 } from "./academy-courses/center-07";
 import { CENTER_08 } from "./academy-courses/center-08";
 import { CENTER_09 } from "./academy-courses/center-09";
 import { CENTER_10 } from "./academy-courses/center-10";
+import { OUTCOME_MAP } from "./academy-outcome-map";
 
 export type CourseLevel = "Foundation" | "Intermediate" | "Advanced";
 
@@ -120,6 +121,21 @@ export function courseModules(course: Pick<AcademyCourse, "modules" | "extended"
 /** Whether module index k (0-based) is an extended module. */
 export function isExtendedModule(index: number): boolean {
   return index >= CORE_MODULES;
+}
+
+/** Learning outcomes (1-based) that module index k (0-based) develops. */
+export function moduleOutcomes(course: Pick<AcademyCourse, "number">, index: number): number[] {
+  return OUTCOME_MAP[course.number]?.[index] ?? (index < CORE_MODULES ? [index + 1] : []);
+}
+
+/** Modules (1-based) that develop outcome n (1-based). */
+export function outcomeModules(course: Pick<AcademyCourse, "number" | "modules" | "extended">, outcome: number): number[] {
+  return courseModules(course).flatMap((_, k) => (moduleOutcomes(course, k).includes(outcome) ? [k + 1] : []));
+}
+
+/** "1", "1 and 3", "1, 3 and 4". */
+export function listNumbers(ns: number[]): string {
+  return ns.length < 2 ? ns.join("") : `${ns.slice(0, -1).join(", ")} and ${ns[ns.length - 1]}`;
 }
 
 /** Total modules across the published courses. */

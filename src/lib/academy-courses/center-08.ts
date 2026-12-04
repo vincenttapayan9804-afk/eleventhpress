@@ -67,7 +67,7 @@ export const CENTER_08: CenterCurriculum = {
       modules: [
         { photo: "1518105779142-d975f22f1b0a", title: "Culture and diversity", topics: "Cultural anthropology and human diversity.", description: "Introduces cultural anthropology and the diversity of human ways of life." },
         { photo: "1528181304800-259b08848526", title: "Kinship, identity, belief", topics: "Social organisation, kinship, identity and belief systems.", description: "Examines social organisation, kinship, identity and systems of belief." },
-        { photo: "1504609773096-104ff2c73ba4", title: "Ethnography and ethics", topics: "Ethnography, cultural interpretation and field research ethics.", description: "Covers ethnographic fieldwork, cultural interpretation and research ethics." },
+        { photo: "1504609773096-104ff2c73ba4", title: "Ethnography and ethics", topics: "Ethnography, cultural interpretation and field research ethics.", description: "Covers ethnographic fieldwork, cultural interpretation, the researcher's positionality and reflexivity, and field research ethics." },
         { photo: "1540959733332-eab4deabeeaf", title: "Globalisation and change", topics: "Globalisation, cultural transformation and contemporary anthropology.", description: "Analyses globalisation, cultural transformation and contemporary anthropology." },
       ],
       extended: [
@@ -146,7 +146,7 @@ export const CENTER_08: CenterCurriculum = {
       modules: [
         { photo: "1529699211952-734e80c4d42b", title: "Theories of IR", topics: "Realism, liberalism, constructivism and international theory.", description: "Compares realism, liberalism, constructivism and other theories of international politics." },
         { photo: "1508804185872-d7badad00f7d", title: "Organisations and diplomacy", topics: "International organisations, diplomacy and multilateralism.", description: "Examines international organisations, diplomacy and multilateral cooperation." },
-        { photo: "1494412651409-8963ce7935a7", title: "Security and political economy", topics: "Global security, cooperation and international political economy.", description: "Analyses global security, cooperation and the international political economy." },
+        { photo: "1494412651409-8963ce7935a7", title: "Security and political economy", topics: "Global security, cooperation and international political economy.", description: "Analyses global security and cooperation, and the international political economy as it bears on them. The institutions of the global economy are covered in depth in EPA 059." },
         { photo: "1478860409698-8707f313ee8b", title: "Governance and briefing", topics: "Global governance, international case analysis and policy briefing.", description: "Studies global governance through cases and writes concise policy briefs." },
       ],
       extended: [
@@ -385,7 +385,7 @@ export const CENTER_08: CenterCurriculum = {
         "Monitor, evaluate and report the social impact of an intervention.",
       ],
       modules: [
-        { photo: "1464226184884-fa280b87c399", title: "Communities and participation", topics: "Community studies and participatory research.", description: "Introduces community studies and participatory approaches to research." },
+        { photo: "1464226184884-fa280b87c399", title: "Communities and participation", topics: "Community studies and participatory research.", description: "Introduces community studies and participatory approaches to research, and the ethics of research with communities: informed consent, confidentiality, benefit sharing and ethics review." },
         { photo: "1520004434532-668416a08753", title: "Needs and stakeholders", topics: "Community needs assessment and stakeholder analysis.", description: "Assesses community needs and analyses the interests of stakeholders." },
         { photo: "1500382017468-9049fed747ef", title: "Social innovation", topics: "Social innovation, intervention logic and development planning.", description: "Designs social innovations with a clear intervention logic and development plan." },
         { photo: "1472214103451-9374bd1c798e", title: "Impact and reporting", topics: "Monitoring, evaluation, social impact and community research reporting.", description: "Monitors and evaluates social impact and reports community research." },

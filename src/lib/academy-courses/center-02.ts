@@ -114,7 +114,7 @@ export const CENTER_02: CenterCurriculum = {
         { photo: "1624965439943-09e0238644e2", title: "Data, software and AI", topics: "Citing data, software and AI-generated content.", description: "Cites datasets and software following DataCite, FORCE11 and the Software Citation Principles, and records the use of AI tools." },
         { photo: "1587397070638-81d3cce10435", title: "Humanities and law styles", topics: "Citation styles for the humanities and law.", description: "Compares note-based styles used in the humanities and law, including the Bluebook and OSCOLA." },
         { photo: "1556227996-370b60576b84", title: "Persistent identifiers", topics: "Persistent identifiers in reference lists.", description: "Uses DOIs and other persistent identifiers so references resolve and can be counted." },
-        { photo: "1626148749358-5b3b3f45b41a", title: "Citation tools and validation", topics: "Automated citation tools and reference validation.", description: "Uses reference managers effectively and checks references for accuracy, retractions and fabricated citations." },
+        { photo: "1626148749358-5b3b3f45b41a", title: "Citation tools and validation", topics: "Automated citation tools and reference validation.", description: "Uses reference managers effectively, finds and merges duplicate records, and checks references for accuracy, retractions and fabricated citations." },
       ],
       benchmarks: [
         { type: "Standard", name: "ISO 690:2021 Bibliographic references" },
@@ -149,7 +149,7 @@ export const CENTER_02: CenterCurriculum = {
       ],
       extended: [
         { photo: "1503694978374-8a2fa686963a", title: "Launching a journal", topics: "Journal launch, business planning and sustainability.", description: "Plans a new journal: scope, business model, costs and a path to long-term sustainability." },
-        { photo: "1772690445981-78b22eacda4b", title: "Editorial boards", topics: "Editorial board recruitment and governance.", description: "Recruits a credible editorial board and sets out its roles, terms and governance." },
+        { photo: "1772690445981-78b22eacda4b", title: "Editorial boards", topics: "Editorial board recruitment and governance.", description: "Recruits a credible editorial board, sets out its roles, terms and governance, and manages conflicts of interest for editors and reviewers in line with COPE." },
         { photo: "1642655358689-56b944d6f5f6", title: "Manuscript systems", topics: "Manuscript management systems.", description: "Compares manuscript management systems and configures workflows from submission to decision." },
         { photo: "1773047747721-f75d546d7290", title: "Integrity screening", topics: "Research integrity screening and paper-mill detection.", description: "Screens submissions for signs of paper mills, image manipulation and fabricated data, with tools such as the STM Integrity Hub." },
         { photo: "1587135991058-8816b028691f", title: "Corrections and retractions", topics: "Corrections, retractions and post-publication notices.", description: "Handles corrections, expressions of concern and retractions following COPE and the NISO CREC recommended practice." },
@@ -229,7 +229,7 @@ export const CENTER_02: CenterCurriculum = {
         { photo: "1752159400890-d906038f1b35", title: "Publishing economics", topics: "Transformative agreements and publishing economics.", description: "Analyses article charges, transformative agreements and their effect on authors, libraries and publishers." },
         { photo: "1774070231417-4bf4d2025878", title: "Diamond open access", topics: "Diamond open access and community publishing.", description: "Examines journals that charge neither readers nor authors, and the community models that sustain them." },
         { photo: "1676302477502-fa8a634aaa8e", title: "Text and data mining", topics: "Text and data mining rights and AI training.", description: "Explains text and data mining exceptions, including those in the EU Copyright Directive, and the use of research in AI training." },
-        { photo: "1555529902-5261145633bf", title: "Open licences for data and software", topics: "Open data and open software licences.", description: "Chooses licences for data and code, from Creative Commons to open-source software licences." },
+        { photo: "1555529902-5261145633bf", title: "Open licences for data and software", topics: "Open data and open software licences.", description: "Chooses licences for data and code, from Creative Commons to open-source software licences, and checks that licences are compatible when works are combined. EPA 070 applies these licences in computational research." },
         { photo: "1586864387634-2f33030dab41", title: "Rights retention", topics: "Rights retention strategies and institutional policies.", description: "Shows how authors and institutions keep the rights to share accepted manuscripts openly." },
       ],
       benchmarks: [
