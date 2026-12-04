@@ -228,7 +228,44 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[var(--royal-300)]/10 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
+          <div className="mt-12 border-t border-[var(--royal-300)]/10 pt-8" data-testid="footer-open-access-note">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{whitelabel ? "Open access" : "Open access, standards and memberships"}</h2>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-7">
+              <a href="/policies/open-access" className="flex h-28 items-center justify-center rounded-xl border border-border bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-32" aria-label={t("policyOpenAccess")}>
+                <OpenAccessIcon className="h-16 sm:h-20" title="" />
+              </a>
+              <div className="flex h-28 items-center justify-center rounded-xl border border-border bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-32">
+                <CcLicenceBadge code={JOURNAL_IDENTITY.license} showLabel={false} large className="[&_img]:h-[46px] [&_img]:w-[132px] sm:[&_img]:h-[52px] sm:[&_img]:w-[150px]" />
+              </div>
+              {!whitelabel && (
+                <a href="/policies/peer-review#responsible-research-assessment-dora" data-testid="footer-dora-badge" className="flex h-28 items-center justify-center rounded-xl border border-border bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-32" aria-label="Signatory of DORA: our responsible research assessment statement">
+                  <DoraSignatoryBadge className="h-20 w-20 sm:h-24 sm:w-24" />
+                </a>
+              )}
+              {!whitelabel && (
+                <a href="https://www.budapestopenaccessinitiative.org/sign/organization/" target="_blank" rel="noopener" data-testid="footer-boai-mark" className="flex h-28 items-center justify-center rounded-xl border border-border bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-32" aria-label="Signatory of the Budapest Open Access Initiative (opens BOAI's list of organisation signatories)">
+                  <BoaiSignatoryLogo className="h-14 sm:h-16" />
+                </a>
+              )}
+              {!whitelabel && (
+                <a href="https://mydata.org/participate/declaration/signatories/" target="_blank" rel="noopener" data-testid="footer-mydata-badge" className="flex h-28 items-center justify-center rounded-xl border border-border bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-32" aria-label="MyData Declaration signatory (opens MyData's list of signatories)">
+                  <MyDataSignatoryBadge className="h-16 sm:h-20 px-0 py-0" />
+                </a>
+              )}
+              {!whitelabel && (
+                <a href="https://www.publishersglobal.com/directory/supplier-profile/31559" target="_blank" rel="noopener" data-testid="footer-publishersglobal-mark" className="flex h-28 items-center justify-center rounded-xl border border-border bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-32" aria-label="Approved member of the Publishers Global directory (opens our profile)">
+                  <PublishersGlobalLogo className="h-auto w-full max-w-[10.5rem] px-3 py-3 sm:max-w-[11.5rem]" />
+                </a>
+              )}
+              {!whitelabel && (
+                <a href="https://www.sustainablewebmanifesto.com/signatures/" target="_blank" rel="noopener" data-testid="footer-swm-mark" className="flex h-28 items-center justify-center rounded-xl border border-border bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-32" aria-label="Signatory of the Sustainable Web Manifesto (opens the Manifesto's list of signatures)">
+                  <SustainableWebSignatoryMark className="h-20 w-20 sm:h-24 sm:w-24" />
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[var(--royal-300)]/10 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
             {whitelabel ? (
               <p>
                 © {new Date().getFullYear()} {branding.siteName || branding.tenantName}.{" "}
@@ -245,37 +282,6 @@ export function SiteFooter() {
             ) : (
               <p>{t("copyright", { year: new Date().getFullYear() })}</p>
             )}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-4" data-testid="footer-open-access-note">
-              <a href="/policies/open-access" className="inline-flex min-h-6 min-w-6 items-center justify-center hover:opacity-80" aria-label={t("policyOpenAccess")}>
-                <OpenAccessIcon className="h-11" title="" />
-              </a>
-              <CcLicenceBadge code={JOURNAL_IDENTITY.license} showLabel={false} large />
-              {!whitelabel && (
-                <a href="/policies/peer-review#responsible-research-assessment-dora" data-testid="footer-dora-badge" className="inline-flex hover:opacity-80" aria-label="Signatory of DORA: our responsible research assessment statement">
-                  <DoraSignatoryBadge className="h-[72px] w-[72px]" />
-                </a>
-              )}
-              {!whitelabel && (
-                <a href="https://www.budapestopenaccessinitiative.org/sign/organization/" target="_blank" rel="noopener" data-testid="footer-boai-mark" className="inline-flex hover:opacity-80" aria-label="Signatory of the Budapest Open Access Initiative (opens BOAI's list of organisation signatories)">
-                  <BoaiSignatoryLogo className="h-[72px]" />
-                </a>
-              )}
-              {!whitelabel && (
-                <a href="https://mydata.org/participate/declaration/signatories/" target="_blank" rel="noopener" data-testid="footer-mydata-badge" className="inline-flex hover:opacity-80" aria-label="MyData Declaration signatory (opens MyData's list of signatories)">
-                  <MyDataSignatoryBadge className="h-[72px]" />
-                </a>
-              )}
-              {!whitelabel && (
-                <a href="https://www.publishersglobal.com/directory/supplier-profile/31559" target="_blank" rel="noopener" data-testid="footer-publishersglobal-mark" className="inline-flex hover:opacity-80" aria-label="Approved member of the Publishers Global directory (opens our profile)">
-                  <PublishersGlobalLogo />
-                </a>
-              )}
-              {!whitelabel && (
-                <a href="https://www.sustainablewebmanifesto.com/signatures/" target="_blank" rel="noopener" data-testid="footer-swm-mark" className="inline-flex hover:opacity-80" aria-label="Signatory of the Sustainable Web Manifesto (opens the Manifesto's list of signatures)">
-                  <SustainableWebSignatoryMark className="h-[88px] w-[88px]" />
-                </a>
-              )}
-            </div>
           </div>
         </div>
       </div>
