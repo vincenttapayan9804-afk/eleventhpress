@@ -3,7 +3,7 @@ import type { CenterCurriculum } from "../academy-courses";
 /** Center 07 · Science, Technology & Innovation · courses 061–070. */
 export const CENTER_07: CenterCurriculum = {
   center: "science-technology-innovation",
-  school: "School of Science, Technology & Innovation",
+  school: "Center of Science, Technology & Innovation",
   mandate:
     "Develop scientific literacy, technological understanding, research competence, innovation capabilities, and responsible technology adoption.",
   frameworks: ["oecd-frascati", "oecd-oslo", "unesco-open-science", "unesco-ai-ethics", "unesco-ai-cf", "sci-eng-practice"],
@@ -17,7 +17,7 @@ export const CENTER_07: CenterCurriculum = {
       level: "Foundation",
       summary: "How science works, from first principles to the evidence behind a claim.",
       description:
-        "The foundation course of the School of Science, Technology & Innovation. Learners study how scientific reasoning differs from other ways of knowing, then work through the core principles of physics, chemistry and biology. They practise measurement, observation and experimental design, and finish by evaluating evidence, communicating science clearly and connecting the natural sciences to real interdisciplinary problems.",
+        "The foundation course of the Center of Science, Technology & Innovation. Learners study how scientific reasoning differs from other ways of knowing, then work through the core principles of physics, chemistry and biology. They practise measurement, observation and experimental design, and finish by evaluating evidence, communicating science clearly and connecting the natural sciences to real interdisciplinary problems.",
       outcomes: [
         "Explain how scientific reasoning builds and tests knowledge.",
         "Describe the fundamental principles of physics, chemistry and biology.",
@@ -107,7 +107,7 @@ export const CENTER_07: CenterCurriculum = {
       modules: [
         { photo: "1484807352052-23338990c6c6", title: "Literacy and programming", topics: "Data literacy, computational thinking and programming foundations.", description: "Builds data literacy, computational thinking and the programming foundations of analysis." },
         { photo: "1581094794329-c8112a89af12", title: "Preparing and exploring", topics: "Data preparation, transformation and exploratory analysis.", description: "Cleans, transforms and explores data to reveal its structure and problems." },
-        { photo: "1612178991541-b48cc8e92a4d", title: "Modelling and visualisation", topics: "Statistical modeling, visualization and machine learning fundamentals.", description: "Builds statistical models and clear visualisations and introduces machine learning." },
+        { photo: "1612178991541-b48cc8e92a4d", title: "Modelling and visualisation", topics: "Statistical modelling, visualisation and machine learning fundamentals.", description: "Builds statistical models and clear visualisations and introduces machine learning." },
         { photo: "1507925921958-8a62f3d1a50d", title: "Reproducible projects", topics: "Reproducible workflows, analytical projects and communication of results.", description: "Organises reproducible workflows and communicates analytical results to an audience." },
       ],
       extended: [
@@ -156,7 +156,7 @@ export const CENTER_07: CenterCurriculum = {
         { photo: "1496096265110-f83ad7f96608", title: "Data formats and pipelines", topics: "Data formats, APIs and research pipelines.", description: "Chooses open formats, calls web APIs and chains steps into workflow pipelines that can be rerun end to end." },
         { photo: "1561233835-f937539b95b9", title: "Numerical methods", topics: "Numerical methods and simulation.", description: "Solves equations, integrates and simulates systems numerically, with attention to stability, error and verification." },
         { photo: "1614797091730-e2a6121aaa60", title: "Software supply chain", topics: "Research software security and supply chain.", description: "Secures dependencies, credentials and builds using OpenSSF Scorecard checks and SLSA supply-chain levels." },
-        { photo: "1458067380247-41000a5397cb", title: "Publishing research software", topics: "Packaging, licensing and publishing research software.", description: "Packages and licenses code, versions it with Semantic Versioning, makes it citable with CITATION.cff and archives it in line with the FAIR4RS Principles." },
+        { photo: "1458067380247-41000a5397cb", title: "Publishing research software", topics: "Packaging, licensing and publishing research software.", description: "Packages and licences code, versions it with Semantic Versioning, makes it citable with CITATION.cff and archives it in line with the FAIR4RS Principles." },
       ],
       benchmarks: [
         { type: "Framework", name: "FAIR4RS Principles (2022)" },
@@ -187,7 +187,7 @@ export const CENTER_07: CenterCurriculum = {
       modules: [
         { photo: "1526374965328-7f61d4dc18c5", title: "Threats and risk", topics: "Cybersecurity concepts, threats and risk.", description: "Introduces core security concepts, the threat landscape and how digital risk is assessed." },
         { photo: "1601597111158-2fceff292cdc", title: "Governance and protection", topics: "Security governance, access control and information protection.", description: "Covers security governance, access control and the protection of information assets." },
-        { photo: "1510511459019-5dda7724fd87", title: "Privacy and resilience", topics: "Privacy, incident management and organizational resilience.", description: "Addresses privacy, incident management and keeping the organisation running under attack." },
+        { photo: "1510511459019-5dda7724fd87", title: "Privacy and resilience", topics: "Privacy, incident management and organisational resilience.", description: "Addresses privacy, incident management and keeping the organisation running under attack." },
         { photo: "1573164713988-8665fc963095", title: "Assessment and awareness", topics: "Security assessment, risk reporting and awareness program design.", description: "Assesses security posture, reports risk and designs staff awareness programmes." },
       ],
       extended: [
@@ -312,7 +312,7 @@ export const CENTER_07: CenterCurriculum = {
       modules: [
         { photo: "1457364887197-9150188c107b", title: "Innovation and technology", topics: "Innovation theory and technology development.", description: "Introduces the main theories of innovation and how technologies develop and diffuse." },
         { photo: "1556761175-4b46a572b786", title: "R&D and measurement", topics: "R&D management and innovation measurement.", description: "Manages research and development and measures innovation with the Frascati and Oslo Manuals." },
-        { photo: "1563770660941-20978e870e26", title: "IP and commercialisation", topics: "Intellectual property, technology transfer and commercialization.", description: "Covers intellectual property, technology transfer and routes to market." },
+        { photo: "1563770660941-20978e870e26", title: "IP and commercialisation", topics: "Intellectual property, technology transfer and commercialisation.", description: "Covers intellectual property, technology transfer and routes to market." },
         { photo: "1578575437130-527eed3abbec", title: "Portfolios and impact", topics: "Innovation portfolios, technology adoption and impact evaluation.", description: "Manages innovation portfolios and evaluates technology adoption and impact." },
       ],
       extended: [
@@ -352,7 +352,7 @@ export const CENTER_07: CenterCurriculum = {
       ],
       modules: [
         { photo: "1537462715879-360eeb61a0ad", title: "Fundamentals and systems", topics: "Engineering fundamentals and systems thinking.", description: "Introduces engineering fundamentals and the systems view of complex problems." },
-        { photo: "1503387762-592deb58ef4e", title: "Design and modelling", topics: "Design methodology, modeling and problem definition.", description: "Defines problems precisely and applies design methods and models to them." },
+        { photo: "1503387762-592deb58ef4e", title: "Design and modelling", topics: "Design methodology, modelling and problem definition.", description: "Defines problems precisely and applies design methods and models to them." },
         { photo: "1581092918056-0c4c3acd3789", title: "Prototype and evaluate", topics: "Prototyping, simulation and performance evaluation.", description: "Builds prototypes, runs simulations and measures performance against requirements." },
         { photo: "1541888946425-d81bb19240f5", title: "Safety, standards, innovation", topics: "Sustainability, safety, standards awareness and engineering innovation case studies.", description: "Examines sustainability, safety and standards through engineering case studies." },
       ],

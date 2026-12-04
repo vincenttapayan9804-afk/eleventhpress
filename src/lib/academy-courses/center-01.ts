@@ -3,9 +3,9 @@ import type { CenterCurriculum } from "../academy-courses";
 /** Center 01 · Research & Methodology · courses 001–010. */
 export const CENTER_01: CenterCurriculum = {
   center: "research-methodology",
-  school: "School of Research & Methodology",
+  school: "Center of Research & Methodology",
   mandate:
-    "Develop learners' ability to formulate research problems, design investigations, collect and analyze evidence, interpret findings, and communicate defensible conclusions.",
+    "Develop learners' ability to formulate research problems, design investigations, collect and analyse evidence, interpret findings, and communicate defensible conclusions.",
   frameworks: ["unesco-rssr", "oecd-frascati", "prisma-2020", "consort-2025", "strobe", "coreq", "srqr", "methods-literature"],
   audience: ["Graduate students and doctoral candidates", "Early-career and practising researchers", "Research supervisors and methods instructors", "Analysts and evidence professionals"],
   courses: [
@@ -62,20 +62,20 @@ export const CENTER_01: CenterCurriculum = {
         "A rigorous treatment of quantitative design for researchers who will plan and defend their own studies. Learners choose designs to match questions, turn concepts into measurable variables, select samples, and weigh experimental, quasi-experimental, correlational and survey approaches. Throughout, the focus is on validity, reliability and bias, ending in a complete quantitative research proposal.",
       outcomes: [
         "Select a quantitative design that fits the research question and context.",
-        "Operationalize constructs into valid, reliable measures and justify a sampling strategy.",
+        "Operationalise constructs into valid, reliable measures and justify a sampling strategy.",
         "Compare experimental, quasi-experimental, correlational and survey designs and their threats to validity.",
         "Write a quantitative research proposal that anticipates bias and supports defensible interpretation.",
       ],
       modules: [
         { photo: "1543286386-2e659306cd6c", title: "Design selection", topics: "Quantitative research paradigms and design selection.", description: "Places quantitative inquiry in its paradigm and sets out a decision path from research question to design." },
-        { photo: "1581091226825-a6a2a5aee158", title: "Measurement and sampling", topics: "Variables, operationalization, measurement and sampling.", description: "Covers variable types, levels of measurement, operational definitions, and probability and non-probability sampling, including sample-size reasoning." },
+        { photo: "1581091226825-a6a2a5aee158", title: "Measurement and sampling", topics: "Variables, operationalisation, measurement and sampling.", description: "Covers variable types, levels of measurement, operational definitions, and probability and non-probability sampling, including sample-size reasoning." },
         { photo: "1532187863486-abf9dbad1b69", title: "Study designs", topics: "Experimental, quasi-experimental, correlational and survey designs.", description: "Examines each family of designs, how it controls for alternative explanations, and how it should be reported, drawing on CONSORT and STROBE." },
         { photo: "1618044733300-9472054094ee", title: "Validity and the proposal", topics: "Validity, reliability, bias, interpretation and quantitative research proposal development.", description: "Audits a design for internal, external, construct and statistical-conclusion validity, then assembles a full proposal." },
       ],
       extended: [
         { photo: "1606206591513-adbfbdd7a177", title: "Sampling and power", topics: "Sampling theory, power analysis and sample-size determination.", description: "Works through probability sampling, design effects and statistical power so learners can justify a sample size before collecting data." },
         { photo: "1743385779431-45d26d9775b1", title: "Survey design", topics: "Survey design, questionnaire administration and total survey error.", description: "Builds a survey from question wording to fieldwork, using the Total Survey Error framework to see where coverage, sampling, non-response and measurement errors arise." },
-        { photo: "1573166364266-356ef04ae798", title: "Causal inference designs", topics: "Causal inference designs: difference-in-differences, regression discontinuity and instrumental variables.", description: "Introduces potential outcomes and causal diagrams, then the quasi-experimental designs researchers use to estimate effects without randomization." },
+        { photo: "1573166364266-356ef04ae798", title: "Causal inference designs", topics: "Causal inference designs: difference-in-differences, regression discontinuity and instrumental variables.", description: "Introduces potential outcomes and causal diagrams, then the quasi-experimental designs researchers use to estimate effects without randomisation." },
         { photo: "1518281361980-b26bfd556770", title: "Longitudinal and multilevel designs", topics: "Longitudinal, panel and multilevel designs.", description: "Covers studies that follow people over time or nest them in groups, and the attrition, clustering and time-varying confounding that come with them." },
         { photo: "1787676299701-ca3bb4b5627c", title: "Reporting and preregistration", topics: "Quantitative reporting standards and preregistration.", description: "Applies JARS-Quant, CONSORT and STROBE to a study report and shows how preregistration separates confirmatory from exploratory analysis." },
         { photo: "1564457461758-8ff96e439e83", title: "Secondary and big data", topics: "Quantitative research with secondary and big data sources.", description: "Weighs the strengths and blind spots of administrative records, existing surveys and digital trace data, with attention to linkage, bias and access conditions." },
@@ -234,11 +234,11 @@ export const CENTER_01: CenterCurriculum = {
       ],
       extended: [
         { photo: "1757466762489-52fea38071ad", title: "Multivariate methods", topics: "Multivariate analysis and dimension reduction.", description: "Covers principal components, factor analysis and clustering for data with many related variables." },
-        { photo: "1758073519996-6d3c63b4922c", title: "Generalized and mixed models", topics: "Generalized linear and mixed-effects models.", description: "Extends regression to counts, proportions and clustered data with link functions and random effects." },
+        { photo: "1758073519996-6d3c63b4922c", title: "Generalised and mixed models", topics: "Generalised linear and mixed-effects models.", description: "Extends regression to counts, proportions and clustered data with link functions and random effects." },
         { photo: "1709734110054-3b0db38c959c", title: "Bayesian inference", topics: "Bayesian inference and modelling.", description: "Introduces priors, likelihoods and posteriors, and how Bayesian models express uncertainty compared with frequentist ones." },
         { photo: "1580934174026-8142803ebb5b", title: "Missing data", topics: "Missing data, imputation and sensitivity analysis.", description: "Diagnoses why data are missing, applies multiple imputation and tests how much conclusions depend on the assumptions made." },
         { photo: "1576014984719-500e07ce212b", title: "Statistical programming", topics: "Statistical programming with R and Python.", description: "Writes analysis as code in R and Python so that every step can be read, checked and rerun." },
-        { photo: "1650327034350-08e408a8f902", title: "Reproducible reporting", topics: "Reproducible statistical reporting and visualization.", description: "Reports analyses to the SAMPL guidelines and builds honest, readable charts from literate, reproducible documents." },
+        { photo: "1650327034350-08e408a8f902", title: "Reproducible reporting", topics: "Reproducible statistical reporting and visualisation.", description: "Reports analyses to the SAMPL guidelines and builds honest, readable charts from literate, reproducible documents." },
       ],
       benchmarks: [
         { type: "Model", name: "Frequentist versus Bayesian inference" },
@@ -266,7 +266,7 @@ export const CENTER_01: CenterCurriculum = {
         "Pilot, administer and document an instrument ethically and transparently.",
       ],
       modules: [
-        { photo: "1453733190371-0a9bedd82893", title: "Constructs", topics: "Constructs, conceptualization and operational definitions.", description: "Moves from an abstract construct to dimensions, indicators and operational definitions." },
+        { photo: "1453733190371-0a9bedd82893", title: "Constructs", topics: "Constructs, conceptualisation and operational definitions.", description: "Moves from an abstract construct to dimensions, indicators and operational definitions." },
         { photo: "1484480974693-6ca0a78fb36b", title: "Item and scale construction", topics: "Questionnaire development, scale construction and item analysis.", description: "Covers item writing, response formats, expert review and item statistics such as difficulty and discrimination." },
         { photo: "1516321318423-f06f85e504b3", title: "Reliability and validity", topics: "Reliability, validity, factor analysis and measurement models.", description: "Applies internal consistency, test-retest reliability, exploratory and confirmatory factor analysis, and the unified view of validity." },
         { photo: "1562564055-71e051d33c19", title: "Piloting and documentation", topics: "Pilot testing, ethical administration and instrument documentation.", description: "Plans a pilot, administers ethically and produces a technical manual for the instrument." },
@@ -348,7 +348,7 @@ export const CENTER_01: CenterCurriculum = {
         { photo: "1517971129774-8a2b38fa128e", title: "Problem and purpose", topics: "Research problem, rationale, objectives and questions.", description: "Frames a significant, researchable problem and aligns objectives and questions with it." },
         { photo: "1535905557558-afc4877a26fc", title: "Theory and literature", topics: "Theoretical framework, literature synthesis and hypotheses.", description: "Synthesises literature into a conceptual or theoretical framework that justifies hypotheses or propositions." },
         { photo: "1614935151651-0bea6508db6b", title: "Methodology", topics: "Methodology, sampling, instruments, ethics and feasibility.", description: "Specifies design, sampling, instruments and ethics, and tests the plan for feasibility." },
-        { photo: "1607703703520-bb638e84caf2", title: "Writing and defence", topics: "Proposal presentation, thesis organization, academic defense preparation and revision.", description: "Structures the thesis chapters, rehearses the defence and handles revisions constructively." },
+        { photo: "1607703703520-bb638e84caf2", title: "Writing and defence", topics: "Proposal presentation, thesis organisation, academic defence preparation and revision.", description: "Structures the thesis chapters, rehearses the defence and handles revisions constructively." },
       ],
       extended: [
         { photo: "1588561181397-fed38f837e17", title: "Supervision and planning", topics: "Supervision, research planning and milestone management.", description: "Builds a working relationship with supervisors and a realistic plan of milestones for a doctoral project." },
@@ -392,7 +392,7 @@ export const CENTER_01: CenterCurriculum = {
       extended: [
         { photo: "1698668975271-2ba9a323be6b", title: "FAIR research software", topics: "Research software sustainability and FAIR software.", description: "Applies the FAIR4RS Principles so research code can be found, cited, maintained and reused." },
         { photo: "1784652852605-6945598f2af3", title: "Computational reproducibility", topics: "Containers, workflows and computational reproducibility.", description: "Uses environments, containers and workflow tools so an analysis runs the same way on another machine." },
-        { photo: "1493129922668-fcb1a8514643", title: "Anonymization and controlled access", topics: "Data anonymization and controlled access.", description: "Reduces disclosure risk in sensitive data and shares it through safe settings and controlled access." },
+        { photo: "1493129922668-fcb1a8514643", title: "Anonymisation and controlled access", topics: "Data anonymisation and controlled access.", description: "Reduces disclosure risk in sensitive data and shares it through safe settings and controlled access." },
         { photo: "1590247813693-5541d1c609fd", title: "Trustworthy repositories", topics: "Trustworthy repositories and certification.", description: "Chooses repositories that will keep data safe and usable, using CoreTrustSeal certification and the OAIS model." },
         { photo: "1782320400061-fbbf7a6098f4", title: "Replication and registered reports", topics: "Replication studies and registered reports.", description: "Designs replication studies and uses the registered-report format, where journals accept a study before the results are known." },
         { photo: "1521295121783-8a321d551ad2", title: "Open science policy", topics: "Open science policy, mandates and institutional implementation.", description: "Turns funder mandates and the UNESCO Recommendation on Open Science into institutional policy and everyday practice." },

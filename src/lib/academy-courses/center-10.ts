@@ -3,7 +3,7 @@ import type { CenterCurriculum } from "../academy-courses";
 /** Center 10 · Professional & Digital Development · courses 091–100. */
 export const CENTER_10: CenterCurriculum = {
   center: "professional-digital-development",
-  school: "School of Professional & Digital Development",
+  school: "Center of Professional & Digital Development",
   mandate:
     "Develop transferable competencies for professional effectiveness, digital transformation, knowledge work, leadership, productivity, and lifelong learning.",
   frameworks: ["unesco-ict-cft", "unesco-ai-cf", "oecd-compass", "digcomp", "pm-methods", "iso-ms", "pd-literature"],
@@ -17,7 +17,7 @@ export const CENTER_10: CenterCurriculum = {
       level: "Foundation",
       summary: "Find, judge and organise information well in a digital world.",
       description:
-        "The foundation course of the School of Professional & Digital Development. Learners build confidence in digital environments and information literacy, then practise evaluating information, verifying sources and reading data. They organise and document knowledge for collaboration, and finish by studying knowledge management systems and the governance of information in organisations.",
+        "The foundation course of the Center of Professional & Digital Development. Learners build confidence in digital environments and information literacy, then practise evaluating information, verifying sources and reading data. They organise and document knowledge for collaboration, and finish by studying knowledge management systems and the governance of information in organisations.",
       outcomes: [
         "Navigate digital environments with confidence and good judgement.",
         "Evaluate information, verify sources and read basic data.",
@@ -27,7 +27,7 @@ export const CENTER_10: CenterCurriculum = {
       modules: [
         { photo: "1593642702821-c8da6771f0c6", title: "Digital and information literacy", topics: "Digital environments and information literacy.", description: "Builds the skills to work safely and effectively in digital environments and to find information well." },
         { photo: "1579532537598-459ecdaf39cc", title: "Evaluation and verification", topics: "Information evaluation, source verification and data literacy.", description: "Practises judging the quality of information, verifying sources and reading data critically." },
-        { photo: "1587614382346-4ec70e388b28", title: "Organising and sharing knowledge", topics: "Digital knowledge organization, documentation and collaboration.", description: "Covers digital organisation, documentation and tools for collaborative work." },
+        { photo: "1587614382346-4ec70e388b28", title: "Organising and sharing knowledge", topics: "Digital knowledge organisation, documentation and collaboration.", description: "Covers digital organisation, documentation and tools for collaborative work." },
         { photo: "1484417894907-623942c8ee29", title: "Knowledge management and governance", topics: "Knowledge management systems and information governance.", description: "Introduces knowledge management systems and the policies that govern information." },
       ],
       extended: [
@@ -106,7 +106,7 @@ export const CENTER_10: CenterCurriculum = {
       modules: [
         { photo: "1447752875215-b2761acb3c5d", title: "Leadership and management", topics: "Leadership theories and management approaches.", description: "Surveys leadership theories and management approaches and what the evidence says about them." },
         { photo: "1508385082359-f38ae991e8f2", title: "Strategic reasoning and decisions", topics: "Systems thinking, strategic reasoning and decision models.", description: "Applies systems thinking, strategic analysis and structured decision models." },
-        { photo: "1528901166007-3784c7dd3653", title: "Stakeholders and influence", topics: "Stakeholder management, negotiation and organizational influence.", description: "Practises stakeholder mapping, principled negotiation and influence within organisations." },
+        { photo: "1528901166007-3784c7dd3653", title: "Stakeholders and influence", topics: "Stakeholder management, negotiation and organisational influence.", description: "Practises stakeholder mapping, principled negotiation and influence within organisations." },
         { photo: "1454496522488-7a8e488e8606", title: "Leadership development", topics: "Leadership development, ethical decision-making and action planning.", description: "Builds an action plan for ethical decision-making and personal leadership growth." },
       ],
       extended: [
@@ -144,10 +144,10 @@ export const CENTER_10: CenterCurriculum = {
         "Evaluate, optimise and document workflows and projects.",
       ],
       modules: [
-        { photo: "1600508774634-4e11d34730e2", title: "Workflow analysis and planning", topics: "Workflow analysis, planning and prioritization.", description: "Maps how work flows, identifies bottlenecks and plans and prioritises effectively." },
+        { photo: "1600508774634-4e11d34730e2", title: "Workflow analysis and planning", topics: "Workflow analysis, planning and prioritisation.", description: "Maps how work flows, identifies bottlenecks and plans and prioritises effectively." },
         { photo: "1495364141860-b0d03eccd065", title: "Tasks, schedules and resources", topics: "Task management, scheduling and resource allocation.", description: "Covers task management, scheduling methods and the allocation of people and resources." },
         { photo: "1593720213428-28a5b9e94613", title: "Automation and tracking", topics: "Process automation, collaboration and performance tracking.", description: "Introduces process automation, collaboration tools and performance indicators." },
-        { photo: "1591696205602-2f950c417cb9", title: "Evaluation and documentation", topics: "Workflow evaluation, optimization and project documentation.", description: "Evaluates and optimises workflows and records projects for review and reuse." },
+        { photo: "1591696205602-2f950c417cb9", title: "Evaluation and documentation", topics: "Workflow evaluation, optimisation and project documentation.", description: "Evaluates and optimises workflows and records projects for review and reuse." },
       ],
       extended: [
         { photo: "1760381587615-0a4653e6e850", title: "Process mapping with BPMN", topics: "Process mapping with BPMN.", description: "Maps current and future processes with BPMN 2.0 notation, and finds handoffs, delays and waste." },
@@ -187,7 +187,7 @@ export const CENTER_10: CenterCurriculum = {
         { photo: "1525338078858-d762b5e32f2c", title: "AI foundations", topics: "AI foundations, terminology and capabilities.", description: "Introduces what AI is, the key terms and what current systems can and cannot do." },
         { photo: "1559526323-cb2f2fe2591b", title: "Generative AI in practice", topics: "Generative AI, prompting, verification and practical applications.", description: "Practises prompting, verifying outputs and applying generative AI to real tasks." },
         { photo: "1555949963-aa79dcee981c", title: "Ethics, privacy and oversight", topics: "AI ethics, privacy, bias, security and human oversight.", description: "Examines bias, privacy, security and the role of human oversight in AI use." },
-        { photo: "1520333789090-1afc82db536a", title: "Responsible adoption", topics: "Organizational AI adoption, governance and responsible implementation.", description: "Plans organisational AI adoption with clear governance and responsible implementation." },
+        { photo: "1520333789090-1afc82db536a", title: "Responsible adoption", topics: "Organisational AI adoption, governance and responsible implementation.", description: "Plans organisational AI adoption with clear governance and responsible implementation." },
       ],
       extended: [
         { photo: "1606814540563-5c02d62fd409", title: "Prompting and AI workflows", topics: "Prompt engineering and AI-assisted workflows.", description: "Writes effective prompts and builds repeatable AI-assisted workflows for research, writing and analysis." },
@@ -225,7 +225,7 @@ export const CENTER_10: CenterCurriculum = {
       ],
       modules: [
         { photo: "1526379095098-d400fd0bf935", title: "Data concepts and quality", topics: "Data concepts, types and quality.", description: "Introduces types of data and how to judge completeness, accuracy and consistency." },
-        { photo: "1492724441997-5dc865305da7", title: "Spreadsheets and cleaning", topics: "Spreadsheet organization, formulas and data cleaning.", description: "Practises spreadsheet structure, formulas and data cleaning techniques." },
+        { photo: "1492724441997-5dc865305da7", title: "Spreadsheets and cleaning", topics: "Spreadsheet organisation, formulas and data cleaning.", description: "Practises spreadsheet structure, formulas and data cleaning techniques." },
         { photo: "1527066579998-dbbae57f45ce", title: "Summaries, charts and dashboards", topics: "Analytical summaries, charts and dashboards.", description: "Builds analytical summaries, effective charts and simple dashboards." },
         { photo: "1504253163759-c23fccaebb55", title: "Data storytelling", topics: "Data storytelling, interpretation and reporting.", description: "Interprets results and communicates them in clear, honest reports." },
       ],
@@ -303,7 +303,7 @@ export const CENTER_10: CenterCurriculum = {
         "Reflect on practice and build a personal learning plan.",
       ],
       modules: [
-        { photo: "1447452001602-7090c7ab2db3", title: "Goals and self-regulation", topics: "Goal-setting, prioritization and self-regulation.", description: "Practises goal-setting, prioritisation and the habits of self-regulation." },
+        { photo: "1447452001602-7090c7ab2db3", title: "Goals and self-regulation", topics: "Goal-setting, prioritisation and self-regulation.", description: "Practises goal-setting, prioritisation and the habits of self-regulation." },
         { photo: "1593642632559-0c6d3fc62b89", title: "Learning how to learn", topics: "Learning strategies, metacognition and knowledge retention.", description: "Applies learning strategies, metacognition and techniques for lasting retention." },
         { photo: "1508962914676-134849a727f0", title: "Time and task systems", topics: "Time management, task systems and digital productivity.", description: "Designs time management routines and digital task systems." },
         { photo: "1414609245224-afa02bfb3fda", title: "Reflection and learning plans", topics: "Reflective practice, personal learning plans and continuous development.", description: "Uses reflective practice to build a personal plan for continuous development." },
@@ -346,7 +346,7 @@ export const CENTER_10: CenterCurriculum = {
         { photo: "1502082553048-f009c37129b9", title: "Values and integrity", topics: "Professional values, integrity and accountability.", description: "Explores the values, integrity and accountability expected of professionals." },
         { photo: "1526948128573-703ee1aeb6fa", title: "Workplace ethics", topics: "Workplace ethics, conflicts of interest and responsible conduct.", description: "Examines conflicts of interest, responsible conduct and everyday ethical dilemmas." },
         { photo: "1633265486064-086b219458ec", title: "Privacy and security", topics: "Data privacy, information security and professional obligations.", description: "Covers data privacy, information security and the obligations they place on professionals." },
-        { photo: "1491336477066-31156b5e4f35", title: "Governance and policy", topics: "Governance, organizational policies and ethical decision-making.", description: "Applies governance structures, organisational policies and ethical decision-making." },
+        { photo: "1491336477066-31156b5e4f35", title: "Governance and policy", topics: "Governance, organisational policies and ethical decision-making.", description: "Applies governance structures, organisational policies and ethical decision-making." },
       ],
       extended: [
         { photo: "1665072204431-b3ba11bd6d06", title: "Respect and dignity at work", topics: "Anti-harassment, respect and dignity at work.", description: "Recognises and responds to harassment and bullying, guided by ILO Convention No. 190 on violence and harassment." },
@@ -375,7 +375,7 @@ export const CENTER_10: CenterCurriculum = {
       level: "Advanced",
       summary: "Lead digital transformation and organisational change that lasts.",
       description:
-        "The advanced capstone of the School of Professional & Digital Development. Learners assess digital transformation concepts and organisational readiness, then study technology adoption, process redesign and business architecture. They lead change management, stakeholder engagement and digital culture, and finish by building a transformation roadmap with performance indicators and continuous improvement.",
+        "The advanced capstone of the Center of Professional & Digital Development. Learners assess digital transformation concepts and organisational readiness, then study technology adoption, process redesign and business architecture. They lead change management, stakeholder engagement and digital culture, and finish by building a transformation roadmap with performance indicators and continuous improvement.",
       outcomes: [
         "Assess an organisation's readiness for digital transformation.",
         "Redesign processes and business architecture around new technology.",
@@ -383,7 +383,7 @@ export const CENTER_10: CenterCurriculum = {
         "Build a transformation roadmap with indicators and continuous improvement.",
       ],
       modules: [
-        { photo: "1534237710431-e2fc698436d0", title: "Transformation and readiness", topics: "Digital transformation concepts and organizational readiness.", description: "Introduces digital transformation and how to assess an organisation's readiness for it." },
+        { photo: "1534237710431-e2fc698436d0", title: "Transformation and readiness", topics: "Digital transformation concepts and organisational readiness.", description: "Introduces digital transformation and how to assess an organisation's readiness for it." },
         { photo: "1542903660-eedba2cda473", title: "Adoption and process redesign", topics: "Technology adoption, process redesign and business architecture.", description: "Covers technology adoption, process redesign and business architecture." },
         { photo: "1574958269340-fa927503f3dd", title: "Change and digital culture", topics: "Change management, stakeholder engagement and digital culture.", description: "Leads change management, stakeholder engagement and the shift to a digital culture." },
         { photo: "1470252649378-9c29740c9fa8", title: "Roadmaps and improvement", topics: "Transformation roadmaps, performance indicators and continuous improvement.", description: "Builds transformation roadmaps, performance indicators and continuous improvement cycles." },

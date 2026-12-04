@@ -3,9 +3,9 @@ import type { CenterCurriculum } from "../academy-courses";
 /** Center 05 · Business & Management · courses 041–050. */
 export const CENTER_05: CenterCurriculum = {
   center: "business-management",
-  school: "School of Business & Management",
+  school: "Center of Business & Management",
   mandate:
-    "Develop analytical, strategic, managerial, entrepreneurial, and organizational capabilities.",
+    "Develop analytical, strategic, managerial, entrepreneurial, and organisational capabilities.",
   frameworks: ["aacsb", "iso-9001", "strategy-literature", "coso", "oecd-rbc", "pm-methods"],
   audience: ["Managers and team leaders stepping into wider responsibility", "Entrepreneurs and founders building new ventures", "Professionals moving into business, finance, HR or operations roles", "Public, non-profit and development staff who manage programmes and budgets"],
   courses: [
@@ -17,7 +17,7 @@ export const CENTER_05: CenterCurriculum = {
       level: "Foundation",
       summary: "The core ideas of management and how an organisation fits together.",
       description:
-        "The foundation course of the School of Business & Management. Learners study the principles and theories that explain how organisations are managed, then work through the four functions of planning, organising, leading and controlling. They examine the business functions, structures and governance arrangements of real organisations and finish by bringing these together in managerial decisions grounded in integrated business analysis.",
+        "The foundation course of the Center of Business & Management. Learners study the principles and theories that explain how organisations are managed, then work through the four functions of planning, organising, leading and controlling. They examine the business functions, structures and governance arrangements of real organisations and finish by bringing these together in managerial decisions grounded in integrated business analysis.",
       outcomes: [
         "Explain the main management principles and organisational theories.",
         "Apply planning, organising, leading and controlling to a working unit.",
@@ -25,8 +25,8 @@ export const CENTER_05: CenterCurriculum = {
         "Make and justify managerial decisions using integrated business analysis.",
       ],
       modules: [
-        { photo: "1551135049-8a33b5883817", title: "Principles and theories", topics: "Management principles and organizational theories.", description: "Introduces the classical, behavioural and contemporary theories that explain how organisations work." },
-        { photo: "1435527173128-983b87201f4d", title: "The management functions", topics: "Planning, organizing, leading and controlling.", description: "Works through the four functions of management and how managers use them day to day." },
+        { photo: "1551135049-8a33b5883817", title: "Principles and theories", topics: "Management principles and organisational theories.", description: "Introduces the classical, behavioural and contemporary theories that explain how organisations work." },
+        { photo: "1435527173128-983b87201f4d", title: "The management functions", topics: "Planning, organising, leading and controlling.", description: "Works through the four functions of management and how managers use them day to day." },
         { photo: "1531973576160-7125cd663d86", title: "Functions, structures, governance", topics: "Business functions, structures and governance.", description: "Maps the core business functions, common organisational structures and the governance that oversees them." },
         { photo: "1553484771-371a605b060b", title: "Decisions and analysis", topics: "Managerial decision-making and integrated business analysis.", description: "Brings the course together in structured managerial decisions supported by integrated analysis." },
       ],
@@ -181,7 +181,7 @@ export const CENTER_05: CenterCurriculum = {
         "Write a marketing strategy and evaluate campaign performance.",
       ],
       modules: [
-        { photo: "1601598851547-4302969d0614", title: "Customers and markets", topics: "Marketing fundamentals and consumer behavior.", description: "Introduces the marketing concept and how consumers search, choose and buy." },
+        { photo: "1601598851547-4302969d0614", title: "Customers and markets", topics: "Marketing fundamentals and consumer behaviour.", description: "Introduces the marketing concept and how consumers search, choose and buy." },
         { photo: "1555529669-e69e7aa0ba9a", title: "Position and brand", topics: "Segmentation, targeting, positioning and branding.", description: "Segments a market, selects targets and builds a clear position and brand." },
         { photo: "1533750349088-cd871a92f312", title: "Research and channels", topics: "Market research, customer analytics and marketing channels.", description: "Designs research, reads customer data and chooses the channels that reach the target." },
         { photo: "1614028674026-a65e31bfd27c", title: "Strategy and evaluation", topics: "Marketing strategy, performance measurement and campaign evaluation.", description: "Brings the work into a marketing strategy, with measures to evaluate each campaign." },
@@ -224,7 +224,7 @@ export const CENTER_05: CenterCurriculum = {
         { photo: "1531545514256-b1400bc00f31", title: "HR strategy and planning", topics: "HR strategy, workforce planning and job analysis.", description: "Aligns HR strategy with the organisation and plans the workforce it needs." },
         { photo: "1559223607-a43c990c692c", title: "Attract and develop", topics: "Recruitment, selection, learning and development.", description: "Designs fair, valid recruitment and selection and plans learning and development." },
         { photo: "1565688534245-05d6b5be184a", title: "Performance and reward", topics: "Performance management, employee relations and rewards.", description: "Manages performance, maintains good employee relations and designs fair reward." },
-        { photo: "1568992687947-868a62a9f521", title: "Development and analytics", topics: "Organizational development, culture and strategic HR analytics.", description: "Leads organisational change and culture work, informed by strategic HR analytics." },
+        { photo: "1568992687947-868a62a9f521", title: "Development and analytics", topics: "Organisational development, culture and strategic HR analytics.", description: "Leads organisational change and culture work, informed by strategic HR analytics." },
       ],
       extended: [
         { photo: "1589556763333-ad818080f39e", title: "Total rewards and pay equity", topics: "Total rewards and pay transparency.", description: "Designs pay, benefits and recognition, and prepares for pay-gap reporting under the EU Pay Transparency Directive." },

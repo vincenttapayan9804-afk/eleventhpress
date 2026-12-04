@@ -30,6 +30,14 @@ import {
 import { FRAMEWORK_DISCLAIMER, getFramework, type AcademyFramework } from "@/lib/academy-frameworks";
 
 const LEVELS: CourseLevel[] = ["Foundation", "Intermediate", "Advanced"];
+
+/** Standard statements shown on every course page (EPA-QAS-001 learner information requirements). */
+const COURSE_POLICY_STATEMENTS = [
+  { slug: "responsible-ai", label: "AI use", text: "What AI help is permitted in assessed work, and how to disclose it." },
+  { slug: "accessibility", label: "Accessibility", text: "Materials are designed to WCAG 2.2 AA; adjustments are available on request." },
+  { slug: "privacy-data-protection", label: "Privacy", text: "How learner data is collected, used and protected." },
+  { slug: "assessment-appeals", label: "Assessment and appeals", text: "How work is assessed and how to appeal a result." },
+] as const;
 const shortCenter = (c: AcademyCenter) => c.name.replace(/^Center of /, "");
 
 /* ───────────────────────────── course art ───────────────────────────── */
@@ -486,8 +494,8 @@ export function AcademyCoursesView() {
         </section>
 
         <p className="mt-12 max-w-3xl border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
-          These pages publish each course&apos;s curriculum outline. Course duration, prerequisites, credit equivalencies and credential status are set in each
-          course&apos;s master syllabus before enrolment opens. {FRAMEWORK_DISCLAIMER}{" "}
+          These pages publish each course&apos;s curriculum outline while it completes quality review under EPA-QAS-001. Course duration, prerequisites, credit
+          equivalencies and credential status are confirmed in each course&apos;s master syllabus at final approval, before enrolment opens. {FRAMEWORK_DISCLAIMER}{" "}
           <SpaLink to={{ view: "academyCenter", academyCenterSlug: ACADEMY_CENTERS[0].slug }} onNavigate={() => { openAcademyCenter(ACADEMY_CENTERS[0].slug); window.scrollTo({ top: 0 }); }} className="font-semibold text-primary hover:underline">
             Start with the Centers
           </SpaLink>
@@ -501,7 +509,7 @@ export function AcademyCoursesView() {
 /* ───────────────────────────── /academy/<center>/<course> ───────────────────────────── */
 
 export function AcademyCourseView({ slug }: { slug: string | null }) {
-  const { setView, openAcademyCenter } = useApp();
+  const { setView, openAcademyCenter, openAcademyPolicy } = useApp();
   const open = useOpenCourse();
   const course = getAcademyCourse(slug);
   const [moduleTab, setModuleTab] = useState("0");
@@ -739,9 +747,13 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
                 ["Structure", modules.length > CORE_MODULES ? `${modules.length} modules (${CORE_MODULES} core, ${modules.length - CORE_MODULES} extended)` : `${modules.length} modules`],
                 ["Delivery", "Self-paced online"],
                 ["Access", "Free, with an optional paid International CPD Accredited Certificate"],
-                ["Status", "Curriculum published · enrolment in preparation"],
+                ["Status", "Curriculum outline · under quality review (EPA-QAS-001)"],
+                ["Enrolment", "Opens after final academic approval"],
+                ["Study time", "About 20–35 notional hours over 6–8 weeks (design reference, confirmed at approval)"],
+                ["Prerequisites", "Confirmed in the master syllabus at approval"],
+                ["Support", "Academy team, through Contact the Academy"],
               ].map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[5.5rem_1fr] gap-2">
+                <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-2">
                   <dt className="text-muted-foreground">{k}</dt>
                   <dd className="font-medium">{v}</dd>
                 </div>
@@ -786,10 +798,44 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
             </ol>
           </div>
 
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground"><ShieldCheck className="h-3.5 w-3.5" aria-hidden /> Course record</p>
+            <dl className="mt-3 space-y-2.5 text-[0.8rem]">
+              {[
+                ["Quality standard", "Reviewed against EPA-QAS-001 v1.0.1, December 2026"],
+                ["Course team", "Course leader, authors and reviewers are named here at final approval"],
+                ["Version", "Assigned at final approval, with release and next review dates"],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-muted-foreground">{k}</dt>
+                  <dd className="font-medium">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground"><BookOpenCheck className="h-3.5 w-3.5" aria-hidden /> Policies that apply</p>
+            <ul className="mt-3 space-y-2.5 text-[0.8rem] leading-snug" role="list">
+              {COURSE_POLICY_STATEMENTS.map((p) => (
+                <li key={p.slug}>
+                  <SpaLink
+                    to={{ view: "academyPolicy", academyPolicySlug: p.slug }}
+                    onNavigate={() => { openAcademyPolicy(p.slug); window.scrollTo({ top: 0 }); }}
+                    className="font-semibold text-primary hover:underline"
+                  >
+                    {p.label}
+                  </SpaLink>
+                  <span className="block text-muted-foreground">{p.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <div className="rounded-2xl border border-dashed border-border p-5 text-xs leading-relaxed text-muted-foreground">
             <p className="flex items-center gap-2 font-semibold text-foreground"><Award className="h-4 w-4 text-primary" aria-hidden /> About this outline</p>
             <p className="mt-2">
-              Duration, prerequisites, credit equivalencies and credential status are set in the course&apos;s master syllabus before enrolment opens.
+              This page publishes the course&apos;s curriculum outline while it completes quality review under EPA-QAS-001. Prerequisites, notional hours, assessment, credit equivalencies and credential status are confirmed in the master syllabus at final approval, before enrolment opens.
             </p>
             <p className="mt-2">
               Cover photo:{" "}

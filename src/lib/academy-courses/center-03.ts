@@ -3,7 +3,7 @@ import type { CenterCurriculum } from "../academy-courses";
 /** Center 03 · Education & Teaching · courses 021–030. */
 export const CENTER_03: CenterCurriculum = {
   center: "education-teaching",
-  school: "School of Education & Teaching",
+  school: "Center of Education & Teaching",
   mandate:
     "Prepare educators, instructional designers, curriculum developers, educational researchers, and lifelong learners to design, deliver, and evaluate quality learning experiences.",
   frameworks: ["unesco-ict-cft", "unesco-ai-cft", "unesco-gced", "oecd-compass", "blooms-revised", "udl", "teacher-standards"],
@@ -17,7 +17,7 @@ export const CENTER_03: CenterCurriculum = {
       level: "Foundation",
       summary: "The ideas about learning that every teaching decision rests on.",
       description:
-        "The foundation course of the School of Education. Learners trace how philosophy and sociology have shaped what schools are for, then work through the major theories of learning, from behaviourism and cognitivism to constructivism and social learning. They examine how learners develop, what motivates them and how they regulate their own thinking, and finish with the contemporary learning sciences and what the evidence says about effective teaching.",
+        "The foundation course of the Center of Education. Learners trace how philosophy and sociology have shaped what schools are for, then work through the major theories of learning, from behaviourism and cognitivism to constructivism and social learning. They examine how learners develop, what motivates them and how they regulate their own thinking, and finish with the contemporary learning sciences and what the evidence says about effective teaching.",
       outcomes: [
         "Explain the philosophical and social purposes that shape education systems.",
         "Compare the major theories of learning and what each implies for teaching.",
@@ -26,7 +26,7 @@ export const CENTER_03: CenterCurriculum = {
       ],
       modules: [
         { photo: "1472173148041-00294f0814a2", title: "Philosophy and sociology", topics: "Philosophy and sociology of education.", description: "Examines the aims of education and how schooling reflects and reshapes society." },
-        { photo: "1524178232363-1fb2b075b655", title: "Theories of learning", topics: "Behaviorism, cognitivism, constructivism and social learning.", description: "Compares the major learning theories and the classroom practices that follow from each." },
+        { photo: "1524178232363-1fb2b075b655", title: "Theories of learning", topics: "Behaviourism, cognitivism, constructivism and social learning.", description: "Compares the major learning theories and the classroom practices that follow from each." },
         { photo: "1516534775068-ba3e7458af70", title: "Development and motivation", topics: "Cognitive development, motivation and metacognition.", description: "Explores how learners develop, what drives their effort and how they monitor their own understanding." },
         { photo: "1596495577886-d920f1fb7238", title: "The learning sciences", topics: "Contemporary learning sciences and evidence-informed teaching.", description: "Reviews current research on how people learn and turns it into principles for teaching." },
       ],
@@ -231,7 +231,7 @@ export const CENTER_03: CenterCurriculum = {
         { photo: "1475721027785-f74eccf877e2", title: "Improvement and dissemination", topics: "Evidence-based instructional improvement and research dissemination.", description: "Turns findings into changes in practice and communicates them to others." },
       ],
       extended: [
-        { photo: "1694230155228-cdde50083573", title: "Experimental designs in education", topics: "Randomized and quasi-experimental studies in education.", description: "Covers randomised trials and quasi-experiments in schools, with the What Works Clearinghouse standards for judging them." },
+        { photo: "1694230155228-cdde50083573", title: "Experimental designs in education", topics: "Randomised and quasi-experimental studies in education.", description: "Covers randomised trials and quasi-experiments in schools, with the What Works Clearinghouse standards for judging them." },
         { photo: "1507097489474-c9212a8f8597", title: "Design-based research", topics: "Design-based research and improvement science.", description: "Uses design-based research and Bryk's improvement science, with Plan-Do-Study-Act cycles, to improve practice while studying it." },
         { photo: "1758801305053-97e7e20fee3e", title: "Systematic reviews and clearinghouses", topics: "Systematic reviews and evidence clearinghouses.", description: "Reads and uses evidence syntheses, from Hattie's meta-analyses to the EEF Teaching and Learning Toolkit, with attention to their limits." },
         { photo: "1761778598383-653b7f075a3d", title: "Ethical learning analytics", topics: "Using learning analytics ethically.", description: "Weighs the promise and risks of learning analytics, guided by the BERA ethical guidelines and data protection law." },
@@ -346,7 +346,7 @@ export const CENTER_03: CenterCurriculum = {
         { photo: "1492538368677-f6e0afe31dcc", title: "Leadership and governance", topics: "Educational leadership theories and governance structures.", description: "Examines leadership theories and how educational institutions are governed." },
         { photo: "1522202176988-66273c2fd55f", title: "Planning and management", topics: "Strategic planning, school management and resource allocation.", description: "Builds strategic plans and allocates people, time and budget to deliver them." },
         { photo: "1556761175-b413da4baf72", title: "Quality and stakeholders", topics: "Quality assurance, institutional evaluation and stakeholder engagement.", description: "Designs quality assurance and evaluation processes that engage stakeholders." },
-        { photo: "1558403194-611308249627", title: "Change and improvement", topics: "Change management, organizational development and improvement planning.", description: "Leads change and organisational development through a structured improvement plan." },
+        { photo: "1558403194-611308249627", title: "Change and improvement", topics: "Change management, organisational development and improvement planning.", description: "Leads change and organisational development through a structured improvement plan." },
       ],
       extended: [
         { photo: "1586165368502-1bad197a6461", title: "Instructional leadership", topics: "Instructional leadership and teaching quality.", description: "Shows how leaders improve teaching through observation, feedback, coaching and a shared view of good practice." },

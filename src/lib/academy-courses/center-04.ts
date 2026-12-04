@@ -3,9 +3,9 @@ import type { CenterCurriculum } from "../academy-courses";
 /** Center 04 · Psychology & Behavioral Sciences · courses 031–040. */
 export const CENTER_04: CenterCurriculum = {
   center: "psychology-behavioral-sciences",
-  school: "School of Psychology & Behavioral Sciences",
+  school: "Center of Psychology & Behavioral Sciences",
   mandate:
-    "Provide scientific education in human behavior, cognition, psychological theory, behavioral research, organizational behavior, and applied behavioral science.",
+    "Provide scientific education in human behaviour, cognition, psychological theory, behavioural research, organisational behaviour, and applied behavioural science.",
   frameworks: ["apa-education", "testing-standards", "psych-literature", "biopsychosocial", "cognitive-behavioral", "research-ethics"],
   audience: ["Students and graduates building a foundation in psychology", "Educators, counsellors and helping professionals", "HR, people and organisational practitioners", "Researchers in the behavioural and social sciences"],
   courses: [
@@ -17,7 +17,7 @@ export const CENTER_04: CenterCurriculum = {
       level: "Foundation",
       summary: "A scientific introduction to mind and behaviour, from its history to current research.",
       description:
-        "The foundation course of the School of Psychology. Learners trace psychology from its historical roots through its major schools of thought, then examine the biological, cognitive and social foundations of behaviour. They study learning, motivation, emotion and personality, and finish by reading contemporary psychological research and seeing how it is applied in education, health, work and everyday life.",
+        "The foundation course of the Center of Psychology. Learners trace psychology from its historical roots through its major schools of thought, then examine the biological, cognitive and social foundations of behaviour. They study learning, motivation, emotion and personality, and finish by reading contemporary psychological research and seeing how it is applied in education, health, work and everyday life.",
       outcomes: [
         "Describe the history and major schools of psychology.",
         "Explain behaviour in biological, cognitive and social terms.",
@@ -26,7 +26,7 @@ export const CENTER_04: CenterCurriculum = {
       ],
       modules: [
         { photo: "1519452635265-7b1fbfd1e4e0", title: "History and schools", topics: "Historical foundations and major schools of psychology.", description: "Traces psychology from philosophy and early laboratories through its major schools of thought." },
-        { photo: "1530497610245-94d3c16cda28", title: "Foundations of behaviour", topics: "Biological, cognitive and social foundations of behavior.", description: "Examines how biology, cognition and social context together shape behaviour." },
+        { photo: "1530497610245-94d3c16cda28", title: "Foundations of behaviour", topics: "Biological, cognitive and social foundations of behaviour.", description: "Examines how biology, cognition and social context together shape behaviour." },
         { photo: "1499209974431-9dddcece7f88", title: "Learning, motivation and emotion", topics: "Learning, motivation, emotion and personality.", description: "Introduces how people learn, what moves them to act, how emotions work and how personality differs." },
         { photo: "1531482615713-2afd69097998", title: "Research and applications", topics: "Contemporary psychological research and applications.", description: "Reads current research and follows its application in education, health and work." },
       ],
@@ -145,7 +145,7 @@ export const CENTER_04: CenterCurriculum = {
       modules: [
         { photo: "1491438590914-bc09fcaaf77a", title: "Social cognition", topics: "Social cognition, attribution and attitudes.", description: "Examines how people perceive others, explain behaviour and form attitudes." },
         { photo: "1560439514-4e9645039924", title: "Influence and groups", topics: "Social influence, conformity and group processes.", description: "Studies persuasion, conformity, obedience and the dynamics of groups." },
-        { photo: "1544027993-37dbfe43562a", title: "Identity and relationships", topics: "Identity, relationships, prejudice and intergroup behavior.", description: "Explores identity, close relationships, prejudice and relations between groups." },
+        { photo: "1544027993-37dbfe43562a", title: "Identity and relationships", topics: "Identity, relationships, prejudice and intergroup behaviour.", description: "Explores identity, close relationships, prejudice and relations between groups." },
         { photo: "1528605248644-14dd04022da1", title: "Research and application", topics: "Social psychological research and real-world applications.", description: "Reads social psychological research and applies it to health, work and community issues." },
       ],
       extended: [
@@ -223,16 +223,16 @@ export const CENTER_04: CenterCurriculum = {
         "Apply behavioural principles ethically in educational and organisational settings.",
       ],
       modules: [
-        { photo: "1469571486292-0ba58a3f068b", title: "Foundations", topics: "Foundations of behavioral science.", description: "Introduces the assumptions, methods and history of behavioural science." },
+        { photo: "1469571486292-0ba58a3f068b", title: "Foundations", topics: "Foundations of behavioural science.", description: "Introduces the assumptions, methods and history of behavioural science." },
         { photo: "1505576399279-565b52d4ac71", title: "Conditioning", topics: "Classical and operant conditioning.", description: "Examines how associations and consequences shape behaviour." },
-        { photo: "1529333166437-7750a6dd5a70", title: "Reinforcement and measurement", topics: "Observational learning, reinforcement and behavioral measurement.", description: "Studies learning by observation, schedules of reinforcement and how behaviour is measured." },
-        { photo: "1600880292203-757bb62b4baf", title: "Ethical application", topics: "Ethical applications of behavioral principles in educational and organizational contexts.", description: "Applies behavioural principles in schools and workplaces with attention to ethics and consent." },
+        { photo: "1529333166437-7750a6dd5a70", title: "Reinforcement and measurement", topics: "Observational learning, reinforcement and behavioural measurement.", description: "Studies learning by observation, schedules of reinforcement and how behaviour is measured." },
+        { photo: "1600880292203-757bb62b4baf", title: "Ethical application", topics: "Ethical applications of behavioural principles in educational and organisational contexts.", description: "Applies behavioural principles in schools and workplaces with attention to ethics and consent." },
       ],
       extended: [
         { photo: "1767662890003-7837fea1546e", title: "Applied behaviour analysis", topics: "Applied behaviour analysis: principles and ethics.", description: "Covers the principles of applied behaviour analysis and the BACB ethics code that governs its use." },
         { photo: "1779021874809-420451076ee1", title: "Behaviour change techniques", topics: "Behaviour change techniques and interventions.", description: "Designs interventions with the COM-B model, the Behaviour Change Wheel and the BCT taxonomy." },
         { photo: "1783084496303-b1500ef117e8", title: "Habits and self-management", topics: "Habit formation and self-management.", description: "Explains how habits form and break, and how people can manage their own behaviour." },
-        { photo: "1638802538115-041e14d28d6a", title: "Organisational behaviour management", topics: "Organizational behaviour management.", description: "Applies behavioural principles to performance, safety and feedback at work." },
+        { photo: "1638802538115-041e14d28d6a", title: "Organisational behaviour management", topics: "Organisational behaviour management.", description: "Applies behavioural principles to performance, safety and feedback at work." },
         { photo: "1660129499804-5aa4fdbe2541", title: "Choice architecture", topics: "Behavioural economics and choice architecture.", description: "Uses nudge theory and choice architecture to design decisions, with attention to transparency and consent." },
         { photo: "1571878385238-2d89b27962b1", title: "Evaluating behaviour change", topics: "Evaluating behaviour change programs.", description: "Evaluates behaviour change programmes with the MRC framework for complex interventions." },
       ],
@@ -301,10 +301,10 @@ export const CENTER_04: CenterCurriculum = {
         "Evaluate contemporary neuroscience research and its applications.",
       ],
       modules: [
-        { photo: "1576319155264-99536e0be1ee", title: "Neural communication", topics: "Nervous system organization and neural communication.", description: "Introduces the structure of the nervous system and how neurons signal." },
+        { photo: "1576319155264-99536e0be1ee", title: "Neural communication", topics: "Nervous system organisation and neural communication.", description: "Introduces the structure of the nervous system and how neurons signal." },
         { photo: "1559757148-5c350d0d3c56", title: "Brain systems", topics: "Brain systems, cognition and emotion.", description: "Relates the major brain systems to thinking, feeling and acting." },
         { photo: "1520206183501-b80df61043c2", title: "Plasticity and memory", topics: "Neuroplasticity, learning and memory.", description: "Explains how the brain changes with experience and consolidates learning, including during sleep." },
-        { photo: "1576091160399-112ba8d25d1d", title: "Contemporary neuroscience", topics: "Contemporary behavioral neuroscience and research applications.", description: "Reviews current behavioural neuroscience and evaluates how it is applied." },
+        { photo: "1576091160399-112ba8d25d1d", title: "Contemporary neuroscience", topics: "Contemporary behavioural neuroscience and research applications.", description: "Reviews current behavioural neuroscience and evaluates how it is applied." },
       ],
       extended: [
         { photo: "1767378262839-9d615a266ad3", title: "Neuroimaging and its limits", topics: "Neuroimaging methods and their limits.", description: "Explains fMRI, EEG and other methods, and the statistical and interpretive pitfalls of brain imaging." },
@@ -340,10 +340,10 @@ export const CENTER_04: CenterCurriculum = {
         "Apply evidence to work design, organisational assessment and HR practice.",
       ],
       modules: [
-        { photo: "1497366216548-37526070297c", title: "Workplace systems", topics: "Organizational psychology theories and workplace systems.", description: "Introduces I-O psychology and the workplace as a system of people, tasks and structures." },
-        { photo: "1515169067868-5387ec356754", title: "Motivation and attitudes", topics: "Motivation, job attitudes and employee behavior.", description: "Examines motivation, satisfaction, commitment and how employees behave at work." },
-        { photo: "1521791136064-7986c2920216", title: "Leadership and culture", topics: "Leadership, teams, organizational culture and change.", description: "Studies leadership, team effectiveness, organisational culture and change." },
-        { photo: "1600267175161-cfaa711b4a81", title: "Work design and HR", topics: "Work design, organizational assessment and evidence-based HR applications.", description: "Applies the evidence to job design, organisational assessment and HR decisions." },
+        { photo: "1497366216548-37526070297c", title: "Workplace systems", topics: "Organisational psychology theories and workplace systems.", description: "Introduces I-O psychology and the workplace as a system of people, tasks and structures." },
+        { photo: "1515169067868-5387ec356754", title: "Motivation and attitudes", topics: "Motivation, job attitudes and employee behaviour.", description: "Examines motivation, satisfaction, commitment and how employees behave at work." },
+        { photo: "1521791136064-7986c2920216", title: "Leadership and culture", topics: "Leadership, teams, organisational culture and change.", description: "Studies leadership, team effectiveness, organisational culture and change." },
+        { photo: "1600267175161-cfaa711b4a81", title: "Work design and HR", topics: "Work design, organisational assessment and evidence-based HR applications.", description: "Applies the evidence to job design, organisational assessment and HR decisions." },
       ],
       extended: [
         { photo: "1580541832626-2a7131ee809f", title: "Personnel selection", topics: "Personnel selection and assessment.", description: "Designs fair, valid selection processes using the SIOP Principles for selection procedures." },
