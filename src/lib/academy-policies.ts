@@ -493,9 +493,10 @@ export const ACADEMY_POLICIES: AcademyPolicy[] = [
     contact: "editorial",
     contactLabel: "Propose a course or give feedback",
     standards: [
+      { name: "EPA-QAS-001 Academic Quality Assurance Standards, version 1.0.1", source: "Eleventh Press, 2026", use: "The Academy's own review standard: the course approval lifecycle, the 100-point scoring model and the ten critical gates every course must pass before enrolment opens." },
       { name: "Higher Education Rubric (7th edition)", source: "Quality Matters, 2023", use: "The eight review areas used for online courses: overview, outcomes, assessment, materials, activities and interaction, technology, learner support, and accessibility and usability." },
       { name: "ESG Standards 1.2 and 1.9", source: "ENQA, ESU, EUA and EURASHE, 2015", use: "Formal design and approval of programs, and ongoing monitoring and periodic review." },
-      { name: "ISO 21001:2018, Educational organizations: management systems", source: "ISO, 2018", use: "A learner-focused, documented approach to designing and improving educational services." },
+      { name: "ISO 21001:2025, Educational organizations: management systems", source: "ISO, 2025", use: "A learner-focused, documented approach to designing and improving educational services." },
       { name: "ISO 29993:2017, Learning services outside formal education", source: "ISO, 2017", use: "Requirements for describing, delivering and evaluating non-formal learning services." },
       { name: "Universal Design for Learning Guidelines 3.0", source: "CAST, 2024", use: "Multiple means of engagement, representation, and action and expression." },
       { name: "Revised Taxonomy of Educational Objectives and constructive alignment", source: "Anderson & Krathwohl, 2001; Biggs", use: "Writing measurable learning outcomes and aligning activities and assessment with them." },
@@ -509,6 +510,7 @@ export const ACADEMY_POLICIES: AcademyPolicy[] = [
         body: [
           "This policy makes sure that whatever a learner opens in any Center, whether a five-minute resource or a full professional program, has been designed deliberately, checked by someone other than its author, and kept up to date.",
           "It applies to all five learning formats. The level of scrutiny is proportionate to what is at stake: a program leading to a certificate receives more review than a downloadable worksheet.",
+          "Courses are reviewed and approved under EPA-QAS-001, the Academy's Academic Quality Assurance Standards (version 1.0.1). This policy sets out the rules; EPA-QAS-001 sets out the review method, scoring, critical gates and evidence required. Where the two differ, the stricter requirement applies.",
         ],
       },
       {
@@ -527,15 +529,15 @@ export const ACADEMY_POLICIES: AcademyPolicy[] = [
         id: "lifecycle",
         title: "Development lifecycle",
         steps: [
-          { title: "Proposal", text: "The need, intended learners, outcomes and fit with the Center are set out and accepted by the Center lead." },
-          { title: "Design", text: "An outcomes map, assessment plan, notional learning hours and outline are prepared." },
-          { title: "Development", text: "Content, media and activities are produced, with accessibility built in and third-party material cleared." },
-          { title: "Quality review", text: "Independent subject review, instructional design review, accessibility check and copyright check, against the review criteria below." },
-          { title: "Approval", text: "The Center lead and the Academy Academic Standards Office approve publication. Programs leading to a CPD certificate also meet the accrediting body's requirements." },
-          { title: "Pilot", text: "New programs are piloted with a small group of learners where possible, and revised before full release." },
-          { title: "Publication", text: "Released with a version number, publication date, authors and reviewers, licence, and AI-use and accessibility statements." },
-          { title: "Monitoring and review", text: "Learner feedback, completion and assessment data are monitored, and the material is reviewed on the schedule below." },
-          { title: "Retirement", text: "Material that is no longer current is withdrawn or archived, with notice to enrolled learners." },
+          { title: "Proposal", text: "The need, intended learners, scope, level and fit with the Center are set out and accepted by the Center lead." },
+          { title: "Curriculum development", text: "Learning outcomes, an outcomes-to-module map, materials, activities, assessments, notional learning hours and references are prepared." },
+          { title: "Subject-matter review", text: "An independent reviewer checks accuracy, evidence, sources, standards cited and disciplinary fit." },
+          { title: "Instructional design review", text: "Constructive alignment, workload, sequencing, pedagogy and learner experience are checked." },
+          { title: "Ethics, legal and accessibility review", text: "Safety, privacy, licensing and third-party clearance, AI transparency, inclusion, professional boundaries and accessibility are checked." },
+          { title: "Assessment validation", text: "The assessment blueprint, rubrics, item quality, marking consistency and fairness are validated." },
+          { title: "Pilot delivery", text: "New courses and programs are piloted with a small group of learners where possible, and revised before full release." },
+          { title: "Final academic approval", text: "The course is scored against EPA-QAS-001, every critical gate is confirmed, and the Center lead and the Academy Academic Standards Office approve it and assign a version. Programs leading to a CPD certificate also meet the accrediting body's requirements. Enrolment opens only after this stage." },
+          { title: "Release and monitoring", text: "Released with a version number, publication date, authors and reviewers, licence, and AI-use and accessibility statements; then monitored through learner feedback, completion and assessment data on the schedule below, and retired with notice when no longer current." },
         ],
       },
       {
@@ -632,7 +634,7 @@ export const ACADEMY_POLICIES: AcademyPolicy[] = [
       { name: "Good Practice Framework: handling complaints and academic appeals", source: "Office of the Independent Adjudicator for Higher Education (OIA, UK)", use: "Accessible, clear, proportionate, timely and independent appeals, with a final written outcome." },
       { name: "ISO 10002:2018, Guidelines for complaints handling", source: "ISO, 2018", use: "Visible, accessible, responsive and objective handling of complaints." },
       { name: "Convention on the Rights of Persons with Disabilities, Article 24", source: "United Nations, 2006", use: "Reasonable accommodation in education." },
-      { name: "ISO 21001:2018, Educational organizations: management systems", source: "ISO, 2018", use: "Using assessment results, complaints and appeals to improve learning services." },
+      { name: "ISO 21001:2025, Educational organizations: management systems", source: "ISO, 2025", use: "Using assessment results, complaints and appeals to improve learning services." },
     ],
     sections: [
       {

@@ -39,7 +39,7 @@ export interface AcademyCenter {
 /** Subject groupings used to filter the Centers. */
 export const ACADEMY_CLUSTERS = [
   "Research & Scholarship",
-  "Education & Behavior",
+  "Education & Behaviour",
   "Business, Economics & Law",
   "Science, Society & Digital",
 ] as const;
@@ -80,8 +80,8 @@ export const ACADEMY_CENTERS: AcademyCenter[] = [
     number: "04",
     slug: "psychology-behavioral-sciences",
     name: "Center of Psychology & Behavioral Sciences",
-    focus: ["Psychology", "Behavior", "Cognition", "Learning", "Organizational behavior"],
-    summary: "How people think, learn and behave, as individuals and inside organizations.",
+    focus: ["Psychology", "Behaviour", "Cognition", "Learning", "Organisational behaviour"],
+    summary: "How people think, learn and behave, as individuals and inside organisations.",
     icon: "brain",
     cluster: ACADEMY_CLUSTERS[1],
     image: "/disciplines/psychology",
@@ -91,7 +91,7 @@ export const ACADEMY_CENTERS: AcademyCenter[] = [
     slug: "business-management",
     name: "Center of Business & Management",
     focus: ["Management", "Entrepreneurship", "Leadership", "Strategy", "Operations"],
-    summary: "Leading teams, building ventures and running organizations well.",
+    summary: "Leading teams, building ventures and running organisations well.",
     icon: "briefcase",
     cluster: ACADEMY_CLUSTERS[2],
     image: "/disciplines/business",

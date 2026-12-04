@@ -3,7 +3,7 @@ import type { CenterCurriculum } from "../academy-courses";
 /** Center 02 · Academic Writing & Publishing · courses 011–020. */
 export const CENTER_02: CenterCurriculum = {
   center: "academic-writing-publishing",
-  school: "School of Academic Writing & Publishing",
+  school: "Center of Academic Writing & Publishing",
   mandate:
     "Develop competent scholarly writers, authors, reviewers, editors, publication professionals, and research communicators.",
   frameworks: ["icmje", "cope", "equator", "apa-style", "chicago", "mla", "ieee-style", "doi-metadata", "open-access"],
@@ -308,7 +308,7 @@ export const CENTER_02: CenterCurriculum = {
         { photo: "1436918898788-ebce04d38e46", title: "JATS XML", topics: "Journal Article Tag Suite (JATS) XML.", description: "Introduces the JATS XML standard that structures journal articles for archiving, indexing and reuse." },
         { photo: "1709924168698-620ea32c3488", title: "Indexing services", topics: "Citation databases, abstracting and indexing services.", description: "Explains how citation databases and indexing services select, ingest and display content." },
         { photo: "1785682117028-6fcf2c0b515b", title: "Research information systems", topics: "Research information systems and CRIS.", description: "Connects publications to people, projects and funders through current research information systems." },
-        { photo: "1547057740-4b18aac8eed2", title: "Search optimization", topics: "Search engine optimization for scholarly content.", description: "Makes scholarly content discoverable in general and academic search engines through structured metadata." },
+        { photo: "1547057740-4b18aac8eed2", title: "Search optimisation", topics: "Search engine optimisation for scholarly content.", description: "Makes scholarly content discoverable in general and academic search engines through structured metadata." },
         { photo: "1760307837850-13db8b0d94cb", title: "Preservation and archiving", topics: "Preservation services and digital archiving.", description: "Secures the long-term record through CLOCKSS, LOCKSS, Portico and the OAIS model." },
         { photo: "1787580113163-ea22e8810b62", title: "Usage statistics", topics: "Usage statistics and research analytics.", description: "Reports usage consistently with the COUNTER Code of Practice and reads research analytics critically." },
       ],

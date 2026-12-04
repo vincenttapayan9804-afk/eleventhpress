@@ -3,7 +3,7 @@ import type { CenterCurriculum } from "../academy-courses";
 /** Center 09 · Law & International Studies · courses 081–090. */
 export const CENTER_09: CenterCurriculum = {
   center: "law-international-studies",
-  school: "School of Law & International Studies",
+  school: "Center of Law & International Studies",
   mandate:
     "Develop legal literacy, legal research capabilities, understanding of international legal systems, institutional governance, human rights, and regulatory analysis.",
   frameworks: ["udhr", "un-charter", "intl-treaties", "ilc", "uncitral", "ihl", "national-legal"],
@@ -17,7 +17,7 @@ export const CENTER_09: CenterCurriculum = {
       level: "Foundation",
       summary: "What law is, where it comes from and how legal systems reason.",
       description:
-        "The foundation course of the School of Law & International Studies. Learners examine the nature, sources and functions of law, then compare the world's main legal families: civil law, common law and mixed systems. They study the great schools of jurisprudence, from natural law and legal positivism to legal realism, and finish by analysing how courts and other legal institutions interpret rules and reason comparatively.",
+        "The foundation course of the Center of Law & International Studies. Learners examine the nature, sources and functions of law, then compare the world's main legal families: civil law, common law and mixed systems. They study the great schools of jurisprudence, from natural law and legal positivism to legal realism, and finish by analysing how courts and other legal institutions interpret rules and reason comparatively.",
       outcomes: [
         "Explain the nature, sources and social functions of law.",
         "Compare civil law, common law and mixed legal systems.",
@@ -106,7 +106,7 @@ export const CENTER_09: CenterCurriculum = {
       modules: [
         { photo: "1589216532372-1c2a367900d9", title: "Sources and principles", topics: "Sources and principles of public international law.", description: "Studies treaties, custom, general principles and the subsidiary means of determining international law." },
         { photo: "1529655683826-aba9b3e77383", title: "States and responsibility", topics: "Statehood, jurisdiction, sovereignty and responsibility.", description: "Examines statehood, jurisdiction and sovereignty, and when states are responsible for wrongful acts." },
-        { photo: "1499856871958-5b9627545d1a", title: "Organisations and dispute settlement", topics: "International organizations, treaties and dispute settlement.", description: "Covers international organisations, the law of treaties and courts, tribunals and other means of settling disputes." },
+        { photo: "1499856871958-5b9627545d1a", title: "Organisations and dispute settlement", topics: "International organisations, treaties and dispute settlement.", description: "Covers international organisations, the law of treaties and courts, tribunals and other means of settling disputes." },
         { photo: "1506973035872-a4ec16b8e8d9", title: "Interpretation and case analysis", topics: "International legal interpretation and contemporary case analysis.", description: "Applies the rules of treaty interpretation to contemporary international legal cases." },
       ],
       extended: [

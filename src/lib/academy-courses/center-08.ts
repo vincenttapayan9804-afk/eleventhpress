@@ -3,7 +3,7 @@ import type { CenterCurriculum } from "../academy-courses";
 /** Center 08 · Social Sciences & Humanities · courses 071–080. */
 export const CENTER_08: CenterCurriculum = {
   center: "social-sciences-humanities",
-  school: "School of Social Sciences & Humanities",
+  school: "Center of Social Sciences & Humanities",
   mandate:
     "Develop understanding of human societies, cultures, institutions, communication, historical processes, social structures, and human development.",
   frameworks: ["unesco-gced", "unesco-shs", "un-human-rights", "interdisciplinary", "ssh-scholarship"],
@@ -17,7 +17,7 @@ export const CENTER_08: CenterCurriculum = {
       level: "Foundation",
       summary: "Seeing society sociologically and explaining how it holds together and changes.",
       description:
-        "The foundation course of the School of Social Sciences & Humanities. Learners develop the sociological imagination and meet the foundational thinkers of the discipline, then compare functionalism, conflict theory, symbolic interactionism and contemporary theories. They study social institutions, stratification and social change, and finish by applying sociological research to contemporary social problems.",
+        "The foundation course of the Center of Social Sciences & Humanities. Learners develop the sociological imagination and meet the foundational thinkers of the discipline, then compare functionalism, conflict theory, symbolic interactionism and contemporary theories. They study social institutions, stratification and social change, and finish by applying sociological research to contemporary social problems.",
       outcomes: [
         "Use the sociological imagination to connect personal life and social structure.",
         "Compare the main classical and contemporary sociological theories.",
@@ -34,7 +34,7 @@ export const CENTER_08: CenterCurriculum = {
         { photo: "1537202108838-e7072bad1927", title: "Social theory in depth", topics: "Classical and contemporary sociological theory in depth.", description: "Reads Durkheim, Weber and Marx alongside Giddens' structuration and Bourdieu's capital and habitus." },
         { photo: "1682133114083-81319fc857fe", title: "Gender, race and intersectionality", topics: "Gender, race and intersectionality.", description: "Uses Crenshaw's intersectionality to analyse how gender, race and class combine in experiences of inequality." },
         { photo: "1498036882173-b41c28a8ba34", title: "Digital and computational sociology", topics: "Digital society and computational sociology.", description: "Studies platforms, networks and online life, and the methods and ethics of analysing digital trace data." },
-        { photo: "1758272024360-a95be2abe403", title: "Work, organisations and economy", topics: "Sociology of work, organizations and economy.", description: "Examines labour markets, organisations, precarity and the platform economy from a sociological standpoint." },
+        { photo: "1758272024360-a95be2abe403", title: "Work, organisations and economy", topics: "Sociology of work, organisations and economy.", description: "Examines labour markets, organisations, precarity and the platform economy from a sociological standpoint." },
         { photo: "1581059686229-de26e6ae5dc4", title: "Health, environment and risk", topics: "Sociology of health, environment and risk.", description: "Applies Beck's risk society to health inequalities, environmental hazards and how societies perceive risk." },
         { photo: "1549964336-67d7d7d74ac2", title: "Sociological methods", topics: "Quantitative and qualitative sociological methods.", description: "Combines surveys, interviews and observation, following the ISA and ASA codes of ethics." },
       ],
@@ -66,9 +66,9 @@ export const CENTER_08: CenterCurriculum = {
       ],
       modules: [
         { photo: "1518105779142-d975f22f1b0a", title: "Culture and diversity", topics: "Cultural anthropology and human diversity.", description: "Introduces cultural anthropology and the diversity of human ways of life." },
-        { photo: "1528181304800-259b08848526", title: "Kinship, identity, belief", topics: "Social organization, kinship, identity and belief systems.", description: "Examines social organisation, kinship, identity and systems of belief." },
+        { photo: "1528181304800-259b08848526", title: "Kinship, identity, belief", topics: "Social organisation, kinship, identity and belief systems.", description: "Examines social organisation, kinship, identity and systems of belief." },
         { photo: "1504609773096-104ff2c73ba4", title: "Ethnography and ethics", topics: "Ethnography, cultural interpretation and field research ethics.", description: "Covers ethnographic fieldwork, cultural interpretation and research ethics." },
-        { photo: "1540959733332-eab4deabeeaf", title: "Globalisation and change", topics: "Globalization, cultural transformation and contemporary anthropology.", description: "Analyses globalisation, cultural transformation and contemporary anthropology." },
+        { photo: "1540959733332-eab4deabeeaf", title: "Globalisation and change", topics: "Globalisation, cultural transformation and contemporary anthropology.", description: "Analyses globalisation, cultural transformation and contemporary anthropology." },
       ],
       extended: [
         { photo: "1784294331171-6deaf6847268", title: "Medical anthropology", topics: "Medical and health anthropology.", description: "Studies illness, healing and health systems across cultures, and how culture shapes care." },
@@ -112,7 +112,7 @@ export const CENTER_08: CenterCurriculum = {
       extended: [
         { photo: "1777428411691-e4d5c3423ed0", title: "Elections and integrity", topics: "Electoral systems and election integrity.", description: "Compares electoral systems and judges elections against the Venice Commission code, ICCPR Article 25 and international observation principles." },
         { photo: "1757929003215-fc0ca55dbafb", title: "Parties and civil society", topics: "Political parties, interest groups and civil society.", description: "Examines how parties, interest groups and civil society organise, compete and influence policy." },
-        { photo: "1790848709762-31ee6e8f590d", title: "Democratisation and backsliding", topics: "Democratization, backsliding and hybrid regimes.", description: "Traces transitions to and from democracy and the rise of hybrid regimes, using V-Dem, Freedom House and IDEA data." },
+        { photo: "1790848709762-31ee6e8f590d", title: "Democratisation and backsliding", topics: "Democratisation, backsliding and hybrid regimes.", description: "Traces transitions to and from democracy and the rise of hybrid regimes, using V-Dem, Freedom House and IDEA data." },
         { photo: "1762246433153-f928cc4e234a", title: "The policy process", topics: "Public policy and the policy process.", description: "Follows policy from agenda setting to evaluation, drawing on Easton's political system and new institutionalism." },
         { photo: "1601856254555-a9c0ebef8af3", title: "Digital politics", topics: "Political communication and digital politics.", description: "Studies campaigns, media, platforms and online mobilisation, and their effects on democratic debate." },
         { photo: "1647353154271-4e706f07e55a", title: "Political data analysis", topics: "Quantitative political analysis and comparative datasets.", description: "Analyses comparative datasets and tests Lijphart's consensus and majoritarian models with real data." },
@@ -145,7 +145,7 @@ export const CENTER_08: CenterCurriculum = {
       ],
       modules: [
         { photo: "1529699211952-734e80c4d42b", title: "Theories of IR", topics: "Realism, liberalism, constructivism and international theory.", description: "Compares realism, liberalism, constructivism and other theories of international politics." },
-        { photo: "1508804185872-d7badad00f7d", title: "Organisations and diplomacy", topics: "International organizations, diplomacy and multilateralism.", description: "Examines international organisations, diplomacy and multilateral cooperation." },
+        { photo: "1508804185872-d7badad00f7d", title: "Organisations and diplomacy", topics: "International organisations, diplomacy and multilateralism.", description: "Examines international organisations, diplomacy and multilateral cooperation." },
         { photo: "1494412651409-8963ce7935a7", title: "Security and political economy", topics: "Global security, cooperation and international political economy.", description: "Analyses global security, cooperation and the international political economy." },
         { photo: "1478860409698-8707f313ee8b", title: "Governance and briefing", topics: "Global governance, international case analysis and policy briefing.", description: "Studies global governance through cases and writes concise policy briefs." },
       ],
@@ -154,7 +154,7 @@ export const CENTER_08: CenterCurriculum = {
         { photo: "1757594530010-141b3aef2d5f", title: "Arms control", topics: "International security, arms control and non-proliferation.", description: "Examines deterrence, the Non-Proliferation Treaty and the Arms Trade Treaty, and how securitisation shapes threats." },
         { photo: "1461532257246-777de18cd58b", title: "Peacebuilding", topics: "Human security, peacebuilding and conflict resolution.", description: "Covers mediation, peace operations, the Responsibility to Protect and Resolution 1325 on women, peace and security." },
         { photo: "1593632717071-218c1d85c663", title: "Transnational challenges", topics: "Global health, climate and transnational challenges.", description: "Examines cooperation on pandemics, climate and digital governance, including the 2024 Pact for the Future." },
-        { photo: "1589262804704-c5aa9e6def89", title: "Regionalism", topics: "Regional organizations and regionalism.", description: "Compares the EU, African Union, ASEAN and other regional bodies and how far they integrate." },
+        { photo: "1589262804704-c5aa9e6def89", title: "Regionalism", topics: "Regional organisations and regionalism.", description: "Compares the EU, African Union, ASEAN and other regional bodies and how far they integrate." },
         { photo: "1773047746723-70c6e5534a50", title: "Geopolitical foresight", topics: "Foresight and geopolitical risk analysis.", description: "Uses scenarios, indicators and horizon scanning to assess geopolitical risk for governments and firms." },
       ],
       benchmarks: [
@@ -226,14 +226,14 @@ export const CENTER_08: CenterCurriculum = {
       modules: [
         { photo: "1577563908411-5077b6dc7624", title: "Theories and models", topics: "Communication theories and models.", description: "Introduces the major theories and models that explain human communication." },
         { photo: "1590602847861-f357a9332bbc", title: "Media and journalism", topics: "Media systems, journalism and information ecosystems.", description: "Examines media systems, journalism and how information circulates." },
-        { photo: "1586953208448-b95a79798f07", title: "Digital media and audiences", topics: "Digital media, audience behavior and media literacy.", description: "Studies digital media, audience behaviour and the skills of media literacy." },
+        { photo: "1586953208448-b95a79798f07", title: "Digital media and audiences", topics: "Digital media, audience behaviour and media literacy.", description: "Studies digital media, audience behaviour and the skills of media literacy." },
         { photo: "1556761175-129418cb2dfe", title: "Strategy and research", topics: "Strategic communication, media analysis and communication research.", description: "Plans strategic communication and carries out media analysis and research." },
       ],
       extended: [
         { photo: "1581508512961-0e3b9524db40", title: "Journalism ethics", topics: "Journalism ethics and news production.", description: "Covers sourcing, verification and editorial judgement, and the IFJ Global Charter of Ethics for Journalists." },
         { photo: "1622144219171-eb108f24de6b", title: "Disinformation and fact-checking", topics: "Disinformation, fact-checking and information integrity.", description: "Detects and debunks false content using the IFCN Code of Principles and C2PA content credentials." },
         { photo: "1603793510575-a8cf24361baa", title: "Platform governance", topics: "Platform governance and media regulation.", description: "Examines content moderation and media regulation under the EU Digital Services Act and European Media Freedom Act." },
-        { photo: "1640957454144-392c8b05d5a5", title: "Public relations", topics: "Public relations and organizational communication.", description: "Plans and evaluates communication campaigns, measuring outcomes with the AMEC Barcelona Principles 3.0." },
+        { photo: "1640957454144-392c8b05d5a5", title: "Public relations", topics: "Public relations and organisational communication.", description: "Plans and evaluates communication campaigns, measuring outcomes with the AMEC Barcelona Principles 3.0." },
         { photo: "1731601815512-ea7eef40a518", title: "Development communication", topics: "Intercultural and development communication.", description: "Designs communication for social change across cultures, and builds media and information literacy." },
         { photo: "1603190287605-e6ade32fa852", title: "Audience research", topics: "Media audience and communication research methods.", description: "Studies audiences with surveys, content analysis and experiments, testing agenda-setting, framing and uses and gratifications." },
       ],
@@ -307,7 +307,7 @@ export const CENTER_08: CenterCurriculum = {
       modules: [
         { photo: "1518998053901-5348d3961a04", title: "Theory and representation", topics: "Cultural theory and representation.", description: "Introduces cultural theory and how meaning is made through representation." },
         { photo: "1533900298318-6b8da08a523e", title: "Identity, language, power", topics: "Identity, language, power and social relations.", description: "Examines identity, language and power in everyday social relations." },
-        { photo: "1481437156560-3205f6a55735", title: "Globalisation and industries", topics: "Globalization, cultural exchange and cultural industries.", description: "Analyses cultural exchange, globalisation and the cultural industries." },
+        { photo: "1481437156560-3205f6a55735", title: "Globalisation and industries", topics: "Globalisation, cultural exchange and cultural industries.", description: "Analyses cultural exchange, globalisation and the cultural industries." },
         { photo: "1493976040374-85c8e12f0c0e", title: "Cultural analysis", topics: "Cultural analysis, contemporary debates and interdisciplinary research.", description: "Applies interdisciplinary cultural analysis to contemporary debates." },
       ],
       extended: [
@@ -347,7 +347,7 @@ export const CENTER_08: CenterCurriculum = {
       modules: [
         { photo: "1545569341-9eb8b30979d9", title: "Space and place", topics: "Geographic thinking, space and place.", description: "Introduces geographic thinking and the concepts of space, place and scale." },
         { photo: "1449824913935-59a10b8d2000", title: "Population and migration", topics: "Population dynamics, migration and demographic change.", description: "Examines population dynamics, migration and demographic change." },
-        { photo: "1474181487882-5abf3f0ba6c2", title: "Cities and regions", topics: "Urbanization, regional development and spatial inequality.", description: "Analyses urbanisation, regional development and spatial inequality." },
+        { photo: "1474181487882-5abf3f0ba6c2", title: "Cities and regions", topics: "Urbanisation, regional development and spatial inequality.", description: "Analyses urbanisation, regional development and spatial inequality." },
         { photo: "1513635269975-59663e0ac1ad", title: "Data and sustainable cities", topics: "Geographic data interpretation, sustainable cities and policy applications.", description: "Interprets geographic data and applies it to sustainable cities and policy." },
       ],
       extended: [
@@ -391,7 +391,7 @@ export const CENTER_08: CenterCurriculum = {
         { photo: "1472214103451-9374bd1c798e", title: "Impact and reporting", topics: "Monitoring, evaluation, social impact and community research reporting.", description: "Monitors and evaluates social impact and reports community research." },
       ],
       extended: [
-        { photo: "1527525443983-6e60c75fff46", title: "Community organising", topics: "Community organizing and asset-based community development.", description: "Builds power from a community's existing strengths using Asset-Based Community Development." },
+        { photo: "1527525443983-6e60c75fff46", title: "Community organising", topics: "Community organising and asset-based community development.", description: "Builds power from a community's existing strengths using Asset-Based Community Development." },
         { photo: "1631195414013-85b70ff2c180", title: "Co-production", topics: "Participatory design and co-production.", description: "Shares decisions with residents, guided by Arnstein's ladder and the IAP2 Spectrum of Public Participation." },
         { photo: "1461354464878-ad92f492a5a0", title: "Social enterprise", topics: "Social enterprise and the social and solidarity economy.", description: "Examines cooperatives and social enterprises, and the ILO's 2022 resolution on the social and solidarity economy." },
         { photo: "1621460248083-6271cc4437a8", title: "Measuring social value", topics: "Social impact measurement and SROI.", description: "Measures social value with SROI principles and the five dimensions of impact." },

@@ -3,7 +3,7 @@ import type { CenterCurriculum } from "../academy-courses";
 /** Center 06 · Economics & Public Policy · courses 051–060. */
 export const CENTER_06: CenterCurriculum = {
   center: "economics-public-policy",
-  school: "School of Economics & Public Policy",
+  school: "Center of Economics & Public Policy",
   mandate:
     "Build understanding of economic systems, public institutions, development, policy formulation, governance, and quantitative policy evaluation.",
   frameworks: ["oecd-policy", "world-bank", "imf", "un-sdgs", "oecd-frascati", "public-admin-literature"],
@@ -17,7 +17,7 @@ export const CENTER_06: CenterCurriculum = {
       level: "Foundation",
       summary: "How individuals, firms and markets make choices, and when markets fail.",
       description:
-        "The foundation course of the School of Economics. Learners begin with scarcity, opportunity cost and economic choice, then model supply, demand, elasticity and market equilibrium. They study consumer behaviour, production and cost structures, and finish by comparing market structures, analysing externalities and assessing welfare to judge when markets work and when they need correcting.",
+        "The foundation course of the Center of Economics. Learners begin with scarcity, opportunity cost and economic choice, then model supply, demand, elasticity and market equilibrium. They study consumer behaviour, production and cost structures, and finish by comparing market structures, analysing externalities and assessing welfare to judge when markets work and when they need correcting.",
       outcomes: [
         "Explain scarcity, opportunity cost and the logic of economic choice.",
         "Use supply, demand and elasticity to analyse market outcomes.",
@@ -27,7 +27,7 @@ export const CENTER_06: CenterCurriculum = {
       modules: [
         { photo: "1532629345422-7515f3d16bb6", title: "Choice and scarcity", topics: "Scarcity, opportunity cost and economic choice.", description: "Introduces the economic way of thinking about scarcity, trade-offs and choice." },
         { photo: "1542838132-92c53300491e", title: "Supply and demand", topics: "Supply, demand, elasticity and market equilibrium.", description: "Models how supply and demand set prices and how responsive buyers and sellers are." },
-        { photo: "1556740738-b6a63e27c4df", title: "Consumers and firms", topics: "Consumer behavior, production and cost structures.", description: "Studies how consumers choose and how firms combine inputs and face costs." },
+        { photo: "1556740738-b6a63e27c4df", title: "Consumers and firms", topics: "Consumer behaviour, production and cost structures.", description: "Studies how consumers choose and how firms combine inputs and face costs." },
         { photo: "1473341304170-971dccb5ac1e", title: "Markets and welfare", topics: "Market structures, externalities and welfare analysis.", description: "Compares competition and monopoly, analyses externalities and measures welfare." },
       ],
       extended: [
@@ -270,7 +270,7 @@ export const CENTER_06: CenterCurriculum = {
       extended: [
         { photo: "1768617154318-b2caa1e97a60", title: "The WTO system", topics: "Trade law and the WTO system.", description: "Covers GATT, GATS, TRIPS and the Trade Facilitation Agreement, and how disputes are settled." },
         { photo: "1758846182916-2450a664ccd9", title: "Services and digital trade", topics: "Trade in services and digital trade.", description: "Examines modes of services supply, data flows and e-commerce rules in trade agreements." },
-        { photo: "1573014089159-8ee711dc5a8e", title: "Origin and customs", topics: "Rules of origin and customs procedures.", description: "Classifies goods under the Harmonized System, applies origin rules and uses Incoterms 2020." },
+        { photo: "1573014089159-8ee711dc5a8e", title: "Origin and customs", topics: "Rules of origin and customs procedures.", description: "Classifies goods under the Harmonised System, applies origin rules and uses Incoterms 2020." },
         { photo: "1587168173357-99c7e95fb5cd", title: "Labour and environment", topics: "Trade, labour and environment.", description: "Reviews sustainability chapters, labour clauses and carbon border measures." },
         { photo: "1609358905581-e5381612486e", title: "Trade finance", topics: "Trade finance and export promotion.", description: "Explains letters of credit, export credit and the work of export promotion agencies." },
         { photo: "1759272548457-12b8580bfca7", title: "Regional agreements", topics: "Regional trade agreements.", description: "Compares RCEP, AfCFTA, CPTPP and USMCA in scope, rules and economic effects." },
