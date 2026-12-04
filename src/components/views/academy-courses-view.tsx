@@ -203,7 +203,7 @@ export function CourseCard({ course, showCenter = true }: { course: CatalogCours
             {courseModules(course).slice(0, CORE_MODULES).map((m, i) => (
               <li key={m.title} className="flex gap-2"><span className="font-semibold text-[oklch(0.86_0.09_82)]">{i + 1}</span> {m.title}</li>
             ))}
-            {course.extended?.length ? <li className="pl-4 text-white/70">+ {course.extended.length} extended modules</li> : null}
+            {course.extended?.length ? <li className="pl-4 text-white/70">+ {course.extended.length} more modules</li> : null}
           </ol>
         </div>
       </CourseArt>
@@ -350,7 +350,7 @@ export function AcademyCoursesView() {
               {FLAGSHIP_TOTAL} Flagship Courses
             </h1>
             <p className="academy-muted mt-5 max-w-2xl text-lg leading-relaxed">
-              Ten courses in each of the Academy&apos;s ten Centers. Every course is built on four core modules, with six extended modules added Center by Center, and designed against
+              Ten courses in each of the Academy&apos;s ten Centers. Every course is built on four core modules and six more, and is designed against
               recognised international frameworks for research, scholarship, education and professional practice.
             </p>
             <button
@@ -616,7 +616,7 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
             <h2 id="course-curriculum-title" className="mt-2 font-display text-3xl font-semibold">{moduleCountWord(modules.length)} modules</h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               {modules.length > CORE_MODULES
-                ? `Four core modules from the official portfolio, then ${moduleCountWord(modules.length - CORE_MODULES).toLowerCase()} extended modules that take the subject further. Select a module to see what it covers.`
+                ? `Four core modules from the official portfolio, then ${moduleCountWord(modules.length - CORE_MODULES).toLowerCase()} more modules that take the subject further. Select a module to see what it covers.`
                 : "Select a module to see its official statement and what it covers. Modules run in sequence, each building on the last."}
             </p>
             <TabsPrimitive.Root value={moduleTab} onValueChange={setModuleTab} orientation="vertical" className="mt-6 grid gap-4 md:grid-cols-[16rem_1fr]">
@@ -688,7 +688,7 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
             {benchmarks.length > 0 && (
               <div className="mt-8 rounded-2xl border border-border bg-card p-5 sm:p-6" data-testid="course-benchmarks">
                 <h3 className="font-display text-xl font-semibold">Further benchmarks</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Standards, legal and regulatory bases, frameworks and models the extended modules draw on.</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Standards, legal and regulatory bases, frameworks and models the added modules draw on.</p>
                 <dl className="mt-5 grid gap-5 sm:grid-cols-2">
                   {BENCHMARK_TYPES.filter((t) => benchmarks.some((b) => b.type === t)).map((t) => (
                     <div key={t}>

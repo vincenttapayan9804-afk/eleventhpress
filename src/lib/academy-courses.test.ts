@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { ACADEMY_CENTERS } from "./academy";
 import {
-  ACADEMY_COURSES, BENCHMARK_TYPES, CENTER_CURRICULA, EXTENDED_MODULES, FLAGSHIP_TOTAL, academyCoursePath, courseImage, courseModules, coursesOfCenter,
+  ACADEMY_COURSES, BENCHMARK_TYPES, CENTER_CURRICULA, CORE_MODULES, EXTENDED_MODULES, FLAGSHIP_TOTAL, academyCoursePath, courseImage, courseModules, coursesOfCenter,
   getAcademyCourse, moduleImage,
 } from "./academy-courses";
 import { existsSync } from "node:fs";
@@ -54,6 +54,11 @@ describe("academy flagship courses", () => {
       }
       expect(new Set(c.benchmarks!.map((b) => b.name)).size).toBe(c.benchmarks!.length);
     }
+  });
+
+  it("completes the curriculum: all 100 courses carry ten modules", () => {
+    expect(ACADEMY_COURSES).toHaveLength(100);
+    for (const c of ACADEMY_COURSES) expect(courseModules(c)).toHaveLength(CORE_MODULES + EXTENDED_MODULES);
   });
 
   it("gives every course and module its own photograph, with the image files in place", () => {

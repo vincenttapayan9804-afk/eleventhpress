@@ -16,7 +16,7 @@
  *
  * Extended curriculum: beyond its four core modules, each course gains six
  * extended modules and a list of further benchmarks (standards, legal and
- * regulatory bases, frameworks and models), added Center by Center. These
+ * regulatory bases, frameworks and models), across all ten Centers. These
  * are the Academy's own additions, not part of the official portfolio.
  */
 
