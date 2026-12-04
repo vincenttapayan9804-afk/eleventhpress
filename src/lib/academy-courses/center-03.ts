@@ -322,7 +322,7 @@ export const CENTER_03: CenterCurriculum = {
         { type: "Framework", name: "UNESCO AI Competency Framework for Students (2024)" },
         { type: "Framework", name: "UNESCO Guidance for Generative AI in Education and Research (2023)" },
         { type: "Legal basis", name: "EU AI Act (Regulation 2024/1689) education as high-risk use and Article 4 AI literacy" },
-        { type: "Framework", name: "OECD/EC AI Literacy Framework (draft 2025)" },
+        { type: "Framework", name: "OECD/EC AI Literacy Framework: Empowering Learners for the Age of AI (2026)" },
         { type: "Framework", name: "Beijing Consensus on AI and Education (2019)" },
       ],
       frameworks: ["unesco-ai-cft", "unesco-ai-ethics", "unesco-ict-cft"],
@@ -357,7 +357,7 @@ export const CENTER_03: CenterCurriculum = {
         { photo: "1768839722927-df0ef3188f6d", title: "Policy and accountability", topics: "Education policy, regulation and accountability systems.", description: "Examines inspection, regulation and accountability systems, and how institutions work with them, drawing on the OECD Education Policy Outlook." },
       ],
       benchmarks: [
-        { type: "Standard", name: "ISO 21001:2018 Educational organizations management systems" },
+        { type: "Standard", name: "ISO 21001:2025 Educational organizations management systems" },
         { type: "Framework", name: "EFQM Model" },
         { type: "Framework", name: "ESG 2015 for higher education quality assurance" },
         { type: "Model", name: "Leithwood transformational school leadership" },

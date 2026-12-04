@@ -39,7 +39,7 @@ export const CENTER_10: CenterCurriculum = {
         { photo: "1763370356082-124761e8c989", title: "Cyber hygiene", topics: "Cyber hygiene and safe digital practices.", description: "Protects accounts and devices with strong authentication, updates and backups, and recognises phishing and social engineering." },
       ],
       benchmarks: [
-        { type: "Framework", name: "DigComp 2.2 (European Digital Competence Framework)" },
+        { type: "Framework", name: "DigComp 3.0 (European Digital Competence Framework, 2025)" },
         { type: "Framework", name: "ACRL Framework for Information Literacy (2016)" },
         { type: "Framework", name: "UNESCO Media and Information Literacy framework" },
         { type: "Standard", name: "ISO 30401:2018 Knowledge management systems" },

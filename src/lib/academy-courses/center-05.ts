@@ -276,7 +276,7 @@ export const CENTER_05: CenterCurriculum = {
       ],
       benchmarks: [
         { type: "Framework", name: "ASCM SCOR Digital Standard" },
-        { type: "Standard", name: "ISO 9001:2015 Quality management" },
+        { type: "Standard", name: "ISO 9001:2026 Quality management" },
         { type: "Standard", name: "ISO 22301 Business continuity" },
         { type: "Standard", name: "ISO 13053 Six Sigma" },
         { type: "Standard", name: "ISO 14001 Environmental management" },
