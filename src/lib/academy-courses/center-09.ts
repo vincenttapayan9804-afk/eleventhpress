@@ -80,7 +80,7 @@ export const CENTER_09: CenterCurriculum = {
       ],
       benchmarks: [
         { type: "Framework", name: "Bluebook (22nd ed., 2025)" },
-        { type: "Framework", name: "OSCOLA (4th ed.)" },
+        { type: "Framework", name: "OSCOLA (5th ed., 2026)" },
         { type: "Framework", name: "European Case Law Identifier (ECLI)" },
         { type: "Framework", name: "Akoma Ntoso (OASIS LegalDocML)" },
         { type: "Model", name: "IRAC and CREAC legal reasoning" },

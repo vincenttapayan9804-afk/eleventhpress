@@ -277,7 +277,7 @@ export const CENTER_06: CenterCurriculum = {
       ],
       benchmarks: [
         { type: "Legal basis", name: "WTO Agreements (GATT 1994, GATS, TRIPS, Trade Facilitation Agreement)" },
-        { type: "Framework", name: "Harmonized System (HS 2022)" },
+        { type: "Framework", name: "Harmonized System (HS 2022; HS 2027 from 1 January 2027)" },
         { type: "Framework", name: "Incoterms 2020" },
         { type: "Framework", name: "OECD-WTO Trade in Value Added (TiVA) database" },
         { type: "Model", name: "Heckscher-Ohlin and new trade theory" },
