@@ -86,6 +86,7 @@ export const CENTER_01: CenterCurriculum = {
         { type: "Model", name: "Total Survey Error framework" },
         { type: "Framework", name: "APA Journal Article Reporting Standards for quantitative research (JARS-Quant)" },
         { type: "Framework", name: "STROBE and CONSORT 2025 reporting guidelines" },
+        { type: "Framework", name: "SPIRIT 2025 statement for trial protocols" },
         { type: "Standard", name: "ISO 20252:2019 Market, opinion and social research" },
         { type: "Framework", name: "AAPOR Standard Definitions for survey outcome rates" },
         { type: "Framework", name: "ASA Statement on p-values (2016) and Ethical Guidelines for Statistical Practice (2022)" },
@@ -301,7 +302,7 @@ export const CENTER_01: CenterCurriculum = {
       outcomes: [
         "Apply core principles of research ethics and integrity to real cases.",
         "Design consent, privacy and confidentiality protections for participants.",
-        "Recognise and prevent authorship disputes, conflicts of interest and research misconduct.",
+        "Analyse cases of authorship disputes, conflicts of interest and research misconduct, and propose measures to prevent them.",
         "Prepare for ethics review and steward data and AI tools responsibly.",
       ],
       modules: [
@@ -365,6 +366,7 @@ export const CENTER_01: CenterCurriculum = {
         { type: "Framework", name: "Salzburg Principles for doctoral education (EUA)" },
         { type: "Model", name: "Logic models and research impact pathways" },
         { type: "Framework", name: "European Charter for Researchers (2023 revision)" },
+        { type: "Framework", name: "SPIRIT 2025 statement for trial protocols" },
       ],
       frameworks: ["methods-literature", "apa-style", "research-ethics"],
     },

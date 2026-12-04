@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 import { ACADEMY_CENTERS, type AcademyCenter } from "@/lib/academy";
 import {
   ACADEMY_COURSES, BENCHMARK_TYPES, CENTER_CURRICULA, CORE_MODULES, FLAGSHIP_TOTAL, MODULES_TOTAL, courseCode, courseImage, courseModules,
-  coursesOfCenter, getAcademyCourse, getCenterCurriculum, isExtendedModule, moduleCountWord, moduleImage,
+  coursesOfCenter, getAcademyCourse, getCenterCurriculum, isExtendedModule, listNumbers, moduleCountWord, moduleImage, moduleOutcomes, outcomeModules,
   type CatalogCourse, type CourseLevel,
 } from "@/lib/academy-courses";
 import { FRAMEWORK_DISCLAIMER, getFramework, type AcademyFramework } from "@/lib/academy-frameworks";
@@ -612,6 +612,9 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
                   <div>
                     <p className="text-[0.65rem] font-semibold uppercase tracking-wider text-muted-foreground">Outcome {n + 1}</p>
                     <p className="mt-1 text-sm leading-relaxed">{o}</p>
+                    <p className="mt-2 text-xs text-muted-foreground" data-testid={`outcome-modules-${n + 1}`}>
+                      {(() => { const ms = outcomeModules(course, n + 1); return `Developed in module${ms.length > 1 ? "s" : ""} ${listNumbers(ms)}`; })()}
+                    </p>
                   </div>
                 </li>
               ))}
@@ -665,6 +668,12 @@ export function AcademyCourseView({ slug }: { slug: string | null }) {
                       <p className="mt-1.5 text-sm font-medium leading-relaxed">{m.topics}</p>
                     </div>
                     <p className="mt-5 text-base leading-relaxed text-foreground/85">{m.description}</p>
+                    {moduleOutcomes(course, n).length > 0 && (
+                      <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground" data-testid={`module-outcomes-${n + 1}`}>
+                        <Target className="h-3.5 w-3.5 text-primary" aria-hidden />
+                        {`Develops outcome${moduleOutcomes(course, n).length > 1 ? "s" : ""} ${listNumbers(moduleOutcomes(course, n))}${isExtendedModule(n) ? " (draft mapping, confirmed at approval)" : ""}`}
+                      </p>
+                    )}
                     <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
                       <button type="button" disabled={n === 0} onClick={() => setModuleTab(String(n - 1))} className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary disabled:invisible">
                         <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Module {n}

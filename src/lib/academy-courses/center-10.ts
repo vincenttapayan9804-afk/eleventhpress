@@ -338,7 +338,7 @@ export const CENTER_10: CenterCurriculum = {
         "A course in professional ethics and workplace governance. Learners examine professional values, integrity and accountability, then workplace ethics, conflicts of interest and responsible conduct. They study data privacy, information security and professional obligations, and finish by working with governance structures, organisational policies and ethical decision-making.",
       outcomes: [
         "Explain professional values, integrity and accountability.",
-        "Recognise and manage conflicts of interest and ethical dilemmas at work.",
+        "Analyse conflicts of interest and ethical dilemmas at work and justify a course of action for each.",
         "Meet obligations for data privacy and information security.",
         "Apply organisational policies and ethical decision-making frameworks.",
       ],

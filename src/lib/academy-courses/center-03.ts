@@ -155,7 +155,7 @@ export const CENTER_03: CenterCurriculum = {
         { photo: "1789369136673-1d585b2cfa62", title: "Standard setting and grading", topics: "Standard setting and grading policy.", description: "Covers methods for setting pass marks and performance levels, and how to write fair, consistent grading policies." },
         { photo: "1566592802312-4fb1d22b3d60", title: "Feedback literacy", topics: "Assessment for learning and feedback literacy.", description: "Builds on Black and Wiliam's assessment for learning to design feedback that learners understand, value and act on." },
         { photo: "1752154344437-44bd7480e8ee", title: "Computer-based and adaptive testing", topics: "Computer-based and adaptive testing.", description: "Introduces item response theory and computerised adaptive testing, with the ITC guidelines for delivering tests online." },
-        { photo: "1763370356177-ea27caf4d485", title: "Integrity and AI in assessment", topics: "Academic integrity and assessment in the age of AI.", description: "Redesigns assessment for a world with generative AI, using UNESCO's guidance and authentic tasks that make learning visible." },
+        { photo: "1763370356177-ea27caf4d485", title: "Integrity and AI in assessment", topics: "Academic integrity and assessment in the age of AI.", description: "Redesigns assessment for a world with generative AI, using UNESCO's guidance and authentic tasks that make learning visible. Rules on acceptable AI use and handling suspected misuse are covered in EPA 028." },
         { photo: "1516382799247-87df95d790b7", title: "Programme evaluation evidence", topics: "Program evaluation and accreditation evidence.", description: "Shows how to gather and present assessment evidence that a programme meets its outcomes, for internal review and accreditation." },
       ],
       benchmarks: [
@@ -312,7 +312,7 @@ export const CENTER_03: CenterCurriculum = {
       extended: [
         { photo: "1709651669999-57741c9bf085", title: "Generative AI for planning", topics: "Generative AI in lesson planning and content creation.", description: "Uses generative AI to draft lesson plans and materials, with checks for accuracy, bias and fitness for the learners in front of you." },
         { photo: "1647356161576-4e80c6619a0e", title: "AI tutors", topics: "AI tutors and intelligent tutoring systems.", description: "Reviews the evidence on intelligent tutoring systems and AI tutors, and how to deploy them with human oversight." },
-        { photo: "1560174038-da43ac74f01b", title: "AI and academic integrity", topics: "AI and academic integrity.", description: "Sets clear rules on acceptable AI use, designs assessments that resist misuse and handles suspected cases fairly." },
+        { photo: "1560174038-da43ac74f01b", title: "AI and academic integrity", topics: "AI and academic integrity.", description: "Sets clear rules on acceptable AI use for learners and on how teachers disclose their own use of AI, designs assessments that resist misuse and handles suspected cases fairly." },
         { photo: "1647613561332-3d88a6a0048e", title: "AI literacy for students", topics: "AI literacy for students.", description: "Teaches learners how AI works, where it fails and how to use it responsibly, using UNESCO's AI competency framework for students." },
         { photo: "1681405203174-240c946cf06e", title: "Bias and equity in educational AI", topics: "Bias, equity and accessibility in educational AI.", description: "Examines how AI tools can disadvantage some learners, and how to test and choose tools that are fair and accessible." },
         { photo: "1764092768723-738bba5645e8", title: "Institutional AI policy", topics: "Institutional AI policy and teacher professional learning.", description: "Drafts an institutional AI policy and a professional learning plan, in line with the EU AI Act's AI-literacy duty." },
@@ -383,7 +383,7 @@ export const CENTER_03: CenterCurriculum = {
       ],
       modules: [
         { photo: "1489533119213-66a5cd877091", title: "Competencies and reflection", topics: "Professional teaching competencies and reflective practice.", description: "Maps professional teaching competencies and builds habits of reflective practice." },
-        { photo: "1544531586-fde5298cdd40", title: "Planning and observation", topics: "Lesson planning, classroom facilitation and instructional observation.", description: "Plans and facilitates lessons and uses observation to improve them." },
+        { photo: "1544531586-fde5298cdd40", title: "Planning and observation", topics: "Lesson planning, classroom facilitation and instructional observation.", description: "Plans and facilitates lessons and uses observation to improve them, and sets out the safeguarding, child-protection and professional-boundary duties of a teacher on placement." },
         { photo: "1529070538774-1843cb3265df", title: "Mentoring and communities", topics: "Mentoring, coaching and professional learning communities.", description: "Draws on mentoring, coaching and peer communities to develop practice." },
         { photo: "1546410531-bb4caa6b424d", title: "Portfolio and development", topics: "Teaching portfolio development, evidence-based reflection and professional development planning.", description: "Assembles a teaching portfolio and plans further development from the evidence." },
       ],
@@ -393,7 +393,7 @@ export const CENTER_03: CenterCurriculum = {
         { photo: "1604881991720-f91add269bed", title: "Responsive and trauma-informed teaching", topics: "Culturally responsive and trauma-informed teaching.", description: "Builds teaching that draws on learners' cultures and responds to the effects of trauma on learning and behaviour." },
         { photo: "1758499947613-545e373b2ee5", title: "Teacher wellbeing", topics: "Teacher wellbeing and workload management.", description: "Addresses workload, stress and burnout, and the school-level changes that make teaching sustainable." },
         { photo: "1755719401557-80ab7db3d278", title: "Lesson study", topics: "Teacher research and lesson study.", description: "Follows the Japanese lesson study cycle and small-scale teacher inquiry as routes to collaborative improvement." },
-        { photo: "1516490394832-6c4c8e26b15b", title: "Standards and career progression", topics: "Professional standards, licensing and career progression.", description: "Compares professional teaching standards and licensing systems, including the UNESCO and Education International global framework." },
+        { photo: "1516490394832-6c4c8e26b15b", title: "Standards and career progression", topics: "Professional standards, licensing and career progression.", description: "Compares professional teaching standards and licensing systems, from the Philippine Professional Standards for Teachers (PPST) to the UNESCO and Education International global framework." },
       ],
       benchmarks: [
         { type: "Framework", name: "UNESCO/Education International Global Framework of Professional Teaching Standards (2019)" },

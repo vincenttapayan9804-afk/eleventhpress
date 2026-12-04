@@ -65,7 +65,7 @@ export const CENTER_04: CenterCurriculum = {
       ],
       modules: [
         { photo: "1507413245164-6160d8298b31", title: "Attention and perception", topics: "Attention, perception and information processing.", description: "Examines how people select, perceive and process information from the world." },
-        { photo: "1470790376778-a9fbc86d70e2", title: "Memory", topics: "Memory systems, encoding and retrieval.", description: "Distinguishes the systems of memory and what helps or hinders encoding and retrieval." },
+        { photo: "1470790376778-a9fbc86d70e2", title: "Memory", topics: "Memory systems, encoding and retrieval.", description: "Distinguishes the systems of memory and what helps or hinders encoding and retrieval, with the neural evidence from hippocampal and cortical studies." },
         { photo: "1521737604893-d14cc237f11d", title: "Thinking and deciding", topics: "Language, reasoning, problem-solving and decision-making.", description: "Studies language, reasoning and problem-solving, and the heuristics and biases in decisions." },
         { photo: "1553877522-43269d4ea984", title: "Models and applications", topics: "Cognitive models, learning applications and research evaluation.", description: "Evaluates cognitive models against evidence and applies them to learning." },
       ],
@@ -75,7 +75,7 @@ export const CENTER_04: CenterCurriculum = {
         { photo: "1606594914778-09d99f53ecf7", title: "Expertise and deliberate practice", topics: "Expertise, skill acquisition and deliberate practice.", description: "Examines how expertise is built, from Ericsson's deliberate practice to the limits of the 10,000-hour claim." },
         { photo: "1513542789411-b6a5d4f31634", title: "Evidence-based learning techniques", topics: "Evidence-based learning techniques.", description: "Reviews the strongest techniques for learning, such as retrieval and spaced practice, from Dunlosky and colleagues' review." },
         { photo: "1769074946060-8a4dd8e28f0d", title: "Attention in digital environments", topics: "Cognition and technology: attention in digital environments.", description: "Studies multitasking, notifications and screen reading, and what they do to attention and memory." },
-        { photo: "1719650592946-55163c4994cb", title: "Computational models of cognition", topics: "Computational and connectionist models of cognition.", description: "Introduces connectionist, Bayesian and predictive-processing models of how the mind computes." },
+        { photo: "1719650592946-55163c4994cb", title: "Computational models of cognition", topics: "Computational and connectionist models of cognition.", description: "Introduces connectionist, Bayesian and predictive-processing models of how the mind computes, and tests them against neural evidence. EPA 038 covers the underlying neuroscience." },
       ],
       benchmarks: [
         { type: "Model", name: "Baddeley's working memory model" },
@@ -349,7 +349,7 @@ export const CENTER_04: CenterCurriculum = {
         { photo: "1580541832626-2a7131ee809f", title: "Personnel selection", topics: "Personnel selection and assessment.", description: "Designs fair, valid selection processes using the SIOP Principles for selection procedures." },
         { photo: "1589375837088-d11bb74516a6", title: "Training and learning transfer", topics: "Training needs analysis and learning transfer.", description: "Identifies training needs and designs training that carries over into everyday work." },
         { photo: "1444312645910-ffa973656eba", title: "Psychosocial risk at work", topics: "Occupational health psychology and psychosocial risk.", description: "Applies the Job Demands-Resources model and ISO 45003 to identify and manage psychosocial risks." },
-        { photo: "1787425490351-f0c9c07503f7", title: "Inclusion at work", topics: "Diversity, equity and inclusion at work.", description: "Reviews what works to reduce bias and build inclusion in recruitment, promotion and daily work." },
+        { photo: "1787425490351-f0c9c07503f7", title: "Inclusion at work", topics: "Diversity, equity and inclusion at work.", description: "Reviews the psychological evidence on bias and inclusion at work. The HR processes that put it into practice are covered in EPA 046." },
         { photo: "1611269154421-4e27233ac5c7", title: "Hybrid work and technology", topics: "Hybrid work, technology and the future of work.", description: "Examines how hybrid work, automation and AI change jobs, collaboration and wellbeing." },
         { photo: "1574023715809-d5b57546e16a", title: "Coaching and leadership development", topics: "Coaching and leadership development.", description: "Introduces evidence-based coaching and leadership development, and how to evaluate them." },
       ],
