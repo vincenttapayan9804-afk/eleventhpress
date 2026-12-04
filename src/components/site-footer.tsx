@@ -1,6 +1,6 @@
 "use client";
 
-import { BoaiSignatoryLogo, CcLicenceBadge, DoraSignatoryBadge, MyDataSignatoryBadge, OpenAccessIcon, SustainableWebSignatoryMark } from "@/components/badges/open-badges";
+import { BoaiSignatoryLogo, CcLicenceBadge, DoraSignatoryBadge, MyDataSignatoryBadge, OpenAccessIcon, PublishersGlobalLogo, SustainableWebSignatoryMark } from "@/components/badges/open-badges";
 import { useTranslations } from "next-intl";
 import { POWERED_BY_CREDIT, POWERED_BY_URL } from "@/lib/powered-by";
 import { useApp } from "@/lib/store";
@@ -263,6 +263,11 @@ export function SiteFooter() {
               {!whitelabel && (
                 <a href="https://mydata.org/participate/declaration/signatories/" target="_blank" rel="noopener" data-testid="footer-mydata-badge" className="inline-flex hover:opacity-80" aria-label="MyData Declaration signatory (opens MyData's list of signatories)">
                   <MyDataSignatoryBadge className="h-[72px]" />
+                </a>
+              )}
+              {!whitelabel && (
+                <a href="https://www.publishersglobal.com/directory/supplier-profile/31559" target="_blank" rel="noopener" data-testid="footer-publishersglobal-mark" className="inline-flex hover:opacity-80" aria-label="Approved member of the Publishers Global directory (opens our profile)">
+                  <PublishersGlobalLogo />
                 </a>
               )}
               {!whitelabel && (

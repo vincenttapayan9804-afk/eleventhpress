@@ -56,6 +56,17 @@ export function MyDataSignatoryBadge({ className }: { className?: string }) {
 }
 
 /**
+ * The Publishers Global logo (public/badges/publishers-global.webp), used unaltered, linked
+ * to our directory profile. The lettering is white, so it sits on a dark panel like the
+ * one on their own site. Shows that we are an approved member of their directory; it is
+ * not an endorsement. Platform site only.
+ */
+export function PublishersGlobalLogo({ className }: { className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/badges/publishers-global.webp" alt="Publishers Global" width={206} height={33} className={cn("inline-block h-9 w-auto shrink-0 rounded-md bg-[#1b2433] px-3 py-2", className)} />;
+}
+
+/**
  * Eleventh Press's own signatory mark for the Sustainable Web Manifesto
  * (public/badges/sustainable-web-signatory.webp). The Manifesto publishes no badge, so
  * this is our own design (six leaves for its six principles) and does not copy or imitate
