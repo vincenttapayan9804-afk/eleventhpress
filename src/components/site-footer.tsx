@@ -1,6 +1,6 @@
 "use client";
 
-import { BoaiSignatoryLogo, CcLicenceBadge, DoraSignatoryBadge, MyDataSignatoryBadge, OpenAccessIcon, PublishersGlobalLogo, SustainableWebSignatoryMark } from "@/components/badges/open-badges";
+import { BoaiSignatoryLogo, CcLicenceBadge, DoraSignatoryBadge, MyDataSignatoryBadge, OpenAccessIcon, PublishersGlobalLogo, RefaadLogo, SustainableWebSignatoryMark } from "@/components/badges/open-badges";
 import { useTranslations } from "next-intl";
 import { POWERED_BY_CREDIT, POWERED_BY_URL } from "@/lib/powered-by";
 import { useApp } from "@/lib/store";
@@ -230,7 +230,7 @@ export function SiteFooter() {
 
           <div className="mt-12 border-t border-[var(--royal-300)]/10 pt-8" data-testid="footer-open-access-note">
             <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{whitelabel ? "Open access" : "Open access, standards and memberships"}</h2>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-7">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-4">
               <a href="/policies/open-access" className="flex h-28 items-center justify-center rounded-xl border border-border bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-32" aria-label={t("policyOpenAccess")}>
                 <OpenAccessIcon className="h-16 sm:h-20" title="" />
               </a>
@@ -254,7 +254,12 @@ export function SiteFooter() {
               )}
               {!whitelabel && (
                 <a href="https://www.publishersglobal.com/directory/supplier-profile/31559" target="_blank" rel="noopener" data-testid="footer-publishersglobal-mark" className="flex h-28 items-center justify-center rounded-xl border border-border bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-32" aria-label="Approved member of the Publishers Global directory (opens our profile)">
-                  <PublishersGlobalLogo className="h-auto w-full max-w-[10.5rem] px-3 py-3 sm:max-w-[11.5rem]" />
+                  <PublishersGlobalLogo className="h-auto w-full max-w-full px-3 py-3 sm:max-w-[13rem]" />
+                </a>
+              )}
+              {!whitelabel && (
+                <a href="https://www.refaad.com/" target="_blank" rel="noopener" data-testid="footer-refaad-mark" className="flex h-28 items-center justify-center rounded-xl border border-border bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-32" aria-label="Official member institution of Refaad (opens refaad.com)">
+                  <RefaadLogo className="max-w-full sm:max-w-[15rem]" />
                 </a>
               )}
               {!whitelabel && (
