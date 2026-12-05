@@ -16,10 +16,11 @@
  * the next visit instead of waiting for the nightly run.
  */
 import { deadlineToUtc, zonedToUtc, type Format, type Funding, type Selection } from "@/lib/knowledge-directory";
+import { MORE_CATALOGUE } from "@/lib/knowledge-directory-catalogue-more";
 
 export const CATALOGUE_CHECKED_ON = "2026-12-05";
 /** Bump whenever entries change. Sites resync once their last run is older than this. */
-export const CATALOGUE_UPDATED = "2026-12-05T12:00:00Z";
+export const CATALOGUE_UPDATED = "2026-12-05T18:00:00Z";
 
 export interface CatalogueEntry {
   key: string;
@@ -59,7 +60,7 @@ export interface CatalogueEntry {
 
 const NEXT_ROUND = "The next round's dates haven't been announced yet. The dates shown are from the last round.";
 
-export const CATALOGUE: readonly CatalogueEntry[] = [
+const CORE_CATALOGUE: readonly CatalogueEntry[] = [
   // ── Scholarships ──────────────────────────────────────────────────────────
   {
     key: "commonwealth-shared", title: "Commonwealth Shared Scholarships", organiserName: "Commonwealth Scholarship Commission in the UK",
@@ -446,6 +447,9 @@ export const CATALOGUE: readonly CatalogueEntry[] = [
     eligibleCountries: ["WORLDWIDE"], levels: ["ANY"], fields: ["ANY"], languages: ["en"], rolling: true,
   },
 ];
+
+/** Every catalogue entry: the dated core above plus the wider list in knowledge-directory-catalogue-more.ts. */
+export const CATALOGUE: readonly CatalogueEntry[] = [...CORE_CATALOGUE, ...MORE_CATALOGUE];
 
 function toUtc(local: string | undefined, tz: string | null, endOfDay: boolean): Date | null {
   if (!local) return null;

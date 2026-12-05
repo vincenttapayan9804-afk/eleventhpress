@@ -38,6 +38,13 @@ describe("curated catalogue", () => {
     for (const k of AREA_KEYS) expect(covered.has(k)).toBe(true);
   });
 
+  test("every area has at least 15 listings", () => {
+    for (const k of AREA_KEYS) {
+      const n = CATALOGUE.filter((e) => e.area === k || e.areas?.includes(k)).length;
+      expect({ area: k, enough: n >= 15 }).toEqual({ area: k, enough: true });
+    }
+  });
+
   test("organiser deadlines are stored in the organiser's time zone", () => {
     const shared = catalogueRecord(CATALOGUE.find((e) => e.key === "commonwealth-shared")!);
     expect(shared.closesAt?.toISOString()).toBe("2026-12-08T16:00:00.000Z"); // 16:00 GMT

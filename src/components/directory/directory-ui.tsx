@@ -33,6 +33,11 @@ export function TrustBadge({ v, size = "sm" }: { v: string; size?: "sm" | "md" }
   );
 }
 
+/** A programme with no published dates that isn't always open: its dates vary or haven't been announced. */
+export function isUndated(o: { rolling: boolean; closesAt: string | null; opensAt?: string | null; startsAt?: string | null }): boolean {
+  return !o.rolling && !o.closesAt && !o.opensAt && !o.startsAt;
+}
+
 export function StatusDot({ status }: { status: string }) {
   const cls =
     status === "OPEN" ? "bg-emerald-500" : status === "UPCOMING" ? "bg-sky-500" : status === "SUSPENDED" ? "bg-amber-500" : "bg-muted-foreground/50";
@@ -82,7 +87,7 @@ export function Countdown({ closesAt, rolling, status, compact, tz = null, start
       </span>
     );
   }
-  if (!closesAt) return <span className="text-xs text-muted-foreground">Dates on official site</span>;
+  if (!closesAt) return <span className="text-xs font-medium text-sky-700 dark:text-sky-300">Dates vary: see official site</span>;
   if (days === null) return <span className="text-xs text-muted-foreground">&nbsp;</span>;
   if (days < 0 || status === "CLOSED") return <span className="text-xs font-medium text-muted-foreground">Closed</span>;
   const urgent = days <= 7;

@@ -11,7 +11,8 @@ import {
   COVERAGE_LABEL, FORMAT_LABEL, FUNDING_LABEL, LEVEL_LABEL, SELECTION_LABEL, STATUS_LABEL, areaByKey, directoryDisclaimer, type Verification,
 } from "@/lib/knowledge-directory";
 import type { PublicOpportunity } from "@/lib/knowledge-directory-server";
-import { AREA_ICON, Countdown, SaveButton, StatusDot, TrustBadge, VERIFICATION_HELP, countryName, fmtDate, useNow } from "./directory-ui";
+import { areaCover } from "@/lib/knowledge-directory-covers";
+import { isUndated, AREA_ICON, Countdown, SaveButton, StatusDot, TrustBadge, VERIFICATION_HELP, countryName, fmtDate, useNow } from "./directory-ui";
 
 function Fact({ icon: Icon, label, children }: { icon: typeof Clock; label: string; children: React.ReactNode }) {
   return (
@@ -91,8 +92,17 @@ export function OpportunityDetail({ o, related, publisher }: { o: PublicOpportun
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
             <Link href="/directory" className="inline-flex items-center gap-1 hover:text-primary"><ArrowLeft className="size-3.5" /> Knowledge Directory</Link>
             <ChevronRight className="size-3" aria-hidden />
-            <Link href={`/directory?area=${o.area}#results`} className="hover:text-primary">{area?.short ?? o.area}</Link>
+            <Link href={`/directory?area=${o.area}#results`} className="hover:text-primary">{area?.label ?? o.area}</Link>
           </nav>
+
+          <Link href={`/directory?area=${o.area}#results`} className="group relative isolate mt-5 block h-36 overflow-hidden rounded-3xl text-white shadow-[0_20px_50px_-30px_oklch(0.25_0.1_293/0.8)] sm:h-48">
+            <img src={areaCover(o.area)} alt="" width={1600} height={900} decoding="async" className="absolute inset-0 -z-10 size-full object-cover transition duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
+            <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[oklch(0.17_0.07_293/0.9)] via-[oklch(0.2_0.08_293/0.55)] to-transparent" />
+            <span className="flex h-full flex-col justify-end gap-1 p-5 sm:p-7">
+              <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[oklch(0.86_0.11_85)]"><Icon className="size-3.5" aria-hidden /> Area</span>
+              <span className="max-w-xl font-display text-lg leading-snug [text-wrap:balance] sm:text-2xl">{area?.label ?? o.area}</span>
+            </span>
+          </Link>
 
           <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_340px] lg:items-start">
             <div>
@@ -116,8 +126,8 @@ export function OpportunityDetail({ o, related, publisher }: { o: PublicOpportun
             {/* Action card */}
             <aside className="rounded-3xl border border-border/70 bg-card/90 p-5 shadow-[0_20px_50px_-25px_oklch(0.38_0.18_295/0.45)] backdrop-blur lg:sticky lg:top-24">
               <div className="flex items-center gap-2">
-                <StatusDot status={o.status} />
-                <span className="text-sm font-semibold">{STATUS_LABEL[o.status]}</span>
+                <StatusDot status={o.status === "OPEN" && isUndated(o) ? "TBC" : o.status} />
+                <span className="text-sm font-semibold">{o.status === "OPEN" && isUndated(o) ? "Dates vary" : STATUS_LABEL[o.status]}</span>
                 <span className="ml-auto"><Countdown closesAt={o.closesAt} rolling={o.rolling} status={o.status} tz={o.timezone} startsAt={o.startsAt} /></span>
               </div>
               {o.closesAt && !o.rolling && (
@@ -242,7 +252,7 @@ export function OpportunityDetail({ o, related, publisher }: { o: PublicOpportun
 
       {related.length > 0 && (
         <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6" aria-labelledby="kd-related">
-          <h2 id="kd-related" className="font-display text-2xl tracking-tight">More in {area?.short}</h2>
+          <h2 id="kd-related" className="font-display text-2xl tracking-tight">More in {area?.label}</h2>
           <div className="mt-4 grid gap-3 md:grid-cols-3">
             {related.map((r) => (
               <Link key={r.id} href={`/directory/${r.slug}`} className="group rounded-2xl border border-border/70 bg-card p-4 transition hover:-translate-y-0.5 hover:border-[var(--royal-300)]/60 hover:shadow-md motion-reduce:hover:translate-y-0">
