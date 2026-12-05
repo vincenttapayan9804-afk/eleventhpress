@@ -400,7 +400,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Search scholarships, courses, grants…"
-                className="h-12 w-full min-w-0 truncate bg-transparent text-base outline-none placeholder:text-muted-foreground/80 focus:outline-none focus-visible:outline-none focus-visible:ring-0"
+                className="h-12 w-full min-w-0 truncate bg-transparent text-base outline-none placeholder:text-muted-foreground/80 focus:outline-none focus-visible:outline-none! focus-visible:ring-0"
                 data-testid="kd-search"
               />
             </label>
