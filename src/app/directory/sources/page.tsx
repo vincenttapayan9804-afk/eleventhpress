@@ -73,7 +73,7 @@ export default async function DirectorySourcesPage() {
           const list = SOURCE_REGISTER.filter((s) => s.group === g.key);
           if (!list.length) return null;
           return (
-            <section key={g.key} className="mt-12">
+            <section key={g.key} id={g.key} className="mt-12 scroll-mt-24">
               <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{g.label}</h2>
               <div className="mt-3 overflow-x-auto rounded-2xl border">
                 <table className="w-full min-w-[640px] text-left text-sm" style={{ tableLayout: "fixed" }}>

@@ -4,7 +4,7 @@ import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  ArrowRight, BadgeCheck, Bookmark, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Code2, Compass, Filter, Globe2, Loader2, Plus, Rss, Search, ShieldCheck, SlidersHorizontal, MessageSquarePlus, X,
+  ArrowRight, BadgeCheck, Bookmark, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Code2, Compass, Filter, Globe2, Loader2, Plus, Rss, Search, ShieldCheck, SlidersHorizontal, MessageSquarePlus, X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -16,6 +16,7 @@ import {
 import type { PublicOpportunity } from "@/lib/knowledge-directory-server";
 import { AREA_ICON, Countdown, SaveButton, StatusDot, isUndated, TrustBadge, VERIFICATION_HELP, countryName, fmtDate, useSaved } from "./directory-ui";
 import { SuggestDialog } from "./suggest-dialog";
+import { SourceCarousel } from "./source-carousel";
 import { areaCover } from "@/lib/knowledge-directory-covers";
 
 export interface DirectoryStats {
@@ -140,7 +141,7 @@ function MultiSelect<T extends string>({ id, title, options, labels, value, onCh
             <ChevronDown className="size-4 shrink-0 opacity-60" aria-hidden />
           </button>
         </PopoverTrigger>
-        <PopoverContent align="start" className="w-[--radix-popover-trigger-width] min-w-56 p-1.5">
+        <PopoverContent side="bottom" align="start" avoidCollisions={false} className="w-[--radix-popover-trigger-width] min-w-56 p-1.5">
           <div role="listbox" aria-multiselectable="true" aria-label={title}>
             {options.map((o) => {
               const on = value.includes(o);
@@ -163,13 +164,87 @@ function MultiSelect<T extends string>({ id, title, options, labels, value, onCh
 
 const SELECT_CLS = "h-9 w-full rounded-lg border border-border bg-background px-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50";
 
-/** A native select (keeps phone pickers and keyboard use) styled to match the tick-box dropdowns. */
-function NativeSelect({ className = "", ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
+type Opt = { value: string; label: string };
+
+/**
+ * Single-choice dropdown that always opens downward (native selects let the
+ * browser flip the list upward near the bottom of the screen). Long lists get
+ * a search box; the trigger scrolls into view first so the list has room.
+ */
+function SingleSelect({ id, value, onChange, options, placeholder, className = "", searchable, ariaLabel, triggerClassName }: {
+  id?: string; value: string; onChange: (v: string) => void; options: Opt[]; placeholder?: string; className?: string;
+  searchable?: boolean; ariaLabel?: string; triggerClassName?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const [find, setFind] = useState("");
+  const trigger = useRef<HTMLButtonElement>(null);
+  const all = placeholder !== undefined ? [{ value: "", label: placeholder }, ...options] : options;
+  const shown = find ? all.filter((o) => o.value && o.label.toLowerCase().includes(find.toLowerCase())) : all;
+  const current = all.find((o) => o.value === value);
+  const onOpen = (o: boolean) => {
+    if (o && trigger.current) {
+      const below = window.innerHeight - trigger.current.getBoundingClientRect().bottom;
+      if (below < 320) trigger.current.scrollIntoView({ block: "center" });
+    }
+    if (!o) setFind("");
+    setOpen(o);
+  };
+  const pick = (v: string) => { onChange(v); onOpen(false); };
   return (
-    <div className={`relative ${className}`}>
-      <select {...props} className={`${SELECT_CLS} cursor-pointer appearance-none pr-8 ${props.value ? "text-foreground" : "text-muted-foreground"}`} />
-      <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 opacity-60" aria-hidden />
-    </div>
+    <Popover open={open} onOpenChange={onOpen}>
+      <PopoverTrigger asChild>
+        <button
+          ref={trigger}
+          id={id}
+          type="button"
+          aria-label={ariaLabel}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          className={triggerClassName ?? `${SELECT_CLS} flex items-center justify-between gap-2 text-left ${className}`}
+        >
+          <span className={`truncate ${value ? "text-foreground" : "text-muted-foreground"}`}>{current?.label ?? placeholder}</span>
+          <ChevronDown className={`size-4 shrink-0 opacity-60 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent
+        side="bottom"
+        align="start"
+        avoidCollisions={false}
+        className="flex w-[--radix-popover-trigger-width] min-w-56 flex-col p-1.5"
+        style={{ maxHeight: "max(12rem, min(20rem, calc(var(--radix-popover-content-available-height) - 12px)))" }}
+      >
+        {searchable && (
+          <input
+            autoFocus
+            value={find}
+            onChange={(e) => setFind(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && shown[0]) { e.preventDefault(); pick(shown[0].value); } }}
+            placeholder="Type to search…"
+            aria-label="Search options"
+            className="mb-1.5 h-8 w-full shrink-0 rounded-md border border-border bg-background px-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          />
+        )}
+        <div role="listbox" aria-label={ariaLabel ?? placeholder} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          {shown.length === 0 && <p className="px-2 py-1.5 text-sm text-muted-foreground">No matches</p>}
+          {shown.map((o) => {
+            const on = o.value === value;
+            return (
+              <button
+                key={o.value || "_any"}
+                type="button"
+                role="option"
+                aria-selected={on}
+                onClick={() => pick(o.value)}
+                className={`flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none ${on ? "font-medium text-foreground" : o.value ? "" : "text-muted-foreground"}`}
+              >
+                <span className="truncate">{o.label}</span>
+                {on && <Check className="size-4 shrink-0 text-[var(--royal-600)] dark:text-[var(--royal-300)]" aria-hidden />}
+              </button>
+            );
+          })}
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 }
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -181,10 +256,7 @@ function FilterPanel({ query, go, options }: { query: DirectoryQuery; go: (p: Pa
     <div className="space-y-5">
       <div className="space-y-2">
         <label htmlFor="kd-area" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Area</label>
-        <NativeSelect id="kd-area" value={query.area ?? ""} onChange={(e) => go({ area: e.target.value || null })}>
-          <option value="">All areas</option>
-          {DIRECTORY_AREAS.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
-        </NativeSelect>
+        <SingleSelect id="kd-area" value={query.area ?? ""} onChange={(v) => go({ area: v || null })} placeholder="All areas" options={DIRECTORY_AREAS.map((a) => ({ value: a.key, label: a.label }))} />
       </div>
       <MultiSelect id="kd-funding" title="Funding" options={FUNDING.filter((f) => f !== "NOT_STATED")} labels={FUNDING_LABEL} value={query.funding} onChange={(v) => go({ funding: v })} />
       <label className="flex cursor-pointer items-center gap-2.5 text-sm">
@@ -195,31 +267,19 @@ function FilterPanel({ query, go, options }: { query: DirectoryQuery; go: (p: Pa
       <MultiSelect id="kd-selection" title="Selection" options={SELECTION} labels={SELECTION_LABEL} value={query.selection} onChange={(v) => go({ selection: v })} />
       <div className="space-y-2">
         <label htmlFor="kd-level" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Level</label>
-        <NativeSelect id="kd-level" value={query.level ?? ""} onChange={(e) => go({ level: e.target.value || null })}>
-          <option value="">Any level</option>
-          {LEVELS.filter((l) => l !== "ANY").map((l) => <option key={l} value={l}>{LEVEL_LABEL[l]}</option>)}
-        </NativeSelect>
+        <SingleSelect id="kd-level" value={query.level ?? ""} onChange={(v) => go({ level: (v || null) as DirectoryQuery["level"] })} placeholder="Any level" options={LEVELS.filter((l) => l !== "ANY").map((l) => ({ value: l, label: LEVEL_LABEL[l] }))} />
       </div>
       <div className="space-y-2">
         <label htmlFor="kd-field" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Subject</label>
-        <NativeSelect id="kd-field" value={query.field ?? ""} onChange={(e) => go({ field: e.target.value || null })}>
-          <option value="">Any subject</option>
-          {fields.map((f) => <option key={f} value={f}>{cap(f)}</option>)}
-        </NativeSelect>
+        <SingleSelect id="kd-field" value={query.field ?? ""} onChange={(v) => go({ field: v || null })} placeholder="Any subject" options={fields.map((f) => ({ value: f, label: cap(f) }))} />
       </div>
       <div className="space-y-2">
         <label htmlFor="kd-language" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Language</label>
-        <NativeSelect id="kd-language" value={query.language ?? ""} onChange={(e) => go({ language: e.target.value || null })}>
-          <option value="">Any language</option>
-          {languages.map(([l, n]) => <option key={l} value={l}>{n}</option>)}
-        </NativeSelect>
+        <SingleSelect id="kd-language" value={query.language ?? ""} onChange={(v) => go({ language: v || null })} placeholder="Any language" options={languages.map(([l, n]) => ({ value: l, label: n }))} />
       </div>
       <div className="space-y-2">
         <label htmlFor="kd-country" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">I live in</label>
-        <NativeSelect id="kd-country" value={query.country ?? ""} onChange={(e) => go({ country: e.target.value || null })}>
-          <option value="">Any country</option>
-          {options.countries.map(([c, n]) => <option key={c} value={c}>{n}</option>)}
-        </NativeSelect>
+        <SingleSelect id="kd-country" value={query.country ?? ""} onChange={(v) => go({ country: v || null })} placeholder="Any country" searchable options={options.countries.map(([c, n]) => ({ value: c, label: n }))} />
         <p className="text-[11px] leading-snug text-muted-foreground">Shows listings open to your country, plus worldwide ones.</p>
       </div>
     </div>
@@ -344,15 +404,14 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
                 data-testid="kd-search"
               />
             </label>
-            <select
-              aria-label="Area"
+            <SingleSelect
+              ariaLabel="Area"
               value={query.area ?? ""}
-              onChange={(e) => go({ area: e.target.value || null }, true)}
-              className="h-12 rounded-xl border-0 bg-white/90 px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold-300)] sm:w-48 sm:shrink-0 dark:bg-[var(--royal-50)]"
-            >
-              <option value="">All areas</option>
-              {DIRECTORY_AREAS.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
-            </select>
+              onChange={(v) => go({ area: v || null }, true)}
+              placeholder="All areas"
+              options={DIRECTORY_AREAS.map((a) => ({ value: a.key, label: a.label }))}
+              triggerClassName="flex h-12 items-center justify-between gap-2 rounded-xl border-0 bg-white/90 px-3 text-left text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold-300)] sm:w-48 sm:shrink-0 dark:bg-[var(--royal-50)]"
+            />
             <Button type="submit" size="lg" className="h-12 rounded-xl bg-[var(--gold-400)] px-6 text-base font-semibold text-[oklch(0.24_0.10_292)] hover:bg-[var(--gold-300)]">
               {pending ? <Loader2 className="size-4 animate-spin" /> : "Search"}
             </Button>
@@ -389,6 +448,8 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
               </div>
             ))}
           </dl>
+
+          <SourceCarousel />
         </div>
       </section>
 
@@ -482,14 +543,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
                     <div className="px-4 pb-8"><FilterPanel query={query} go={go} options={filterOptions} /></div>
                   </SheetContent>
                 </Sheet>
-                <NativeSelect
-                  aria-label="Sort"
-                  value={query.sort}
-                  onChange={(e) => go({ sort: e.target.value as DirectoryQuery["sort"] })}
-                  className="w-48"
-                >
-                  {SORTS.map((k) => <option key={k} value={k}>{SORT_LABEL[k]}</option>)}
-                </NativeSelect>
+                <SingleSelect ariaLabel="Sort" value={query.sort} onChange={(v) => go({ sort: v as DirectoryQuery["sort"] })} className="w-48" options={SORTS.map((k) => ({ value: k, label: SORT_LABEL[k] }))} />
                 <SavedSheet />
               </div>
             </div>

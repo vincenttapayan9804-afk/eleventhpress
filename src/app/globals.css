@@ -563,6 +563,18 @@ body[data-tenant-font="system"] {
 .animate-marquee { animation: marquee-scroll 32s linear infinite; }
 .animate-marquee:hover { animation-play-state: paused; }
 
+/* Directory hero sources carousel: two rows in opposite directions; pauses on
+   hover, keyboard focus or the pause button, and sits still for reduced motion. */
+.kd-marquee-track { animation: marquee-scroll 40s linear infinite; }
+.kd-marquee-reverse { animation-direction: reverse; }
+.kd-marquee:hover .kd-marquee-track,
+.kd-marquee:focus-within .kd-marquee-track,
+.kd-marquee[data-paused] .kd-marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .kd-marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+  .kd-marquee-track > [aria-hidden] { display: none; }
+}
+
 /* Scroll-triggered reveal */
 .reveal {
   opacity: 0;
