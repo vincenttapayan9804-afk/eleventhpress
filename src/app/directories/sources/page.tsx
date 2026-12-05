@@ -5,7 +5,7 @@ import { resourceBrandFor } from "@/lib/resources/tenant-brand-server";
 import { searchDescription, searchTitle } from "@/lib/seo-text";
 import { DIRECTORY_COLLECTIONS, DIRECTORY_GROUPS, collectionsInGroup } from "@/lib/directories/collections";
 import { DirectoryPageShell } from "@/components/directory/directory-shell";
-import { GROUP_LETTER, SourcesList } from "@/components/directories/directories-ui";
+import { SourcesList } from "@/components/directories/directories-ui";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +28,7 @@ export default function DirectoriesSourcesPage() {
         </p>
         {DIRECTORY_GROUPS.map((g) => (
           <section key={g.key} className="mt-12">
-            <h2 className="font-display text-2xl tracking-tight"><span className="text-[var(--gold-600)] dark:text-[var(--gold-300)]">{GROUP_LETTER[g.key]})</span> {g.label}</h2>
+            <h2 className="font-display text-2xl tracking-tight">{g.label}</h2>
             {collectionsInGroup(g.key).map((c) => (
               <div key={c.key} id={c.key} className="mt-6 scroll-mt-24">
                 <h3 className="font-semibold"><a href={`/directories/${c.key}`} className="hover:underline">{c.title}</a></h3>

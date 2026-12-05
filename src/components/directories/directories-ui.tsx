@@ -9,7 +9,6 @@ export const COLLECTION_ICON: Record<string, LucideIcon> = {
   accelerators: Rocket, investors: TrendingUp, "enterprise-software": Server, "ai-tools": Bot, "service-providers": Briefcase,
 };
 
-export const GROUP_LETTER: Record<string, string> = { institutions: "A", knowledge: "B", business: "C" };
 
 /** Hero backdrop shared with the Knowledge Directory. */
 export function PlumBackdrop({ translucent = false }: { translucent?: boolean }) {

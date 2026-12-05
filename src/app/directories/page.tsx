@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { after } from "next/server";
+import { autoSyncIfDue } from "@/lib/directories/importers/sync";
 import { ArrowRight, Compass } from "lucide-react";
 import { getCurrentTenant } from "@/lib/tenant";
 import { resourceBrandFor } from "@/lib/resources/tenant-brand-server";
@@ -9,13 +11,15 @@ import { parseDirQuery } from "@/lib/directories/query";
 import { directoryStats, filterOptionsFor, searchRecords } from "@/lib/directories/server";
 import { collectionCover } from "@/lib/directories/covers";
 import { DirectoryPageShell } from "@/components/directory/directory-shell";
-import { COLLECTION_ICON, GROUP_LETTER, PlumBackdrop } from "@/components/directories/directories-ui";
+import { COLLECTION_ICON, PlumBackdrop } from "@/components/directories/directories-ui";
 import { DirectoryResults, HeroSearch } from "@/components/directories/directories-explorer";
 import { DirectoriesTrust } from "@/components/directories/directories-trust";
 import { DirectoriesCta } from "@/components/directories/directories-cta";
 
 /** GET /directories — the institutional, knowledge and business directories. */
 export const dynamic = "force-dynamic";
+/** Leaves time for the background registry import started after the page is sent. */
+export const maxDuration = 300;
 
 const DESCRIPTION =
   "Sixteen directories of organisations and resources: institutions, associations, think tanks, NGOs, labs, repositories, datasets, journals, research tools, infrastructure, accelerators, investors and technology. Free to search, never paid placement.";
@@ -35,6 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function DirectoriesHub({ searchParams }: { searchParams: SP }) {
+  after(() => autoSyncIfDue());
   const query = parseDirQuery(await searchParams);
   const brand = await resourceBrandFor(await getCurrentTenant().catch(() => null));
   const [all, inView, result] = await Promise.all([directoryStats(null), query.dir ? directoryStats(query.dir) : null, searchRecords(query)]);
@@ -72,10 +77,10 @@ export default async function DirectoriesHub({ searchParams }: { searchParams: S
             query={query}
             directories={DIRECTORY_COLLECTIONS.map((c) => [c.key, c.title])}
             placeholder="Search universities, journals, repositories, investors…"
-            quick={[["Universities", { dir: "organizations", category: "Universities" }], ["Open-access journals", { dir: "journals-publishers", category: "Open-access journals" }], ["Research data", { dir: "repositories" }], ["Has premium data", { premium: true }]]}
+            quick={[["Universities", { dir: "organizations", category: "Universities" }], ["Open-access journals", { dir: "journals-publishers", category: "Open-access journals" }], ["Research data", { dir: "repositories" }], ...(all.withPremium > 0 ? [["Has premium data", { premium: true }] as [string, { premium: boolean }]] : [])]}
           />
           <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
-            {[["Directories", DIRECTORY_COLLECTIONS.length], ["Organisations and resources", all.total.toLocaleString("en")], ["Countries + international", countries], ["With premium data", all.withPremium.toLocaleString("en")]].map(([k, v]) => (
+            {[["Directories", DIRECTORY_COLLECTIONS.length], ["Organisations and resources", all.total.toLocaleString("en")], ["Countries + international", countries], all.withPremium > 0 ? ["With premium data", all.withPremium.toLocaleString("en")] : ["Open registries read daily", 4]].map(([k, v]) => (
               <div key={k as string} className="rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 backdrop-blur">
                 <dd className="font-display text-3xl tabular-nums">{v}</dd>
                 <dt className="mt-0.5 text-xs text-white/60">{k}</dt>
@@ -85,7 +90,7 @@ export default async function DirectoriesHub({ searchParams }: { searchParams: S
           <nav aria-label="Directory groups" className="mt-8 flex flex-wrap gap-2">
             {DIRECTORY_GROUPS.map((g) => (
               <a key={g.key} href={`#${g.key}`} className="rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-sm text-white/85 transition hover:border-white/40 hover:bg-white/10">
-                <span className="font-semibold text-[var(--gold-300)]">{GROUP_LETTER[g.key]})</span> {g.label}
+                {g.label}
               </a>
             ))}
           </nav>
@@ -94,8 +99,7 @@ export default async function DirectoriesHub({ searchParams }: { searchParams: S
 
       {DIRECTORY_GROUPS.map((g) => (
         <section key={g.key} id={g.key} className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-14 sm:px-6" aria-labelledby={`grp-${g.key}`}>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-600)] dark:text-[var(--gold-300)]">{GROUP_LETTER[g.key]})</p>
-          <h2 id={`grp-${g.key}`} className="mt-1 font-display text-3xl tracking-tight">{g.label}</h2>
+                    <h2 id={`grp-${g.key}`} className="font-display text-3xl tracking-tight">{g.label}</h2>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{g.blurb}</p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {collectionsInGroup(g.key).map((c) => {

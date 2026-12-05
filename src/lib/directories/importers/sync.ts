@@ -132,3 +132,35 @@ export async function runDirectorySync({ budgetMs = 120_000, only }: { budgetMs?
   }
   return results;
 }
+
+// ── Self-starting import ────────────────────────────────────────────────────
+
+/** While the directories are still filling up, import every 15 minutes; afterwards once a day (the cron also runs daily). */
+const FILL_TARGET = 6_000;
+const FILL_INTERVAL_MS = 15 * 60_000;
+const DAILY_INTERVAL_MS = 20 * 60 * 60_000;
+
+/**
+ * Starts an import if one is due, so the directories fill and refresh
+ * without anyone pressing a button. Pages call it after they have been
+ * sent (next/server `after`), so visitors never wait for it. A row in
+ * DirectorySyncState works as a lock: only one run starts per interval,
+ * however many pages are opened at once.
+ */
+export async function autoSyncIfDue(budgetMs = 200_000): Promise<void> {
+  try {
+    const imported = await db.directoryRecord.count({ where: { NOT: { source: "CURATED" } } });
+    const now = new Date();
+    const cutoff = new Date(now.getTime() - (imported < FILL_TARGET ? FILL_INTERVAL_MS : DAILY_INTERVAL_MS));
+    const claimed = await db.directorySyncState.updateMany({ where: { key: "AUTO", OR: [{ lastRunAt: null }, { lastRunAt: { lt: cutoff } }] }, data: { lastRunAt: now } });
+    if (claimed.count === 0) {
+      const created = await db.directorySyncState.createMany({ data: [{ key: "AUTO", lastRunAt: now }], skipDuplicates: true });
+      if (created.count === 0) return; // already ran recently, or another page claimed it a moment ago
+    }
+    const results = await runDirectorySync({ budgetMs });
+    const added = results.reduce((n, r) => n + r.added, 0);
+    await db.directorySyncState.update({ where: { key: "AUTO" }, data: { lastOkAt: new Date(), imported: { increment: added }, lastError: results.filter((r) => r.error).map((r) => `${r.key}: ${r.error}`).join("; ").slice(0, 500) || null } });
+  } catch (e) {
+    console.error("[directories] background import failed", e);
+  }
+}
