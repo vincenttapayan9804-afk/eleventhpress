@@ -72,6 +72,7 @@ describe("Open Edition issues", () => {
         expect(issue.coverLine.length).toBeGreaterThan(10);
         if (issue.coverStyle === "frame" || issue.coverStyle === "bleed" || issue.coverStyle === "horizon") expect(issue.coverKicker?.length).toBeGreaterThan(3);
         if (issue.coverStyle === "horizon") expect(issue.coverSub?.length).toBeGreaterThan(3);
+        if (issue.coverStyle === "panel") expect(issue.coverContents?.length).toBeGreaterThanOrEqual(4);
       });
 
       for (const p of issue.pieces) {

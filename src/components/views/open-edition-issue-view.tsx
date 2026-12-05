@@ -50,6 +50,21 @@ function pieceFromHash(issue: OpenEditionIssue): string | null {
 
 function IssueCover({ issue, className = "" }: { issue: OpenEditionIssue; className?: string }) {
   const label = `Cover of ${issue.series}, Vol. ${issue.volume}, No. ${issue.issueNumber}: ${openEditionTitle(issue)}`;
+  if (issue.coverStyle === "panel") {
+    return (
+      <div className={`oe-cover oe-cover--panel ${className}`} role="img" aria-label={label}>
+        <img src={issue.cover} alt="" />
+        <div className="oe-cover-mast"><span>Eleventh Press</span><span>No. {String(issue.issueNumber).padStart(2, "0")}</span></div>
+        <div className="oe-cover-logo">Open<i>.</i></div>
+        <div className="oe-cover-title">{openEditionTitle(issue)}</div>
+        <div className="oe-cover-panel">
+          {(issue.coverContents ?? []).map((s, i) => (
+            <div key={s} className="oe-cover-row"><span>{String(i + 1).padStart(2, "0")}</span>{s}</div>
+          ))}
+        </div>
+      </div>
+    );
+  }
   if (issue.coverStyle === "horizon") {
     return (
       <div className={`oe-cover oe-cover--horizon ${className}`} role="img" aria-label={label}>
@@ -480,7 +495,7 @@ function IssueHome({ issue, onOpen }: { issue: OpenEditionIssue; onOpen: (slug: 
           <span className="font-semibold text-foreground">{openEditionCopyright(issue.year)}</span> {OPEN_EDITION_RIGHTS_DETAIL}
         </p>
         <p>
-          Cover and article photographs: Unsplash, under the Unsplash Licence, unless another credit is shown under the picture. Charts and illustrations are drawn by Eleventh Press from the cited data.
+          {issue.imagesColophon ?? "Cover and article photographs: Unsplash, under the Unsplash Licence, unless another credit is shown under the picture."} Charts and illustrations are drawn by Eleventh Press from the cited data.
           Reprints keep their original open licences or public-domain status, shown on each article. Publication names identify the source of each reprint; Eleventh
           Press is not affiliated with, sponsored by or endorsed by those publishers.
         </p>

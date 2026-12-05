@@ -181,6 +181,18 @@ img { display: block; max-width: 100%; }
 .cover--horizon .cover-bar::before { height: 12.6mm; background: repeating-linear-gradient(90deg, #0f101f 0 0.74mm, transparent 0.74mm 1.47mm, #0f101f 1.47mm 2.94mm, transparent 2.94mm 3.68mm, #0f101f 3.68mm 4.1mm, transparent 4.1mm 5.25mm); }
 .cover--horizon .cover-bar span { font-size: 10pt; letter-spacing: 0.1em; margin-top: 1.26mm; }
 
+/* "panel" cover (Vol. 1, No. 5): photo over an ink contents panel, as on the cover board (1cqw = 2.1mm). */
+.cover--panel { background: #0f101f; color: #fcfbfe; }
+.cover--panel .cover-photo { left: 0; right: 0; top: 0; bottom: auto; width: 210mm; height: 178.2mm; border-radius: 0; }
+.cover--panel .cover-mast { left: 12.6mm; right: 12.6mm; top: 10.5mm; align-items: baseline; font: 400 11pt/1 var(--mono); letter-spacing: 0.22em; color: #0f101f; }
+.cover--panel .cover-mast span:last-child { font-size: 10.2pt; letter-spacing: 0.14em; }
+.cover--panel .cover-logo { left: 11.3mm; top: 20mm; font: 900 63mm/0.8 var(--serif-display); letter-spacing: -0.04em; color: #0f101f; }
+.cover--panel .cover-logo i { font-weight: 300; }
+.cover--panel .cover-title { left: 12.6mm; right: 12.6mm; top: 90.3mm; margin: 0; font: 700 31.5mm/0.9 var(--serif-display); letter-spacing: -0.03em; color: #fcfbfe; text-shadow: 0 0.84mm 4.2mm rgb(0 30 50 / 0.35); }
+.cover--panel .cover-panel { position: absolute; left: 0; right: 0; bottom: 0; height: 118.8mm; background: #0f101f; padding: 10.5mm 12.6mm; display: grid; grid-template-columns: 1fr 1fr; gap: 0 10.5mm; align-content: start; }
+.cover--panel .cover-row { border-top: 0.5mm solid rgb(255 255 255 / 0.25); padding: 3.4mm 0; font: 500 17pt/1.2 var(--sans); display: flex; gap: 4.2mm; }
+.cover--panel .cover-row span { font-family: var(--mono); color: #e4b750; }
+
 /* --- Front matter: contents, editors' note, colophon ------------------- */
 
 .page-title { font: 700 28pt/1 var(--serif-display); letter-spacing: -0.025em; margin: 3mm 0 0; }
