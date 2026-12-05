@@ -4,11 +4,8 @@ import { useMemo, useState } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { SOURCE_REGISTER, type RegisterSource } from "@/lib/directory-source-register";
 
-/** Ivy League members in the register (all eight are Ivy League; only these five are listed). */
+/** Ivy League universities in the register lead the carousel. */
 const IVY = new Set(["harvard", "yale", "princeton", "columbia", "penn"]);
-const COMPANY = new Set(["google", "microsoft", "amazon"]);
-const NGO = new Set(["msf", "irc", "oxfam", "save-the-children"]);
-const LAB = new Set(["cern", "embl", "esa", "iaea", "ictp", "nasa", "eso", "max-planck", "riken"]);
 
 const TABS = [
   { key: "all", label: "All" },
@@ -18,23 +15,6 @@ const TABS = [
   { key: "research", label: "Research & events" },
 ] as const;
 type Tab = (typeof TABS)[number]["key"];
-
-function tagOf(s: RegisterSource): string {
-  if (IVY.has(s.key)) return "Ivy League";
-  switch (s.group) {
-    case "universities": return "University";
-    case "international":
-      if (COMPANY.has(s.key)) return "Company";
-      if (NGO.has(s.key)) return "NGO";
-      if (LAB.has(s.key)) return "Laboratory";
-      return "International";
-    case "scholarships": return "Scholarship";
-    case "research": return "Research";
-    case "events": return "Events";
-    case "open-knowledge": return "Open knowledge";
-    case "careers": return "Careers";
-  }
-}
 
 function inTab(s: RegisterSource, t: Tab) {
   if (t === "all") return true;
@@ -92,20 +72,19 @@ export function SourceCarousel() {
         </div>
       </div>
 
-      <div className="kd-marquee mt-4 space-y-2.5 [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]" data-paused={paused || undefined}>
+      <div className="kd-marquee mt-5 space-y-4 [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]" data-paused={paused || undefined}>
         {rows.map((row, i) => (
           <div key={`${tab}-${i}`} className="overflow-hidden">
-            <ul className={`kd-marquee-track flex w-max gap-2.5 ${i % 2 ? "kd-marquee-reverse" : ""}`} style={{ animationDuration: `${Math.max(28, row.length * 4.5)}s` }}>
+            <ul className={`kd-marquee-track flex w-max items-center gap-x-12 pr-12 sm:gap-x-16 sm:pr-16 ${i % 2 ? "kd-marquee-reverse" : ""}`} style={{ animationDuration: `${Math.max(28, row.length * 4.5)}s` }}>
               {[...row, ...row].map((s, j) => (
                 <li key={`${s.key}-${j}`} aria-hidden={j >= row.length || undefined}>
                   <a
                     href={`/directory/sources#${s.group}`}
                     tabIndex={j >= row.length ? -1 : undefined}
                     title={`${s.name}: ${s.focus}`}
-                    className="group flex items-center gap-2 whitespace-nowrap rounded-full border border-white/12 bg-white/[0.06] py-1.5 pl-3.5 pr-2 text-sm text-white/90 backdrop-blur transition hover:border-[var(--gold-300)]/60 hover:bg-white/[0.12] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold-300)]"
+                    className="whitespace-nowrap font-display text-xl font-semibold text-white/60 transition-colors hover:text-[var(--gold-300)] focus-visible:text-[var(--gold-300)] focus-visible:outline-none sm:text-2xl"
                   >
-                    <span className="font-medium">{s.name}</span>
-                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${IVY.has(s.key) ? "bg-[var(--gold-300)]/90 text-[oklch(0.24_0.10_292)]" : "bg-white/10 text-white/60"}`}>{tagOf(s)}</span>
+                    {s.name}
                   </a>
                 </li>
               ))}
