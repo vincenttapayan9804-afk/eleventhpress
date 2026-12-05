@@ -122,6 +122,16 @@ function isPublicDomain(label: string): boolean {
 }
 
 function cover(issue: OpenEditionIssue): string {
+  if (issue.coverStyle === "panel") {
+    const rows = (issue.coverContents ?? []).map((s, i) => `<div class="cover-row"><span>${pad(i + 1)}</span>${esc(s)}</div>`).join("");
+    return `<section class="cover cover--panel sheet" aria-label="Cover">
+  <img class="cover-photo" src="${photo(issue.cover)}" alt="${esc(issue.coverAlt)}">
+  <div class="cover-mast"><span>Eleventh Press</span><span>No. ${pad(issue.issueNumber)}</span></div>
+  <div class="cover-logo">Open<i>.</i></div>
+  <h1 class="cover-title">${esc(openEditionTitle(issue))}</h1>
+  <div class="cover-panel">${rows}</div>
+</section>`;
+  }
   if (issue.coverStyle === "horizon") {
     return `<section class="cover cover--horizon sheet" aria-label="Cover">
   <img class="cover-photo" src="${photo(issue.cover)}" alt="${esc(issue.coverAlt)}">
@@ -203,7 +213,7 @@ function editorsNote(issue: OpenEditionIssue): string {
       <h3>Publisher</h3><p>${esc(OPEN_EDITION_PUBLISHER)}™</p>
       <h3>Editorial</h3><p>${esc(OPEN_EDITION_BYLINE)}</p>
       <h3>Read online</h3><p>eleventhpress.com/magazines/${esc(issue.id)}</p>
-      <h3>Images</h3><p>Photographs are credited under each picture: Unsplash, under the Unsplash Licence, unless stated otherwise. Charts and illustrations drawn by Eleventh Press from the cited data.</p>
+      <h3>Images</h3><p>${esc(issue.imagesColophon ?? "Photographs are credited under each picture: Unsplash, under the Unsplash Licence, unless stated otherwise.")} Charts and illustrations drawn by Eleventh Press from the cited data.</p>
       <h3>Rights</h3><p>${esc(openEditionCopyright(issue.year))} Reprints keep their own open licences; see page “Rights and licences”.</p>
     </aside>
   </div>
@@ -287,7 +297,7 @@ function rights(issue: OpenEditionIssue): string {
   </div>
   <div class="rights-block">
     <h2>Images and names</h2>
-    <p>Photographs are used under the Unsplash Licence, or as public-domain NASA images where credited, and are not covered by any Creative Commons licence in this issue. Publication names identify the source of each reprint; Eleventh Press is not affiliated with, sponsored by or endorsed by those publishers.</p>
+    <p>${esc(issue.imagesRights ?? "Photographs are used under the Unsplash Licence, or as public-domain NASA images where credited, and are not covered by any Creative Commons licence in this issue.")} Publication names identify the source of each reprint; Eleventh Press is not affiliated with, sponsored by or endorsed by those publishers.</p>
   </div>
 </section>`;
 }

@@ -19,6 +19,7 @@
 import { CONNECTED_WORLD_PIECES } from "./open-edition-connected-world";
 import { HARVEST_PIECES } from "./open-edition-harvest";
 import { BLUE_PLANET_PIECES } from "./open-edition-blue-planet";
+import { COASTLINES_PIECES } from "./open-edition-coastlines";
 
 export type VerificationStatus = "source" | "document" | "reported";
 
@@ -87,8 +88,12 @@ export interface OpenEditionIssue {
    * lines, as on the Open Edition cover board.
    * "horizon": outlined title across the horizon line with an italic
    * subtitle (coverSub), as on the cover board.
+   * "panel": photo over an ink contents panel listing the issue's sections
+   * (coverContents), as on the cover board.
    */
-  coverStyle?: "paper" | "frame" | "bleed" | "horizon";
+  coverStyle?: "paper" | "frame" | "bleed" | "horizon" | "panel";
+  /** Section names listed, numbered, in the contents panel ("panel" covers). */
+  coverContents?: string[];
   /** Italic line under the title ("horizon" covers). */
   coverSub?: string;
   /** Small caps line above the cover line ("frame" and "bleed" covers). */
@@ -96,6 +101,9 @@ export interface OpenEditionIssue {
   description: string;
   cover: string;
   coverAlt: string;
+  /** Print colophon and rights-page wording for photographs, when an issue's sources differ from the Unsplash default. */
+  imagesColophon?: string;
+  imagesRights?: string;
   /** Downloadable print edition, built by scripts/build-open-edition-pdf.tsx. */
   pdf: string;
   editorsNote: string[];
@@ -684,6 +692,32 @@ export const OPEN_EDITION_ISSUES: OpenEditionIssue[] = [
       "As in every issue, each figure in our features links to its source and is logged in a verification table, and every reprint carries its licence. Our seven reprints come from researchers in Malawi, Nigeria, South Africa, India, Australia and the United Kingdom, writing for The Conversation. Photographs are from Unsplash, chosen by Eleventh Press. Our original articles are the copyright of Eleventh Press International Publishing; the reprints remain free to share under the terms their publishers chose.",
     ],
     pieces: HARVEST_PIECES,
+  },
+  {
+    id: "open-edition-coastlines",
+    series: "Open Edition",
+    volume: 1,
+    issueNumber: 5,
+    year: 2026,
+    publishedAt: "2026-12-05",
+    title: "Coastlines",
+    titleItalic: "",
+    coverLine: "Oceans · Climate · Livelihoods · Biodiversity · Policy · Classroom",
+    coverStyle: "panel",
+    coverContents: ["Oceans", "Climate", "Livelihoods", "Biodiversity", "Policy", "Classroom"],
+    imagesColophon: "Photographs are credited under each picture: the cover is from Unsplash, under the Unsplash Licence; article photographs are from Wikimedia Commons, in the public domain or under the Creative Commons licence named in each credit.",
+    imagesRights: "The cover photograph is used under the Unsplash Licence. Article photographs are from Wikimedia Commons, used in the public domain or under the Creative Commons licence named in each credit, which applies to that photograph only.",
+    description:
+      "Open Edition's fifth issue: eight original, fully sourced features on life in the low coastal zone, sinking cities, mangroves, seagrass, eroding beaches, small-scale fisheries, early warning systems and island nations in international courts, alongside eight openly licensed reprints.",
+    cover: "/magazines/open-edition/05/cover.webp",
+    coverAlt: "Waves running up a sandy beach under a soft sunrise sky",
+    pdf: "/magazines/open-edition/05/open-edition-vol1-no5-coastlines.pdf",
+    editorsNote: [
+      "Our fifth issue is about the coast: the narrow, crowded edge where land meets sea. About a tenth of the world’s people live in the low-lying coastal zone, on roughly two per cent of its land. In many of the biggest coastal cities the ground is sinking faster than the sea is rising, and on populated coasts the sea, measured against the land, is rising about twice as fast as the global average.",
+      "The issue moves along that edge. It opens with sinking cities and the sea walls built to defend them, then turns to the living defences, mangroves and seagrass, and to the half of the world’s sandy beaches that could face severe erosion by 2100. It ends with people: the small-scale fishers who land four in ten of the world’s fish, the warning systems that give coastal families time to act, and the island nations that took rising seas to the world’s highest courts.",
+      "As in every issue, each figure in our features links to its source and is logged in a verification table, and every reprint carries its licence. Seven reprints come from researchers writing for The Conversation, and our classroom piece comes from Science in School. Our original articles are the copyright of Eleventh Press International Publishing; the reprints remain free to share under the terms their publishers chose.",
+    ],
+    pieces: COASTLINES_PIECES,
   },
 ];
 
