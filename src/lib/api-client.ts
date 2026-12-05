@@ -37,7 +37,13 @@ export async function apiFetch<T = any>(
   };
   const method = (init?.method || "GET").toUpperCase();
   if (MUTATING_METHODS.has(method)) {
-    const csrfToken = getCsrfToken();
+    let csrfToken = getCsrfToken();
+    // A first-time visitor on a page that made no earlier API call has no
+    // CSRF cookie yet; any /api request hands one out (src/proxy.ts).
+    if (!csrfToken && typeof window !== "undefined") {
+      await fetch("/api/csrf", { credentials: "same-origin", cache: "no-store" }).catch(() => null);
+      csrfToken = getCsrfToken();
+    }
     if (csrfToken) headers[CSRF_HEADER_NAME] = csrfToken;
   }
 

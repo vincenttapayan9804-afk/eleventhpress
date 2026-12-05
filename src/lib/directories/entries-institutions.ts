@@ -1,0 +1,79 @@
+import type { StarterEntry } from "./entries";
+
+/**
+ * Group A starter entries. Name, homepage, country and category come from each
+ * organisation's own website; summaries are our own words. Country is the
+ * ISO 3166-1 code of the headquarters, or "INTL" when there is no single base.
+ */
+export const INSTITUTION_ENTRIES: readonly StarterEntry[] = [
+  // Global Organizations & Institutions
+  { collection: "organizations", name: "UNESCO", category: "International institutions", country: "FR", city: "Paris", url: "https://www.unesco.org/", summary: "The United Nations agency for education, science, culture and communication." },
+  { collection: "organizations", name: "World Health Organization", category: "International institutions", country: "CH", city: "Geneva", url: "https://www.who.int/", summary: "The United Nations agency that leads international work on public health." },
+  { collection: "organizations", name: "World Bank Group", category: "Development organizations", country: "US", city: "Washington, DC", url: "https://www.worldbank.org/", summary: "Five institutions providing finance, advice and research to developing countries." },
+  { collection: "organizations", name: "United Nations Development Programme", category: "Development organizations", country: "US", city: "New York", url: "https://www.undp.org/", summary: "The UN's development network, working on poverty, governance and climate in about 170 countries and territories." },
+  { collection: "organizations", name: "Asian Development Bank", category: "Development organizations", country: "PH", city: "Manila", url: "https://www.adb.org/", summary: "A multilateral development bank financing projects across Asia and the Pacific." },
+  { collection: "organizations", name: "African Union Commission", category: "International institutions", country: "ET", city: "Addis Ababa", url: "https://au.int/", summary: "The secretariat of the African Union, the continental body of 55 member states." },
+  { collection: "organizations", name: "University of Oxford", category: "Universities", country: "GB", city: "Oxford", url: "https://www.ox.ac.uk/", summary: "A collegiate research university and the oldest university in the English-speaking world." },
+  { collection: "organizations", name: "University of Cape Town", category: "Universities", country: "ZA", city: "Cape Town", url: "https://uct.ac.za/", summary: "A public research university in South Africa." },
+  { collection: "organizations", name: "National University of Singapore", category: "Universities", country: "SG", city: "Singapore", url: "https://nus.edu.sg/", summary: "Singapore's flagship public research university." },
+  { collection: "organizations", name: "Max Planck Society", category: "Research institutes", country: "DE", city: "Munich", url: "https://www.mpg.de/en", summary: "A German research organisation running more than 80 institutes in the sciences and humanities." },
+  { collection: "organizations", name: "Bill & Melinda Gates Foundation", category: "Foundations", country: "US", city: "Seattle", url: "https://www.gatesfoundation.org/", summary: "A private foundation funding work in global health, development and education." },
+  { collection: "organizations", name: "European Commission", category: "Government agencies", country: "BE", city: "Brussels", url: "https://commission.europa.eu/", summary: "The executive body of the European Union, which also runs major research and education programmes." },
+
+  { collection: "organizations", name: "CARE International", category: "NGOs", country: "CH", city: "Geneva", url: "https://www.care-international.org/", summary: "A confederation of humanitarian and development organisations working to end poverty." },
+  { collection: "organizations", name: "International Crisis Group", category: "Think tanks", country: "BE", city: "Brussels", url: "https://www.crisisgroup.org/", summary: "An independent organisation researching and advising on how to prevent and resolve deadly conflict." },
+
+  // Professional Associations & Membership
+  { collection: "associations", name: "IEEE", category: "Professional networks", country: "US", url: "https://www.ieee.org/", summary: "A professional association for electrical, electronics and computing engineering." },
+  { collection: "associations", name: "Association for Computing Machinery", category: "Academic societies", country: "US", city: "New York", url: "https://www.acm.org/", summary: "A society for computing educators, researchers and professionals." },
+  { collection: "associations", name: "American Chemical Society", category: "Academic societies", country: "US", city: "Washington, DC", url: "https://www.acs.org/", summary: "A scientific society for chemistry and related fields." },
+  { collection: "associations", name: "Royal Society of Chemistry", category: "Academic societies", country: "GB", city: "London", url: "https://www.rsc.org/", summary: "A professional body for chemical scientists." },
+  { collection: "associations", name: "International Science Council", category: "International associations", country: "FR", city: "Paris", url: "https://council.science/", summary: "A global body bringing together scientific unions, academies and research councils." },
+  { collection: "associations", name: "International Federation of Library Associations and Institutions (IFLA)", category: "International associations", country: "NL", city: "The Hague", url: "https://www.ifla.org/", summary: "The international body representing library and information services." },
+  { collection: "associations", name: "Project Management Institute", category: "Professional networks", country: "US", url: "https://www.pmi.org/", summary: "A membership association and certification body for project management." },
+  { collection: "associations", name: "CFA Institute", category: "Professional networks", country: "US", url: "https://www.cfainstitute.org/", summary: "A global association of investment professionals that awards the CFA charter." },
+  { collection: "associations", name: "International Bar Association", category: "Industry bodies", country: "GB", city: "London", url: "https://www.ibanet.org/", summary: "An organisation of legal practitioners, bar associations and law societies." },
+  { collection: "associations", name: "World Medical Association", category: "International associations", country: "FR", url: "https://www.wma.net/", summary: "An international confederation of national medical associations." },
+  { collection: "associations", name: "American Economic Association", category: "Academic societies", country: "US", url: "https://www.aeaweb.org/", summary: "A learned society for economists." },
+  { collection: "associations", name: "Society for Neuroscience", category: "Specialist communities", country: "US", city: "Washington, DC", url: "https://www.sfn.org/", summary: "A membership organisation for scientists and doctors who study the brain and nervous system." },
+
+  // Think Tanks & Policy Institutes
+  { collection: "think-tanks", name: "Brookings Institution", category: "Public policy organizations", country: "US", city: "Washington, DC", url: "https://www.brookings.edu/", summary: "A non-partisan public policy research organisation." },
+  { collection: "think-tanks", name: "Chatham House", category: "Geopolitical research groups", country: "GB", city: "London", url: "https://www.chathamhouse.org/", summary: "An independent policy institute on international affairs." },
+  { collection: "think-tanks", name: "Carnegie Endowment for International Peace", category: "Geopolitical research groups", country: "US", city: "Washington, DC", url: "https://carnegieendowment.org/", summary: "A global network of policy research centres on international affairs." },
+  { collection: "think-tanks", name: "RAND", category: "Independent research institutions", country: "US", city: "Santa Monica", url: "https://www.rand.org/", summary: "A research organisation working on public policy across many fields." },
+  { collection: "think-tanks", name: "Bruegel", category: "Economic institutes", country: "BE", city: "Brussels", url: "https://www.bruegel.org/", summary: "A European think tank specialising in economics." },
+  { collection: "think-tanks", name: "Peterson Institute for International Economics", category: "Economic institutes", country: "US", city: "Washington, DC", url: "https://www.piie.com/", summary: "An independent research institution on international economic policy." },
+  { collection: "think-tanks", name: "International Institute for Strategic Studies", category: "Geopolitical research groups", country: "GB", city: "London", url: "https://www.iiss.org/", summary: "A research institute on international security and military affairs." },
+  { collection: "think-tanks", name: "Stockholm International Peace Research Institute (SIPRI)", category: "Independent research institutions", country: "SE", city: "Stockholm", url: "https://www.sipri.org/", summary: "An independent institute researching conflict, armaments, arms control and disarmament." },
+  { collection: "think-tanks", name: "ODI Global", category: "Policy research centers", country: "GB", city: "London", url: "https://odi.org/", summary: "An independent think tank on international development and humanitarian issues." },
+  { collection: "think-tanks", name: "Kiel Institute for the World Economy", category: "Economic institutes", country: "DE", city: "Kiel", url: "https://www.ifw-kiel.de/", summary: "An economic research institute focused on the global economy." },
+  { collection: "think-tanks", name: "Observer Research Foundation", category: "Policy research centers", country: "IN", city: "New Delhi", url: "https://www.orfonline.org/", summary: "An Indian think tank on foreign policy, security, economy and development." },
+  { collection: "think-tanks", name: "South African Institute of International Affairs", category: "Geopolitical research groups", country: "ZA", city: "Johannesburg", url: "https://saiia.org.za/", summary: "An independent think tank on international affairs in Africa." },
+
+  // NGOs, Foundations & Social Impact
+  { collection: "ngos-foundations", name: "Médecins Sans Frontières", category: "Humanitarian groups", country: "CH", city: "Geneva", url: "https://www.msf.org/", summary: "An international medical humanitarian organisation." },
+  { collection: "ngos-foundations", name: "International Committee of the Red Cross", category: "Humanitarian groups", country: "CH", city: "Geneva", url: "https://www.icrc.org/", summary: "A humanitarian organisation protecting people affected by armed conflict." },
+  { collection: "ngos-foundations", name: "Oxfam International", category: "Charitable organizations", country: "KE", city: "Nairobi", url: "https://www.oxfam.org/", summary: "A confederation of organisations working against poverty and inequality." },
+  { collection: "ngos-foundations", name: "Save the Children International", category: "Charitable organizations", country: "GB", city: "London", url: "https://www.savethechildren.net/", summary: "An organisation working for children's rights, health and education." },
+  { collection: "ngos-foundations", name: "BRAC", category: "Community organizations", country: "BD", city: "Dhaka", url: "https://www.brac.net/", summary: "A development organisation working on poverty, education and health, founded in Bangladesh." },
+  { collection: "ngos-foundations", name: "Amnesty International", category: "Charitable organizations", country: "GB", city: "London", url: "https://www.amnesty.org/", summary: "A global movement campaigning for human rights." },
+  { collection: "ngos-foundations", name: "Wellcome", category: "Foundations", country: "GB", city: "London", url: "https://wellcome.org/", summary: "A charitable foundation funding health research." },
+  { collection: "ngos-foundations", name: "Ford Foundation", category: "Foundations", country: "US", city: "New York", url: "https://www.fordfoundation.org/", summary: "A private foundation working on social justice and inequality." },
+  { collection: "ngos-foundations", name: "Mastercard Foundation", category: "Foundations", country: "CA", city: "Toronto", url: "https://mastercardfdn.org/", summary: "A foundation focused on education and employment for young people in Africa." },
+  { collection: "ngos-foundations", name: "Ashoka", category: "Social enterprises", country: "US", url: "https://www.ashoka.org/", summary: "A network supporting social entrepreneurs worldwide." },
+  { collection: "ngos-foundations", name: "International Rescue Committee", category: "Humanitarian groups", country: "US", city: "New York", url: "https://www.rescue.org/", summary: "A humanitarian organisation responding to crises and helping people rebuild their lives." },
+
+  // Research Centers & Laboratories
+  { collection: "research-centers", name: "MIT Computer Science and Artificial Intelligence Laboratory (CSAIL)", category: "University laboratories", country: "US", city: "Cambridge, MA", url: "https://www.csail.mit.edu/", summary: "MIT's largest research laboratory, covering computing and artificial intelligence." },
+  { collection: "research-centers", name: "Broad Institute of MIT and Harvard", category: "Independent research centers", country: "US", city: "Cambridge, MA", url: "https://www.broadinstitute.org/", summary: "A biomedical and genomic research centre." },
+  { collection: "research-centers", name: "Francis Crick Institute", category: "Independent research centers", country: "GB", city: "London", url: "https://www.crick.ac.uk/", summary: "A biomedical research institute." },
+  { collection: "research-centers", name: "European Molecular Biology Laboratory (EMBL)", category: "Scientific facilities", country: "DE", city: "Heidelberg", url: "https://www.embl.org/", summary: "Europe's intergovernmental laboratory for the life sciences, with sites in several countries." },
+  { collection: "research-centers", name: "Institut Pasteur", category: "Specialized research institutes", country: "FR", city: "Paris", url: "https://www.pasteur.fr/en", summary: "A research foundation for biology, medicine and infectious diseases." },
+  { collection: "research-centers", name: "RIKEN", category: "Scientific facilities", country: "JP", city: "Wako", url: "https://www.riken.jp/en/", summary: "Japan's largest comprehensive research institution." },
+  { collection: "research-centers", name: "Weizmann Institute of Science", category: "Specialized research institutes", country: "IL", city: "Rehovot", url: "https://www.weizmann.ac.il/", summary: "A research institute for the natural and exact sciences." },
+  { collection: "research-centers", name: "Cold Spring Harbor Laboratory", category: "Independent research centers", country: "US", city: "Cold Spring Harbor, NY", url: "https://www.cshl.edu/", summary: "A research and education institution in biology." },
+  { collection: "research-centers", name: "Lawrence Berkeley National Laboratory", category: "Scientific facilities", country: "US", city: "Berkeley, CA", url: "https://www.lbl.gov/", summary: "A US Department of Energy national laboratory for multidisciplinary science." },
+  { collection: "research-centers", name: "Abdus Salam International Centre for Theoretical Physics (ICTP)", category: "Scientific facilities", country: "IT", city: "Trieste", url: "https://www.ictp.it/", summary: "A centre for physics and mathematics research and training, with a focus on scientists from developing countries." },
+  { collection: "research-centers", name: "Allen Institute", category: "Independent research centers", country: "US", city: "Seattle", url: "https://alleninstitute.org/", summary: "A research institute in bioscience, including brain and cell science." },
+];

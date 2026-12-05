@@ -38,7 +38,8 @@
     "sectionAbout": "About",
     "sectionGovernance": "Governance",
     "sectionLegal": "Legal",
-    "knowledgeDirectory": "Knowledge Directory"
+    "knowledgeDirectory": "Knowledge Directory",
+    "globalDirectories": "Global Directories"
   },
   "header": {
     "brandName": "ELEVENTH PRESS",

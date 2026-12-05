@@ -14,6 +14,8 @@ import { authorPath } from "@/lib/author-path";
 import { parseAuthors } from "@/lib/article";
 import { isSeedArticleTitle } from "@/lib/seed-content";
 import { DIRECTORY_AREAS } from "@/lib/knowledge-directory";
+import { DIRECTORY_COLLECTIONS } from "@/lib/directories/collections";
+import { DIRECTORY_ENTRIES } from "@/lib/directories/entries";
 
 // Next.js treats sitemap.ts as a static metadata route by default and
 // tries to prerender it at build time — this environment (like the rest of
@@ -108,6 +110,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // The Open International Knowledge Directory, its 15 area views and every live listing.
     { url: `${base}/directory`, lastModified: listings[0]?.updatedAt ?? new Date(), changeFrequency: "daily" as const, priority: 0.8 },
     { url: `${base}/directory/sources`, changeFrequency: "monthly" as const, priority: 0.4 },
+    { url: `${base}/directories`, changeFrequency: "weekly" as const, priority: 0.7 },
+    { url: `${base}/directories/sources`, changeFrequency: "monthly" as const, priority: 0.4 },
+    ...DIRECTORY_COLLECTIONS.map((c) => ({ url: `${base}/directories/${c.key}`, changeFrequency: "weekly" as const, priority: 0.6 })),
+    ...DIRECTORY_ENTRIES.map((e) => ({ url: `${base}/directories/${e.collection}/${e.slug}`, changeFrequency: "monthly" as const, priority: 0.5 })),
     ...DIRECTORY_AREAS.map((a) => ({ url: `${base}/directory?area=${a.key}`, changeFrequency: "daily" as const, priority: 0.6 })),
     ...listings.map((l) => ({ url: `${base}/directory/${l.slug}`, lastModified: l.updatedAt, changeFrequency: "weekly" as const, priority: 0.6 })),
     ...OFFICIAL_FORMS.map((f) => ({

@@ -497,6 +497,18 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
         <p className="mt-3 text-[11px] text-muted-foreground">Cover photos from <a href="https://unsplash.com/?utm_source=knowledge_directory&utm_medium=referral" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">Unsplash</a>.</p>
       </section>
 
+      {/* ── Global Directories ───────────────────────────────────────────── */}
+      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+        <a href="/directories" data-testid="kd-global-directories" className="group flex flex-col gap-3 rounded-2xl border border-border/70 bg-gradient-to-r from-[var(--royal-50)] to-transparent p-5 transition hover:border-[var(--royal-300)]/70 sm:flex-row sm:items-center sm:justify-between">
+          <span>
+            <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-600)] dark:text-[var(--gold-300)]">New</span>
+            <span className="mt-1 block font-display text-xl font-semibold">Global Directories: organisations, research resources and business partners</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Sixteen directories, from think tanks and labs to repositories, datasets, accelerators and AI tools.</span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary">Explore <ArrowRight className="size-4 transition group-hover:translate-x-0.5" aria-hidden /></span>
+        </a>
+      </section>
+
       {/* ── Results ──────────────────────────────────────────────────────── */}
       <section ref={resultsRef} id="results" className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-14 sm:px-6" aria-labelledby="kd-results">
         <div className="lg:grid lg:grid-cols-[230px_1fr] lg:gap-8">

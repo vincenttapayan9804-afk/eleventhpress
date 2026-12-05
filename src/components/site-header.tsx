@@ -75,6 +75,7 @@ export function SiteHeader() {
       items: [
         { label: t("resources"), view: "resources" },
         { label: t("knowledgeDirectory"), view: "resources", href: "/directory" },
+        { label: t("globalDirectories"), view: "resources", href: "/directories" },
       ],
       active: view === "resources" || view === "resourcePage",
     },
