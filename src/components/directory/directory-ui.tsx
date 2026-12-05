@@ -14,7 +14,7 @@ export const AREA_ICON: Record<string, LucideIcon> = {
 
 export const VERIFICATION_HELP: Record<Verification, string> = {
   VERIFIED: "A person checked every key fact against the organiser's own page and recorded the evidence. Re-checked at least every 30 days.",
-  SOURCE_LISTED: "Taken from the organiser's official page or a trusted public source and reviewed by a person. Always confirm details on the official site.",
+  SOURCE_LISTED: "Taken from the organiser's own pages and checked before listing. Always confirm details on the official site before you apply.",
   COMMUNITY: "Suggested by a member of the public and given a basic review. Treat with extra care and confirm everything on the official site.",
 };
 
@@ -74,7 +74,7 @@ export function Countdown({ closesAt, rolling, status, compact, tz = null, start
   const days = useDaysLeft(closesAt, rolling, tz);
   if (status === "SUSPENDED") return <span className="text-xs font-medium text-amber-700 dark:text-amber-300">Suspended</span>;
   if (status === "UPCOMING") return <span className="text-xs font-medium text-sky-700 dark:text-sky-300">Opens soon</span>;
-  if (rolling) return <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300">Rolling deadline</span>;
+  if (rolling) return <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300">Open any time</span>;
   if (!closesAt && startsAt) {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/10 px-2 py-0.5 text-xs font-semibold text-sky-700 dark:text-sky-300">
@@ -82,7 +82,7 @@ export function Countdown({ closesAt, rolling, status, compact, tz = null, start
       </span>
     );
   }
-  if (!closesAt) return <span className="text-xs text-muted-foreground">No deadline listed</span>;
+  if (!closesAt) return <span className="text-xs text-muted-foreground">Dates on official site</span>;
   if (days === null) return <span className="text-xs text-muted-foreground">&nbsp;</span>;
   if (days < 0 || status === "CLOSED") return <span className="text-xs font-medium text-muted-foreground">Closed</span>;
   const urgent = days <= 7;

@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { ensureCatalogue } from "@/lib/knowledge-directory-server";
 import { directoryRss } from "@/lib/knowledge-directory";
 import { getCurrentTenant } from "@/lib/tenant";
 import { resourceBrandFor } from "@/lib/resources/tenant-brand-server";
@@ -7,6 +8,7 @@ export const dynamic = "force-dynamic";
 
 /** GET /directory/feed.xml — the 50 newest published listings as RSS. */
 export async function GET() {
+  await ensureCatalogue();
   const brand = await resourceBrandFor(await getCurrentTenant().catch(() => null));
   const rows = await db.opportunity.findMany({
     where: { publishState: "PUBLISHED" },

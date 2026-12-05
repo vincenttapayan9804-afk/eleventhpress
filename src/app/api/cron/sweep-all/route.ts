@@ -22,6 +22,7 @@ import { sweepExpiredRoles } from "@/lib/role-expiry";
 import { reencryptStoredTokens } from "@/lib/field-key-rotation";
 import { deliverPending } from "@/lib/webhooks";
 import { retryFailedSocialPosts } from "@/lib/social-posting";
+import { checkListingLinks, syncCatalogue } from "@/lib/knowledge-directory-server";
 
 /**
  * GET /api/cron/sweep-all
@@ -78,6 +79,12 @@ const SWEEPS = [
   // Not a stuck-job sweep: after the field key is changed, seals stored account
   // tokens again with the new key so nobody has to reconnect.
   { name: "fieldKeyReencrypt", run: () => reencryptStoredTokens() },
+  // Not a stuck-job sweep: publishes the Knowledge Directory's curated
+  // catalogue, then suspends any live listing whose official page is gone.
+  {
+    name: "knowledgeDirectory",
+    run: async () => ({ catalogue: await syncCatalogue(), links: await checkListingLinks({ budgetMs: 90_000 }) }),
+  },
   // Daily notification digest for people who chose one email a day.
   // Review invitation nudges, due-soon and overdue reminders, then the
   // daily notification digest — in that order, so a daily-summary user gets

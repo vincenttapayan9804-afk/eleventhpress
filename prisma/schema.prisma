@@ -3362,7 +3362,7 @@ model DirectorySource {
   name        String
   homepage    String
   feedUrl     String?
-  kind        String        @default("MANUAL") // MANUAL | RSS | ATOM | ICAL | JSON | OAI_PMH
+  kind        String        @default("MANUAL") // MANUAL | CATALOGUE | RSS | ATOM | ICAL | JSON | OAI_PMH
   termsNote   String? // what the source's terms allow
   active      Boolean       @default(false)
   lastRunAt   DateTime?

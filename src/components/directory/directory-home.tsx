@@ -252,7 +252,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
             <span className="bg-gradient-to-r from-[var(--gold-200)] via-[var(--gold-300)] to-[var(--gold-400)] bg-clip-text text-transparent">learn, research and grow</span>.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
-            Scholarships, free learning, research funding and events from organisers around the world. Free to search, checked by people, and never paid placement.
+            Scholarships, free learning, research funding and events from organisers around the world. Free to search, checked against official sources, and never paid placement.
           </p>
 
           <form
@@ -329,7 +329,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-600)] dark:text-[var(--gold-300)]">Explore</p>
             <h2 id="kd-areas" className="mt-1 font-display text-3xl tracking-tight">Fifteen areas, one place</h2>
           </div>
-          <p className="max-w-md text-sm text-muted-foreground">Checked listings start in Scholarships, Free learning, Research grants and Events. The other areas fill as each listing is checked.</p>
+          <p className="max-w-md text-sm text-muted-foreground">Every area has listings from reputable organisers, and more are added as each one is checked.</p>
         </div>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {DIRECTORY_AREAS.map((a) => {
@@ -439,7 +439,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
                   ) : (
                     <>
                       <p className="mt-3 font-display text-xl">The first checked listings are on their way</p>
-                      <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">Every listing is checked by a person against the organiser&apos;s own page before it appears here. Know a good opportunity? Suggest it.</p>
+                      <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">Every listing is checked against the organiser&apos;s own page before it appears here. Know a good opportunity? Suggest it.</p>
                       <SuggestDialog trigger={<Button className="mt-5 gap-2"><Plus className="size-4" /> Suggest an opportunity</Button>} />
                     </>
                   )}

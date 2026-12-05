@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
 const DESCRIPTION =
-  "Scholarships, free courses, research funding and events from organisers worldwide. Free to search, checked by people, never paid placement.";
+  "Scholarships, free courses, research funding and events from organisers worldwide. Free to search, checked against official sources, never paid placement.";
 
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
   const q = parseDirectoryQuery(await searchParams);

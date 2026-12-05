@@ -4,8 +4,9 @@
  */
 import type { Opportunity, Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
+import { CATALOGUE, CATALOGUE_CHECKED_ON, CATALOGUE_UPDATED, catalogueRecord, sameAsCatalogue } from "@/lib/knowledge-directory-catalogue";
 import {
-  AREA_KEYS, PAGE_SIZE, RECHECK_DAYS, completeness, daysLeft, missingFields, needsRecheck, opportunityStatus, slugify,
+  AREA_KEYS, PAGE_SIZE, RECHECK_DAYS, completeness, daysLeft, missingFields, needsRecheck, opportunityFingerprint, opportunityStatus, slugify,
   type DirectoryQuery, type OpportunityStatus,
 } from "@/lib/knowledge-directory";
 
@@ -126,6 +127,7 @@ export function toAdmin(o: Opportunity, now: Date = new Date()) {
 export type AdminOpportunity = ReturnType<typeof toAdmin>;
 
 export async function searchOpportunities(q: DirectoryQuery, now: Date = new Date()) {
+  await ensureCatalogue();
   const where = directoryWhere(q, now);
   const orderBy: Prisma.OpportunityOrderByWithRelationInput[] =
     q.sort === "newest"
@@ -142,6 +144,7 @@ export async function searchOpportunities(q: DirectoryQuery, now: Date = new Dat
 
 /** Open listings per area (main area only) and overall figures for the landing page. */
 export async function directoryStats(now: Date = new Date()) {
+  await ensureCatalogue();
   const open = statusWhere("open", now);
   const soon = new Date(now.getTime() + 14 * 86_400_000);
   const [byArea, openCount, verified, closingSoon, countries] = await Promise.all([
@@ -159,6 +162,7 @@ export async function directoryStats(now: Date = new Date()) {
 }
 
 export async function getVisibleBySlug(slug: string) {
+  await ensureCatalogue();
   return db.opportunity.findFirst({ where: { slug, ...VISIBLE } });
 }
 
@@ -184,8 +188,165 @@ export async function uniqueSlug(title: string, exceptId?: string): Promise<stri
 }
 
 /** One audit-log row per checker action. Never stores a submitter's email. */
-export async function auditDirectory(userId: string, action: string, entityId: string, metadata: Record<string, unknown>) {
+export async function auditDirectory(userId: string | null, action: string, entityId: string, metadata: Record<string, unknown>) {
   await db.auditLog.create({
     data: { userId, action, entityType: "KNOWLEDGE_DIRECTORY", entityId, metadata: JSON.stringify(metadata) },
   });
+}
+
+// ── Curated catalogue: automatic listing ────────────────────────────────────
+
+const CATALOGUE_SOURCE = "Curated catalogue";
+const LIVE_STATES_HUMAN_DECIDED = ["SUSPENDED", "REJECTED", "ARCHIVED"];
+const AUTO_SUSPEND_PREFIX = "Suspended automatically";
+
+async function catalogueSource() {
+  const found = await db.directorySource.findFirst({ where: { name: CATALOGUE_SOURCE, kind: "CATALOGUE" } });
+  if (found) return found;
+  return db.directorySource.create({
+    data: {
+      name: CATALOGUE_SOURCE,
+      homepage: "/directory",
+      kind: "CATALOGUE",
+      active: true,
+      termsNote: "Facts taken from organisers' official pages; summaries in our own words.",
+    },
+  });
+}
+
+/**
+ * Publishes the curated catalogue as Source-listed listings. Safe to run any
+ * number of times. A person's decision always wins: listings a checker has
+ * edited, verified, suspended, rejected or archived are left alone.
+ */
+export async function syncCatalogue(now: Date = new Date()) {
+  const src = await catalogueSource();
+  const checkedOn = new Date(`${CATALOGUE_CHECKED_ON}T12:00:00Z`);
+  const keys = CATALOGUE.map((e) => e.key);
+  const existing = await db.opportunity.findMany({ where: { starterKey: { in: keys } } });
+  const byKey = new Map(existing.map((r) => [r.starterKey, r]));
+  const out = { added: 0, updated: 0, unchanged: 0, skipped: 0, archived: 0 };
+
+  for (const entry of CATALOGUE) {
+    const rec = catalogueRecord(entry);
+    const fingerprint = opportunityFingerprint(rec.title, rec.organiserName, rec.closesAt, rec.rolling);
+    const note = `Listed automatically from the curated catalogue. Facts checked on the organiser's pages on ${CATALOGUE_CHECKED_ON}.`;
+    const row = byKey.get(entry.key);
+    if (!row) {
+      const created = await db.opportunity.create({
+        data: {
+          ...rec, slug: await uniqueSlug(rec.title), starterKey: entry.key, fingerprint, sourceId: src.id,
+          publishState: "PUBLISHED", verification: "SOURCE_LISTED", lastVerifiedAt: checkedOn, checkNote: note,
+        },
+      });
+      await auditDirectory(null, "DIRECTORY_AUTO_PUBLISH", created.id, { title: created.title, source: CATALOGUE_SOURCE });
+      out.added++;
+      continue;
+    }
+    const untouchedStarter = row.publishState === "DRAFT" && !row.sourceId && !row.verifiedById;
+    const ours = row.sourceId === src.id;
+    // A link-check suspension is lifted once the catalogue has a new official link.
+    const autoSuspendedAndFixed = ours && row.publishState === "SUSPENDED" && (row.checkNote ?? "").startsWith(AUTO_SUSPEND_PREFIX) && row.officialUrl !== rec.officialUrl;
+    const editedByChecker = ours && src.lastOkAt !== null && row.updatedAt > src.lastOkAt;
+    if (!(untouchedStarter || ours) || row.verification === "VERIFIED" || editedByChecker ||
+        (LIVE_STATES_HUMAN_DECIDED.includes(row.publishState) && !autoSuspendedAndFixed)) {
+      out.skipped++;
+      continue;
+    }
+    if (row.publishState === "PUBLISHED" && sameAsCatalogue(row as unknown as Record<string, unknown>, rec)) {
+      out.unchanged++;
+      continue;
+    }
+    await db.opportunity.update({
+      where: { id: row.id },
+      data: { ...rec, fingerprint, sourceId: src.id, publishState: "PUBLISHED", verification: "SOURCE_LISTED", lastVerifiedAt: checkedOn, checkNote: note },
+    });
+    await auditDirectory(null, row.publishState === "PUBLISHED" ? "DIRECTORY_AUTO_UPDATE" : "DIRECTORY_AUTO_PUBLISH", row.id, { title: rec.title, source: CATALOGUE_SOURCE });
+    out.updated++;
+  }
+
+  // Entries taken out of the catalogue leave the site (the record stays for the audit trail).
+  const removed = await db.opportunity.findMany({
+    where: { sourceId: src.id, publishState: "PUBLISHED", starterKey: { notIn: keys } },
+    select: { id: true, title: true, updatedAt: true },
+  });
+  for (const r of removed) {
+    if (src.lastOkAt && r.updatedAt > src.lastOkAt) continue;
+    await db.opportunity.update({ where: { id: r.id }, data: { publishState: "ARCHIVED" } });
+    await auditDirectory(null, "DIRECTORY_AUTO_ARCHIVE", r.id, { title: r.title, reason: "Removed from the curated catalogue" });
+    out.archived++;
+  }
+
+  await db.directorySource.update({
+    where: { id: src.id },
+    data: { lastRunAt: now, lastOkAt: new Date(), lastError: null, itemsFound: CATALOGUE.length },
+  });
+  return out;
+}
+
+let ensured = false;
+let ensuring: Promise<void> | null = null;
+/**
+ * Called by the public directory pages. Runs the catalogue sync once after a
+ * catalogue update (or on a fresh database), so new listings appear without
+ * waiting for the nightly job. Never throws: a failed sync must not break a page.
+ */
+export async function ensureCatalogue(): Promise<void> {
+  if (ensured) return;
+  ensuring ??= (async () => {
+    try {
+      const src = await db.directorySource.findFirst({ where: { name: CATALOGUE_SOURCE, kind: "CATALOGUE" }, select: { lastOkAt: true } });
+      if (!src?.lastOkAt || src.lastOkAt < new Date(CATALOGUE_UPDATED)) await syncCatalogue();
+      ensured = true;
+    } catch (e) {
+      console.error("[knowledge-directory] catalogue sync failed", e);
+    } finally {
+      ensuring = null;
+    }
+  })();
+  await ensuring;
+}
+
+/** Is this HTTP status proof the page is gone? Only 404 and 410: sites often block robots with 403 or 429. */
+export function isDeadLink(status: number): boolean {
+  return status === 404 || status === 410;
+}
+
+/**
+ * Nightly link check. Opens each live listing's official link; when the
+ * organiser's page is clearly gone (404 or 410), the listing is suspended
+ * with a public notice until someone checks it. Timeouts, network errors and
+ * "access denied" answers are ignored, because they don't prove anything.
+ */
+export async function checkListingLinks({ budgetMs = 60_000, timeoutMs = 10_000 }: { budgetMs?: number; timeoutMs?: number } = {}) {
+  const started = Date.now();
+  const rows = await db.opportunity.findMany({ where: { publishState: "PUBLISHED" }, select: { id: true, title: true, officialUrl: true }, orderBy: { updatedAt: "asc" } });
+  const out = { checked: 0, suspended: 0, inconclusive: 0 };
+  for (const r of rows) {
+    if (Date.now() - started > budgetMs) break;
+    let status = 0;
+    try {
+      const res = await fetch(r.officialUrl, {
+        method: "GET",
+        redirect: "follow",
+        signal: AbortSignal.timeout(timeoutMs),
+        headers: { "user-agent": "Mozilla/5.0 (compatible; DirectoryLinkCheck/1.0)", accept: "text/html,*/*" },
+      });
+      status = res.status;
+      await res.body?.cancel().catch(() => {});
+    } catch {
+      out.inconclusive++;
+      continue;
+    }
+    out.checked++;
+    if (!isDeadLink(status)) continue;
+    const today = new Date().toISOString().slice(0, 10);
+    await db.opportunity.update({
+      where: { id: r.id },
+      data: { publishState: "SUSPENDED", checkNote: `${AUTO_SUSPEND_PREFIX}: the official page returned ${status} on ${today}. Find the new page, update the link and publish again.` },
+    });
+    await auditDirectory(null, "DIRECTORY_AUTO_SUSPEND", r.id, { title: r.title, status, url: r.officialUrl });
+    out.suspended++;
+  }
+  return out;
 }
