@@ -107,6 +107,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     // The Open International Knowledge Directory, its 15 area views and every live listing.
     { url: `${base}/directory`, lastModified: listings[0]?.updatedAt ?? new Date(), changeFrequency: "daily" as const, priority: 0.8 },
+    { url: `${base}/directory/sources`, changeFrequency: "monthly" as const, priority: 0.4 },
     ...DIRECTORY_AREAS.map((a) => ({ url: `${base}/directory?area=${a.key}`, changeFrequency: "daily" as const, priority: 0.6 })),
     ...listings.map((l) => ({ url: `${base}/directory/${l.slug}`, lastModified: l.updatedAt, changeFrequency: "weekly" as const, priority: 0.6 })),
     ...OFFICIAL_FORMS.map((f) => ({
