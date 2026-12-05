@@ -1276,8 +1276,8 @@ body[data-tenant-font="system"] {
 .oe-cover--panel .oe-cover-logo { font-weight: 900; color: oklch(0.18 0.03 280); }
 .oe-cover--panel .oe-cover-logo i { font-weight: 300; }
 .oe-cover--panel .oe-cover-title { top: 43cqw; font-size: 15cqw; font-weight: 700; line-height: 0.9; color: oklch(0.99 0.003 295); text-shadow: 0 0.4cqw 2cqw rgb(0 30 50 / 0.35); }
-.oe-cover--panel .oe-cover-panel { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: oklch(0.18 0.03 280); padding: 5cqw 6cqw; display: grid; grid-template-columns: 1fr 1fr; gap: 0 5cqw; align-content: start; }
-.oe-cover--panel .oe-cover-row { border-top: 0.25cqw solid rgb(255 255 255 / 0.25); padding: 1.6cqw 0; font-size: 2.9cqw; display: flex; gap: 2cqw; }
+.oe-cover--panel .oe-cover-panel { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: oklch(0.18 0.03 280); padding: 5cqw 6cqw; display: grid; grid-template-columns: 1fr 1fr; gap: 0 5cqw; grid-template-rows: repeat(3, 1fr); align-content: stretch; padding: 4cqw 6cqw 5cqw; }
+.oe-cover--panel .oe-cover-row { border-top: 0.25cqw solid rgb(255 255 255 / 0.25); padding: 0; font-size: 3.8cqw; display: flex; align-items: center; gap: 2cqw; }
 .oe-cover--panel .oe-cover-row span { font-family: var(--font-mono); color: oklch(0.8 0.13 85); }
 
 .oe-serif { font-family: var(--oe-serif); }
