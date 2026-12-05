@@ -171,7 +171,7 @@ type Opt = { value: string; label: string };
  * browser flip the list upward near the bottom of the screen). Long lists get
  * a search box; the trigger scrolls into view first so the list has room.
  */
-function SingleSelect({ id, value, onChange, options, placeholder, className = "", searchable, ariaLabel, triggerClassName }: {
+export function SingleSelect({ id, value, onChange, options, placeholder, className = "", searchable, ariaLabel, triggerClassName }: {
   id?: string; value: string; onChange: (v: string) => void; options: Opt[]; placeholder?: string; className?: string;
   searchable?: boolean; ariaLabel?: string; triggerClassName?: string;
 }) {

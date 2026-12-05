@@ -1,0 +1,332 @@
+/**
+ * Pure mappers from open registries to directory records (checked 2026-12-05).
+ *
+ * Every registry here publishes an official API for reuse:
+ *  - ROR: metadata CC0; locations come from GeoNames under CC BY 4.0.
+ *  - re3data: metadata CC0.
+ *  - DOAJ: journal metadata CC BY-SA 4.0, so it is credited and shared alike.
+ *  - OpenAlex: data CC0.
+ *
+ * Imported records are always "Source-listed". Summaries are written from
+ * the registry's facts in a fixed pattern, except re3data's descriptions,
+ * which are CC0 and quoted with credit. Premium fields are only filled with
+ * what the registry itself states.
+ */
+import { iso2FromIso3 } from "./iso3";
+
+export type RegistrySource = "ROR" | "RE3DATA" | "DOAJ" | "OPENALEX";
+
+export interface RecordDetails {
+  /** Premium fields, keyed by the collection's own premium labels. */
+  premium: Record<string, string>;
+  /** Other facts from the registry (established, acronym, identifiers). */
+  facts: Record<string, string>;
+}
+
+export interface ImportedRecord {
+  collection: string;
+  name: string;
+  category: string;
+  country: string;
+  city: string | null;
+  url: string;
+  summary: string;
+  source: RegistrySource;
+  sourceId: string;
+  sourceUrl: string;
+  licence: string;
+  details: RecordDetails;
+}
+
+export { SOURCE_LABEL } from "../source-labels";
+
+export const SOURCE_LICENCE: Record<RegistrySource, string> = {
+  ROR: "ROR metadata: CC0. Location data: GeoNames, CC BY 4.0.",
+  RE3DATA: "re3data metadata: CC0.",
+  DOAJ: "DOAJ journal metadata: CC BY-SA 4.0. Shared under the same licence.",
+  OPENALEX: "OpenAlex data: CC0.",
+};
+
+const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", hellip: "…" };
+
+/** Turns HTML character codes some registries leave in their text (&#039;, &amp;) into the characters themselves. */
+export function decodeEntities(s: string): string {
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
+    if (e[0] === "#") {
+      const n = e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : m;
+    }
+    return NAMED[e.toLowerCase()] ?? m;
+  });
+}
+
+const clean = (s: unknown): string => (typeof s === "string" ? decodeEntities(s).replace(/\s+/g, " ").trim() : "");
+
+/** re3data flags closed or moved repositories with a "<<<!!!<<<" notice at the start of the description. */
+export function isRetiredRepository(description: string): boolean {
+  return /[<>]{3}!!![<>]{3}|\bis (now )?closed\b|no longer (available|accessible|maintained|online)|has been (discontinued|retired|shut down)/i.test(description);
+}
+
+/** A usable website address: http(s) only, no spaces, at most 500 characters. */
+export function websiteOf(u: unknown): string | null {
+  const s = clean(u);
+  if (!s || s.length > 500) return null;
+  try {
+    const url = new URL(s);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Host without "www.", for spotting the same organisation in two sources. */
+export function hostKey(u: string): string {
+  try {
+    return new URL(u).hostname.toLowerCase().replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+function countryName(code: string): string {
+  if (code === "INTL") return "";
+  if (code === "EU") return "the European Union";
+  try {
+    return new Intl.DisplayNames(["en"], { type: "region" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+function place(city: string | null, country: string): string {
+  const c = countryName(country);
+  return [city, c].filter(Boolean).join(", ");
+}
+
+/** Cut text at a sentence end near `max` characters. */
+export function trimText(s: string, max = 320): string {
+  const t = clean(s);
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  return end > max * 0.5 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:]$/, "")}…`;
+}
+
+// ── ROR ─────────────────────────────────────────────────────────────────────
+
+/** ROR organisation types we import, and where each one goes. */
+export const ROR_JOBS = [
+  { key: "education", collection: "organizations", category: "Universities", noun: "A university or education organisation" },
+  { key: "government", collection: "organizations", category: "Government agencies", noun: "A government organisation" },
+  { key: "nonprofit", collection: "organizations", category: "NGOs", noun: "A non-profit organisation" },
+  { key: "funder", collection: "ngos-foundations", category: "Foundations", noun: "A research funder" },
+  { key: "facility", collection: "research-centers", category: "Scientific facilities", noun: "A research facility" },
+] as const;
+export type RorJob = (typeof ROR_JOBS)[number];
+
+interface RorName { value?: string; types?: string[]; lang?: string | null }
+interface RorOrg {
+  id?: string;
+  status?: string;
+  types?: string[];
+  established?: number | null;
+  names?: RorName[];
+  links?: { type?: string; value?: string }[];
+  locations?: { geonames_details?: { country_code?: string; name?: string } }[];
+  external_ids?: { type?: string; preferred?: string | null; all?: string[] }[];
+}
+
+export function mapRor(o: RorOrg, job: RorJob): ImportedRecord | null {
+  if (o.status !== "active" || !o.id) return null;
+  // Funders that are government bodies are agencies, not foundations.
+  if (job.key === "funder" && o.types?.includes("government")) return null;
+  const name = clean(o.names?.find((n) => n.types?.includes("ror_display"))?.value ?? o.names?.find((n) => n.types?.includes("label"))?.value);
+  const url = websiteOf(o.links?.find((l) => l.type === "website")?.value);
+  if (!name || !url) return null;
+  const geo = o.locations?.[0]?.geonames_details;
+  const country = /^[A-Z]{2}$/.test(geo?.country_code ?? "") ? geo!.country_code! : "INTL";
+  const city = clean(geo?.name) || null;
+  const acronym = clean(o.names?.find((n) => n.types?.includes("acronym"))?.value);
+  const where = place(city, country);
+  const facts: Record<string, string> = { "ROR ID": o.id };
+  if (o.established) facts.Established = String(o.established);
+  if (acronym) facts.Acronym = acronym;
+  const premium: Record<string, string> = {};
+  if (where) premium.Locations = where;
+  return {
+    collection: job.collection,
+    name,
+    category: job.category,
+    country,
+    city,
+    url,
+    summary: `${job.noun}${where ? ` based in ${where}` : ""}${o.established ? `, established in ${o.established}` : ""}.`,
+    source: "ROR",
+    sourceId: o.id.replace("https://ror.org/", ""),
+    sourceUrl: o.id,
+    licence: SOURCE_LICENCE.ROR,
+    details: { premium, facts },
+  };
+}
+
+// ── re3data ─────────────────────────────────────────────────────────────────
+
+const tag = (xml: string, name: string): string[] =>
+  [...xml.matchAll(new RegExp(`<r3d:${name}(?:\\s[^>]*)?>([\\s\\S]*?)</r3d:${name}>`, "g"))].map((m) => decodeXml(m[1]).trim()).filter(Boolean);
+
+function decodeXml(s: string): string {
+  return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+}
+
+/** All repository ids from re3data's list endpoint. */
+export function parseRe3List(xml: string): string[] {
+  return [...xml.matchAll(/<id>(r3d\d+)<\/id>/g)].map((m) => m[1]);
+}
+
+const RE3_CATEGORY: Record<string, string> = { institutional: "Institutional archives", disciplinary: "Research databases", other: "Scholarly collections" };
+const uniq = (a: string[]) => [...new Set(a)];
+
+/** The re3data id of a repository whose record says it has closed or moved, so a listed copy can be hidden. */
+export function retiredRe3Id(xml: string): string | null {
+  const id = tag(xml, "re3data.orgIdentifier")[0];
+  return id && isRetiredRepository(tag(xml, "description")[0] ?? "") ? id : null;
+}
+
+export function mapRe3(xml: string): ImportedRecord | null {
+  const id = tag(xml, "re3data.orgIdentifier")[0];
+  const name = clean(tag(xml, "repositoryName")[0]);
+  const url = websiteOf(tag(xml, "repositoryURL")[0]);
+  if (!id || !name || !url) return null;
+  const types = tag(xml, "type");
+  const category = RE3_CATEGORY[types[0] ?? ""] ?? "Scholarly collections";
+  const countries = uniq(tag(xml, "institutionCountry").map(iso2FromIso3));
+  const country = countries.length === 1 ? countries[0] : countries.find((c) => c !== "INTL") ?? "INTL";
+  const description = tag(xml, "description")[0] ?? "";
+  if (isRetiredRepository(description)) return null; // never list a repository that has closed
+  const subjects = uniq(tag(xml, "subject").map((s) => s.replace(/^\d+\s*/, "")).filter((s) => s.length > 2)).slice(0, 8);
+  const access = uniq(tag(xml, "dataAccessType"));
+  const upload = uniq(tag(xml, "dataUploadType"));
+  const pids = uniq(tag(xml, "pidSystem")).filter((p) => p.toLowerCase() !== "none");
+  const certs = uniq(tag(xml, "certificate"));
+  const size = clean(tag(xml, "size")[0]);
+  const premium: Record<string, string> = {};
+  if (subjects.length) premium.Disciplines = subjects.join(", ");
+  if (size) premium["Indexing or repository coverage"] = size;
+  if (upload.length) premium["Deposit requirements"] = `Data upload: ${upload.join(", ")}`;
+  if (access.length) premium["Access policies"] = `Data access: ${access.join(", ")}`;
+  if (pids.length) premium["Persistent identifiers"] = pids.join(", ");
+  const facts: Record<string, string> = { "re3data ID": id };
+  if (certs.length) facts.Certificates = certs.join(", ");
+  const start = tag(xml, "startDate")[0];
+  if (start && /^\d{4}/.test(start)) facts.Started = start.slice(0, 4);
+  return {
+    collection: "repositories",
+    name,
+    category,
+    country,
+    city: null,
+    url,
+    summary: description ? trimText(description) : `A research data repository${country !== "INTL" ? ` in ${countryName(country)}` : ""}, listed in re3data.`,
+    source: "RE3DATA",
+    sourceId: id,
+    sourceUrl: `https://www.re3data.org/repository/${id}`,
+    licence: SOURCE_LICENCE.RE3DATA,
+    details: { premium, facts },
+  };
+}
+
+// ── DOAJ ────────────────────────────────────────────────────────────────────
+
+/** DOAJ is searched one Library of Congress class at a time, because its search API does not allow deep paging. */
+export const DOAJ_SUBJECTS = ["A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "P", "Q", "R", "S", "T", "U", "V", "Z"] as const;
+
+interface DoajJournal {
+  id?: string;
+  bibjson?: {
+    title?: string;
+    eissn?: string;
+    pissn?: string;
+    ref?: { journal?: string };
+    publisher?: { name?: string; country?: string };
+    subject?: { term?: string }[];
+    keywords?: string[];
+    apc?: { has_apc?: boolean; max?: { price?: number; currency?: string }[] };
+    editorial?: { review_process?: string[] };
+    license?: { type?: string }[];
+    plagiarism?: { detection?: boolean };
+    oa_start?: number;
+    publication_time_weeks?: number;
+  };
+}
+
+export function mapDoaj(j: DoajJournal): ImportedRecord | null {
+  const b = j.bibjson;
+  const name = clean(b?.title);
+  const url = websiteOf(b?.ref?.journal);
+  if (!j.id || !b || !name || !url) return null;
+  const publisher = clean(b.publisher?.name);
+  const country = /^[A-Z]{2}$/.test(b.publisher?.country ?? "") ? b.publisher!.country! : "INTL";
+  const subjects = uniq((b.subject ?? []).map((s) => clean(s.term)).filter(Boolean)).slice(0, 4);
+  const premium: Record<string, string> = {};
+  const scope = subjects.length ? subjects.join(", ") : (b.keywords ?? []).slice(0, 5).join(", ");
+  if (scope) premium.Scope = scope;
+  if (publisher) premium.Publisher = publisher;
+  if (b.editorial?.review_process?.length) premium["Peer-review policy"] = b.editorial.review_process.join(", ");
+  if (typeof b.apc?.has_apc === "boolean") {
+    const max = b.apc.max?.[0];
+    premium.Fees = b.apc.has_apc ? `Article processing charge${max?.price ? `: up to ${max.price} ${max.currency ?? ""}`.trimEnd() : ""}` : "No article processing charge";
+  }
+  const policies: string[] = [];
+  if (b.license?.length) policies.push(`Licence: ${b.license.map((l) => l.type).filter(Boolean).join(", ")}`);
+  if (typeof b.plagiarism?.detection === "boolean") policies.push(b.plagiarism.detection ? "Plagiarism screening" : "No plagiarism screening stated");
+  if (policies.length) premium["Editorial policies"] = policies.join(". ");
+  premium["Indexing claims verified against authoritative registries"] = "Listed in DOAJ (read from the DOAJ registry itself)";
+  const facts: Record<string, string> = {};
+  if (b.eissn) facts["ISSN (online)"] = b.eissn;
+  if (b.pissn) facts["ISSN (print)"] = b.pissn;
+  if (b.oa_start) facts["Open access since"] = String(b.oa_start);
+  if (b.publication_time_weeks) facts["Weeks to publication (stated)"] = String(b.publication_time_weeks);
+  return {
+    collection: "journals-publishers",
+    name,
+    category: "Open-access journals",
+    country,
+    city: null,
+    url,
+    summary: `An open-access journal${publisher ? ` published by ${publisher}` : ""}${country !== "INTL" ? ` (${countryName(country)})` : ""}${subjects.length ? `, covering ${subjects.slice(0, 2).join(" and ").toLowerCase()}` : ""}.`,
+    source: "DOAJ",
+    sourceId: j.id,
+    sourceUrl: `https://doaj.org/toc/${b.eissn || b.pissn || j.id}`,
+    licence: SOURCE_LICENCE.DOAJ,
+    details: { premium, facts },
+  };
+}
+
+// ── OpenAlex ────────────────────────────────────────────────────────────────
+
+interface OpenAlexPublisher { id?: string; display_name?: string; homepage_url?: string | null; country_codes?: string[]; works_count?: number; hierarchy_level?: number }
+
+export function mapOpenAlexPublisher(p: OpenAlexPublisher): ImportedRecord | null {
+  const name = clean(p.display_name);
+  const url = websiteOf(p.homepage_url);
+  if (!p.id || !name || !url || (p.hierarchy_level ?? 0) !== 0) return null;
+  const codes = (p.country_codes ?? []).filter((c) => /^[A-Z]{2}$/.test(c));
+  const country = codes.length === 1 ? codes[0] : "INTL";
+  const n = p.works_count ?? 0;
+  const facts: Record<string, string> = { "OpenAlex ID": p.id.replace("https://openalex.org/", "") };
+  if (n) facts["Works indexed in OpenAlex"] = n.toLocaleString("en-GB");
+  return {
+    collection: "journals-publishers",
+    name,
+    category: "Academic publishers",
+    country,
+    city: null,
+    url,
+    summary: `An academic publisher${country !== "INTL" ? ` based in ${countryName(country)}` : ""}${n ? `, with ${n.toLocaleString("en-GB")} works indexed in OpenAlex` : ""}.`,
+    source: "OPENALEX",
+    sourceId: facts["OpenAlex ID"],
+    sourceUrl: p.id,
+    licence: SOURCE_LICENCE.OPENALEX,
+    details: { premium: { Publisher: name }, facts },
+  };
+}

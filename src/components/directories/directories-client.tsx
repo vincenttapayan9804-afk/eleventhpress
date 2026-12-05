@@ -1,12 +1,14 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
-import { Bookmark, BookmarkCheck, CheckCircle2, Check, Copy, Loader2, MapPin, Search, Send, Share2, X } from "lucide-react";
+import { Bookmark, BookmarkCheck, CheckCircle2, Check, Copy, Download, Loader2, MapPin, Send, Share2, Sparkles, X } from "lucide-react";
 import { apiFetch } from "@/lib/api-client";
-import { countryName, filterEntries, type DirectoryEntry } from "@/lib/directories/entries";
+import { countryName } from "@/lib/directories/country";
+import type { PublicRecord } from "@/lib/directories/types";
+import { SOURCE_SHORT } from "@/lib/directories/source-labels";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,7 +17,10 @@ import { SourceListedBadge } from "./directories-ui";
 
 // ── Saved list (kept on this device only; no account needed) ────────────────
 
-export interface SavedEntry { key: string; name: string; href: string; collection: string }
+export interface SavedEntry { key: string; name: string; href: string; collection: string; category?: string; country?: string; url?: string }
+
+/** The fields cards and buttons need: a curated or imported entry. */
+export type EntryLike = Pick<PublicRecord, "collection" | "slug" | "name" | "category" | "country" | "city" | "summary" | "url" | "source"> & { premium?: Record<string, string> };
 const KEY = "dirs-saved-v1";
 const listeners = new Set<() => void>();
 let cache: SavedEntry[] | null = null;
@@ -61,15 +66,15 @@ export function useSavedEntries() {
   };
 }
 
-export const entryKey = (e: Pick<DirectoryEntry, "collection" | "slug">) => `${e.collection}/${e.slug}`;
-export const entryHref = (e: Pick<DirectoryEntry, "collection" | "slug">) => `/directories/${e.collection}/${e.slug}`;
+export const entryKey = (e: Pick<EntryLike, "collection" | "slug">) => `${e.collection}/${e.slug}`;
+export const entryHref = (e: Pick<EntryLike, "collection" | "slug">) => `/directories/${e.collection}/${e.slug}`;
 
-export function SaveEntryButton({ e, variant = "icon" }: { e: DirectoryEntry; variant?: "icon" | "full" }) {
+export function SaveEntryButton({ e, variant = "icon" }: { e: EntryLike; variant?: "icon" | "full" }) {
   const saved = useSavedEntries();
   const key = entryKey(e);
   const on = saved.has(key);
   const Icon = on ? BookmarkCheck : Bookmark;
-  const toggle = () => saved.toggle({ key, name: e.name, href: entryHref(e), collection: e.collection });
+  const toggle = () => saved.toggle({ key, name: e.name, href: entryHref(e), collection: e.collection, category: e.category, country: e.country, url: e.url });
   const tone = on ? "border-[var(--gold-400)] bg-[var(--gold-400)]/15 text-[var(--gold-600)] dark:text-[var(--gold-300)]" : "border-border/70 text-muted-foreground hover:border-primary/40 hover:text-primary";
   if (variant === "full") {
     return (
@@ -91,129 +96,96 @@ export function SaveEntryButton({ e, variant = "icon" }: { e: DirectoryEntry; va
   );
 }
 
-export function SavedButton() {
+function csvCell(v: string): string {
+  const t = /^[=+\-@]/.test(v) ? `'${v}` : v; // never let a spreadsheet run a cell as a formula
+  return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+}
+
+/** The saved list as a sheet: open, remove, copy as text or download as CSV. Everything stays on this device. */
+export function SavedButton({ directoryNames = {} }: { directoryNames?: Record<string, string> }) {
   const saved = useSavedEntries();
+  const [copied, setCopied] = useState(false);
+  const abs = (href: string) => (typeof window === "undefined" ? href : new URL(href, window.location.origin).toString());
+  const copy = async () => {
+    const text = saved.items.map((i) => `${i.name}: ${abs(i.href)}`).join("\n");
+    try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { toast.error("Couldn't copy. Your browser blocked the clipboard."); }
+  };
+  const download = () => {
+    const rows = [["Name", "Directory", "Category", "Country", "Official website", "Directory page"], ...saved.items.map((i) => [i.name, directoryNames[i.collection] ?? i.collection, i.category ?? "", i.country ? countryName(i.country) : "", i.url ?? "", abs(i.href)])];
+    const blob = new Blob(["\ufeff" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "saved-directory-entries.csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
   return (
-    <Popover>
-      <PopoverTrigger asChild>
+    <Sheet>
+      <SheetTrigger asChild>
         <Button variant="outline" className="gap-2" data-testid="dirs-saved">
-          <BookmarkCheck className="size-4" aria-hidden /> Saved <span className="tabular-nums text-muted-foreground">{saved.items.length}</span>
+          <BookmarkCheck className="size-4" aria-hidden /> Saved
+          <span className="rounded-full bg-[var(--gold-400)]/20 px-1.5 text-xs tabular-nums text-[var(--gold-600)] dark:text-[var(--gold-300)]">{saved.items.length}</span>
         </Button>
-      </PopoverTrigger>
-      <PopoverContent side="bottom" align="end" avoidCollisions={false} className="w-80">
-        <p className="text-sm font-semibold">Saved on this device</p>
-        {saved.items.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">Tap the bookmark on any entry to keep it here. Nothing is sent to us.</p>
-        ) : (
-          <ul className="mt-2 max-h-72 space-y-1 overflow-y-auto">
-            {saved.items.map((i) => (
-              <li key={i.key} className="flex items-center justify-between gap-2 rounded-md px-2 py-1.5 hover:bg-muted">
-                <a href={i.href} className="min-w-0 truncate text-sm hover:underline">{i.name}</a>
-                <button type="button" onClick={() => saved.remove(i.key)} aria-label={`Remove ${i.name}`} className="rounded-md p-1 text-muted-foreground hover:text-foreground"><X className="size-3.5" /></button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {saved.items.length > 0 && <button type="button" onClick={saved.clear} className="mt-2 text-xs text-muted-foreground underline-offset-2 hover:underline">Clear all</button>}
-      </PopoverContent>
-    </Popover>
+      </SheetTrigger>
+      <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-md">
+        <SheetHeader>
+          <SheetTitle className="font-display text-xl">Your saved list</SheetTitle>
+          <SheetDescription>Kept on this device only. No account needed, and nothing is sent to us.</SheetDescription>
+        </SheetHeader>
+        <div className="space-y-2 px-4 pb-6">
+          {saved.items.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
+              <Bookmark className="mx-auto mb-2 size-6" aria-hidden /> Tap the bookmark on any entry to keep it here.
+            </div>
+          ) : (
+            <>
+              <div className="flex flex-wrap gap-2 pb-2">
+                <Button size="sm" variant="outline" className="gap-1.5" onClick={copy} data-testid="dirs-saved-copy">{copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />} {copied ? "Copied" : "Copy list"}</Button>
+                <Button size="sm" variant="outline" className="gap-1.5" onClick={download} data-testid="dirs-saved-csv"><Download className="size-3.5" /> Download CSV</Button>
+              </div>
+              {saved.items.map((i) => (
+                <div key={i.key} className="flex items-start gap-3 rounded-xl border border-border/70 p-3">
+                  <div className="min-w-0 flex-1">
+                    <a href={i.href} className="font-medium hover:text-primary">{i.name}</a>
+                    <p className="text-xs text-muted-foreground">{[directoryNames[i.collection], i.category, i.country ? countryName(i.country) : ""].filter(Boolean).join(" · ")}</p>
+                  </div>
+                  <button type="button" onClick={() => saved.remove(i.key)} aria-label={`Remove ${i.name}`} className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-4" /></button>
+                </div>
+              ))}
+              <button type="button" onClick={saved.clear} className="pt-2 text-xs text-muted-foreground underline-offset-2 hover:underline">Clear all</button>
+            </>
+          )}
+        </div>
+      </SheetContent>
+    </Sheet>
   );
 }
 
 // ── Entry card and browser ──────────────────────────────────────────────────
 
-export function EntryCard({ e, showDirectory }: { e: DirectoryEntry; showDirectory?: string }) {
+export function EntryCard({ e, showDirectory }: { e: EntryLike; showDirectory?: string }) {
+  const premium = Object.keys(e.premium ?? {}).length;
   return (
-    <article className="group relative flex flex-col rounded-2xl border border-border/70 bg-card p-5 transition hover:-translate-y-0.5 hover:border-[var(--royal-300)]/60 hover:shadow-md motion-reduce:hover:translate-y-0">
+    <article className="group relative flex h-full flex-col rounded-2xl border border-border/70 bg-card p-5 shadow-[0_1px_0_oklch(1_0_0/0.6)_inset,0_10px_30px_-18px_oklch(0.38_0.18_295/0.35)] transition duration-300 hover:-translate-y-0.5 hover:border-[var(--royal-300)]/60 hover:shadow-[0_18px_40px_-20px_oklch(0.38_0.18_295/0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium text-[var(--gold-600)] dark:text-[var(--gold-300)]">{showDirectory ? `${showDirectory} · ` : ""}{e.category}</p>
+          <p className="truncate text-xs font-medium text-[var(--gold-600)] dark:text-[var(--gold-300)]">{showDirectory ? `${showDirectory} · ` : ""}{e.category}</p>
           <h3 className="mt-1 font-display text-lg font-semibold leading-snug">
-            <a href={entryHref(e)} className="after:absolute after:inset-0 group-hover:text-primary">{e.name}</a>
+            <a href={entryHref(e)} className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none group-hover:text-primary">{e.name}</a>
           </h3>
         </div>
         <SaveEntryButton e={e} />
       </div>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{e.summary}</p>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-        <span className="inline-flex items-center gap-1"><MapPin className="size-3.5" aria-hidden />{e.city ? `${e.city}, ` : ""}{countryName(e.country)}</span>
+      <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">{e.summary}</p>
+      <div className="mb-3 mt-3 flex flex-wrap gap-1.5">
+        {premium > 0 && <span className="inline-flex items-center gap-1 rounded-md bg-[var(--gold-400)]/15 px-2 py-0.5 text-[11px] font-medium text-[var(--gold-700)] dark:text-[var(--gold-300)]"><Sparkles className="size-3" aria-hidden /> {premium} premium {premium === 1 ? "field" : "fields"}</span>}
+        {e.source !== "CURATED" && <span className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground/75">From {SOURCE_SHORT[e.source] ?? e.source}</span>}
+      </div>
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3 text-xs text-muted-foreground">
+        <span className="inline-flex min-w-0 items-center gap-1"><MapPin className="size-3.5 shrink-0" aria-hidden /><span className="truncate">{e.city ? `${e.city}, ` : ""}{countryName(e.country)}</span></span>
         <SourceListedBadge />
       </div>
     </article>
-  );
-}
-
-function Picker({ label, value, onChange, options, placeholder }: { label: string; value: string; onChange: (v: string) => void; options: [string, string][]; placeholder: string }) {
-  const [open, setOpen] = useState(false);
-  const current = options.find(([v]) => v === value)?.[1];
-  return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <button type="button" aria-label={label} className="flex h-11 w-full items-center justify-between gap-2 rounded-xl border bg-background px-3 text-left text-sm sm:w-56">
-          <span className={`truncate ${current ? "" : "text-muted-foreground"}`}>{current ?? placeholder}</span>
-          <span aria-hidden className={`text-muted-foreground transition ${open ? "rotate-180" : ""}`}>▾</span>
-        </button>
-      </PopoverTrigger>
-      <PopoverContent side="bottom" align="start" avoidCollisions={false} className="max-h-[min(320px,var(--radix-popover-content-available-height))] w-[var(--radix-popover-trigger-width)] min-w-56 overflow-y-auto p-1">
-        <div role="listbox" aria-label={label}>
-          {[["", placeholder] as [string, string], ...options].map(([v, l]) => (
-            <button key={v || "all"} type="button" role="option" aria-selected={v === value} onClick={() => { onChange(v); setOpen(false); }} className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-muted">
-              <span>{l}</span>{v === value && <Check className="size-4 text-primary" aria-hidden />}
-            </button>
-          ))}
-        </div>
-      </PopoverContent>
-    </Popover>
-  );
-}
-
-/** Search, category and country filters over one directory, or over all of them. */
-export function EntryBrowser({ entries, categories, directoryNames, placeholder, idleLimit }: { entries: DirectoryEntry[]; categories?: readonly string[]; directoryNames?: Record<string, string>; placeholder: string; idleLimit?: number }) {
-  const [text, setText] = useState("");
-  const [category, setCategory] = useState("");
-  const [country, setCountry] = useState("");
-  const [directory, setDirectory] = useState("");
-  const countries = useMemo(() => [...new Set(entries.map((e) => e.country))].map((c): [string, string] => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], "en")), [entries]);
-  const list = filterEntries(directory ? entries.filter((e) => e.collection === directory) : entries, { text, category, country });
-  const active = !!(text || category || country || directory);
-  const shown = !active && idleLimit ? list.slice(0, idleLimit) : list;
-
-  return (
-    <div>
-      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-        <label className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border bg-background px-3 focus-within:ring-2 focus-within:ring-[var(--gold-300)]">
-          <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-          <span className="sr-only">Search</span>
-          <input value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder} className="h-full w-full min-w-0 bg-transparent text-sm outline-none focus-visible:outline-none!" data-testid="dirs-search" />
-        </label>
-        {directoryNames && <Picker label="Directory" value={directory} onChange={setDirectory} placeholder="All directories" options={Object.entries(directoryNames)} />}
-        <Picker label="Country" value={country} onChange={setCountry} placeholder="All countries" options={countries} />
-      </div>
-      {categories && (
-        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Categories">
-          {["", ...categories].map((c) => {
-            const on = category === c;
-            const n = c ? entries.filter((e) => e.category === c).length : entries.length;
-            return (
-              <button key={c || "all"} type="button" aria-pressed={on} onClick={() => setCategory(c)} className={`rounded-full border px-3.5 py-1.5 text-sm transition ${on ? "border-[var(--royal-500)] bg-[var(--royal-500)] font-medium text-white" : "border-border hover:border-primary/40"}`}>
-                {c || "All"} <span className={`tabular-nums ${on ? "text-white/75" : "text-muted-foreground"}`}>{n}</span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-      <div className="mt-4 flex items-center justify-between gap-2 text-sm text-muted-foreground" aria-live="polite">
-        <span>{shown.length < list.length ? `Showing ${shown.length} of ${entries.length}. Search or filter to see the rest.` : `Showing ${list.length} of ${entries.length}`}</span>
-        {active && <button type="button" onClick={() => { setText(""); setCategory(""); setCountry(""); setDirectory(""); }} className="underline-offset-2 hover:underline">Clear filters</button>}
-      </div>
-      {list.length === 0 ? (
-        <p className="mt-6 rounded-2xl border border-dashed p-8 text-center text-sm text-muted-foreground">Nothing matches yet. Try fewer filters, or suggest an organisation below.</p>
-      ) : (
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((e) => <EntryCard key={entryKey(e)} e={e} showDirectory={directoryNames?.[e.collection]} />)}
-        </div>
-      )}
-    </div>
   );
 }
 

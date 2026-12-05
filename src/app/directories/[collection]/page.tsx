@@ -6,16 +6,20 @@ import { resourceBrandFor } from "@/lib/resources/tenant-brand-server";
 import { searchDescription, searchTitle } from "@/lib/seo-text";
 import { SHARE_IMAGES } from "@/lib/share-image";
 import { DIRECTORY_COLLECTIONS, DIRECTORY_GROUPS, collectionByKey } from "@/lib/directories/collections";
-import { ENTRIES_CHECKED_ON, entriesIn } from "@/lib/directories/entries";
+import { parseDirQuery } from "@/lib/directories/query";
+import { directoryStats, filterOptionsFor, searchRecords } from "@/lib/directories/server";
+import { collectionCover } from "@/lib/directories/covers";
+import { SOURCE_LABEL } from "@/lib/directories/source-labels";
 import { DirectoryPageShell } from "@/components/directory/directory-shell";
 import { COLLECTION_ICON, GROUP_LETTER, PlumBackdrop, PremiumPanel, SourcesList } from "@/components/directories/directories-ui";
-import { EntryBrowser, SavedButton } from "@/components/directories/directories-client";
+import { DirectoryResults, HeroSearch } from "@/components/directories/directories-explorer";
 import { DirectoriesTrust } from "@/components/directories/directories-trust";
 import { DirectoriesCta } from "@/components/directories/directories-cta";
 
 export const dynamic = "force-dynamic";
 
 type P = Promise<{ collection: string }>;
+type SP = Promise<Record<string, string | string[] | undefined>>;
 
 export async function generateMetadata({ params }: { params: P }): Promise<Metadata> {
   const c = collectionByKey((await params).collection);
@@ -31,14 +35,15 @@ export async function generateMetadata({ params }: { params: P }): Promise<Metad
   };
 }
 
-export default async function CollectionPage({ params }: { params: P }) {
+export default async function CollectionPage({ params, searchParams }: { params: P; searchParams: SP }) {
   const c = collectionByKey((await params).collection);
   if (!c) notFound();
+  const query = parseDirQuery(await searchParams, c.key);
   const brand = await resourceBrandFor(await getCurrentTenant().catch(() => null));
-  const entries = entriesIn(c.key);
+  const [stats, result] = await Promise.all([directoryStats(c.key), searchRecords(query)]);
+  const registries = Object.keys(stats.sources).filter((s) => s !== "CURATED").map((s) => SOURCE_LABEL[s] ?? s);
   const group = DIRECTORY_GROUPS.find((g) => g.key === c.group)!;
   const Icon = COLLECTION_ICON[c.key] ?? Compass;
-  const checked = new Date(ENTRIES_CHECKED_ON).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -49,8 +54,8 @@ export default async function CollectionPage({ params }: { params: P }) {
         url: `${brand.baseUrl}/directories/${c.key}`,
         mainEntity: {
           "@type": "ItemList",
-          numberOfItems: entries.length,
-          itemListElement: entries.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.name, url: `${brand.baseUrl}/directories/${c.key}/${e.slug}` })),
+          numberOfItems: stats.total,
+          itemListElement: result.items.map((e, i) => ({ "@type": "ListItem", position: (result.page - 1) * 24 + i + 1, name: e.name, url: `${brand.baseUrl}/directories/${c.key}/${e.slug}` })),
         },
       },
       {
@@ -68,7 +73,8 @@ export default async function CollectionPage({ params }: { params: P }) {
     <DirectoryPageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <section className="relative isolate overflow-hidden bg-[oklch(0.24_0.10_292)] text-white">
-        <PlumBackdrop />
+        <img src={collectionCover(c.key)} alt="" width={1600} height={900} fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 size-full object-cover" />
+        <PlumBackdrop translucent />
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-10 sm:px-6 sm:pb-14 sm:pt-14">
           <a href="/directories" className="inline-flex items-center gap-1.5 text-sm text-white/70 hover:text-white"><ArrowLeft className="size-4" aria-hidden /> Global Directories</a>
           <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--gold-300)] backdrop-blur">
@@ -76,19 +82,31 @@ export default async function CollectionPage({ params }: { params: P }) {
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl">{c.title}</h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">{c.description}</p>
-          <p className="mt-5 text-xs text-white/55">{entries.length} listed · compiled from official websites on {checked}</p>
+          <HeroSearch
+            query={query}
+            fixedDir={c.key}
+            placeholder={`Search the ${c.short.toLowerCase()} directory…`}
+            quick={[...c.categories.filter((k) => stats.byCategory[k]).slice(0, 4).map((k): [string, { category: string }] => [k, { category: k }]), ...(stats.withPremium ? [["Has premium data", { premium: true }] as [string, { premium: boolean }]] : [])]}
+          />
+          <dl className="mt-8 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
+            {[["Listed", stats.total.toLocaleString("en")], ["Countries", stats.countries.filter(([k]) => k !== "INTL" && k !== "EU").length], ["Categories", Object.keys(stats.byCategory).length], ["With premium data", stats.withPremium.toLocaleString("en")]].map(([k, v]) => (
+              <div key={k as string} className="rounded-2xl border border-white/10 bg-white/[0.08] px-4 py-3 backdrop-blur">
+                <dd className="font-display text-2xl tabular-nums sm:text-3xl">{v}</dd>
+                <dt className="mt-0.5 text-xs text-white/65">{k}</dt>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5 text-xs text-white/60">Hand-picked entries{registries.length ? `, plus daily imports from ${registries.join(", ")}` : ""}. Each links to its official website.</p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
-        {c.caution && (
-          <p className="mb-6 flex items-start gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm"><AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" aria-hidden /> {c.caution}</p>
-        )}
-        <div className="flex justify-end"><SavedButton /></div>
-        <div className="mt-3">
-          <EntryBrowser entries={entries} categories={c.categories} placeholder={`Search the ${c.short.toLowerCase()} directory…`} />
-        </div>
-      </section>
+      {c.caution && (
+        <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+          <p className="flex items-start gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm"><AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" aria-hidden /> {c.caution}</p>
+        </section>
+      )}
+
+      <DirectoryResults {...result} query={query} options={filterOptionsFor(stats, c.key)} fixedDir={c.key} publisher={brand.shortName} />
 
       <section className="mx-auto grid max-w-6xl gap-6 px-4 pt-14 sm:px-6 lg:grid-cols-2">
         <div>
@@ -100,6 +118,7 @@ export default async function CollectionPage({ params }: { params: P }) {
           <h2 className="font-display text-2xl tracking-tight">Where the data comes from</h2>
           <p className="mt-1 text-sm text-muted-foreground">We only read a registry automatically where it publishes an official API or data download, within its licence. A public website is not treated as permission to extract data.</p>
           <SourcesList c={c} />
+          <p className="mt-3 text-[11px] text-muted-foreground">Cover photo from <a href="https://unsplash.com/?utm_source=global_directories&utm_medium=referral" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">Unsplash</a>.</p>
         </div>
       </section>
 

@@ -261,7 +261,7 @@ export const ENTRY_FIELDS: readonly string[] = [
 /** The Knowledge Directory's three labels, worded for organisations. "{org}" is the site's own name. */
 const ENTRY_VERIFICATION_HELP: Record<"VERIFIED" | "SOURCE_LISTED" | "COMMUNITY", string> = {
   VERIFIED: "{org} checked every key fact against the organisation's own website and recorded the evidence. Re-checked at least every 30 days.",
-  SOURCE_LISTED: "Taken from the organisation's own website and checked before listing. Always confirm details on the official site.",
+  SOURCE_LISTED: "Taken from the organisation's own website (checked before listing) or read automatically from an open registry such as ROR or DOAJ (not checked by hand). Always confirm details on the official site.",
   COMMUNITY: "Suggested by a member of the public and given a basic review. Treat with extra care and confirm everything on the official site.",
 };
 export function entryVerificationHelp(v: string, org: string): string {

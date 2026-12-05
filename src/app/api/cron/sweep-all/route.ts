@@ -23,6 +23,7 @@ import { reencryptStoredTokens } from "@/lib/field-key-rotation";
 import { deliverPending } from "@/lib/webhooks";
 import { retryFailedSocialPosts } from "@/lib/social-posting";
 import { checkListingLinks, syncCatalogue } from "@/lib/knowledge-directory-server";
+import { runDirectorySync } from "@/lib/directories/importers/sync";
 
 /**
  * GET /api/cron/sweep-all
@@ -85,6 +86,10 @@ const SWEEPS = [
     name: "knowledgeDirectory",
     run: async () => ({ catalogue: await syncCatalogue(), links: await checkListingLinks({ budgetMs: 90_000 }) }),
   },
+  // Not a stuck-job sweep: the Global Directories' daily import from open
+  // registries with official APIs (ROR, re3data, DOAJ, OpenAlex), within a
+  // time budget; each registry carries on tomorrow where it stopped today.
+  { name: "globalDirectories", run: () => runDirectorySync({ budgetMs: 150_000 }) },
   // Daily notification digest for people who chose one email a day.
   // Review invitation nudges, due-soon and overdue reminders, then the
   // daily notification digest — in that order, so a daily-summary user gets

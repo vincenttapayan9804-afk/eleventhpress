@@ -1,0 +1,99 @@
+{
+ "last_updated": "2026-09-17T10:38:46Z",
+ "bibjson": {
+  "editorial": {
+   "review_process": [
+    "Double anonymous peer review"
+   ],
+   "review_url": "http://mlj.goums.ac.ir/page/12/About-the-Journal",
+   "board_url": "http://mlj.goums.ac.ir/page/13/Editorial-Board"
+  },
+  "pid_scheme": {
+   "scheme": [
+    "DOI"
+   ],
+   "has_pid_scheme": true
+  },
+  "copyright": {
+   "author_retains": true,
+   "url": "http://mlj.goums.ac.ir/page/12/About-the-Journal"
+  },
+  "keywords": [
+   "medical laboratory",
+   "clinical pathology",
+   "parasitology",
+   "hematology",
+   "microbiology",
+   "virology"
+  ],
+  "plagiarism": {
+   "detection": true,
+   "url": "http://mlj.goums.ac.ir/content/48/Plagiarism"
+  },
+  "subject": [
+   {
+    "code": "R",
+    "scheme": "LCC",
+    "term": "Medicine"
+   }
+  ],
+  "eissn": "2538-4449",
+  "language": [
+   "EN"
+  ],
+  "title": "Medical Laboratory Journal",
+  "article": {
+   "license_display_example_url": "http://mlj.goums.ac.ir/article-1-1284-en.pdf",
+   "license_display": [
+    "Embed"
+   ]
+  },
+  "preservation": {
+   "has_preservation": false
+  },
+  "license": [
+   {
+    "NC": true,
+    "ND": false,
+    "BY": true,
+    "type": "CC BY-NC",
+    "SA": false,
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+   }
+  ],
+  "ref": {
+   "aims_scope": "http://mlj.goums.ac.ir/page/14/Aims--YW_AND-amp;-Scopes",
+   "journal": "http://mlj.goums.ac.ir/index.php",
+   "oa_statement": "http://mlj.goums.ac.ir/page/12/About-the-Journal",
+   "author_instructions": "http://mlj.goums.ac.ir/page/19/Instruction-to-Authors",
+   "license_terms": "http://mlj.goums.ac.ir/page/12/About-the-Journal"
+  },
+  "oa_start": 2007,
+  "apc": {
+   "has_apc": false,
+   "url": "http://mlj.goums.ac.ir/page/12/About-the-Journal"
+  },
+  "other_charges": {
+   "has_other_charges": false
+  },
+  "publication_time_weeks": 4,
+  "deposit_policy": {
+   "has_policy": false
+  },
+  "publisher": {
+   "country": "IR",
+   "name": "Golestan University of Medical Sciences"
+  },
+  "boai": true,
+  "waiver": {
+   "has_waiver": true,
+   "url": "http://mlj.goums.ac.ir/page/12/About-the-Journal"
+  }
+ },
+ "admin": {
+  "ticked": true,
+  "last_full_review": "2022-03-01"
+ },
+ "id": "00023bea7c1444e9aa224df27beff895",
+ "created_date": "2021-06-25T09:58:25Z"
+}

@@ -1,4 +1,5 @@
 import { DIRECTORY_COLLECTIONS, collectionByKey } from "./collections";
+import { countryName } from "./country";
 import { INSTITUTION_ENTRIES } from "./entries-institutions";
 import { KNOWLEDGE_ENTRIES } from "./entries-knowledge";
 import { BUSINESS_ENTRIES } from "./entries-business";
@@ -59,14 +60,7 @@ export function countByCollection(): Record<string, number> {
 }
 
 /** Country name for display: "International" for INTL, the English region name otherwise. */
-export function countryName(code: string): string {
-  if (code === "INTL") return "International";
-  try {
-    return new Intl.DisplayNames(["en"], { type: "region" }).of(code) ?? code;
-  } catch {
-    return code;
-  }
-}
+export { countryName };
 
 /** Plain-text filter used by the collection page. */
 export function filterEntries(list: readonly DirectoryEntry[], q: { text?: string; category?: string; country?: string }): DirectoryEntry[] {
