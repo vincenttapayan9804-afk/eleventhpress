@@ -23,6 +23,7 @@ import { reencryptStoredTokens } from "@/lib/field-key-rotation";
 import { deliverPending } from "@/lib/webhooks";
 import { retryFailedSocialPosts } from "@/lib/social-posting";
 import { checkListingLinks, syncCatalogue } from "@/lib/knowledge-directory-server";
+import { syncFundingImports } from "@/lib/knowledge-directory-imports";
 import { runDirectorySync } from "@/lib/directories/importers/sync";
 
 /**
@@ -84,7 +85,12 @@ const SWEEPS = [
   // catalogue, then suspends any live listing whose official page is gone.
   {
     name: "knowledgeDirectory",
-    run: async () => ({ catalogue: await syncCatalogue(), links: await checkListingLinks({ budgetMs: 90_000 }) }),
+    run: async () => ({
+      catalogue: await syncCatalogue(),
+      // Open EU and US federal funding calls from official public APIs.
+      imports: await syncFundingImports({ budgetMs: 90_000 }),
+      links: await checkListingLinks({ budgetMs: 90_000 }),
+    }),
   },
   // Not a stuck-job sweep: the Global Directories' daily import from open
   // registries with official APIs (ROR, re3data, DOAJ, OpenAlex), within a

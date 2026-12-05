@@ -9,6 +9,7 @@ import {
   AREA_KEYS, PAGE_SIZE, RECHECK_DAYS, completeness, daysLeft, missingFields, needsRecheck, opportunityFingerprint, opportunityStatus, slugify,
   type DirectoryQuery, type OpportunityStatus,
 } from "@/lib/knowledge-directory";
+import { IMPORT_SOURCES, importSourceOf } from "@/lib/knowledge-directory-imports";
 
 /** Listings the public may see: published, or suspended (shown with a notice). */
 const VISIBLE: Prisma.OpportunityWhereInput = { publishState: { in: ["PUBLISHED", "SUSPENDED"] } };
@@ -103,6 +104,8 @@ export function toPublic(o: Opportunity, now: Date = new Date()) {
     evidenceUrl: verification === "VERIFIED" ? o.evidenceUrl : null,
     updatedAt: o.updatedAt.toISOString(),
     status,
+    // Set for listings read automatically from an open funding service.
+    importedFrom: (() => { const k = importSourceOf(o.starterKey); return k ? { name: IMPORT_SOURCES[k].name, url: o.sourceUrl ?? IMPORT_SOURCES[k].homepage } : null; })(),
     daysLeft: status === "OPEN" ? daysLeft(o.rolling ? null : o.closesAt, now, o.timezone) : null,
   };
 }

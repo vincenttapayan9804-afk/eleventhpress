@@ -31,8 +31,10 @@ function Fact({ icon: Icon, label, children }: { icon: typeof Clock; label: stri
 const notStated = <span className="text-muted-foreground">Not stated by the organiser</span>;
 
 /** The deadline in the organiser's zone, plus the reader's own local time once mounted. */
-function DeadlineText({ iso, tz }: { iso: string; tz: string | null }) {
+function DeadlineText({ iso, tz, dateOnly = false }: { iso: string; tz: string | null; dateOnly?: boolean }) {
   const running = useNow() !== null;
+  // Imported calls publish a date but not always a time: show only what was published.
+  if (dateOnly) return <><span className="font-medium">{fmtDate(iso, tz)}</span> <span className="text-muted-foreground">(exact time on the official page)</span></>;
   let local: string | null = null;
   if (running) {
     const opts = { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" } as const;
@@ -131,7 +133,7 @@ export function OpportunityDetail({ o, related, publisher }: { o: PublicOpportun
                 <span className="ml-auto"><Countdown closesAt={o.closesAt} rolling={o.rolling} status={o.status} tz={o.timezone} startsAt={o.startsAt} /></span>
               </div>
               {o.closesAt && !o.rolling && (
-                <p className="mt-3 text-sm"><span className="text-muted-foreground">Deadline </span><DeadlineText iso={o.closesAt} tz={o.timezone} /></p>
+                <p className="mt-3 text-sm"><span className="text-muted-foreground">Deadline </span><DeadlineText iso={o.closesAt} tz={o.timezone} dateOnly={!!o.importedFrom} /></p>
               )}
               {suspended ? (
                 <p className="mt-4 flex gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm"><AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" /> This listing is suspended while we check it. Please don&apos;t apply until it&apos;s restored.</p>
@@ -172,7 +174,7 @@ export function OpportunityDetail({ o, related, publisher }: { o: PublicOpportun
             <h2 id="kd-facts" className="font-display text-2xl tracking-tight">Key facts</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <Fact icon={Clock} label="Dates">
-                {o.rolling ? "Rolling: apply any time" : o.closesAt ? <>Closes <DeadlineText iso={o.closesAt} tz={o.timezone} /></> : null}
+                {o.rolling ? "Rolling: apply any time" : o.closesAt ? <>Closes <DeadlineText iso={o.closesAt} tz={o.timezone} dateOnly={!!o.importedFrom} /></> : null}
                 {o.opensAt && <span className="block">Opens {fmtDate(o.opensAt, o.timezone)}</span>}
                 {o.startsAt && <span className="block">Takes place {fmtDate(o.startsAt, o.timezone, true)}{o.endsAt ? ` to ${fmtDate(o.endsAt, o.timezone)}` : ""}</span>}
                 {!o.rolling && !o.closesAt && !o.startsAt && !o.opensAt && notStated}
@@ -188,10 +190,12 @@ export function OpportunityDetail({ o, related, publisher }: { o: PublicOpportun
               </Fact>
               <Fact icon={Globe2} label="Who can apply">{countries ?? notStated}</Fact>
               <Fact icon={GraduationCap} label="Level">{o.levels.length ? o.levels.map((l) => LEVEL_LABEL[l as keyof typeof LEVEL_LABEL] ?? l).join(", ") : notStated}</Fact>
-              <Fact icon={MapPin} label="Format">
-                {FORMAT_LABEL[o.format as keyof typeof FORMAT_LABEL]}
-                {o.location && <span className="block text-muted-foreground">{o.location}</span>}
-              </Fact>
+              {!o.importedFrom && (
+                <Fact icon={MapPin} label="Format">
+                  {FORMAT_LABEL[o.format as keyof typeof FORMAT_LABEL]}
+                  {o.location && <span className="block text-muted-foreground">{o.location}</span>}
+                </Fact>
+              )}
               <Fact icon={Users} label="Selection">{SELECTION_LABEL[o.selection as keyof typeof SELECTION_LABEL]}</Fact>
               <Fact icon={Receipt} label="Participation fee">
                 {o.hasFee === null ? notStated : o.hasFee ? <>Yes{o.feeNote ? `: ${o.feeNote}` : ""}</> : "No fee"}
@@ -231,10 +235,19 @@ export function OpportunityDetail({ o, related, publisher }: { o: PublicOpportun
           <div className="rounded-2xl border border-border/70 bg-card p-5">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">About this listing</p>
             <div className="mt-3"><TrustBadge v={o.verification} size="md" /></div>
-            <p className="mt-2 text-sm leading-relaxed text-foreground/80">{verificationHelp(o.verification as Verification, publisher)}</p>
+            {o.importedFrom ? (
+              <p className="mt-2 text-sm leading-relaxed text-foreground/80">
+                Read automatically from{" "}
+                <a href={o.importedFrom.url} target="_blank" rel="noopener" className="font-medium text-primary hover:underline">{o.importedFrom.name}</a>, an official
+                public funding service. Not checked by hand. The title, reference and dates are the organiser&apos;s; the summary is ours. Always confirm
+                eligibility and the exact closing time on the official page. {o.importedFrom.name} is not affiliated with {publisher} and does not endorse it.
+              </p>
+            ) : (
+              <p className="mt-2 text-sm leading-relaxed text-foreground/80">{verificationHelp(o.verification as Verification, publisher)}</p>
+            )}
             <dl className="mt-4 space-y-1.5 text-sm">
               {o.lastVerifiedAt && (
-                <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Last checked</dt><dd className="font-medium">{fmtDate(o.lastVerifiedAt, null)}</dd></div>
+                <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{o.importedFrom ? "Last read" : "Last checked"}</dt><dd className="font-medium">{fmtDate(o.lastVerifiedAt, null)}</dd></div>
               )}
               <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Last updated</dt><dd className="font-medium">{fmtDate(o.updatedAt, null)}</dd></div>
               {o.evidenceUrl && (

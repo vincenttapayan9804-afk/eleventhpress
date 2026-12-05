@@ -68,17 +68,17 @@ export const SOURCE_REGISTER: readonly RegisterSource[] = [
   P("grants-gov", "Grants.gov", "US federal government", "https://www.grants.gov/search-grants", "research", "US federal grants", {
     method: "API_RSS", automation: "FEED_AVAILABLE", listingKey: "grants-gov",
     links: [{ label: "API guide", url: "https://www.grants.gov/api/api-guide" }, { label: "RSS feeds", url: "https://www.grants.gov/connect/rss-feeds" }],
-    note: "The guide says some API uses need a key from the Grants.gov help desk.",
+    note: "We read posted opportunities daily through the public search endpoint, which needs no key. The guide says other API uses need a key from the Grants.gov help desk.",
   }),
   P("nsf", "National Science Foundation", "NSF", "https://www.nsf.gov/funding/opportunities", "research", "Research funding and scientific programmes", {
     method: "RSS", automation: "FEED_AVAILABLE", listingKey: "nsf-funding",
     links: [{ label: "RSS feeds", url: "https://www.nsf.gov/rss/index.jsp" }],
-    note: "NSF opportunities are also published on Grants.gov.",
+    note: "NSF opportunities are also published on Grants.gov, which we read daily.",
   }),
   P("eu-ftp", "EU Funding & Tenders Portal", "European Commission", "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals", "research", "European research and innovation funding", {
-    listingKey: "eu-funding-tenders",
-    links: [{ label: "Portal guide", url: "https://webgate.ec.europa.eu/funding-tenders-opportunities/display/OM/Online+Manual" }],
-    note: "The portal offers RSS updates for funding opportunities. We have not yet found official documentation for reusing its search API, so it stays hand-curated until we do.",
+    method: "API", automation: "FEED_AVAILABLE", listingKey: "eu-funding-tenders",
+    links: [{ label: "Public APIs", url: "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/apis" }, { label: "Portal guide", url: "https://webgate.ec.europa.eu/funding-tenders-opportunities/display/OM/Online+Manual" }],
+    note: "The portal documents public REST APIs that \"any external system can call\" for its calls for proposals. We read open and forthcoming topics daily; Commission content is reused with credit under its legal notice.",
   }),
   P("nih", "NIH Guide for Grants and Contracts", "National Institutes of Health", "https://grants.nih.gov/funding/nih-guide-for-grants-and-contracts", "research", "Biomedical research funding", {
     method: "RSS", automation: "FEED_AVAILABLE", listingKey: "nih-grants",

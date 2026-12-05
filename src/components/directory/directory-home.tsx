@@ -87,7 +87,8 @@ function OpportunityCard({ o }: { o: PublicOpportunity }) {
   const Icon = AREA_ICON[o.area] ?? Compass;
   const facets = [
     o.funding !== "NOT_STATED" ? FUNDING_LABEL[o.funding as keyof typeof FUNDING_LABEL] : null,
-    FORMAT_LABEL[o.format as keyof typeof FORMAT_LABEL],
+    // Funding calls read from an open service have no attendance format.
+    o.importedFrom ? null : FORMAT_LABEL[o.format as keyof typeof FORMAT_LABEL],
     SELECTION_LABEL[o.selection as keyof typeof SELECTION_LABEL],
   ].filter(Boolean) as string[];
   const where = o.eligibleCountries.length === 0 ? null : o.eligibleCountries.includes("WORLDWIDE") ? "Worldwide" : o.eligibleCountries.length > 2 ? `${o.eligibleCountries.length} countries` : o.eligibleCountries.map(countryName).join(", ");

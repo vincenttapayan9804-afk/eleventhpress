@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { after } from "next/server";
+import { autoImportIfDue } from "@/lib/knowledge-directory-imports";
 import { getCurrentTenant } from "@/lib/tenant";
 import { resourceBrandFor } from "@/lib/resources/tenant-brand-server";
 import { searchDescription, searchTitle } from "@/lib/seo-text";
@@ -15,6 +17,8 @@ import { DirectoryHome } from "@/components/directory/directory-home";
  * indexed, so search engines don't see thousands of near-identical pages.
  */
 export const dynamic = "force-dynamic";
+// Room for the background funding import that may run after the page is sent.
+export const maxDuration = 300;
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
@@ -40,6 +44,8 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
 
 export default async function DirectoryPage({ searchParams }: { searchParams: SP }) {
   const query = parseDirectoryQuery(await searchParams);
+  // New EU and US federal funding calls, read at most once every 20 hours, after the response.
+  after(() => autoImportIfDue());
   const brand = await resourceBrandFor(await getCurrentTenant().catch(() => null));
   const now = new Date();
   const [result, stats] = await Promise.all([searchOpportunities(query, now), directoryStats(now)]);
