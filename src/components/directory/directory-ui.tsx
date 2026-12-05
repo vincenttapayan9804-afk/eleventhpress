@@ -12,11 +12,13 @@ export const AREA_ICON: Record<string, LucideIcon> = {
   "social-impact": HeartHandshake, digital: Cpu, networks: Network, inclusion: Accessibility,
 };
 
+/** "{org}" is replaced with the site's own name (see verificationHelp). */
 export const VERIFICATION_HELP: Record<Verification, string> = {
-  VERIFIED: "A person checked every key fact against the organiser's own page and recorded the evidence. Re-checked at least every 30 days.",
+  VERIFIED: "{org} checked every key fact against the organiser's own page and recorded the evidence. Re-checked at least every 30 days.",
   SOURCE_LISTED: "Taken from the organiser's own pages and checked before listing. Always confirm details on the official site before you apply.",
   COMMUNITY: "Suggested by a member of the public and given a basic review. Treat with extra care and confirm everything on the official site.",
 };
+export const verificationHelp = (v: Verification, org: string) => VERIFICATION_HELP[v].replace("{org}", org);
 
 export function TrustBadge({ v, size = "sm" }: { v: string; size?: "sm" | "md" }) {
   const key = (v in VERIFICATION_LABEL ? v : "COMMUNITY") as Verification;
@@ -26,7 +28,7 @@ export function TrustBadge({ v, size = "sm" }: { v: string; size?: "sm" | "md" }
     : "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300";
   const Icon = key === "VERIFIED" ? BadgeCheck : key === "SOURCE_LISTED" ? Globe2 : MessageSquarePlus;
   return (
-    <span title={VERIFICATION_HELP[key]} className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border font-medium ${tone} ${size === "md" ? "px-2.5 py-1 text-xs" : "px-2 py-0.5 text-[11px]"}`}>
+    <span title={verificationHelp(key, "We")} className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border font-medium ${tone} ${size === "md" ? "px-2.5 py-1 text-xs" : "px-2 py-0.5 text-[11px]"}`}>
       <Icon className={size === "md" ? "size-3.5" : "size-3"} aria-hidden />
       {VERIFICATION_LABEL[key]}
     </span>

@@ -12,7 +12,7 @@ import {
 } from "@/lib/knowledge-directory";
 import type { PublicOpportunity } from "@/lib/knowledge-directory-server";
 import { areaCover } from "@/lib/knowledge-directory-covers";
-import { isUndated, AREA_ICON, Countdown, SaveButton, StatusDot, TrustBadge, VERIFICATION_HELP, countryName, fmtDate, useNow } from "./directory-ui";
+import { isUndated, AREA_ICON, Countdown, SaveButton, StatusDot, TrustBadge, verificationHelp, countryName, fmtDate, useNow } from "./directory-ui";
 
 function Fact({ icon: Icon, label, children }: { icon: typeof Clock; label: string; children: React.ReactNode }) {
   return (
@@ -231,7 +231,7 @@ export function OpportunityDetail({ o, related, publisher }: { o: PublicOpportun
           <div className="rounded-2xl border border-border/70 bg-card p-5">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">About this listing</p>
             <div className="mt-3"><TrustBadge v={o.verification} size="md" /></div>
-            <p className="mt-2 text-sm leading-relaxed text-foreground/80">{VERIFICATION_HELP[o.verification as Verification]}</p>
+            <p className="mt-2 text-sm leading-relaxed text-foreground/80">{verificationHelp(o.verification as Verification, publisher)}</p>
             <dl className="mt-4 space-y-1.5 text-sm">
               {o.lastVerifiedAt && (
                 <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Last checked</dt><dd className="font-medium">{fmtDate(o.lastVerifiedAt, null)}</dd></div>
@@ -245,7 +245,7 @@ export function OpportunityDetail({ o, related, publisher }: { o: PublicOpportun
           <p className="rounded-2xl border border-[var(--gold-400)]/40 bg-[var(--gold-400)]/10 p-4 text-xs leading-relaxed">{directoryDisclaimer(publisher)}</p>
           <a href="/contact" className="flex w-full items-center gap-2 rounded-2xl border border-border/70 p-4 text-left text-sm transition hover:border-primary/40">
             <Flag className="size-4 text-muted-foreground" aria-hidden />
-            <span><span className="font-medium">Something wrong or out of date?</span><span className="block text-xs text-muted-foreground">Tell us and a person will re-check it.</span></span>
+            <span><span className="font-medium">Something wrong or out of date?</span><span className="block text-xs text-muted-foreground">Tell us and {publisher} will re-check it.</span></span>
           </a>
         </aside>
       </div>

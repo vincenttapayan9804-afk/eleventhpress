@@ -14,7 +14,7 @@ import {
   directoryDisclaimer, directoryQueryString, type DirectoryQuery, type Verification,
 } from "@/lib/knowledge-directory";
 import type { PublicOpportunity } from "@/lib/knowledge-directory-server";
-import { AREA_ICON, Countdown, SaveButton, StatusDot, isUndated, TrustBadge, VERIFICATION_HELP, countryName, fmtDate, useSaved } from "./directory-ui";
+import { AREA_ICON, Countdown, SaveButton, StatusDot, isUndated, TrustBadge, verificationHelp, countryName, fmtDate, useSaved } from "./directory-ui";
 import { SuggestDialog } from "./suggest-dialog";
 import { SourceCarousel } from "./source-carousel";
 import { areaCover } from "@/lib/knowledge-directory-covers";
@@ -590,7 +590,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
                     <>
                       <p className="mt-3 font-display text-xl">The first checked listings are on their way</p>
                       <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">Every listing is checked against the organiser&apos;s own page before it appears here. Know a good opportunity? Suggest it.</p>
-                      <SuggestDialog trigger={<Button className="mt-5 gap-2"><Plus className="size-4" /> Suggest an opportunity</Button>} />
+                      <SuggestDialog publisher={publisher} trigger={<Button className="mt-5 gap-2"><Plus className="size-4" /> Suggest an opportunity</Button>} />
                     </>
                   )}
                 </div>
@@ -624,7 +624,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
                 {(["VERIFIED", "SOURCE_LISTED", "COMMUNITY"] as Verification[]).map((v) => (
                   <div key={v} className="flex gap-3 rounded-2xl border border-border/60 p-4">
                     <div className="pt-0.5"><TrustBadge v={v} size="md" /></div>
-                    <p className="text-sm leading-relaxed text-foreground/80">{VERIFICATION_HELP[v]}</p>
+                    <p className="text-sm leading-relaxed text-foreground/80">{verificationHelp(v, publisher)}</p>
                   </div>
                 ))}
               </div>
@@ -693,10 +693,10 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
           <div className="relative grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-center">
             <div>
               <h2 className="font-display text-3xl tracking-tight sm:text-4xl">Know an opportunity others should see?</h2>
-              <p className="mt-2 max-w-xl text-white/75">Suggest it in under a minute. A person checks every suggestion against the official page before it&apos;s published. It&apos;s free, always.</p>
+              <p className="mt-2 max-w-xl text-white/75">Suggest it in under a minute. {publisher} checks every suggestion against the official page before it&apos;s published. It&apos;s free, always.</p>
             </div>
             <div className="flex flex-wrap gap-2 lg:justify-end">
-              <SuggestDialog trigger={<Button size="lg" className="gap-2 bg-[var(--gold-400)] font-semibold text-[oklch(0.24_0.10_292)] hover:bg-[var(--gold-300)]"><MessageSquarePlus className="size-4" /> Suggest an opportunity</Button>} />
+              <SuggestDialog publisher={publisher} trigger={<Button size="lg" className="gap-2 bg-[var(--gold-400)] font-semibold text-[oklch(0.24_0.10_292)] hover:bg-[var(--gold-300)]"><MessageSquarePlus className="size-4" /> Suggest an opportunity</Button>} />
               <Button asChild size="lg" variant="ghost" className="gap-2 text-white hover:bg-white/10 hover:text-white">
                 <a href="/directory/feed.xml"><Rss className="size-4" /> Follow (RSS)</a>
               </Button>

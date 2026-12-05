@@ -15,7 +15,7 @@ const selectCls =
   "h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30";
 
 /** Public "Suggest an opportunity" form. Lands as an unpublished Community-submitted draft. */
-export function SuggestDialog({ trigger }: { trigger: React.ReactNode }) {
+export function SuggestDialog({ trigger, publisher }: { trigger: React.ReactNode; publisher: string }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -49,14 +49,14 @@ export function SuggestDialog({ trigger }: { trigger: React.ReactNode }) {
           <div className="py-6 text-center">
             <CheckCircle2 className="mx-auto size-10 text-emerald-600" aria-hidden />
             <DialogTitle className="mt-3 font-display text-xl">Thank you</DialogTitle>
-            <DialogDescription className="mt-1">A person will check it against the official page before anything is published. Suggestions are never published automatically.</DialogDescription>
+            <DialogDescription className="mt-1">{publisher} will check it against the official page before anything is published. Suggestions are never published automatically.</DialogDescription>
             <Button className="mt-5" onClick={() => setOpen(false)}>Done</Button>
           </div>
         ) : (
           <>
             <DialogHeader>
               <DialogTitle className="font-display text-xl">Suggest an opportunity</DialogTitle>
-              <DialogDescription>Share a scholarship, course, grant, event or other opportunity. It's free, and a person reviews every suggestion.</DialogDescription>
+              <DialogDescription>Share a scholarship, course, grant, event or other opportunity. It's free, and {publisher} reviews every suggestion.</DialogDescription>
             </DialogHeader>
             <form onSubmit={submit} className="grid gap-3" noValidate>
               {([
