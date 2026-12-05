@@ -18,6 +18,6 @@ export const MYDATA_PRACTICES: { a: string; b: string }[] = [
 export const MYDATA_INTRO = "The MyData Declaration puts people in control of their own personal data. These are the practices on this platform that serve that aim today.";
 
 export const MYDATA_LIMITS =
-  "Signing is a commitment, not a certification or an audit, and MyData has not reviewed this platform. Some data stays by design: published articles with a DOI and financial records are kept as the permanent record, and the byline on a published article is not changed after an account is deleted. Some providers receive limited technical data to run the service, for example error monitoring can include an IP address. We will update this section as our practice changes.";
+  "Some data stays by design: published articles with a DOI and financial records are kept as the permanent record, and the byline on a published article is not changed after an account is deleted. Some providers receive limited technical data to run the service, for example error monitoring can include an IP address. We will update this section as our practice changes.";
 
 export const MYDATA_TRUST_URL = "/trust#mydata";
