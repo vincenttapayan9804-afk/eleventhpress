@@ -10,12 +10,12 @@ describe("open access resource links", () => {
     }
   });
 
-  test("the section is on the open access page with a no-endorsement note", () => {
+  test("the section is on the open access page with an independence note", () => {
     const page = policyPages("Test Journal", "ed@example.org")["open-access"];
     const section = page.sections.find((s) => s.heading === "Open access initiatives and resources");
     expect(section).toBeDefined();
     const text = JSON.stringify(section);
-    expect(text).toContain("does not mean they endorse or are affiliated");
+    expect(text).toContain("Each organisation named here is independent");
     expect(text).not.toContain("Eleventh Press");
   });
 
