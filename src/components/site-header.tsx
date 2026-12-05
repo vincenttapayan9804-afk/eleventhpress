@@ -72,7 +72,10 @@ export function SiteHeader() {
     {
       key: "resources",
       label: t("resources"),
-      items: [{ label: t("resources"), view: "resources" }],
+      items: [
+        { label: t("resources"), view: "resources" },
+        { label: t("knowledgeDirectory"), view: "resources", href: "/directory" },
+      ],
       active: view === "resources" || view === "resourcePage",
     },
     {

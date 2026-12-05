@@ -101,6 +101,7 @@ import {
   ResearchAssistantTab,
   BenchmarkingTab,
   ComplianceTab,
+  KnowledgeDirectoryTab,
   BoardIntelligenceTab,
   ReputationIntelligenceTab,
   ReviewerMarketplaceTab,
@@ -362,6 +363,7 @@ export function DashboardView() {
           {dashboardTab === "researchLab" && <ResearchLabTab />}
           {dashboardTab === "researchLabActivity" && <ResearchLabAuditTab />}
           {dashboardTab === "compliance" && visibleTabs.some((t) => t.key === "compliance") && <ComplianceTab />}
+          {dashboardTab === "knowledgeDirectory" && visibleTabs.some((t) => t.key === "knowledgeDirectory") && <KnowledgeDirectoryTab />}
           {dashboardTab === "integrations" && visibleTabs.some((t) => t.key === "integrations") && <IntegrationsTab />}
           {dashboardTab === "admin" && <AdminTab audit={data.recentAudit || []} stats={data.stats} currentRole={user.role} />}
         </div>

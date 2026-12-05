@@ -40,6 +40,7 @@ import {
   ListOrdered,
   NotebookPen,
   MessageSquareText,
+  Compass,
 } from "lucide-react";
 
 /**
@@ -205,6 +206,7 @@ export const TABS: DashboardTabDef[] = [
   { key: "admin", label: "Admin & audit", icon: Users, roles: ["SUPER_ADMIN"], group: "Platform Administration" },
   { key: "integrations", label: "Integrations", icon: Plug, roles: ["SUPER_ADMIN"], group: "Platform Administration" },
   { key: "compliance", label: "Compliance Register", icon: ShieldCheck, roles: ["SUPER_ADMIN"], group: "Platform Administration", platformOnly: true },
+  { key: "knowledgeDirectory", label: "Knowledge Directory", icon: Compass, roles: ["SUPER_ADMIN"], group: "Platform Administration", platformOnly: true },
 ];
 
 /**
