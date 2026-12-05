@@ -40,6 +40,9 @@ export function directoryWhere(q: DirectoryQuery, now: Date): Prisma.Opportunity
   if (q.format.length) and.push({ format: { in: q.format } });
   if (q.country) and.push({ OR: [{ eligibleCountries: { has: q.country } }, { eligibleCountries: { has: "WORLDWIDE" } }, { eligibleCountries: { isEmpty: true } }] });
   if (q.level) and.push({ OR: [{ levels: { has: q.level } }, { levels: { has: "ANY" } }, { levels: { isEmpty: true } }] });
+  if (q.field) and.push({ fields: { has: q.field } });
+  if (q.language) and.push({ languages: { has: q.language } });
+  if (q.fee === "none") and.push({ hasFee: false });
   if (q.q) {
     const words = q.q.split(/\s+/).filter((w) => w.length > 1).slice(0, 6);
     for (const w of words) {
@@ -131,8 +134,14 @@ export async function searchOpportunities(q: DirectoryQuery, now: Date = new Dat
   const where = directoryWhere(q, now);
   const orderBy: Prisma.OpportunityOrderByWithRelationInput[] =
     q.sort === "newest"
-      ? [{ createdAt: "desc" }]
-      : q.status === "closed"
+      ? [{ createdAt: "desc" }, { title: "asc" }]
+      : q.sort === "checked"
+        ? [{ lastVerifiedAt: { sort: "desc", nulls: "last" } }, { title: "asc" }]
+        : q.sort === "title"
+          ? [{ title: "asc" }]
+          : q.sort === "organiser"
+            ? [{ organiserName: "asc" }, { title: "asc" }]
+            : q.status === "closed"
         ? [{ closesAt: "desc" }]
         : [{ closesAt: { sort: "asc", nulls: "last" } }, { startsAt: { sort: "asc", nulls: "last" } }, { title: "asc" }];
   const [rows, total] = await Promise.all([
@@ -151,7 +160,8 @@ export async function directoryStats(now: Date = new Date()) {
   await ensureCatalogue();
   const open = statusWhere("open", now);
   const soon = new Date(now.getTime() + 14 * 86_400_000);
-  const [byArea, openCount, verified, closingSoon, countries] = await Promise.all([
+  const recent = new Date(now.getTime() - RECHECK_DAYS * 86_400_000);
+  const [byArea, openCount, verified, closingSoon, countries, checked] = await Promise.all([
     db.opportunity.findMany({
       where: VISIBLE,
       select: { area: true, areas: true, publishState: true, opensAt: true, closesAt: true, rolling: true, endsAt: true, startsAt: true },
@@ -160,7 +170,9 @@ export async function directoryStats(now: Date = new Date()) {
     db.opportunity.count({ where: { AND: [open, { OR: [{ rolling: true }, { closesAt: { not: null } }, { opensAt: { not: null } }, { startsAt: { not: null } }] }] } }),
     db.opportunity.count({ where: { AND: [open, { verification: "VERIFIED", lastVerifiedAt: { gte: new Date(now.getTime() - RECHECK_DAYS * 86_400_000) } }] } }),
     db.opportunity.count({ where: { AND: [open, { rolling: false, closesAt: { gte: now, lte: soon } }] } }),
-    db.opportunity.findMany({ where: open, select: { eligibleCountries: true } }),
+    db.opportunity.findMany({ where: open, select: { eligibleCountries: true, fields: true, languages: true } }),
+    // Every visible listing whose facts were checked on the organiser's page in the last 30 days.
+    db.opportunity.count({ where: { publishState: "PUBLISHED", lastVerifiedAt: { gte: recent } } }),
   ]);
   const areaCounts: Record<string, number> = Object.fromEntries(AREA_KEYS.map((k) => [k, 0]));
   const areaTotals: Record<string, number> = { ...areaCounts };
@@ -175,7 +187,10 @@ export async function directoryStats(now: Date = new Date()) {
   }
   const worldwide = countries.some((c) => c.eligibleCountries.includes("WORLDWIDE") || c.eligibleCountries.length === 0);
   const countrySet = new Set(countries.flatMap((c) => c.eligibleCountries).filter((c) => c !== "WORLDWIDE"));
-  return { areaCounts, areaTotals, open: openCount, verified, closingSoon, countries: countrySet.size, worldwide, countryList: [...countrySet].sort() };
+  // Subjects and languages offered as filter options: only values real listings use, so no option ever leads to nothing.
+  const fieldList = [...new Set(countries.flatMap((c) => c.fields).map((f) => f.toLowerCase()).filter((f) => f && f !== "any"))].sort();
+  const languageList = [...new Set(countries.flatMap((c) => c.languages).map((l) => l.toLowerCase()))].sort();
+  return { areaCounts, areaTotals, open: openCount, verified, checked, closingSoon, countries: countrySet.size, worldwide, countryList: [...countrySet].sort(), fieldList, languageList };
 }
 
 export async function getVisibleBySlug(slug: string) {

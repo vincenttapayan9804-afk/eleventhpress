@@ -333,10 +333,24 @@ export interface DirectoryQuery {
   format: Format[];
   country: string | null;
   level: string | null;
+  field: string | null;
+  language: string | null;
+  /** "none": only listings that say there is no fee to apply. */
+  fee: "none" | null;
   status: "open" | "upcoming" | "closed" | "all";
-  sort: "deadline" | "newest";
+  sort: DirectorySort;
   page: number;
 }
+
+export const SORTS = ["deadline", "newest", "checked", "title", "organiser"] as const;
+export type DirectorySort = (typeof SORTS)[number];
+export const SORT_LABEL: Record<DirectorySort, string> = {
+  deadline: "Closing soonest",
+  newest: "Newest first",
+  checked: "Recently checked",
+  title: "Title, A to Z",
+  organiser: "Organiser, A to Z",
+};
 
 export const PAGE_SIZE = 20;
 
@@ -355,6 +369,9 @@ export function parseDirectoryQuery(sp: Record<string, string | string[] | undef
   const country = one("country").toUpperCase();
   const level = one("level").toUpperCase();
   const status = one("status");
+  const field = one("field").toLowerCase().slice(0, 60);
+  const language = one("language").toLowerCase();
+  const sort = one("sort");
   const page = Number.parseInt(one("page") || "1", 10);
   return {
     q: one("q").slice(0, 120),
@@ -364,8 +381,11 @@ export function parseDirectoryQuery(sp: Record<string, string | string[] | undef
     format: many(sp.format, FORMAT),
     country: /^[A-Z]{2}$/.test(country) ? country : null,
     level: (LEVELS as readonly string[]).includes(level) ? level : null,
+    field: /^[a-z][a-z \-]{1,59}$/.test(field) && field !== "any" ? field : null,
+    language: /^[a-z]{2}$/.test(language) ? language : null,
+    fee: one("fee") === "none" ? "none" : null,
     status: status === "upcoming" || status === "closed" || status === "all" ? status : "open",
-    sort: one("sort") === "newest" ? "newest" : "deadline",
+    sort: (SORTS as readonly string[]).includes(sort) ? (sort as DirectorySort) : "deadline",
     page: Number.isFinite(page) && page > 0 && page < 1000 ? page : 1,
   };
 }
@@ -380,6 +400,9 @@ export function directoryQueryString(q: Partial<DirectoryQuery>): string {
   if (q.format?.length) p.set("format", q.format.join(","));
   if (q.country) p.set("country", q.country);
   if (q.level) p.set("level", q.level);
+  if (q.field) p.set("field", q.field);
+  if (q.language) p.set("language", q.language);
+  if (q.fee) p.set("fee", q.fee);
   if (q.status && q.status !== "open") p.set("status", q.status);
   if (q.sort && q.sort !== "deadline") p.set("sort", q.sort);
   if (q.page && q.page > 1) p.set("page", String(q.page));
@@ -612,3 +635,20 @@ export function utcToZoned(iso: string | Date, tz: string | null, withTime = fal
   const date = `${parts.year}-${parts.month}-${parts.day}`;
   return withTime ? `${date}T${parts.hour}:${parts.minute}` : date;
 }
+
+/** Every current country and territory (ISO 3166-1), for the "I live in" filter. */
+export const COUNTRY_CODES: readonly string[] = [
+  "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AR", "AS", "AT", "AU", "AW", "AX", "AZ", "BA", "BB", "BD", "BE", "BF",
+  "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BW", "BY", "BZ", "CA", "CC", "CD", "CF", "CG",
+  "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CW", "CX", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ",
+  "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FM", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH",
+  "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GU", "GW", "GY", "HK", "HN", "HR", "HT", "HU", "ID", "IE", "IL",
+  "IM", "IN", "IO", "IQ", "IR", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW",
+  "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MH",
+  "MK", "ML", "MM", "MN", "MO", "MP", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NF",
+  "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PR", "PS",
+  "PT", "PW", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL",
+  "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ", "TC", "TD", "TF", "TG", "TH", "TJ", "TK", "TL", "TM", "TN",
+  "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VI", "VN", "VU", "WF", "WS",
+  "XK", "YE", "YT", "ZA", "ZM", "ZW",
+];

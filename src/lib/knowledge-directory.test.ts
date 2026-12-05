@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import {
-  AREA_KEYS, DIRECTORY_AREAS, LAUNCH_AREA_KEYS, completeness, daysLeft, directoryQueryString, missingFields, needsRecheck,
+  AREA_KEYS, COUNTRY_CODES, SORTS, DIRECTORY_AREAS, LAUNCH_AREA_KEYS, completeness, daysLeft, directoryQueryString, missingFields, needsRecheck,
   opportunityFingerprint, opportunityInputSchema, opportunityJsonLd, opportunityStatus, parseDirectoryQuery, slugify,
   submissionSchema, verifyIssues, opportunityIcs, directoryRss, deadlineToUtc, zonedToUtc, utcToZoned, type CompletenessInput,
 } from "./knowledge-directory";
@@ -123,6 +123,18 @@ describe("query parsing", () => {
     expect(q.funding).toEqual(["FULLY_FUNDED"]);
     expect(q.country).toBeNull();
     expect(q.page).toBe(1);
+  });
+  test("subject, language, fee and every sort", () => {
+    const q = parseDirectoryQuery({ field: "Computer Science", language: "FR", fee: "none", sort: "organiser" });
+    expect(q).toMatchObject({ field: "computer science", language: "fr", fee: "none", sort: "organiser" });
+    expect(directoryQueryString(q)).toBe("?field=computer+science&language=fr&fee=none&sort=organiser");
+    expect(parseDirectoryQuery({ field: "<script>", language: "fra", fee: "yes", sort: "evil" })).toMatchObject({ field: null, language: null, fee: null, sort: "deadline" });
+    for (const s of SORTS) expect(parseDirectoryQuery({ sort: s }).sort).toBe(s);
+  });
+  test("country list is complete and has no duplicates", () => {
+    expect(COUNTRY_CODES.length).toBeGreaterThan(240);
+    expect(new Set(COUNTRY_CODES).size).toBe(COUNTRY_CODES.length);
+    for (const c of ["PH", "NG", "IN", "BR", "US", "GB", "XK", "PS"]) expect(COUNTRY_CODES).toContain(c);
   });
   test("round trip", () => {
     const q = parseDirectoryQuery({ q: "climate", area: "research", funding: ["fully_funded"], country: "ph", page: "2" });
