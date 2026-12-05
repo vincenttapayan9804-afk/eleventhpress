@@ -13,7 +13,8 @@ paid search, queue, AI or hosting plan.
 | --- | --- |
 | Rules (areas, facets, status, checklist, validation, structured data, calendar file, feed, time zones) | `src/lib/knowledge-directory.ts` (tested in `knowledge-directory.test.ts`) |
 | Database queries and public/admin shapes | `src/lib/knowledge-directory-server.ts` |
-| Starter drafts (no dates or amounts on purpose) | `src/lib/knowledge-directory-starters.ts` |
+| Curated catalogue (published automatically) | `src/lib/knowledge-directory-catalogue.ts` (tested in `knowledge-directory-catalogue.test.ts`) |
+| Starter drafts (older, superseded by the catalogue) | `src/lib/knowledge-directory-starters.ts` |
 | Public pages | `src/app/directory/page.tsx`, `src/app/directory/[slug]/page.tsx` |
 | Public outputs | `/directory/feed.xml` (RSS), `/directory/<slug>/calendar.ics`, `GET /api/knowledge-directory` (open JSON) |
 | Public suggestions | `POST /api/knowledge-directory/submit` (5 an hour per address, spam trap) |
@@ -21,13 +22,36 @@ paid search, queue, AI or hosting plan.
 | Interface | `src/components/directory/*`, `src/components/dashboard/knowledge-directory-tab.tsx` |
 | Data | `Opportunity`, `DirectorySource` in `prisma/schema.prisma` |
 
-`DirectorySource` is ready for Phase 2 (automatic collection from official
-feeds). Nothing reads from it yet.
+## Automatic listing
+
+The curated catalogue holds listings from reputable organisers only
+(governments, the EU and UN, universities, established foundations and
+non-profits). Facts are taken from the organiser's own pages; summaries are
+in our own words; a date is only included when the organiser published it.
+When a next round isn't announced, the entry keeps the last confirmed
+deadline (so it shows as Closed) and says so.
+
+- **Publishing.** The catalogue is published as *Source-listed*: on the first
+  visit after a catalogue update, and again every night (`sweep-all`).
+- **A person's decision wins.** A listing a checker has edited, verified,
+  suspended, rejected or archived is never overwritten.
+- **Link check.** Every night each live listing's official link is opened.
+  If the page is clearly gone (404 or 410), the listing is suspended with a
+  public notice until someone fixes the link. Blocked or slow sites are left
+  alone, because that proves nothing.
+- **Audit.** Automatic actions are logged as `DIRECTORY_AUTO_PUBLISH`,
+  `DIRECTORY_AUTO_UPDATE`, `DIRECTORY_AUTO_ARCHIVE` and
+  `DIRECTORY_AUTO_SUSPEND`, with no user attached.
+- **Updating facts.** Edit the entry in the catalogue file, change
+  `CATALOGUE_CHECKED_ON` and `CATALOGUE_UPDATED`, and deploy.
+
+Phase 2 (automatic collection from official feeds) will add more sources to
+`DirectorySource`.
 
 ## Rules enforced in code
 
-- **Nothing goes live without a person.** Suggestions and starters arrive as
-  unpublished drafts.
+- **Public suggestions never go live without a person.** They arrive as
+  unpublished drafts. Only the curated catalogue is published automatically.
 - **"Officially verified" is gated.** The server refuses it until all eight
   checklist items are filled and an evidence link is set. It stamps the date
   and the checker. After 30 days without a re-check, the listing appears under
@@ -58,8 +82,8 @@ feeds). Nothing reads from it yet.
 4. **Labels.**
    - *Officially verified*: every key fact checked against the organiser's
      own page, evidence link recorded, re-checked at least every 30 days.
-   - *Source-listed*: taken from the organiser's official page or a trusted
-     public source and reviewed by a person.
+   - *Source-listed*: taken from the organiser's own pages and checked
+     before listing (including listings from the curated catalogue).
    - *Community-submitted*: suggested by the public, basic review only.
 5. **Unknown facts** are shown as "Not stated by the organiser", never guessed.
 6. **Corrections.** Reports are checked within 7 days (owner to confirm).

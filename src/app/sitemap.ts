@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { ensureCatalogue } from "@/lib/knowledge-directory-server";
 import { POLICY_SLUGS } from "@/lib/policy-pages";
 import { headers } from "next/headers";
 import { db } from "@/lib/db";
@@ -37,6 +38,7 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const tenant = await resolveTenantFromHeaders(await headers());
   // Knowledge Directory listings that are live (suspended ones stay out of search).
+  await ensureCatalogue();
   const listings = await db.opportunity
     .findMany({ where: { publishState: "PUBLISHED" }, select: { slug: true, updatedAt: true }, orderBy: { updatedAt: "desc" }, take: 5000 })
     .catch(() => []);
