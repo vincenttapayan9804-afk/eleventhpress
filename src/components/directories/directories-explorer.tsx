@@ -2,7 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, Compass, Filter, Loader2, Plus, Search, SlidersHorizontal, Sparkles, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Filter, Loader2, Plus, Search, SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { SingleSelect } from "@/components/directory/directory-home";
@@ -172,8 +172,8 @@ export function DirectoryResults({ items, total, page, pages, query, options, fi
           {!title && total > 0 && <p className="mt-1 text-sm text-muted-foreground" aria-live="polite">Showing {from.toLocaleString("en")}–{(from + items.length - 1).toLocaleString("en")}</p>}
 
           {options.withPremium > 0 && !query.premium && (
-            <button type="button" onClick={() => go({ premium: true })} className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--gold-400)]/50 bg-[var(--gold-400)]/10 px-3 py-1 text-xs font-medium text-[var(--gold-700)] transition hover:bg-[var(--gold-400)]/20 dark:text-[var(--gold-300)]">
-              <Sparkles className="size-3.5" aria-hidden /> {options.withPremium.toLocaleString("en")} with premium data
+            <button type="button" onClick={() => go({ premium: true })} className="mt-3 inline-flex items-center rounded-full border border-[var(--gold-400)]/50 bg-[var(--gold-400)]/10 px-3 py-1 text-xs font-medium text-[var(--gold-700)] transition hover:bg-[var(--gold-400)]/20 dark:text-[var(--gold-300)]">
+              {options.withPremium.toLocaleString("en")} with premium data
             </button>
           )}
 
@@ -191,8 +191,7 @@ export function DirectoryResults({ items, total, page, pages, query, options, fi
           <div className={`mt-5 transition-opacity ${pending ? "opacity-60" : ""}`}>
             {items.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-[var(--royal-300)]/60 bg-gradient-to-br from-[var(--royal-50)] to-transparent p-10 text-center">
-                <Compass className="mx-auto size-10 text-[var(--royal-400)]" aria-hidden />
-                <p className="mt-3 font-display text-xl">Nothing matches {isFiltered(query) ? "these filters" : "yet"}</p>
+                <p className="font-display text-xl">Nothing matches {isFiltered(query) ? "these filters" : "yet"}</p>
                 <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">Try fewer filters, or suggest an organisation. New entries arrive from the open registries every day.</p>
                 <div className="mt-5 flex flex-wrap justify-center gap-2">
                   {isFiltered(query) && <Button variant="outline" onClick={clearAll}>Clear filters</Button>}

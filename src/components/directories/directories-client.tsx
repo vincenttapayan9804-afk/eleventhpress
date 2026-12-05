@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
-import { Bookmark, BookmarkCheck, CheckCircle2, Check, Copy, Download, Loader2, MapPin, Send, Share2, Sparkles, X } from "lucide-react";
+import { Bookmark, BookmarkCheck, CheckCircle2, Check, Copy, Download, Loader2, MapPin, Send, Share2, X } from "lucide-react";
 import { apiFetch } from "@/lib/api-client";
 import { countryName } from "@/lib/directories/country";
 import type { PublicRecord } from "@/lib/directories/types";
@@ -178,7 +178,7 @@ export function EntryCard({ e, showDirectory }: { e: EntryLike; showDirectory?: 
       </div>
       <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">{e.summary}</p>
       <div className="mb-3 mt-3 flex flex-wrap gap-1.5">
-        {premium > 0 && <span className="inline-flex items-center gap-1 rounded-md bg-[var(--gold-400)]/15 px-2 py-0.5 text-[11px] font-medium text-[var(--gold-700)] dark:text-[var(--gold-300)]"><Sparkles className="size-3" aria-hidden /> {premium} premium {premium === 1 ? "field" : "fields"}</span>}
+        {premium > 0 && <span className="rounded-md bg-[var(--gold-400)]/15 px-2 py-0.5 text-[11px] font-medium text-[var(--gold-700)] dark:text-[var(--gold-300)]">{premium} premium {premium === 1 ? "field" : "fields"}</span>}
         {e.source !== "CURATED" && <span className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground/75">From {SOURCE_SHORT[e.source] ?? e.source}</span>}
       </div>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3 text-xs text-muted-foreground">

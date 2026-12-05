@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Database, Flag, MapPin, Sparkles, Tag } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Flag, MapPin, Tag } from "lucide-react";
 import { getCurrentTenant } from "@/lib/tenant";
 import { resourceBrandFor } from "@/lib/resources/tenant-brand-server";
 import { searchDescription, searchTitle } from "@/lib/seo-text";
@@ -94,7 +94,7 @@ export default async function EntryPage({ params }: { params: P }) {
           </div>
           {premium.length > 0 && (
             <section className="mt-10 rounded-2xl border border-[var(--gold-400)]/40 bg-gradient-to-br from-[var(--gold-400)]/10 to-transparent p-5" aria-labelledby="dir-premium">
-              <h2 id="dir-premium" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-700)] dark:text-[var(--gold-300)]"><Sparkles className="size-3.5" aria-hidden /> Premium data</h2>
+              <h2 id="dir-premium" className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-700)] dark:text-[var(--gold-300)]">Premium data</h2>
               <dl className="mt-4 grid gap-3 sm:grid-cols-2">
                 {premium.map(([k, v]) => (
                   <div key={k} className="rounded-xl border bg-background/70 p-3"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="mt-1 text-sm font-medium [overflow-wrap:anywhere]">{v}</dd></div>
@@ -105,7 +105,7 @@ export default async function EntryPage({ params }: { params: P }) {
           )}
           {facts.length > 0 && (
             <section className="mt-6" aria-labelledby="dir-facts">
-              <h2 id="dir-facts" className="flex items-center gap-2 font-display text-xl tracking-tight"><Database className="size-4" aria-hidden /> Registry facts</h2>
+              <h2 id="dir-facts" className="font-display text-xl tracking-tight">Registry facts</h2>
               <dl className="mt-3 divide-y rounded-2xl border bg-card">
                 {facts.map(([k, v]) => (
                   <div key={k} className="flex flex-col gap-1 px-4 py-2.5 text-sm sm:flex-row sm:justify-between sm:gap-6"><dt className="text-muted-foreground">{k}</dt><dd className="font-medium sm:text-right [overflow-wrap:anywhere]">{v}</dd></div>

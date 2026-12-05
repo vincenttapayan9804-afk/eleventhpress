@@ -1,14 +1,5 @@
-import {
-  Building2, Users, Landmark, HeartHandshake, FlaskConical, Archive, Database, BookOpen, Lightbulb, Wrench, Telescope, Rocket, TrendingUp, Server, Bot, Briefcase, Globe2, Lock, ArrowUpRight, type LucideIcon,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { REGISTRY_METHOD_LABEL, type DirectoryCollection } from "@/lib/directories/collections";
-
-export const COLLECTION_ICON: Record<string, LucideIcon> = {
-  organizations: Building2, associations: Users, "think-tanks": Landmark, "ngos-foundations": HeartHandshake, "research-centers": FlaskConical,
-  repositories: Archive, datasets: Database, "journals-publishers": BookOpen, "ip-innovation": Lightbulb, "research-tools": Wrench, infrastructure: Telescope,
-  accelerators: Rocket, investors: TrendingUp, "enterprise-software": Server, "ai-tools": Bot, "service-providers": Briefcase,
-};
-
 
 /** Hero backdrop shared with the Knowledge Directory. */
 export function PlumBackdrop({ translucent = false }: { translucent?: boolean }) {
@@ -28,9 +19,9 @@ export function SourceListedBadge() {
   return (
     <span
       title="Name, link and category taken from the organisation's own website or an open registry. Details not checked in depth: always confirm on the official site."
-      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[var(--royal-400)]/40 bg-[var(--royal-400)]/10 px-2 py-0.5 text-[11px] font-medium text-[var(--royal-700)] dark:text-[var(--royal-300)]"
+      className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-[var(--royal-400)]/40 bg-[var(--royal-400)]/10 px-2 py-0.5 text-[11px] font-medium text-[var(--royal-700)] dark:text-[var(--royal-300)]"
     >
-      <Globe2 className="size-3" aria-hidden /> Source-listed
+      Source-listed
     </span>
   );
 }
@@ -39,8 +30,8 @@ export function SourceListedBadge() {
 export function PremiumPanel({ c, compact = false }: { c: DirectoryCollection; compact?: boolean }) {
   return (
     <div className="rounded-2xl border border-[var(--gold-400)]/40 bg-gradient-to-br from-[var(--gold-400)]/10 to-transparent p-5">
-      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-700)] dark:text-[var(--gold-300)]">
-        <Lock className="size-3.5" aria-hidden /> Premium data
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-700)] dark:text-[var(--gold-300)]">
+        Premium data
       </p>
       <ul className={`mt-3 flex flex-wrap gap-1.5 ${compact ? "" : "sm:gap-2"}`}>
         {c.premium.map((f) => (

@@ -1,4 +1,4 @@
-import { CheckCircle2, ShieldCheck } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { TrustBadge } from "@/components/directory/directory-ui";
 import { ENTRY_FIELDS, directoriesDisclaimer, entryVerificationHelp } from "@/lib/directories/collections";
 import type { Verification } from "@/lib/knowledge-directory";
@@ -10,7 +10,7 @@ export function DirectoriesTrust({ publisher }: { publisher: string }) {
       <div className="overflow-hidden rounded-3xl border border-border/70 bg-card">
         <div className="grid gap-0 lg:grid-cols-[1.1fr_1fr]">
           <div className="p-6 sm:p-10">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-600)] dark:text-[var(--gold-300)]"><ShieldCheck className="size-4" /> How we check</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-600)] dark:text-[var(--gold-300)]">How we check</p>
             <h2 id="dirs-trust" className="mt-2 font-display text-3xl tracking-tight">Three honest labels</h2>
             <p className="mt-2 text-sm text-muted-foreground">Every entry shows how far it has been checked, so you always know how much to rely on it.</p>
             <div className="mt-6 space-y-3">

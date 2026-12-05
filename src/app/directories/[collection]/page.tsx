@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { after } from "next/server";
 import { autoSyncIfDue } from "@/lib/directories/importers/sync";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowLeft, Compass } from "lucide-react";
+import { AlertTriangle, ArrowLeft } from "lucide-react";
 import { getCurrentTenant } from "@/lib/tenant";
 import { resourceBrandFor } from "@/lib/resources/tenant-brand-server";
 import { searchDescription, searchTitle } from "@/lib/seo-text";
@@ -13,7 +13,7 @@ import { directoryStats, filterOptionsFor, searchRecords } from "@/lib/directori
 import { collectionCover } from "@/lib/directories/covers";
 import { SOURCE_LABEL } from "@/lib/directories/source-labels";
 import { DirectoryPageShell } from "@/components/directory/directory-shell";
-import { COLLECTION_ICON, PlumBackdrop, PremiumPanel, SourcesList } from "@/components/directories/directories-ui";
+import { PlumBackdrop, PremiumPanel, SourcesList } from "@/components/directories/directories-ui";
 import { DirectoryResults, HeroSearch } from "@/components/directories/directories-explorer";
 import { DirectoriesTrust } from "@/components/directories/directories-trust";
 import { DirectoriesCta } from "@/components/directories/directories-cta";
@@ -48,7 +48,6 @@ export default async function CollectionPage({ params, searchParams }: { params:
   const [stats, result] = await Promise.all([directoryStats(c.key), searchRecords(query)]);
   const registries = Object.keys(stats.sources).filter((s) => s !== "CURATED").map((s) => SOURCE_LABEL[s] ?? s);
   const group = DIRECTORY_GROUPS.find((g) => g.key === c.group)!;
-  const Icon = COLLECTION_ICON[c.key] ?? Compass;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -82,8 +81,8 @@ export default async function CollectionPage({ params, searchParams }: { params:
         <PlumBackdrop translucent />
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-10 sm:px-6 sm:pb-14 sm:pt-14">
           <a href="/directories" className="inline-flex items-center gap-1.5 text-sm text-white/70 hover:text-white"><ArrowLeft className="size-4" aria-hidden /> Global Directories</a>
-          <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--gold-300)] backdrop-blur">
-            <Icon className="size-3.5" aria-hidden /> {group.label}
+          <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--gold-300)]">
+            {group.label}
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl">{c.title}</h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">{c.description}</p>
