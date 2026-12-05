@@ -5,7 +5,7 @@ import { searchOpportunities } from "@/lib/knowledge-directory-server";
 export const dynamic = "force-dynamic";
 
 /**
- * GET /api/knowledge-directory?q=&area=&funding=&selection=&format=&country=&level=&status=&sort=&page=
+ * GET /api/knowledge-directory?q=&area=&funding=&selection=&format=&country=&level=&field=&language=&fee=&status=&sort=&page=
  * Open, read-only search of published listings, for anyone to build on.
  * The same filters as the /directory page.
  */

@@ -3,7 +3,7 @@ import { getCurrentTenant } from "@/lib/tenant";
 import { resourceBrandFor } from "@/lib/resources/tenant-brand-server";
 import { searchDescription, searchTitle } from "@/lib/seo-text";
 import { SHARE_IMAGES } from "@/lib/share-image";
-import { DIRECTORY_AREAS, areaByKey, directoryQueryString, parseDirectoryQuery } from "@/lib/knowledge-directory";
+import { COUNTRY_CODES, DIRECTORY_AREAS, areaByKey, directoryQueryString, parseDirectoryQuery } from "@/lib/knowledge-directory";
 import { directoryStats, searchOpportunities } from "@/lib/knowledge-directory-server";
 import { DirectoryPageShell } from "@/components/directory/directory-shell";
 import { DirectoryHome } from "@/components/directory/directory-home";
@@ -43,7 +43,12 @@ export default async function DirectoryPage({ searchParams }: { searchParams: SP
   const brand = await resourceBrandFor(await getCurrentTenant().catch(() => null));
   const now = new Date();
   const [result, stats] = await Promise.all([searchOpportunities(query, now), directoryStats(now)]);
-  const { countryList, ...summary } = stats;
+  const { countryList: _countries, fieldList, languageList, ...summary } = stats; void _countries;
+  const named = (codes: readonly string[], type: "region" | "language") => {
+    const dn = new Intl.DisplayNames(["en"], { type });
+    return codes.map((c): [string, string] => [c, dn.of(c) ?? c]).sort((a, b) => a[1].localeCompare(b[1], "en"));
+  };
+  const filterOptions = { fields: fieldList, languages: named(languageList, "language"), countries: named(COUNTRY_CODES, "region") };
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -82,7 +87,7 @@ export default async function DirectoryPage({ searchParams }: { searchParams: SP
         query={query}
         stats={summary}
         publisher={brand.shortName}
-        countryOptions={countryList}
+        filterOptions={filterOptions}
       />
     </DirectoryPageShell>
   );

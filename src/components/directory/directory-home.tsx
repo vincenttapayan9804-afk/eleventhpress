@@ -4,12 +4,13 @@ import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  ArrowRight, BadgeCheck, Bookmark, CheckCircle2, ChevronLeft, ChevronRight, Code2, Compass, Filter, Globe2, Loader2, Plus, Rss, Search, ShieldCheck, SlidersHorizontal, MessageSquarePlus, X,
+  ArrowRight, BadgeCheck, Bookmark, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Code2, Compass, Filter, Globe2, Loader2, Plus, Rss, Search, ShieldCheck, SlidersHorizontal, MessageSquarePlus, X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
-  DIRECTORY_AREAS, FORMAT, FORMAT_LABEL, FUNDING, FUNDING_LABEL, LEVELS, LEVEL_LABEL, SELECTION, SELECTION_LABEL, areaByKey,
+  DIRECTORY_AREAS, FORMAT, FORMAT_LABEL, FUNDING, FUNDING_LABEL, LEVELS, LEVEL_LABEL, SELECTION, SELECTION_LABEL, SORTS, SORT_LABEL, areaByKey,
   directoryDisclaimer, directoryQueryString, type DirectoryQuery, type Verification,
 } from "@/lib/knowledge-directory";
 import type { PublicOpportunity } from "@/lib/knowledge-directory-server";
@@ -22,6 +23,7 @@ export interface DirectoryStats {
   areaTotals?: Record<string, number>;
   open: number;
   verified: number;
+  checked: number;
   closingSoon: number;
   countries: number;
   worldwide: boolean;
@@ -35,7 +37,14 @@ interface Props {
   query: DirectoryQuery;
   stats: DirectoryStats;
   publisher: string;
-  countryOptions: string[];
+  filterOptions: FilterOptions;
+}
+
+/** Option lists for the filter dropdowns, with display names worked out on the server so server and browser always agree. */
+export interface FilterOptions {
+  fields: string[];
+  languages: [code: string, name: string][];
+  countries: [code: string, name: string][];
 }
 
 const STATUS_TABS: { key: DirectoryQuery["status"]; label: string }[] = [
@@ -117,45 +126,100 @@ function OpportunityCard({ o }: { o: PublicOpportunity }) {
   );
 }
 
-function FilterPanel({ query, go, countryOptions }: { query: DirectoryQuery; go: (p: Partial<DirectoryQuery>) => void; countryOptions: string[] }) {
-  const group = <T extends string>(title: string, key: "funding" | "selection" | "format", options: readonly T[], labels: Record<T, string>) => (
-    <fieldset className="space-y-2">
-      <legend className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{title}</legend>
-      {options.map((o) => {
-        const checked = (query[key] as string[]).includes(o);
-        return (
-          <label key={o} className="flex cursor-pointer items-center gap-2.5 rounded-md px-1 py-0.5 text-sm hover:text-primary">
-            <input
-              type="checkbox"
-              checked={checked}
-              onChange={() => go({ [key]: toggle(query[key] as string[], o) } as Partial<DirectoryQuery>)}
-              className="size-4 rounded border-border accent-[var(--royal-600)]"
-            />
-            {labels[o]}
-          </label>
-        );
-      })}
-    </fieldset>
-  );
-  const selectCls = "h-9 w-full rounded-lg border border-border bg-background px-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50";
+function MultiSelect<T extends string>({ id, title, options, labels, value, onChange }: {
+  id: string; title: string; options: readonly T[]; labels: Record<T, string>; value: T[]; onChange: (v: T[]) => void;
+}) {
+  const summary = value.length === 0 ? `Any ${title.toLowerCase()}` : value.length === 1 ? labels[value[0]] : `${value.length} selected`;
   return (
-    <div className="space-y-6">
-      {group("Funding", "funding", FUNDING.filter((f) => f !== "NOT_STATED"), FUNDING_LABEL)}
-      {group("Format", "format", FORMAT, FORMAT_LABEL)}
-      {group("Selection", "selection", SELECTION, SELECTION_LABEL)}
+    <div className="space-y-2">
+      <label htmlFor={id} className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{title}</label>
+      <Popover>
+        <PopoverTrigger asChild>
+          <button id={id} type="button" className={`${SELECT_CLS} flex items-center justify-between gap-2 text-left`} aria-haspopup="listbox">
+            <span className={`truncate ${value.length ? "text-foreground" : "text-muted-foreground"}`}>{summary}</span>
+            <ChevronDown className="size-4 shrink-0 opacity-60" aria-hidden />
+          </button>
+        </PopoverTrigger>
+        <PopoverContent align="start" className="w-[--radix-popover-trigger-width] min-w-56 p-1.5">
+          <div role="listbox" aria-multiselectable="true" aria-label={title}>
+            {options.map((o) => {
+              const on = value.includes(o);
+              return (
+                <label key={o} className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm hover:bg-muted">
+                  <input type="checkbox" checked={on} onChange={() => onChange(toggle(value, o))} className="size-4 rounded border-border accent-[var(--royal-600)]" />
+                  {labels[o]}
+                </label>
+              );
+            })}
+          </div>
+          {value.length > 0 && (
+            <button type="button" onClick={() => onChange([])} className="mt-1 w-full rounded-md px-2 py-1.5 text-left text-xs text-muted-foreground hover:bg-muted hover:text-foreground">Clear {title.toLowerCase()}</button>
+          )}
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
+}
+
+const SELECT_CLS = "h-9 w-full rounded-lg border border-border bg-background px-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50";
+
+/** A native select (keeps phone pickers and keyboard use) styled to match the tick-box dropdowns. */
+function NativeSelect({ className = "", ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <div className={`relative ${className}`}>
+      <select {...props} className={`${SELECT_CLS} cursor-pointer appearance-none pr-8 ${props.value ? "text-foreground" : "text-muted-foreground"}`} />
+      <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 opacity-60" aria-hidden />
+    </div>
+  );
+}
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function FilterPanel({ query, go, options }: { query: DirectoryQuery; go: (p: Partial<DirectoryQuery>) => void; options: FilterOptions }) {
+  const fields = query.field && !options.fields.includes(query.field) ? [...options.fields, query.field] : options.fields;
+  const languages = query.language && !options.languages.some(([c]) => c === query.language) ? [...options.languages, [query.language, query.language] as [string, string]] : options.languages;
+  return (
+    <div className="space-y-5">
+      <div className="space-y-2">
+        <label htmlFor="kd-area" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Area</label>
+        <NativeSelect id="kd-area" value={query.area ?? ""} onChange={(e) => go({ area: e.target.value || null })}>
+          <option value="">All areas</option>
+          {DIRECTORY_AREAS.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
+        </NativeSelect>
+      </div>
+      <MultiSelect id="kd-funding" title="Funding" options={FUNDING.filter((f) => f !== "NOT_STATED")} labels={FUNDING_LABEL} value={query.funding} onChange={(v) => go({ funding: v })} />
+      <label className="flex cursor-pointer items-center gap-2.5 text-sm">
+        <input type="checkbox" checked={query.fee === "none"} onChange={() => go({ fee: query.fee === "none" ? null : "none" })} className="size-4 rounded border-border accent-[var(--royal-600)]" />
+        No fee to apply
+      </label>
+      <MultiSelect id="kd-format" title="Format" options={FORMAT} labels={FORMAT_LABEL} value={query.format} onChange={(v) => go({ format: v })} />
+      <MultiSelect id="kd-selection" title="Selection" options={SELECTION} labels={SELECTION_LABEL} value={query.selection} onChange={(v) => go({ selection: v })} />
       <div className="space-y-2">
         <label htmlFor="kd-level" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Level</label>
-        <select id="kd-level" className={selectCls} value={query.level ?? ""} onChange={(e) => go({ level: e.target.value || null })}>
+        <NativeSelect id="kd-level" value={query.level ?? ""} onChange={(e) => go({ level: e.target.value || null })}>
           <option value="">Any level</option>
           {LEVELS.filter((l) => l !== "ANY").map((l) => <option key={l} value={l}>{LEVEL_LABEL[l]}</option>)}
-        </select>
+        </NativeSelect>
+      </div>
+      <div className="space-y-2">
+        <label htmlFor="kd-field" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Subject</label>
+        <NativeSelect id="kd-field" value={query.field ?? ""} onChange={(e) => go({ field: e.target.value || null })}>
+          <option value="">Any subject</option>
+          {fields.map((f) => <option key={f} value={f}>{cap(f)}</option>)}
+        </NativeSelect>
+      </div>
+      <div className="space-y-2">
+        <label htmlFor="kd-language" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Language</label>
+        <NativeSelect id="kd-language" value={query.language ?? ""} onChange={(e) => go({ language: e.target.value || null })}>
+          <option value="">Any language</option>
+          {languages.map(([l, n]) => <option key={l} value={l}>{n}</option>)}
+        </NativeSelect>
       </div>
       <div className="space-y-2">
         <label htmlFor="kd-country" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">I live in</label>
-        <select id="kd-country" className={selectCls} value={query.country ?? ""} onChange={(e) => go({ country: e.target.value || null })}>
+        <NativeSelect id="kd-country" value={query.country ?? ""} onChange={(e) => go({ country: e.target.value || null })}>
           <option value="">Any country</option>
-          {countryOptions.map((c) => <option key={c} value={c}>{countryName(c)}</option>)}
-        </select>
+          {options.countries.map(([c, n]) => <option key={c} value={c}>{n}</option>)}
+        </NativeSelect>
         <p className="text-[11px] leading-snug text-muted-foreground">Shows listings open to your country, plus worldwide ones.</p>
       </div>
     </div>
@@ -206,7 +270,7 @@ function SavedSheet() {
   );
 }
 
-export function DirectoryHome({ items, total, page, pages, query, stats, publisher, countryOptions }: Props) {
+export function DirectoryHome({ items, total, page, pages, query, stats, publisher, filterOptions }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [text, setText] = useState(query.q);
@@ -233,12 +297,15 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
     ...query.format.map((f) => ({ label: FORMAT_LABEL[f], clear: { format: query.format.filter((x) => x !== f) } })),
     ...query.selection.map((f) => ({ label: SELECTION_LABEL[f], clear: { selection: query.selection.filter((x) => x !== f) } })),
     ...(query.level ? [{ label: LEVEL_LABEL[query.level as keyof typeof LEVEL_LABEL], clear: { level: null } }] : []),
-    ...(query.country ? [{ label: countryName(query.country), clear: { country: null } }] : []),
+    ...(query.country ? [{ label: filterOptions.countries.find(([c]) => c === query.country)?.[1] ?? query.country, clear: { country: null } }] : []),
+    ...(query.field ? [{ label: cap(query.field), clear: { field: null } }] : []),
+    ...(query.language ? [{ label: filterOptions.languages.find(([c]) => c === query.language)?.[1] ?? query.language, clear: { language: null } }] : []),
+    ...(query.fee ? [{ label: "No fee to apply", clear: { fee: null } }] : []),
   ];
   const filtered = active.length > 0 || query.status !== "open";
   const selectedArea = query.area ? areaByKey(query.area) : undefined;
-  const clearAll = () => go({ q: "", area: null, funding: [], format: [], selection: [], level: null, country: null, status: "open" });
-  const filterCount = query.funding.length + query.format.length + query.selection.length + (query.level ? 1 : 0) + (query.country ? 1 : 0);
+  const clearAll = () => go({ q: "", area: null, funding: [], format: [], selection: [], level: null, country: null, field: null, language: null, fee: null, status: "open" });
+  const filterCount = query.funding.length + query.format.length + query.selection.length + (query.level ? 1 : 0) + (query.country ? 1 : 0) + (query.field ? 1 : 0) + (query.language ? 1 : 0) + (query.fee ? 1 : 0) + (query.area ? 1 : 0);
 
   return (
     <div className="pb-20">
@@ -266,14 +333,14 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
             }}
             className="mt-8 flex max-w-3xl flex-col gap-2 rounded-2xl border border-white/15 bg-white/10 p-2 shadow-2xl shadow-black/20 backdrop-blur-xl sm:flex-row sm:items-center"
           >
-            <label className="flex flex-1 items-center gap-2 rounded-xl bg-white px-3 text-foreground dark:bg-[var(--royal-50)]">
+            <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl bg-white px-3 text-foreground ring-[var(--gold-300)] focus-within:ring-2 dark:bg-[var(--royal-50)]">
               <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden />
               <span className="sr-only">Search the directory</span>
               <input
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Try “climate fellowship” or “free data science course”"
-                className="h-12 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground/80"
+                placeholder="Search scholarships, courses, grants…"
+                className="h-12 w-full min-w-0 truncate bg-transparent text-base outline-none placeholder:text-muted-foreground/80 focus:outline-none focus-visible:outline-none focus-visible:ring-0"
                 data-testid="kd-search"
               />
             </label>
@@ -281,7 +348,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
               aria-label="Area"
               value={query.area ?? ""}
               onChange={(e) => go({ area: e.target.value || null }, true)}
-              className="h-12 rounded-xl border-0 bg-white/90 px-3 text-sm text-foreground outline-none sm:w-48 dark:bg-[var(--royal-50)]"
+              className="h-12 rounded-xl border-0 bg-white/90 px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold-300)] sm:w-48 sm:shrink-0 dark:bg-[var(--royal-50)]"
             >
               <option value="">All areas</option>
               {DIRECTORY_AREAS.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
@@ -312,7 +379,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
           <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               ["Open now or any time", stats.open],
-              ["Officially verified", stats.verified],
+              stats.verified > 0 ? ["Officially verified", stats.verified] : ["Checked against official pages", stats.checked],
               ["Closing in 14 days", stats.closingSoon],
               [stats.worldwide ? "Countries + worldwide" : "Countries", stats.countries],
             ].map(([k, v]) => (
@@ -375,7 +442,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
           <aside className="hidden lg:block">
             <div className="sticky top-24 rounded-2xl border border-border/70 bg-card p-5">
               <p className="mb-4 flex items-center gap-2 text-sm font-semibold"><SlidersHorizontal className="size-4" /> Filters</p>
-              <FilterPanel query={query} go={go} countryOptions={countryOptions} />
+              <FilterPanel query={query} go={go} options={filterOptions} />
             </div>
           </aside>
 
@@ -412,18 +479,17 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
                   </SheetTrigger>
                   <SheetContent side="left" className="w-full overflow-y-auto sm:max-w-sm">
                     <SheetHeader><SheetTitle>Filters</SheetTitle><SheetDescription>Results update as you choose.</SheetDescription></SheetHeader>
-                    <div className="px-4 pb-8"><FilterPanel query={query} go={go} countryOptions={countryOptions} /></div>
+                    <div className="px-4 pb-8"><FilterPanel query={query} go={go} options={filterOptions} /></div>
                   </SheetContent>
                 </Sheet>
-                <select
+                <NativeSelect
                   aria-label="Sort"
                   value={query.sort}
                   onChange={(e) => go({ sort: e.target.value as DirectoryQuery["sort"] })}
-                  className="h-9 rounded-lg border border-border bg-background px-2.5 text-sm"
+                  className="w-48"
                 >
-                  <option value="deadline">Closing soonest</option>
-                  <option value="newest">Newest first</option>
-                </select>
+                  {SORTS.map((k) => <option key={k} value={k}>{SORT_LABEL[k]}</option>)}
+                </NativeSelect>
                 <SavedSheet />
               </div>
             </div>
