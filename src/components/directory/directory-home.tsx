@@ -583,6 +583,9 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
               <Button asChild size="lg" variant="ghost" className="gap-2 text-white hover:bg-white/10 hover:text-white">
                 <a href="/api/knowledge-directory" target="_blank" rel="noopener"><Code2 className="size-4" /> Open data API</a>
               </Button>
+              <Button asChild size="lg" variant="ghost" className="gap-2 text-white hover:bg-white/10 hover:text-white">
+                <a href="/directory/sources"><BadgeCheck className="size-4" /> Our sources</a>
+              </Button>
             </div>
           </div>
           <p className="relative mt-6 flex items-center gap-1.5 text-xs text-white/60"><BadgeCheck className="size-3.5" aria-hidden /> No paid placement. No fees to apply through this directory. No tracking of what you save.</p>
