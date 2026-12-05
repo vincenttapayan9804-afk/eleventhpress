@@ -67,6 +67,16 @@ export function PublishersGlobalLogo({ className }: { className?: string }) {
 }
 
 /**
+ * The Refaad logo (public/badges/refaad.webp, from the logo on refaad.com), used unaltered,
+ * linked to Refaad. It shows that we are an official member institution of Refaad; it is
+ * not an endorsement. Platform site only.
+ */
+export function RefaadLogo({ className }: { className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/badges/refaad.webp" alt="Refaad for Studies and Research" width={756} height={138} className={cn("inline-block h-auto w-full max-w-[11rem] shrink-0", className)} />;
+}
+
+/**
  * Eleventh Press's own signatory mark for the Sustainable Web Manifesto
  * (public/badges/sustainable-web-signatory.webp). The Manifesto publishes no badge, so
  * this is our own design (six leaves for its six principles) and does not copy or imitate
