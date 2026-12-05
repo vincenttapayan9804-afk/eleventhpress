@@ -19,13 +19,14 @@ describe("public policy summaries", () => {
   });
   test("no summary contains sensitive detail or a promise about something unbuilt", () => {
     for (const [slug, s] of Object.entries(POLICY_PUBLIC_SUMMARIES)) {
-      const text = [s.covers, ...s.commitments].join(" ");
+      const text = [s.benefit, s.covers, ...s.commitments].join(" ");
       for (const re of FORBIDDEN) expect({ slug, hit: text.match(re)?.[0] ?? null }).toEqual({ slug, hit: null });
     }
   });
   test("summaries stay short", () => {
     for (const s of Object.values(POLICY_PUBLIC_SUMMARIES)) {
       expect(s.covers.length).toBeLessThan(200);
+      expect(s.benefit.length).toBeLessThan(170);
       expect(s.commitments.length).toBeLessThanOrEqual(4);
       for (const c of s.commitments) expect(c.length).toBeLessThan(170);
     }

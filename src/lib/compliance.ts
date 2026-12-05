@@ -153,7 +153,7 @@ export interface PublicRegisterRow {
   slug: string | null;
   title: string;
   /** Short public summary, from policy-public-summaries.ts (never the policy text). */
-  summary: { covers: string; commitments: string[] } | null;
+  summary: { benefit: string; covers: string; commitments: string[] } | null;
   category: PolicyCategory;
   version: number;
   adoptedAt: string | null;
