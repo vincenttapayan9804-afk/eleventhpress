@@ -234,7 +234,7 @@ function Editor({ item, onClose, onSaved }: { item: AdminOpportunity | "new"; on
           </Field>
           <Field label="Main area">
             <select className={selectCls} value={f.area} onChange={(e) => set("area", e.target.value)}>
-              {DIRECTORY_AREAS.map((a) => <option key={a.key} value={a.key}>{a.short}</option>)}
+              {DIRECTORY_AREAS.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
             </select>
           </Field>
           <Field label="Type">
@@ -244,7 +244,7 @@ function Editor({ item, onClose, onSaved }: { item: AdminOpportunity | "new"; on
           <Field label="Also show under" hint="Up to 4 other areas." wide>
             <Chips
               options={DIRECTORY_AREAS.filter((a) => a.key !== f.area).map((a) => a.key)}
-              labels={Object.fromEntries(DIRECTORY_AREAS.map((a) => [a.key, a.short]))}
+              labels={Object.fromEntries(DIRECTORY_AREAS.map((a) => [a.key, a.label]))}
               value={f.areas}
               onChange={(v) => set("areas", v.slice(0, 4))}
             />
@@ -534,7 +534,7 @@ export function KnowledgeDirectoryTab() {
                         {o.checkNote?.startsWith("Possible duplicate") && <Badge variant="outline" className="border-rose-500/50 text-rose-700 dark:text-rose-300">Possible duplicate</Badge>}
                       </div>
                       <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                        {o.organiserName} · {a?.short ?? o.area}
+                        {o.organiserName} · {a?.label ?? o.area}
                         {o.closesAt ? ` · Deadline ${new Date(o.closesAt).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric", timeZone: o.timezone ?? "UTC" })}` : o.rolling ? " · Rolling" : ""}
                         {o.publishState === "PUBLISHED" ? ` · ${STATUS_LABEL[o.status]}` : ""}
                       </p>

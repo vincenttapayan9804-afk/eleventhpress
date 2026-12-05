@@ -142,23 +142,40 @@ export async function searchOpportunities(q: DirectoryQuery, now: Date = new Dat
   return { items: rows.map((r) => toPublic(r, now)), total, page: q.page, pages: Math.max(1, Math.ceil(total / PAGE_SIZE)) };
 }
 
-/** Open listings per area (main area only) and overall figures for the landing page. */
+/**
+ * Figures for the landing page. Area counts include listings filed under an
+ * area as a second area too, so every area shows everything it holds:
+ * `areaCounts` = open or opening soon, `areaTotals` = everything visible.
+ */
 export async function directoryStats(now: Date = new Date()) {
   await ensureCatalogue();
   const open = statusWhere("open", now);
   const soon = new Date(now.getTime() + 14 * 86_400_000);
   const [byArea, openCount, verified, closingSoon, countries] = await Promise.all([
-    db.opportunity.groupBy({ by: ["area"], where: open, _count: { _all: true } }),
-    db.opportunity.count({ where: open }),
+    db.opportunity.findMany({
+      where: VISIBLE,
+      select: { area: true, areas: true, publishState: true, opensAt: true, closesAt: true, rolling: true, endsAt: true, startsAt: true },
+    }),
+    // Programmes with no published dates are "dates vary", not open, so they're left out of the count.
+    db.opportunity.count({ where: { AND: [open, { OR: [{ rolling: true }, { closesAt: { not: null } }, { opensAt: { not: null } }, { startsAt: { not: null } }] }] } }),
     db.opportunity.count({ where: { AND: [open, { verification: "VERIFIED", lastVerifiedAt: { gte: new Date(now.getTime() - RECHECK_DAYS * 86_400_000) } }] } }),
     db.opportunity.count({ where: { AND: [open, { rolling: false, closesAt: { gte: now, lte: soon } }] } }),
     db.opportunity.findMany({ where: open, select: { eligibleCountries: true } }),
   ]);
   const areaCounts: Record<string, number> = Object.fromEntries(AREA_KEYS.map((k) => [k, 0]));
-  for (const r of byArea) areaCounts[r.area] = r._count._all;
+  const areaTotals: Record<string, number> = { ...areaCounts };
+  for (const r of byArea) {
+    const st = opportunityStatus(r, now);
+    const undated = !r.rolling && !r.closesAt && !r.opensAt && !r.startsAt;
+    for (const k of new Set([r.area, ...r.areas])) {
+      if (!(k in areaTotals)) continue;
+      areaTotals[k]++;
+      if ((st === "OPEN" && !undated) || st === "UPCOMING") areaCounts[k]++;
+    }
+  }
   const worldwide = countries.some((c) => c.eligibleCountries.includes("WORLDWIDE") || c.eligibleCountries.length === 0);
   const countrySet = new Set(countries.flatMap((c) => c.eligibleCountries).filter((c) => c !== "WORLDWIDE"));
-  return { areaCounts, open: openCount, verified, closingSoon, countries: countrySet.size, worldwide, countryList: [...countrySet].sort() };
+  return { areaCounts, areaTotals, open: openCount, verified, closingSoon, countries: countrySet.size, worldwide, countryList: [...countrySet].sort() };
 }
 
 export async function getVisibleBySlug(slug: string) {

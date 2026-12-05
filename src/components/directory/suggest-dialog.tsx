@@ -74,7 +74,7 @@ export function SuggestDialog({ trigger }: { trigger: React.ReactNode }) {
                 <div className="space-y-1.5">
                   <Label htmlFor="sg-area">Area</Label>
                   <select id="sg-area" name="area" className={selectCls} defaultValue="scholarships">
-                    {DIRECTORY_AREAS.map((a) => <option key={a.key} value={a.key}>{a.short}</option>)}
+                    {DIRECTORY_AREAS.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
                   </select>
                 </div>
                 <div className="space-y-1.5">

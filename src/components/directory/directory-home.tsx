@@ -13,11 +13,13 @@ import {
   directoryDisclaimer, directoryQueryString, type DirectoryQuery, type Verification,
 } from "@/lib/knowledge-directory";
 import type { PublicOpportunity } from "@/lib/knowledge-directory-server";
-import { AREA_ICON, Countdown, SaveButton, StatusDot, TrustBadge, VERIFICATION_HELP, countryName, fmtDate, useSaved } from "./directory-ui";
+import { AREA_ICON, Countdown, SaveButton, StatusDot, isUndated, TrustBadge, VERIFICATION_HELP, countryName, fmtDate, useSaved } from "./directory-ui";
 import { SuggestDialog } from "./suggest-dialog";
+import { areaCover } from "@/lib/knowledge-directory-covers";
 
 export interface DirectoryStats {
   areaCounts: Record<string, number>;
+  areaTotals?: Record<string, number>;
   open: number;
   verified: number;
   closingSoon: number;
@@ -86,7 +88,7 @@ function OpportunityCard({ o }: { o: PublicOpportunity }) {
           <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[var(--royal-100)] to-[var(--royal-50)] text-[var(--royal-600)] ring-1 ring-[var(--royal-200)]/60">
             <Icon className="size-3.5" aria-hidden />
           </span>
-          <span className="truncate">{o.subtype || area?.short}</span>
+          <span className="truncate">{o.subtype || area?.label}</span>
         </div>
         <SaveButton item={{ slug: o.slug, title: o.title, organiserName: o.organiserName, closesAt: o.closesAt, rolling: o.rolling, timezone: o.timezone }} />
       </div>
@@ -105,7 +107,7 @@ function OpportunityCard({ o }: { o: PublicOpportunity }) {
       </div>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3">
         <div className="flex items-center gap-2">
-          <StatusDot status={o.status} />
+          <StatusDot status={o.status === "OPEN" && isUndated(o) ? "TBC" : o.status} />
           <Countdown closesAt={o.closesAt} rolling={o.rolling} status={o.status} tz={o.timezone} startsAt={o.startsAt} />
           {o.closesAt && !o.rolling && <span className="text-xs text-muted-foreground">{fmtDate(o.closesAt, o.timezone)}</span>}
         </div>
@@ -226,7 +228,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
 
   const active: { label: string; clear: Partial<DirectoryQuery> }[] = [
     ...(query.q ? [{ label: `“${query.q}”`, clear: { q: "" } }] : []),
-    ...(query.area ? [{ label: areaByKey(query.area)?.short ?? query.area, clear: { area: null } }] : []),
+    ...(query.area ? [{ label: areaByKey(query.area)?.label ?? query.area, clear: { area: null } }] : []),
     ...query.funding.map((f) => ({ label: FUNDING_LABEL[f], clear: { funding: query.funding.filter((x) => x !== f) } })),
     ...query.format.map((f) => ({ label: FORMAT_LABEL[f], clear: { format: query.format.filter((x) => x !== f) } })),
     ...query.selection.map((f) => ({ label: SELECTION_LABEL[f], clear: { selection: query.selection.filter((x) => x !== f) } })),
@@ -234,6 +236,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
     ...(query.country ? [{ label: countryName(query.country), clear: { country: null } }] : []),
   ];
   const filtered = active.length > 0 || query.status !== "open";
+  const selectedArea = query.area ? areaByKey(query.area) : undefined;
   const clearAll = () => go({ q: "", area: null, funding: [], format: [], selection: [], level: null, country: null, status: "open" });
   const filterCount = query.funding.length + query.format.length + query.selection.length + (query.level ? 1 : 0) + (query.country ? 1 : 0);
 
@@ -281,7 +284,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
               className="h-12 rounded-xl border-0 bg-white/90 px-3 text-sm text-foreground outline-none sm:w-48 dark:bg-[var(--royal-50)]"
             >
               <option value="">All areas</option>
-              {DIRECTORY_AREAS.map((a) => <option key={a.key} value={a.key}>{a.short}</option>)}
+              {DIRECTORY_AREAS.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
             </select>
             <Button type="submit" size="lg" className="h-12 rounded-xl bg-[var(--gold-400)] px-6 text-base font-semibold text-[oklch(0.24_0.10_292)] hover:bg-[var(--gold-300)]">
               {pending ? <Loader2 className="size-4 animate-spin" /> : "Search"}
@@ -308,7 +311,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
 
           <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
             {[
-              ["Open now", stats.open],
+              ["Open now or any time", stats.open],
               ["Officially verified", stats.verified],
               ["Closing in 14 days", stats.closingSoon],
               [stats.worldwide ? "Countries + worldwide" : "Countries", stats.countries],
@@ -335,31 +338,35 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
           {DIRECTORY_AREAS.map((a) => {
             const Icon = AREA_ICON[a.key] ?? Compass;
             const n = stats.areaCounts[a.key] ?? 0;
+            const all = stats.areaTotals?.[a.key] ?? n;
             const on = query.area === a.key;
             return (
               <button
                 key={a.key}
                 type="button"
-                onClick={() => go({ area: on ? null : a.key }, true)}
+                onClick={() => go({ area: on ? null : a.key, status: on ? query.status : "all" }, true)}
                 aria-pressed={on}
-                className={`group relative flex flex-col items-start gap-3 overflow-hidden rounded-2xl border p-4 text-left transition duration-300 motion-reduce:transition-none ${
-                  on
-                    ? "border-[var(--royal-500)] bg-gradient-to-br from-[oklch(0.42_0.18_295)] to-[oklch(0.30_0.13_293)] text-white shadow-lg shadow-[var(--royal-600)]/25"
-                    : "border-border/70 bg-card hover:-translate-y-0.5 hover:border-[var(--royal-300)]/70 hover:shadow-md motion-reduce:hover:translate-y-0"
+                className={`group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl text-left text-white shadow-[0_14px_34px_-20px_oklch(0.25_0.1_293/0.7)] ring-1 transition duration-300 motion-reduce:transition-none sm:aspect-[4/4.6] ${
+                  on ? "ring-2 ring-[var(--gold-400)] ring-offset-2 ring-offset-background" : "ring-black/5 hover:-translate-y-1 hover:shadow-[0_22px_44px_-22px_oklch(0.25_0.1_293/0.8)] motion-reduce:hover:translate-y-0"
                 }`}
               >
-                <span className={`inline-flex size-10 items-center justify-center rounded-xl transition ${on ? "bg-white/15 text-[var(--gold-300)]" : "bg-gradient-to-br from-[var(--royal-100)] to-[var(--royal-50)] text-[var(--royal-600)] ring-1 ring-[var(--royal-200)]/60 group-hover:from-[var(--royal-200)]"}`}>
-                  <Icon className="size-5" aria-hidden />
+                <img src={areaCover(a.key, true)} alt="" width={640} height={360} loading="lazy" decoding="async" className="absolute inset-0 -z-10 size-full object-cover transition duration-700 group-hover:scale-105 motion-reduce:transition-none" />
+                <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[oklch(0.16_0.06_293/0.96)] via-[oklch(0.2_0.08_293/0.55)] to-[oklch(0.2_0.08_293/0.05)]" />
+                <span className="absolute left-3 top-3 inline-flex size-9 items-center justify-center rounded-xl bg-white/15 text-[oklch(0.86_0.11_85)] ring-1 ring-white/25 backdrop-blur-md">
+                  <Icon className="size-[18px]" aria-hidden />
                 </span>
-                <span className="text-sm font-semibold leading-tight">{a.short}</span>
-                <span className={`text-xs ${on ? "text-white/75" : n > 0 ? "text-emerald-700 dark:text-emerald-300" : "text-muted-foreground"}`}>
-                  {n > 0 ? `${n} open` : a.launch ? "First listings soon" : "Being sourced"}
+                <span className="p-3.5">
+                  <span className="block font-display text-[15px] font-semibold leading-snug [text-wrap:balance] sm:text-base">{a.label}</span>
+                  <span className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
+                    <span className="rounded-full bg-white/15 px-2 py-0.5 ring-1 ring-white/20 backdrop-blur-sm">{all} {all === 1 ? "listing" : "listings"}</span>
+                    {n > 0 && <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 text-emerald-100 ring-1 ring-emerald-300/30">{n} open</span>}
+                  </span>
                 </span>
-                {a.launch && !on && <span aria-hidden className="absolute right-3 top-3 size-1.5 rounded-full bg-[var(--gold-400)]" />}
               </button>
             );
           })}
         </div>
+        <p className="mt-3 text-[11px] text-muted-foreground">Cover photos from <a href="https://unsplash.com/?utm_source=knowledge_directory&utm_medium=referral" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">Unsplash</a>.</p>
       </section>
 
       {/* ── Results ──────────────────────────────────────────────────────── */}
@@ -373,6 +380,26 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
           </aside>
 
           <div>
+            {selectedArea && (
+              <div className="relative isolate mb-6 overflow-hidden rounded-3xl text-white shadow-[0_24px_60px_-30px_oklch(0.25_0.1_293/0.8)]">
+                <img src={areaCover(selectedArea.key)} alt="" width={1600} height={900} decoding="async" className="absolute inset-0 -z-10 size-full object-cover" />
+                <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[oklch(0.17_0.07_293/0.95)] via-[oklch(0.2_0.08_293/0.78)] to-[oklch(0.22_0.08_293/0.25)]" />
+                <div className="flex min-h-48 flex-col justify-end gap-3 p-6 sm:min-h-56 sm:p-8">
+                  <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[oklch(0.86_0.11_85)] ring-1 ring-white/20 backdrop-blur-md">
+                    {(() => { const I = AREA_ICON[selectedArea.key] ?? Compass; return <I className="size-3.5" aria-hidden />; })()} Area
+                  </span>
+                  <p className="max-w-2xl font-display text-2xl leading-tight tracking-tight [text-wrap:balance] sm:text-3xl">{selectedArea.label}</p>
+                  <p className="max-w-2xl text-sm leading-relaxed text-white/80">{selectedArea.subtypes.slice(0, 5).join(" · ")}</p>
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
+                    <span className="rounded-full bg-white/15 px-2.5 py-1 ring-1 ring-white/20">{stats.areaTotals?.[selectedArea.key] ?? 0} listings</span>
+                    <span className="rounded-full bg-emerald-400/20 px-2.5 py-1 text-emerald-100 ring-1 ring-emerald-300/30">{stats.areaCounts[selectedArea.key] ?? 0} open or opening soon</span>
+                    <button type="button" onClick={() => go({ area: null })} className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-white/80 ring-1 ring-white/25 hover:bg-white/10 hover:text-white">
+                      <X className="size-3" aria-hidden /> All areas
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
             <div className="flex flex-wrap items-center gap-3">
               <h2 id="kd-results" className="font-display text-2xl tracking-tight">
                 {total} {total === 1 ? "opportunity" : "opportunities"}
@@ -432,9 +459,12 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
                   <Compass className="mx-auto size-10 text-[var(--royal-400)]" aria-hidden />
                   {filtered ? (
                     <>
-                      <p className="mt-3 font-display text-xl">No matches yet</p>
-                      <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">Try fewer filters, or check back soon: new listings are added as each one is checked.</p>
-                      <Button variant="outline" className="mt-5" onClick={clearAll}>Clear filters</Button>
+                      <p className="mt-3 font-display text-xl">Nothing {query.status === "all" ? "matches" : `${query.status} matches`} these filters</p>
+                      <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">Try fewer filters{query.status !== "all" ? ", or include every status" : ""}. New listings are added as each one is checked.</p>
+                      <div className="mt-5 flex flex-wrap justify-center gap-2">
+                        {query.status !== "all" && <Button onClick={() => go({ status: "all" })}>Show all statuses</Button>}
+                        <Button variant="outline" onClick={clearAll}>Clear filters</Button>
+                      </div>
                     </>
                   ) : (
                     <>

@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const status = opportunityStatus(o);
   const desc = `${o.organiserName}. ${o.summary}`;
   return {
-    title: searchTitle(o.title, [areaByKey(o.area)?.short ?? "Opportunity", brand.shortName]),
+    title: searchTitle(o.title, [areaByKey(o.area)?.label ?? "Opportunity", brand.shortName]),
     description: searchDescription(desc),
     alternates: { canonical: url },
     // Suspended and long-closed listings stay reachable but drop out of search results.
@@ -50,7 +50,7 @@ export default async function OpportunityPage({ params }: { params: Params }) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Knowledge Directory", item: `${brand.baseUrl}/directory` },
-        { "@type": "ListItem", position: 2, name: area?.short ?? o.area, item: `${brand.baseUrl}/directory?area=${o.area}` },
+        { "@type": "ListItem", position: 2, name: area?.label ?? o.area, item: `${brand.baseUrl}/directory?area=${o.area}` },
         { "@type": "ListItem", position: 3, name: o.title, item: url },
       ],
     },
