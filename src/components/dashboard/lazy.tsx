@@ -146,6 +146,9 @@ export const IntegrationsTab = dynamic(() => import("./integrations-tab").then((
 export const ComplianceTab = dynamic(() => import("./compliance-tab").then((m) => m.ComplianceTab), {
   loading: () => <TabLoadingFallback />,
 });
+export const KnowledgeDirectoryTab = dynamic(() => import("./knowledge-directory-tab").then((m) => m.KnowledgeDirectoryTab), {
+  loading: () => <TabLoadingFallback />,
+});
 export const BenchmarkingTab = dynamic(() => import("./benchmarking-tab").then((m) => m.BenchmarkingTab), {
   loading: () => <TabLoadingFallback />,
 });

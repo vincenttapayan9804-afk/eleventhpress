@@ -12,6 +12,7 @@ import { OPEN_EDITION_ISSUES } from "@/lib/open-edition";
 import { authorPath } from "@/lib/author-path";
 import { parseAuthors } from "@/lib/article";
 import { isSeedArticleTitle } from "@/lib/seed-content";
+import { DIRECTORY_AREAS } from "@/lib/knowledge-directory";
 
 // Next.js treats sitemap.ts as a static metadata route by default and
 // tries to prerender it at build time — this environment (like the rest of
@@ -35,6 +36,10 @@ export const dynamic = "force-dynamic";
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const tenant = await resolveTenantFromHeaders(await headers());
+  // Knowledge Directory listings that are live (suspended ones stay out of search).
+  const listings = await db.opportunity
+    .findMany({ where: { publishState: "PUBLISHED" }, select: { slug: true, updatedAt: true }, orderBy: { updatedAt: "desc" }, take: 5000 })
+    .catch(() => []);
   const articles = await withTenantRlsContext(tenant?.id ?? null, (tx) =>
     tx.article.findMany({
       where: { status: "PUBLISHED" },
@@ -98,6 +103,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly" as const,
       priority: 0.7,
     })),
+    // The Open International Knowledge Directory, its 15 area views and every live listing.
+    { url: `${base}/directory`, lastModified: listings[0]?.updatedAt ?? new Date(), changeFrequency: "daily" as const, priority: 0.8 },
+    ...DIRECTORY_AREAS.map((a) => ({ url: `${base}/directory?area=${a.key}`, changeFrequency: "daily" as const, priority: 0.6 })),
+    ...listings.map((l) => ({ url: `${base}/directory/${l.slug}`, lastModified: l.updatedAt, changeFrequency: "weekly" as const, priority: 0.6 })),
     ...OFFICIAL_FORMS.map((f) => ({
       url: `${base}/resources/forms/${f.slug}`,
       lastModified: new Date(`${f.effective}T00:00:00Z`),

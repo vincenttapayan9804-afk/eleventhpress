@@ -94,6 +94,7 @@ export type DashboardTab =
   | "researchDashboard"
   | "researchAssistant"
   | "compliance"
+  | "knowledgeDirectory"
   | "integrations";
 
 interface SessionUser {

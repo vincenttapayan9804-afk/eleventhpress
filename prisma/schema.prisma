@@ -3294,3 +3294,82 @@ model SocialPost {
   @@unique([articleId, network])
   @@index([status])
 }
+
+// ── Open International Knowledge Directory ─────────────────────────────────
+// One record per opportunity (scholarship, course, grant call, event…).
+// Taxonomy, facets, status and completeness rules live in src/lib/directory.ts.
+// Nothing is public until publishState = PUBLISHED; "Officially verified" is
+// only ever set by a person through /api/admin/directory (never by a job).
+model Opportunity {
+  id                String    @id @default(cuid())
+  slug              String    @unique
+  title             String
+  // Our own words, never copied from the organiser.
+  summary           String
+  howToApply        String?
+  area              String // primary area key (DIRECTORY_AREAS)
+  areas             String[]  @default([]) // secondary area keys
+  subtype           String?
+  funding           String    @default("NOT_STATED") // FULLY_FUNDED | PARTIALLY_FUNDED | FREE_ACCESS | PAID | NOT_STATED
+  selection         String    @default("COMPETITIVE") // COMPETITIVE | OPEN_ENROLMENT | INVITATION
+  format            String    @default("IN_PERSON") // VIRTUAL | IN_PERSON | HYBRID
+  coverage          String[]  @default([]) // TUITION | LIVING | TRAVEL | INSURANCE | STIPEND | SALARY | RESEARCH_COSTS
+  fundingNote       String? // amount or coverage as the organiser states it
+  hasFee            Boolean? // null = not yet checked
+  feeNote           String?
+  organiserName     String
+  organiserUrl      String?
+  organiserRorId    String?
+  officialUrl       String // where people apply or register
+  sourceUrl         String? // where we found it, when not the organiser
+  eligibleCountries String[]  @default([]) // ISO 3166-1 alpha-2, or "WORLDWIDE"
+  eligibilityNote   String?
+  levels            String[]  @default([]) // ANY | SECONDARY | UNDERGRADUATE | MASTERS | DOCTORAL | POSTDOCTORAL | EARLY_CAREER | PROFESSIONAL | EDUCATOR | ORGANISATION
+  fields            String[]  @default([]) // discipline keys, or ANY
+  languages         String[]  @default([]) // ISO 639-1
+  location          String?
+  opensAt           DateTime?
+  closesAt          DateTime?
+  rolling           Boolean   @default(false)
+  timezone          String? // IANA zone the organiser's deadline is stated in
+  startsAt          DateTime?
+  endsAt            DateTime?
+  verification      String    @default("COMMUNITY") // VERIFIED | SOURCE_LISTED | COMMUNITY
+  publishState      String    @default("DRAFT") // DRAFT | PUBLISHED | SUSPENDED | REJECTED | ARCHIVED
+  lastVerifiedAt    DateTime?
+  verifiedById      String?
+  evidenceUrl       String?
+  checkNote         String?
+  // Normalised title + organiser + deadline, for duplicate detection.
+  fingerprint       String
+  starterKey        String?   @unique // set on records loaded from the starter list
+  submittedById     String?
+  submitterEmail    String?
+  sourceId          String?
+  source            DirectorySource? @relation(fields: [sourceId], references: [id])
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([publishState, area])
+  @@index([publishState, closesAt])
+  @@index([fingerprint])
+}
+
+// A place listings come from (a feed, an API, or manual entry). Phase 2 reads
+// active feeds nightly; Phase 1 records the source of manual entries.
+model DirectorySource {
+  id          String        @id @default(cuid())
+  name        String
+  homepage    String
+  feedUrl     String?
+  kind        String        @default("MANUAL") // MANUAL | RSS | ATOM | ICAL | JSON | OAI_PMH
+  termsNote   String? // what the source's terms allow
+  active      Boolean       @default(false)
+  lastRunAt   DateTime?
+  lastOkAt    DateTime?
+  lastError   String?
+  itemsFound  Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  opportunities Opportunity[]
+}
