@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { euProgramme, importSlug, importSourceOf, mapEuTopic, mapGrantsGov, usDate } from "./knowledge-directory-imports";
+import { ccfMoment, euProgramme, importSlug, importSourceOf, longDate, mapCcf, mapEuTopic, mapGrantsGov, mapNsf, parseRss, titleKey, usDate, utcOffset } from "./knowledge-directory-imports";
 
 const now = new Date("2026-12-05T12:00:00Z");
 
@@ -67,5 +67,69 @@ describe("keys and slugs", () => {
   test("slugs include the source id so imports never clash", () => {
     expect(importSlug({ title: "Same title", key: "import:grants-gov:1" })).not.toBe(importSlug({ title: "Same title", key: "import:grants-gov:2" }));
     expect(importSlug({ title: "TV & online", key: "import:eu-ftp:CREA-MEDIA-1" })).toBe("tv-and-online-crea-media-1");
+  });
+});
+
+describe("conference deadlines (ccf-deadlines)", () => {
+  const now = new Date("2026-12-06T00:00:00Z");
+  const conf = {
+    title: "ICML", description: "International Conference on Machine Learning", sub: "AI", rank: { ccf: "A", core: "A*" },
+    confs: [
+      { year: 2026, id: "icml26", link: "https://icml.cc/Conferences/2026", timezone: "UTC-12", timeline: [{ deadline: "2026-01-28 23:59:59" }], place: "Seoul" },
+      { year: 2027, id: "icml27", link: "https://icml.cc/Conferences/2027", timezone: "AoE", date: "July 2027", place: "Rio de Janeiro, Brazil",
+        timeline: [{ abstract_deadline: "2027-01-20 23:59:59", deadline: "2027-01-27 23:59:59" }] },
+    ],
+  };
+
+  test("reads offsets, including Anywhere on Earth and half hours", () => {
+    expect(utcOffset("UTC-12")).toBe(-720);
+    expect(utcOffset("AoE")).toBe(-720);
+    expect(utcOffset("UTC+8")).toBe(480);
+    expect(utcOffset("UTC+5:30")).toBe(330);
+    expect(utcOffset("TBD")).toBeNull();
+    expect(ccfMoment("2027-01-27 23:59:59", -720)?.toISOString()).toBe("2027-01-28T11:59:59.000Z");
+    expect(ccfMoment("TBD", 0)).toBeNull();
+  });
+
+  test("lists only the next deadline still ahead, with the conference's own link", () => {
+    const r = mapCcf(conf, now)!;
+    expect(r.key).toBe("import:ccfddl:icml27");
+    expect(r.title).toBe("ICML 2027: call for papers");
+    expect(r.closesAt?.toISOString()).toBe("2027-01-28T11:59:59.000Z");
+    expect(r.timezone).toBe("Etc/GMT+12");
+    expect(r.officialUrl).toBe("https://icml.cc/Conferences/2027");
+    expect(r.area).toBe("events");
+    expect(r.areas).toContain("digital");
+    expect(r.summary).toContain("abstract");
+    expect(r.summary).toContain("CCF A");
+  });
+
+  test("no listing when every deadline has passed or none is published", () => {
+    expect(mapCcf({ ...conf, confs: [conf.confs[0]] }, now)).toBeNull();
+    expect(mapCcf({ title: "X", confs: [{ year: 2027, link: "https://x.org", timezone: "UTC", timeline: [{ deadline: "TBD" }] }] }, now)).toBeNull();
+  });
+});
+
+describe("NSF feeds", () => {
+  const xml = `<rss><channel><item><title>Physics Frontiers Centers (PFC)</title><link>https://www.nsf.gov/funding/opportunities/pfc-physics-frontiers-centers/nsf27-502/solicitation</link><description><![CDATA[ Full Proposal Deadline Date: December 9, 2026<br/> ]]></description></item>
+  <item><title>Not NSF</title><link>https://example.org/x</link><description>x</description></item></channel></rss>`;
+
+  test("maps NSF funding pages and keeps the stated deadline", () => {
+    const items = parseRss(xml);
+    expect(items).toHaveLength(2);
+    const r = mapNsf(items[0])!;
+    expect(r.key).toBe("import:nsf:pfc-physics-frontiers-centers");
+    expect(r.officialUrl).toBe("https://www.nsf.gov/funding/opportunities/pfc-physics-frontiers-centers/nsf27-502");
+    expect(r.summary).toContain("NSF 27-502");
+    expect(r.closesAt).not.toBeNull();
+    expect(mapNsf(items[1])).toBeNull();
+    expect(longDate("December 9, 2026")).toBe("2026-12-09");
+    expect(titleKey("Physics Frontiers Centers (PFC)")).toBe("physics frontiers centers pfc");
+  });
+
+  test("knows every import source", () => {
+    expect(importSourceOf("import:ccfddl:icml27")).toBe("ccfddl");
+    expect(importSourceOf("import:nsf:pfc")).toBe("nsf");
+    expect(importSourceOf("import:other:1")).toBeNull();
   });
 });
