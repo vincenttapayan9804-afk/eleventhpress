@@ -270,6 +270,7 @@ export async function applyImport(key: ImportSourceKey, recs: ImportedRecord[], 
   const note = `Read automatically from ${IMPORT_SOURCES[key].name} on ${now.toISOString().slice(0, 10)}. Not checked by hand.`;
 
   const fresh: Prisma.OpportunityCreateManyInput[] = [];
+  const unchangedIds: string[] = [];
   for (const rec of recs) {
     const fingerprint = opportunityFingerprint(rec.title, rec.organiserName, rec.closesAt, false);
     const row = byKey.get(rec.key);
@@ -283,10 +284,16 @@ export async function applyImport(key: ImportSourceKey, recs: ImportedRecord[], 
     if (row.sourceId !== src.id || row.verification === "VERIFIED" || humanDecided || editedByChecker) { out.skipped++; continue; }
     if (!changed(row, rec, fingerprint) && row.closesAt?.getTime() === rec.closesAt?.getTime() && row.publishState === "PUBLISHED") {
       out.unchanged++;
+      unchangedIds.push(row.id);
       continue;
     }
     await db.opportunity.update({ where: { id: row.id }, data: { ...data, fingerprint, publishState: "PUBLISHED", lastVerifiedAt: now, checkNote: note } });
     out.updated++;
+  }
+  // Read again today with nothing changed: still record the read, so "Last read"
+  // on the page tells the truth about when the source was last checked.
+  for (let i = 0; i < unchangedIds.length; i += 1000) {
+    await db.opportunity.updateMany({ where: { id: { in: unchangedIds.slice(i, i + 1000) } }, data: { lastVerifiedAt: now, checkNote: note } });
   }
   for (let i = 0; i < fresh.length; i += 200) {
     const r = await db.opportunity.createMany({ data: fresh.slice(i, i + 200), skipDuplicates: true });
