@@ -23,8 +23,6 @@ import { reencryptStoredTokens } from "@/lib/field-key-rotation";
 import { deliverPending } from "@/lib/webhooks";
 import { retryFailedSocialPosts } from "@/lib/social-posting";
 import { checkListingLinks, syncCatalogue } from "@/lib/knowledge-directory-server";
-import { syncFundingImports } from "@/lib/knowledge-directory-imports";
-import { runDirectorySync } from "@/lib/directories/importers/sync";
 
 /**
  * GET /api/cron/sweep-all
@@ -87,15 +85,12 @@ const SWEEPS = [
     name: "knowledgeDirectory",
     run: async () => ({
       catalogue: await syncCatalogue(),
-      // Open EU and US federal funding calls from official public APIs.
-      imports: await syncFundingImports({ budgetMs: 90_000 }),
+      // The funding-call imports run separately: /api/cron/directory-imports.
       links: await checkListingLinks({ budgetMs: 90_000 }),
     }),
   },
-  // Not a stuck-job sweep: the Global Directories' daily import from open
-  // registries with official APIs (ROR, re3data, DOAJ, OpenAlex), within a
-  // time budget; each registry carries on tomorrow where it stopped today.
-  { name: "globalDirectories", run: () => runDirectorySync({ budgetMs: 150_000 }) },
+  // The Global Directories' daily import runs separately, with the whole
+  // time limit to itself: /api/cron/directory-imports.
   // Daily notification digest for people who chose one email a day.
   // Review invitation nudges, due-soon and overdue reminders, then the
   // daily notification digest — in that order, so a daily-summary user gets
@@ -123,7 +118,11 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
   }
 
-  const settled = await Promise.allSettled(SWEEPS.map((s) => s.run()));
+  // Safety stop: a job still running after 270 seconds is reported as unfinished
+  // (it carries on next time) so this run always finishes before the 300-second
+  // limit and records itself, instead of being cut off by the platform.
+  const outOfTime = new Promise<never>((_, reject) => setTimeout(() => reject(new Error("not finished in time today; continues on the next run")), 270_000).unref?.());
+  const settled = await Promise.allSettled(SWEEPS.map((s) => Promise.race([s.run(), outOfTime])));
   const results = Object.fromEntries(
     settled.map((outcome, i) =>
       outcome.status === "fulfilled"
