@@ -268,21 +268,15 @@ export async function syncCatalogue(now: Date = new Date()) {
   const existing = await db.opportunity.findMany({ where: { starterKey: { in: keys } } });
   const byKey = new Map(existing.map((r) => [r.starterKey, r]));
   const out = { added: 0, updated: 0, unchanged: 0, skipped: 0, archived: 0 };
+  const note = `Listed automatically from the curated catalogue. Facts checked on the organiser's pages on ${CATALOGUE_CHECKED_ON}.`;
+  const fresh: { key: string; rec: ReturnType<typeof catalogueRecord>; fingerprint: string }[] = [];
 
   for (const entry of CATALOGUE) {
     const rec = catalogueRecord(entry);
     const fingerprint = opportunityFingerprint(rec.title, rec.organiserName, rec.closesAt, rec.rolling);
-    const note = `Listed automatically from the curated catalogue. Facts checked on the organiser's pages on ${CATALOGUE_CHECKED_ON}.`;
     const row = byKey.get(entry.key);
     if (!row) {
-      const created = await db.opportunity.create({
-        data: {
-          ...rec, slug: await uniqueSlug(rec.title), starterKey: entry.key, fingerprint, sourceId: src.id,
-          publishState: "PUBLISHED", verification: "SOURCE_LISTED", lastVerifiedAt: checkedOn, checkNote: note,
-        },
-      });
-      await auditDirectory(null, "DIRECTORY_AUTO_PUBLISH", created.id, { title: created.title, source: CATALOGUE_SOURCE });
-      out.added++;
+      fresh.push({ key: entry.key, rec, fingerprint });
       continue;
     }
     const untouchedStarter = row.publishState === "DRAFT" && !row.sourceId && !row.verifiedById;
@@ -305,6 +299,36 @@ export async function syncCatalogue(now: Date = new Date()) {
     });
     await auditDirectory(null, row.publishState === "PUBLISHED" ? "DIRECTORY_AUTO_UPDATE" : "DIRECTORY_AUTO_PUBLISH", row.id, { title: rec.title, source: CATALOGUE_SOURCE });
     out.updated++;
+  }
+
+  // New entries go in as a batch: hundreds of one-by-one inserts would be too slow for a page load.
+  if (fresh.length) {
+    const taken = new Set((await db.opportunity.findMany({ select: { slug: true } })).map((r) => r.slug));
+    const rows = fresh.map(({ key, rec, fingerprint }) => {
+      const base = slugify(rec.title) || "opportunity";
+      let slug = base;
+      for (let i = 2; taken.has(slug); i++) slug = `${base}-${i}`;
+      taken.add(slug);
+      return {
+        ...rec, slug, starterKey: key, fingerprint, sourceId: src.id,
+        publishState: "PUBLISHED" as const, verification: "SOURCE_LISTED" as const, lastVerifiedAt: checkedOn, checkNote: note,
+      };
+    });
+    for (let i = 0; i < rows.length; i += 200) {
+      // skipDuplicates: another server may be running the same sync at the same moment.
+      await db.opportunity.createMany({ data: rows.slice(i, i + 200), skipDuplicates: true });
+    }
+    const created = await db.opportunity.findMany({
+      where: { starterKey: { in: fresh.map((f) => f.key) }, sourceId: src.id },
+      select: { id: true, title: true },
+    });
+    await db.auditLog.createMany({
+      data: created.map((c) => ({
+        userId: null, action: "DIRECTORY_AUTO_PUBLISH", entityType: "KNOWLEDGE_DIRECTORY", entityId: c.id,
+        metadata: JSON.stringify({ title: c.title, source: CATALOGUE_SOURCE }),
+      })),
+    });
+    out.added += created.length;
   }
 
   // Entries taken out of the catalogue leave the site (the record stays for the audit trail).
