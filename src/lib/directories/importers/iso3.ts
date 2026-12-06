@@ -7,3 +7,6 @@ export function iso2FromIso3(code: string | null | undefined): string {
   if (c === "EEC" || c === "EUR") return "EU";
   return MAP[c] ?? "INTL";
 }
+
+/** Every ISO 3166-1 alpha-2 code, in alphabetical order. */
+export const ISO2_CODES: string[] = [...new Set(Object.values(MAP))].sort();

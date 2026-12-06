@@ -87,7 +87,7 @@ export const DIRECTORY_COLLECTIONS: readonly DirectoryCollection[] = [
     description: "Policy research centers, economic institutes, geopolitical research groups, public policy organizations and independent research institutions.",
     categories: ["Policy research centers", "Economic institutes", "Geopolitical research groups", "Public policy organizations", "Independent research institutions"],
     premium: ["Research areas", "Publications", "Experts", "Projects", "Collaboration opportunities"],
-    sources: [ROR, OPENALEX, { name: "On Think Tanks: Open Think Tank Directory", url: "https://onthinktanks.org/open-think-tank-directory/", method: "PAGE", licence: "Official pages; curated by hand, no automated extraction." }],
+    sources: [ROR, OPENALEX, WIKIDATA, { name: "On Think Tanks: Open Think Tank Directory", url: "https://onthinktanks.org/open-think-tank-directory/", method: "PAGE", licence: "Official pages; curated by hand, no automated extraction." }],
   },
   {
     key: "ngos-foundations", group: "institutions",
@@ -122,6 +122,7 @@ export const DIRECTORY_COLLECTIONS: readonly DirectoryCollection[] = [
     sources: [
       { name: "re3data: Registry of Research Data Repositories", url: "https://www.re3data.org/", method: "API", licence: "Metadata released under CC0." },
       { name: "OpenDOAR (Jisc)", url: "https://v2.sherpa.ac.uk/opendoar/", method: "API", licence: "Official API with a registered key, within Jisc's terms." },
+      { name: "OpenAIRE Graph", url: "https://graph.openaire.eu/", method: "API", licence: "Data under CC BY 4.0, credited on each entry. Not endorsed by OpenAIRE." },
       OPENALEX,
     ],
   },

@@ -9,7 +9,8 @@
  */
 import { db } from "@/lib/db";
 import { saveImported, ensureStarters } from "../server";
-import { DOAJ_SUBJECTS, ROR_JOBS, mapDoaj, mapOpenAlexPublisher, mapRe3, mapRor, parseRe3List, retiredRe3Id, type ImportedRecord } from "./mappers";
+import { DOAJ_SUBJECTS, ROR_JOBS, WIKIDATA_JOBS, mapDoaj, mapOpenAire, mapOpenAlexPublisher, mapRe3, mapRor, mapWikidata, parseRe3List, retiredRe3Id, wikidataQuery, type ImportedRecord } from "./mappers";
+import { ISO2_CODES } from "./iso3";
 
 const UA = "directory-sync/1.0";
 const TIMEOUT_MS = 20_000;
@@ -40,6 +41,23 @@ async function re3List(): Promise<string[]> {
   re3Ids ??= parseRe3List(await (await get("https://www.re3data.org/api/v1/repositories", "application/xml")).text());
   return re3Ids;
 }
+
+/** Wikidata returns a whole class in one query; it is kept for the run and saved in slices. */
+const wikidataCache = new Map<string, ImportedRecord[]>();
+async function wikidataClass(job: (typeof WIKIDATA_JOBS)[number]): Promise<ImportedRecord[]> {
+  let recs = wikidataCache.get(job.qid);
+  if (!recs) {
+    const url = `https://query.wikidata.org/sparql?query=${encodeURIComponent(wikidataQuery(job.qid))}`;
+    const data = (await (await get(url, "application/sparql-results+json")).json()) as { results?: { bindings?: Parameters<typeof mapWikidata>[0] } };
+    recs = mapWikidata(data.results?.bindings ?? [], job).sort((a, b) => a.sourceId.localeCompare(b.sourceId));
+    wikidataCache.set(job.qid, recs);
+  }
+  return recs;
+}
+
+const WIKIDATA_SLICE = 150;
+const OPENAIRE_PAGE = 100;
+const OPENAIRE_MAX_PAGES = 20; // up to 2,000 repositories per country
 
 export const JOBS: Job[] = [
   ...ROR_JOBS.map((job): Job => ({
@@ -91,6 +109,34 @@ export const JOBS: Job[] = [
       const data = (await (await get(`https://api.openalex.org/publishers?filter=hierarchy_level:0&sort=works_count:desc&per-page=200&page=${page}`)).json()) as { results?: unknown[] };
       const results = data.results ?? [];
       return { records: results.map((p) => mapOpenAlexPublisher(p as Parameters<typeof mapOpenAlexPublisher>[0])).filter((r): r is ImportedRecord => !!r), next: results.length < 200 || page >= 10 ? 0 : cursor + 1 };
+    },
+  },
+  {
+    // Cursor: class index × 100,000 + offset into that class's organisations.
+    key: "WIKIDATA",
+    stepsPerRun: 8, // 8 slices of 150 organisations
+    step: async (cursor) => {
+      const i = Math.floor(cursor / 100_000) % WIKIDATA_JOBS.length;
+      const offset = cursor % 100_000;
+      const all = await wikidataClass(WIKIDATA_JOBS[i]);
+      const end = offset + WIKIDATA_SLICE;
+      const next = end < all.length ? i * 100_000 + end : i + 1 < WIKIDATA_JOBS.length ? (i + 1) * 100_000 : 0;
+      return { records: all.slice(offset, end), next };
+    },
+  },
+  {
+    // Cursor: country index × 100 + page index. OpenAIRE records carry no country, so each country is asked for in turn.
+    key: "OPENAIRE",
+    stepsPerRun: 10,
+    step: async (cursor) => {
+      const ci = Math.floor(cursor / 100) % ISO2_CODES.length;
+      const page = (cursor % 100) + 1;
+      const country = ISO2_CODES[ci];
+      const data = (await (await get(`https://api.openaire.eu/graph/v3/datasources?eoscdatasourcetype=Repository&country=${country}&pageSize=${OPENAIRE_PAGE}&page=${page}`)).json()) as { header?: { numFound?: number }; results?: unknown[] };
+      const results = data.results ?? [];
+      const countryDone = results.length < OPENAIRE_PAGE || page * OPENAIRE_PAGE >= (data.header?.numFound ?? 0) || page >= OPENAIRE_MAX_PAGES;
+      const next = countryDone ? (ci + 1 < ISO2_CODES.length ? (ci + 1) * 100 : 0) : cursor + 1;
+      return { records: results.map((d) => mapOpenAire(d as Parameters<typeof mapOpenAire>[0], country)).filter((r): r is ImportedRecord => !!r), next };
     },
   },
 ];

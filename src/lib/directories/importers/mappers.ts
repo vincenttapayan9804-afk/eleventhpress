@@ -6,6 +6,9 @@
  *  - re3data: metadata CC0.
  *  - DOAJ: journal metadata CC BY-SA 4.0, so it is credited and shared alike.
  *  - OpenAlex: data CC0.
+ *  - Wikidata: structured data CC0 (read through the official query service).
+ *  - OpenAIRE Graph: CC BY 4.0, so it is credited with a link to the licence,
+ *    and no endorsement by OpenAIRE is implied.
  *
  * Imported records are always "Source-listed". Summaries are written from
  * the registry's facts in a fixed pattern, except re3data's descriptions,
@@ -14,7 +17,7 @@
  */
 import { iso2FromIso3 } from "./iso3";
 
-export type RegistrySource = "ROR" | "RE3DATA" | "DOAJ" | "OPENALEX";
+export type RegistrySource = "ROR" | "RE3DATA" | "DOAJ" | "OPENALEX" | "WIKIDATA" | "OPENAIRE";
 
 export interface RecordDetails {
   /** Premium fields, keyed by the collection's own premium labels. */
@@ -45,6 +48,8 @@ export const SOURCE_LICENCE: Record<RegistrySource, string> = {
   RE3DATA: "re3data metadata: CC0.",
   DOAJ: "DOAJ journal metadata: CC BY-SA 4.0. Shared under the same licence.",
   OPENALEX: "OpenAlex data: CC0.",
+  WIKIDATA: "Wikidata structured data: CC0.",
+  OPENAIRE: "OpenAIRE Graph data: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Not endorsed by OpenAIRE.",
 };
 
 const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", hellip: "…" };
@@ -96,6 +101,12 @@ function countryName(code: string): string {
   } catch {
     return code;
   }
+}
+
+/** A country name as it reads in a sentence: "the United Kingdom", "Germany". */
+function countryInSentence(code: string): string {
+  const n = countryName(code);
+  return /^(United |Netherlands|Philippines|Bahamas|Gambia|Maldives|Seychelles|Comoros|Marshall |Solomon |Cayman |Falkland |Faroe |Dominican Republic|Central African|Czech Republic|Congo - |Vatican)/.test(n) ? `the ${n}` : n;
 }
 
 function place(city: string | null, country: string): string {
@@ -328,5 +339,121 @@ export function mapOpenAlexPublisher(p: OpenAlexPublisher): ImportedRecord | nul
     sourceUrl: p.id,
     licence: SOURCE_LICENCE.OPENALEX,
     details: { premium: { Publisher: name }, facts },
+  };
+}
+
+// ── Wikidata ────────────────────────────────────────────────────────────────
+
+/**
+ * Wikidata classes we import ("instance of" exactly this class), and where each goes.
+ * Only organisations with an official website, an English name, one country
+ * and no "dissolved" date are listed.
+ */
+export const WIKIDATA_JOBS = [
+  { qid: "Q155271", collection: "think-tanks", category: "Policy research centers", noun: "A think tank" },
+  { qid: "Q955824", collection: "associations", category: "Academic societies", noun: "A learned society" },
+  { qid: "Q829080", collection: "associations", category: "Professional networks", noun: "A professional association" },
+  { qid: "Q2178147", collection: "associations", category: "Industry bodies", noun: "A trade association" },
+  { qid: "Q157031", collection: "ngos-foundations", category: "Foundations", noun: "A foundation" },
+  { qid: "Q708676", collection: "ngos-foundations", category: "Charitable organizations", noun: "A charitable organisation" },
+  { qid: "Q1132207", collection: "accelerators", category: "Incubators", noun: "A business incubator" },
+  { qid: "Q4086495", collection: "accelerators", category: "Startup accelerators", noun: "A startup accelerator" },
+] as const;
+export type WikidataJob = (typeof WIKIDATA_JOBS)[number];
+
+/** The SPARQL query for one class. Each row is one item with one website and one country; mapWikidata groups them. */
+export function wikidataQuery(qid: string): string {
+  return `SELECT ?item ?label ?site ?cc ?inc WHERE { ?item wdt:P31 wd:${qid}; wdt:P856 ?site; rdfs:label ?label. FILTER(LANG(?label)="en") FILTER NOT EXISTS { ?item wdt:P576 [] } OPTIONAL { ?item wdt:P17 ?c. ?c wdt:P297 ?cc } OPTIONAL { ?item wdt:P571 ?inc } }`;
+}
+
+type Binding = Record<string, { value?: string } | undefined>;
+
+/** Groups the query's rows by item and maps each item, skipping any without exactly one country. */
+export function mapWikidata(rows: Binding[], job: WikidataJob): ImportedRecord[] {
+  const items = new Map<string, { label: string; sites: Set<string>; ccs: Set<string>; years: number[] }>();
+  for (const b of rows) {
+    const id = b.item?.value?.split("/").pop();
+    if (!id || !/^Q\d+$/.test(id)) continue;
+    const it = items.get(id) ?? { label: clean(b.label?.value), sites: new Set(), ccs: new Set(), years: [] };
+    if (b.site?.value) it.sites.add(b.site.value);
+    if (b.cc?.value && /^[A-Z]{2}$/.test(b.cc.value)) it.ccs.add(b.cc.value);
+    const y = Number(b.inc?.value?.match(/^(\d{4})-/)?.[1]);
+    if (y > 0) it.years.push(y);
+    items.set(id, it);
+  }
+  const out: ImportedRecord[] = [];
+  for (const [id, it] of items) {
+    const url = [...it.sites].map(websiteOf).filter((u): u is string => !!u).sort()[0];
+    // A name that is just the Q-number means Wikidata has no English name yet.
+    if (!it.label || /^Q\d+$/.test(it.label) || !url || it.ccs.size !== 1) continue;
+    const country = [...it.ccs][0];
+    const year = it.years.length ? Math.min(...it.years) : null;
+    const facts: Record<string, string> = { "Wikidata ID": id };
+    if (year) facts.Founded = String(year);
+    out.push({
+      collection: job.collection,
+      name: it.label,
+      category: job.category,
+      country,
+      city: null,
+      url,
+      summary: `${job.noun} based in ${countryInSentence(country)}${year ? `, founded in ${year}` : ""}.`,
+      source: "WIKIDATA",
+      sourceId: id,
+      sourceUrl: `https://www.wikidata.org/wiki/${id}`,
+      licence: SOURCE_LICENCE.WIKIDATA,
+      details: { premium: {}, facts },
+    });
+  }
+  return out;
+}
+
+// ── OpenAIRE ────────────────────────────────────────────────────────────────
+
+const OPENAIRE_CATEGORY: Record<string, string> = {
+  "Institutional Repository": "Institutional archives",
+  "Publication Repository": "Open-access repositories",
+  "Data Repository": "Research databases",
+  "Thematic Repository": "Scholarly collections",
+};
+
+interface OpenAireDatasource {
+  id?: string;
+  officialName?: string;
+  englishName?: string;
+  websiteUrl?: string;
+  type?: { value?: string };
+  subjects?: string[];
+  accessRights?: string;
+  openaireCompatibility?: string;
+}
+
+/** OpenAIRE is read one country at a time (its records carry no country field), so the country comes from the query. */
+export function mapOpenAire(d: OpenAireDatasource, country: string): ImportedRecord | null {
+  const name = clean(d.englishName) || clean(d.officialName);
+  const url = websiteOf(d.websiteUrl);
+  if (!d.id || !name || !url || !/^[A-Z]{2}$/.test(country)) return null;
+  const kind = clean(d.type?.value);
+  const subjects = uniq((d.subjects ?? []).map(clean).filter((s) => s.length > 2 && !/^\{?null\}?$/i.test(s))).slice(0, 8);
+  const premium: Record<string, string> = {};
+  if (subjects.length) premium.Disciplines = subjects.join(", ");
+  if (d.accessRights) premium["Access policies"] = `Access: ${clean(d.accessRights)}`;
+  const facts: Record<string, string> = { "OpenAIRE ID": d.id };
+  if (kind) facts["Repository type"] = kind;
+  if (d.openaireCompatibility && !/not yet|^unknown/i.test(d.openaireCompatibility)) facts["OpenAIRE compatibility"] = clean(d.openaireCompatibility);
+  const noun = kind ? kind.toLowerCase().replace(/^(\w)/, "a $1").replace(/^a ([aeiou])/, "an $1") : "a repository";
+  return {
+    collection: "repositories",
+    name,
+    category: OPENAIRE_CATEGORY[kind] ?? "Scholarly collections",
+    country,
+    city: null,
+    url,
+    summary: `${noun[0].toUpperCase()}${noun.slice(1)} in ${countryInSentence(country)}, listed in the OpenAIRE Graph.`,
+    source: "OPENAIRE",
+    sourceId: d.id,
+    sourceUrl: `https://explore.openaire.eu/search/dataprovider?datasourceId=${encodeURIComponent(d.id)}`,
+    licence: SOURCE_LICENCE.OPENAIRE,
+    details: { premium, facts },
   };
 }

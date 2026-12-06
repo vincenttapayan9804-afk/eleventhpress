@@ -6,7 +6,7 @@ import { COLLECTION_KEYS } from "./collections";
 
 export const DIR_SORTS = ["relevance", "name", "newest", "country"] as const;
 export type DirSort = (typeof DIR_SORTS)[number];
-export const DIR_SOURCES = ["CURATED", "ROR", "RE3DATA", "DOAJ", "OPENALEX"] as const;
+export const DIR_SOURCES = ["CURATED", "ROR", "RE3DATA", "DOAJ", "OPENALEX", "WIKIDATA", "OPENAIRE"] as const;
 export const DIR_PAGE_SIZE = 24;
 
 export interface DirQuery {

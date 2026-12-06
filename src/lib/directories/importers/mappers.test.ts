@@ -86,3 +86,43 @@ describe("registry text clean-up", () => {
     expect(isRetiredRepository("An open repository for ocean data.")).toBe(false);
   });
 });
+
+describe("Wikidata and OpenAIRE", () => {
+  test("Wikidata rows are grouped per item; unclear countries and missing names are skipped", async () => {
+    const { mapWikidata, WIKIDATA_JOBS, wikidataQuery } = await import("./mappers");
+    const job = WIKIDATA_JOBS[0];
+    const v = (value: string) => ({ value });
+    const rows = [
+      { item: v("http://www.wikidata.org/entity/Q263016"), label: v("Chatham House"), site: v("https://www.chathamhouse.org/"), cc: v("GB"), inc: v("1920-01-01T00:00:00Z") },
+      { item: v("http://www.wikidata.org/entity/Q263016"), label: v("Chatham House"), site: v("http://chathamhouse.org/"), cc: v("GB") },
+      { item: v("http://www.wikidata.org/entity/Q1"), label: v("Two Countries Institute"), site: v("https://two.example/"), cc: v("FR") },
+      { item: v("http://www.wikidata.org/entity/Q1"), label: v("Two Countries Institute"), site: v("https://two.example/"), cc: v("DE") },
+      { item: v("http://www.wikidata.org/entity/Q2"), label: v("Q2"), site: v("https://noname.example/"), cc: v("US") },
+      { item: v("http://www.wikidata.org/entity/Q3"), label: v("No Country Forum"), site: v("https://nc.example/") },
+    ];
+    const out = mapWikidata(rows, job);
+    expect(out.length).toBe(1);
+    const r = out[0];
+    expect(r.name).toBe("Chatham House");
+    expect(r.country).toBe("GB");
+    expect(r.url).toBe("http://chathamhouse.org/");
+    expect(r.summary).toBe("A think tank based in the United Kingdom, founded in 1920.");
+    expect(r.details.facts["Wikidata ID"]).toBe("Q263016");
+    expect(r.source).toBe("WIKIDATA");
+    fitsCollection(r);
+    expect(wikidataQuery("Q155271")).toContain("FILTER NOT EXISTS { ?item wdt:P576 [] }");
+    for (const j of WIKIDATA_JOBS) fitsCollection({ ...r, collection: j.collection, category: j.category });
+  });
+
+  test("OpenAIRE repository", async () => {
+    const { mapOpenAire } = await import("./mappers");
+    const r = mapOpenAire({ id: "fairsharing_::abc", officialName: "The Data Platform for Plasma Technology", websiteUrl: "https://www.inptdat.de/", type: { value: "Data Repository" }, subjects: ["{NULL}", "Physics", "Materials Science"], accessRights: "open" }, "DE")!;
+    expect(r.category).toBe("Research databases");
+    expect(r.summary).toBe("A data repository in Germany, listed in the OpenAIRE Graph.");
+    expect(r.details.premium.Disciplines).toBe("Physics, Materials Science");
+    expect(r.licence).toContain("CC BY 4.0");
+    fitsCollection(r);
+    expect(mapOpenAire({ id: "x", officialName: "Institutional", websiteUrl: "https://i.example/", type: { value: "Institutional Repository" } }, "IT")!.summary).toBe("An institutional repository in Italy, listed in the OpenAIRE Graph.");
+    expect(mapOpenAire({ id: "x", officialName: "No site" }, "DE")).toBeNull();
+  });
+});
