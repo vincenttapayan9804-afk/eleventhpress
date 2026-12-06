@@ -457,7 +457,7 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
           <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               ["Open now or any time", stats.open],
-              stats.verified > 0 ? ["Officially verified", stats.verified] : ["Checked against official pages", stats.checked],
+              stats.verified > 0 ? ["Officially verified", stats.verified] : ["Read from official sources this month", stats.checked],
               ["Closing in 14 days", stats.closingSoon],
               [stats.worldwide ? "Countries + worldwide" : "Countries", stats.countries],
             ].map(([k, v]) => (

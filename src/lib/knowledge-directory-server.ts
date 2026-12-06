@@ -174,7 +174,7 @@ export async function directoryStats(now: Date = new Date()) {
     db.opportunity.count({ where: { AND: [open, { verification: "VERIFIED", lastVerifiedAt: { gte: new Date(now.getTime() - RECHECK_DAYS * 86_400_000) } }] } }),
     db.opportunity.count({ where: { AND: [open, { rolling: false, closesAt: { gte: now, lte: soon } }] } }),
     db.opportunity.findMany({ where: open, select: { eligibleCountries: true, fields: true, languages: true } }),
-    // Every visible listing whose facts were checked on the organiser's page in the last 30 days.
+    // Every visible listing read from its official source in the last 30 days (by hand or automatically).
     db.opportunity.count({ where: { publishState: "PUBLISHED", lastVerifiedAt: { gte: recent } } }),
   ]);
   const areaCounts: Record<string, number> = Object.fromEntries(AREA_KEYS.map((k) => [k, 0]));
