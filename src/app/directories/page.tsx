@@ -8,7 +8,7 @@ import { searchDescription, searchTitle } from "@/lib/seo-text";
 import { SHARE_IMAGES } from "@/lib/share-image";
 import { DIRECTORY_COLLECTIONS, DIRECTORY_GROUPS, collectionsInGroup } from "@/lib/directories/collections";
 import { parseDirQuery } from "@/lib/directories/query";
-import { directoryStats, filterOptionsFor, searchRecords } from "@/lib/directories/server";
+import { countryCountsFor, directoryStats, filterOptionsFor, searchRecords } from "@/lib/directories/server";
 import { collectionCover } from "@/lib/directories/covers";
 import { DirectoryPageShell } from "@/components/directory/directory-shell";
 import { PlumBackdrop } from "@/components/directories/directories-ui";
@@ -42,7 +42,7 @@ export default async function DirectoriesHub({ searchParams }: { searchParams: S
   after(() => autoSyncIfDue());
   const query = parseDirQuery(await searchParams);
   const brand = await resourceBrandFor(await getCurrentTenant().catch(() => null));
-  const [all, inView, result] = await Promise.all([directoryStats(null), query.dir ? directoryStats(query.dir) : null, searchRecords(query)]);
+  const [all, inView, result, mapCounts] = await Promise.all([directoryStats(null), query.dir ? directoryStats(query.dir) : null, searchRecords(query), countryCountsFor(query)]);
   const counts = all.byCollection;
   const countries = all.countries.filter(([c]) => c !== "INTL" && c !== "EU").length;
   const jsonLd = {
@@ -88,6 +88,9 @@ export default async function DirectoriesHub({ searchParams }: { searchParams: S
             ))}
           </dl>
           <nav aria-label="Directory groups" className="mt-8 flex flex-wrap gap-2">
+            <a href="/directories/map" data-testid="open-intel-map" className="inline-flex items-center gap-1.5 rounded-full bg-[var(--gold-400)] px-3.5 py-1.5 text-sm font-semibold text-[oklch(0.24_0.10_292)] transition hover:bg-[var(--gold-300)]">
+              Open the Global Intelligence Map <ArrowRight className="size-3.5" aria-hidden />
+            </a>
             {DIRECTORY_GROUPS.map((g) => (
               <a key={g.key} href={`#${g.key}`} className="rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-sm text-white/85 transition hover:border-white/40 hover:bg-white/10">
                 {g.label}
@@ -122,7 +125,7 @@ export default async function DirectoriesHub({ searchParams }: { searchParams: S
 
       <p className="mx-auto max-w-6xl px-4 pt-3 text-[11px] text-muted-foreground sm:px-6">Cover photos from <a href="https://unsplash.com/?utm_source=global_directories&utm_medium=referral" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">Unsplash</a>.</p>
 
-      <DirectoryResults {...result} query={query} options={filterOptionsFor(inView ?? all, query.dir)} publisher={brand.shortName} />
+      <DirectoryResults {...result} mapCounts={mapCounts} query={query} options={filterOptionsFor(inView ?? all, query.dir)} publisher={brand.shortName} />
 
       <DirectoriesTrust publisher={brand.shortName} />
       <DirectoriesCta publisher={brand.shortName} directories={DIRECTORY_COLLECTIONS.map((c) => [c.key, c.title])} />

@@ -24,6 +24,10 @@ export interface RecordDetails {
   premium: Record<string, string>;
   /** Other facts from the registry (established, acronym, identifiers). */
   facts: Record<string, string>;
+  /** Coordinates of the organisation's city, as the registry states them (ROR, from GeoNames). */
+  geo?: { lat: number; lng: number; region?: string };
+  /** Relationships the registry documents (ROR: parent, child, related, successor, predecessor). */
+  links?: { type: string; id: string; name: string }[];
 }
 
 export interface ImportedRecord {
@@ -143,7 +147,8 @@ interface RorOrg {
   established?: number | null;
   names?: RorName[];
   links?: { type?: string; value?: string }[];
-  locations?: { geonames_details?: { country_code?: string; name?: string } }[];
+  locations?: { geonames_details?: { country_code?: string; name?: string; lat?: number; lng?: number; country_subdivision_name?: string } }[];
+  relationships?: { type?: string; id?: string; label?: string }[];
   external_ids?: { type?: string; preferred?: string | null; all?: string[] }[];
 }
 
@@ -164,6 +169,11 @@ export function mapRor(o: RorOrg, job: RorJob): ImportedRecord | null {
   if (acronym) facts.Acronym = acronym;
   const premium: Record<string, string> = {};
   if (where) premium.Locations = where;
+  const geoOk = typeof geo?.lat === "number" && typeof geo?.lng === "number" && Math.abs(geo.lat) <= 90 && Math.abs(geo.lng) <= 180;
+  const links = (o.relationships ?? [])
+    .filter((r) => r.type && r.id && r.label)
+    .slice(0, 25)
+    .map((r) => ({ type: r.type!.toLowerCase(), id: r.id!.replace("https://ror.org/", ""), name: clean(r.label) }));
   return {
     collection: job.collection,
     name,
@@ -176,7 +186,11 @@ export function mapRor(o: RorOrg, job: RorJob): ImportedRecord | null {
     sourceId: o.id.replace("https://ror.org/", ""),
     sourceUrl: o.id,
     licence: SOURCE_LICENCE.ROR,
-    details: { premium, facts },
+    details: {
+      premium, facts,
+      ...(geoOk ? { geo: { lat: Math.round(geo!.lat! * 1e4) / 1e4, lng: Math.round(geo!.lng! * 1e4) / 1e4, ...(clean(geo!.country_subdivision_name) ? { region: clean(geo!.country_subdivision_name) } : {}) } } : {}),
+      ...(links.length ? { links } : {}),
+    },
   };
 }
 

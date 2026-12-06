@@ -158,6 +158,28 @@ export async function searchRecords(q: DirQuery): Promise<DirSearchResult> {
   }
 }
 
+/**
+ * Results per country for the search in view, ignoring only its own country
+ * filter, so the map always matches the list: the counts add up to the number
+ * of results (international bodies, which have no single country, are counted
+ * separately).
+ */
+export async function countryCountsFor(q: DirQuery): Promise<{ counts: Record<string, number>; international: number; total: number }> {
+  try {
+    const rows = await db.directoryRecord.groupBy({ by: ["country"], where: whereFor({ ...q, country: null }), _count: { _all: true } });
+    const counts: Record<string, number> = {};
+    let international = 0, total = 0;
+    for (const r of rows) {
+      total += r._count._all;
+      if (/^[A-Z]{2}$/.test(r.country) && r.country !== "EU") counts[r.country] = r._count._all;
+      else international += r._count._all;
+    }
+    return { counts, international, total };
+  } catch {
+    return { counts: {}, international: 0, total: 0 };
+  }
+}
+
 export interface DirStats {
   total: number;
   byCollection: Record<string, number>;

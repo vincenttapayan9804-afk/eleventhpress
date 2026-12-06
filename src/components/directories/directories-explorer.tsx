@@ -119,8 +119,10 @@ function FilterPanel({ query, go, options, fixedDir }: { query: DirQuery; go: (p
 }
 
 /** Results with filters, sort, active filter chips, saved list and pages. */
-export function DirectoryResults({ items, total, page, pages, query, options, fixedDir = null, publisher, title }: {
+export function DirectoryResults({ items, total, page, pages, query, options, fixedDir = null, publisher, title, mapCounts }: {
   items: PublicRecord[]; total: number; page: number; pages: number; query: DirQuery; options: DirFilterOptions; fixedDir?: string | null; publisher: string; title?: string;
+  /** Results per country for this search (ignoring its country filter), so the map matches the list. */
+  mapCounts?: { counts: Record<string, number>; international: number; total: number };
 }) {
   const { go: push, pending } = useGo(query, fixedDir);
   const [showMap, setShowMap] = useState(false);
@@ -180,12 +182,15 @@ export function DirectoryResults({ items, total, page, pages, query, options, fi
           {showMap && (
             <div className="mt-4">
               <WorldMap
-                counts={Object.fromEntries(options.countries.map(([c, , n]) => [c, n]))}
+                counts={mapCounts?.counts ?? Object.fromEntries(options.countries.map(([c, , n]) => [c, n]))}
                 selected={query.country}
-                onPick={(c) => go({ country: c }, true)}
-                noun={["entry", "entries"]}
-                note={`Entries by the country of the organisation${fixedDir ? " in this directory" : ""}. International bodies are not on the map. Click a country to filter.`}
+                onPick={(c) => go({ country: query.country === c ? null : c }, true)}
+                noun={["result", "results"]}
+                note={mapCounts
+                  ? `${query.country ? "Results for this search in every country (your country filter is set aside here, so you can switch)" : "Where this search's results are based"}: ${(mapCounts.total - mapCounts.international).toLocaleString("en")} in a single country${mapCounts.international ? ` and ${mapCounts.international.toLocaleString("en")} international bodies` : ""}. Click a country to filter, or again to clear.`
+                  : "Entries by the country of the organisation. Click a country to filter."}
               />
+              <a href={`/directories/map${fixedDir ? `?dir=${fixedDir}` : ""}`} className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[var(--royal-700)] underline-offset-2 hover:underline dark:text-[var(--royal-300)]">Open the full Global Intelligence Map</a>
             </div>
           )}
           {title && <p className="mt-1 text-sm text-muted-foreground" aria-live="polite">{total === 0 ? "No entries" : `Showing ${from.toLocaleString("en")}–${(from + items.length - 1).toLocaleString("en")} of ${total.toLocaleString("en")}`}</p>}

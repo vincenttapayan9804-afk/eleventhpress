@@ -9,7 +9,7 @@ import { searchDescription, searchTitle } from "@/lib/seo-text";
 import { SHARE_IMAGES } from "@/lib/share-image";
 import { DIRECTORY_COLLECTIONS, DIRECTORY_GROUPS, collectionByKey } from "@/lib/directories/collections";
 import { parseDirQuery } from "@/lib/directories/query";
-import { directoryStats, filterOptionsFor, searchRecords } from "@/lib/directories/server";
+import { countryCountsFor, directoryStats, filterOptionsFor, searchRecords } from "@/lib/directories/server";
 import { collectionCover } from "@/lib/directories/covers";
 import { SOURCE_LABEL } from "@/lib/directories/source-labels";
 import { DirectoryPageShell } from "@/components/directory/directory-shell";
@@ -45,7 +45,7 @@ export default async function CollectionPage({ params, searchParams }: { params:
   if (!c) notFound();
   const query = parseDirQuery(await searchParams, c.key);
   const brand = await resourceBrandFor(await getCurrentTenant().catch(() => null));
-  const [stats, result] = await Promise.all([directoryStats(c.key), searchRecords(query)]);
+  const [stats, result, mapCounts] = await Promise.all([directoryStats(c.key), searchRecords(query), countryCountsFor(query)]);
   const registries = Object.keys(stats.sources).filter((s) => s !== "CURATED").map((s) => SOURCE_LABEL[s] ?? s);
   const group = DIRECTORY_GROUPS.find((g) => g.key === c.group)!;
   const jsonLd = {
@@ -110,7 +110,7 @@ export default async function CollectionPage({ params, searchParams }: { params:
         </section>
       )}
 
-      <DirectoryResults {...result} query={query} options={filterOptionsFor(stats, c.key)} fixedDir={c.key} publisher={brand.shortName} />
+      <DirectoryResults {...result} mapCounts={mapCounts} query={query} options={filterOptionsFor(stats, c.key)} fixedDir={c.key} publisher={brand.shortName} />
 
       <section className="mx-auto grid max-w-6xl gap-6 px-4 pt-14 sm:px-6 lg:grid-cols-2">
         <div>

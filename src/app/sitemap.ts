@@ -112,6 +112,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/directory/sources`, changeFrequency: "monthly" as const, priority: 0.4 },
     { url: `${base}/directories`, changeFrequency: "weekly" as const, priority: 0.7 },
     { url: `${base}/directories/sources`, changeFrequency: "monthly" as const, priority: 0.4 },
+    { url: `${base}/directories/map`, changeFrequency: "weekly" as const, priority: 0.6 },
     ...DIRECTORY_COLLECTIONS.map((c) => ({ url: `${base}/directories/${c.key}`, changeFrequency: "weekly" as const, priority: 0.6 })),
     ...(await sitemapRecords(30_000)).map((e) => ({ url: `${base}/directories/${e.collection}/${e.slug}`, lastModified: e.updatedAt, changeFrequency: "monthly" as const, priority: 0.5 })),
     ...DIRECTORY_AREAS.map((a) => ({ url: `${base}/directory?area=${a.key}`, changeFrequency: "daily" as const, priority: 0.6 })),
