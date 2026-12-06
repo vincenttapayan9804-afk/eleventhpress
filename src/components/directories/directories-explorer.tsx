@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { SingleSelect } from "@/components/directory/directory-home";
 import { DIR_SORTS, dirQueryString, isFiltered, type DirQuery, type DirSort } from "@/lib/directories/query";
+import { MAP_LAYERS } from "@/lib/directories/map-layers";
 import { SOURCE_LABEL } from "@/lib/directories/source-labels";
 import type { PublicRecord } from "@/lib/directories/types";
 import { EntryCard, SavedButton, SuggestEntryDialog } from "./directories-client";
@@ -137,8 +138,10 @@ export function DirectoryResults({ items, total, page, pages, query, options, fi
     ...(query.country ? [{ label: countryLabel(query.country), clear: { country: null } }] : []),
     ...(query.source ? [{ label: `From ${SOURCE_LABEL[query.source] ?? query.source}`, clear: { source: null } }] : []),
     ...(query.premium ? [{ label: "Has premium data", clear: { premium: false } }] : []),
+    ...query.layers.map((k) => ({ label: MAP_LAYERS.find((l) => l.key === k)?.label ?? k, clear: { layers: query.layers.filter((x) => x !== k) } })),
+    ...(query.city ? [{ label: `In ${query.city}`, clear: { city: null } }] : []),
   ];
-  const clearAll = () => go({ q: "", dir: fixedDir ? query.dir : null, category: null, country: null, source: null, premium: false });
+  const clearAll = () => go({ q: "", dir: fixedDir ? query.dir : null, category: null, country: null, source: null, premium: false, layers: [], city: null });
   const filterCount = active.filter((a) => !a.label.startsWith("“")).length;
   const from = total === 0 ? 0 : (page - 1) * 24 + 1;
 

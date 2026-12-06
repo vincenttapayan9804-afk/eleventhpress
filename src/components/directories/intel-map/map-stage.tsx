@@ -302,6 +302,7 @@ export function MapStage(p: Props) {
               <path
                 key={code || `x${i}`}
                 d={d}
+                data-code={code || undefined}
                 className="gim-country"
                 style={{ fill, opacity: dim ? 0.25 : 1, stroke: sel ? GOLD : cmp ? "oklch(0.8 0.12 200)" : BORDER, strokeWidth: (sel ? 1.8 : cmp ? 1.4 : 0.5) * lineW, cursor: code ? "pointer" : "default" }}
                 onPointerMove={(e) => code && hover(e, { kind: "country", code, label: f.properties?.name ?? code, n })}

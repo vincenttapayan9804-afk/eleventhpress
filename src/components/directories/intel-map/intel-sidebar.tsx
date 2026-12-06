@@ -26,6 +26,11 @@ export const TABS: { key: Tab; label: string }[] = [
 ];
 
 const fmt = (n: number) => n.toLocaleString("en");
+/** A country's name, even for countries with no listings yet (so never a bare code like "GL"). */
+function countryLabel(code: string, byCode?: Record<string, CountryRow>): string {
+  if (byCode?.[code]) return byCode[code].name;
+  try { return new Intl.DisplayNames(["en"], { type: "region" }).of(code) ?? code; } catch { return code; }
+}
 const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : 0);
 const LAYER = Object.fromEntries(MAP_LAYERS.map((l) => [l.key, l]));
 
@@ -43,18 +48,35 @@ export function relTime(iso: string | null): string {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
-/** The directory page that lists one layer in one country. */
-function layerHref(layer: string, country: string | null): string {
-  const m = LAYER[layer]?.match[0];
-  const qs = new URLSearchParams();
-  if (m) qs.set("dir", m.collection);
-  if (m?.categories?.length === 1) qs.set("category", m.categories[0]);
+/**
+ * The directory page that lists one layer in one country, with exactly the
+ * records the map counts. A layer that is one directory (or one category of
+ * it) opens that directory; a layer spanning several opens the layer filter.
+ */
+function layerHref(layer: string, country: string | null, filters = ""): string {
+  const ms = LAYER[layer]?.match ?? [];
+  const qs = new URLSearchParams(filters);
+  if (ms.length === 1 && (ms[0].categories?.length ?? 1) === 1) {
+    qs.set("dir", ms[0].collection);
+    if (ms[0].categories) qs.set("category", ms[0].categories[0]);
+  } else qs.set("layer", layer);
   if (country) qs.set("country", country);
   return `/directories?${qs.toString()}#results`;
 }
 
+/** Filters the directory pages understand (data source and registry details), taken from the map's export query. */
+function dirFilters(exportQuery: string, layers: string[] = []): string {
+  const from = new URLSearchParams(exportQuery);
+  const qs = new URLSearchParams();
+  for (const k of ["source", "premium"]) { const v = from.get(k); if (v) qs.set(k, v); }
+  if (layers.length) qs.set("layer", layers.join(","));
+  return qs.toString();
+}
+
 export interface SidebarProps {
   overview: MapOverview;
+  /** Links between countries for the chosen layers. */
+  edges: { a: string; b: string; n: number }[];
   continent: string | null;
   selection: string | null; // country code, "INTL", or null for the world
   layers: string[];
@@ -80,7 +102,7 @@ export interface SidebarProps {
 export function IntelSidebar(p: SidebarProps) {
   const byCode = useMemo(() => Object.fromEntries(p.overview.countries.map((c) => [c.code, c])), [p.overview]);
   const row = p.selection && p.selection !== "INTL" ? byCode[p.selection] : undefined;
-  const title = p.selection === "INTL" ? "International bodies" : p.selection ? row?.name ?? p.intel?.name ?? p.selection : p.continent ? `${p.continent} overview` : "Global overview";
+  const title = p.selection === "INTL" ? "International bodies" : p.selection ? row?.name ?? p.intel?.name ?? countryLabel(p.selection) : p.continent ? `${p.continent} overview` : "Global overview";
   const sub = p.selection === "INTL" ? "No single country" : p.selection ? [row?.subregion ?? p.intel?.subregion, row?.continent ?? p.intel?.continent].filter(Boolean).join(" · ") : p.continent ? "Countries in this continent" : "Every country in the directory";
 
   return (
@@ -193,7 +215,7 @@ function OverviewTab(p: TabProps) {
           {byContinent.map((r) => <Bar key={r.c} label={r.c} value={r.n} max={Math.max(...byContinent.map((x) => x.n))} />)}
         </Section>
         <Section title="Most listings">
-          {top.map(([c, n]) => <Bar key={c} label={p.byCode?.[c]?.name ?? c} value={n} max={top[0]?.[1] ?? 1} onClick={() => p.onPick(c)} />)}
+          {top.map(([c, n]) => <Bar key={c} label={countryLabel(c, p.byCode)} value={n} max={top[0]?.[1] ?? 1} onClick={() => p.onPick(c)} />)}
         </Section>
         <Section title="Data freshness">
           <Freshness latest={latest} total={all} curated={curated} verified={verified} />
@@ -248,7 +270,7 @@ function OverviewTab(p: TabProps) {
             const n = r?.layers[l.key] ?? 0;
             return (
               <li key={l.key}>
-                <Link href={layerHref(l.key, p.selection)} className={`flex items-center justify-between gap-2 px-3 py-2 text-xs hover:bg-muted/50 ${n ? "" : "text-muted-foreground"}`}>
+                <Link href={layerHref(l.key, p.selection, dirFilters(p.exportQuery))} className={`flex items-center justify-between gap-2 px-3 py-2 text-xs hover:bg-muted/50 ${n ? "" : "text-muted-foreground"}`}>
                   <span>{l.label}</span><span className="flex items-center gap-1 tabular-nums">{fmt(n)} <ArrowUpRight className="size-3 opacity-60" /></span>
                 </Link>
               </li>
@@ -261,7 +283,7 @@ function OverviewTab(p: TabProps) {
       {intel && intel.cities.length > 0 && (
         <Section title="Cities with the most listings">
           {intel.cities.slice(0, 8).map((c) => (
-            <Link key={c.city} href={`/directories?country=${p.selection}&q=${encodeURIComponent(c.city)}#results`} className="block"><Bar label={c.city} value={c.n} max={intel.cities[0].n} /></Link>
+            <Link key={c.city} href={`/directories?${new URLSearchParams({ ...Object.fromEntries(new URLSearchParams(dirFilters(p.exportQuery, p.layers))), country: p.selection!, city: c.city })}#results`} className="block"><Bar label={c.city} value={c.n} max={intel.cities[0].n} /></Link>
           ))}
         </Section>
       )}
@@ -386,7 +408,7 @@ function EntitiesTab(p: TabProps) {
       {keys.map((k) => (
         <Section key={k} title={`${LAYER[k].label} (${fmt(p.row?.layers[k] ?? 0)})`}>
           <ul className="divide-y divide-border/60">{intel.entities[k].map((e) => <EntityLink key={`${e.collection}/${e.slug}`} e={e} />)}</ul>
-          {(p.row?.layers[k] ?? 0) > intel.entities[k].length && <Link href={layerHref(k, p.selection)} className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[var(--royal-700)] hover:underline">See all {fmt(p.row?.layers[k] ?? 0)} in the directory <ArrowUpRight className="size-3" /></Link>}
+          {(p.row?.layers[k] ?? 0) > intel.entities[k].length && <Link href={layerHref(k, p.selection, dirFilters(p.exportQuery))} className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[var(--royal-700)] hover:underline">See all {fmt(p.row?.layers[k] ?? 0)} in the directory <ArrowUpRight className="size-3" /></Link>}
         </Section>
       ))}
       <Section title="Professionals and experts"><p className="text-xs text-muted-foreground">Not in the directory yet. We only list people who choose to be listed.</p></Section>
@@ -419,7 +441,7 @@ function InsightsTab(p: TabProps) {
         {set.length === 0 ? <p className="text-xs text-muted-foreground">Nothing to compare yet.</p> : (
           <div className="-mx-1 overflow-x-auto">
             <table className="w-full min-w-[320px] text-xs">
-              <thead><tr className="text-left text-muted-foreground"><th className="px-1 py-1 font-medium">Listings</th>{set.map((c) => <th key={c} className="px-1 py-1 text-right font-medium"><button type="button" onClick={() => p.onPick(c)} className="hover:underline">{p.byCode?.[c]?.name ?? c}</button>{p.compare.includes(c) && <button type="button" onClick={() => p.onToggleCompare(c)} className="ml-1 align-middle text-muted-foreground hover:text-foreground" aria-label={`Remove ${c} from comparison`}><X className="inline size-3" /></button>}</th>)}</tr></thead>
+              <thead><tr className="text-left text-muted-foreground"><th className="px-1 py-1 font-medium">Listings</th>{set.map((c) => <th key={c} className="px-1 py-1 text-right font-medium"><button type="button" onClick={() => p.onPick(c)} className="hover:underline">{countryLabel(c, p.byCode)}</button>{p.compare.includes(c) && <button type="button" onClick={() => p.onToggleCompare(c)} className="ml-1 align-middle text-muted-foreground hover:text-foreground" aria-label={`Remove ${c} from comparison`}><X className="inline size-3" /></button>}</th>)}</tr></thead>
               <tbody>
                 {MAP_LAYERS.map((l) => (
                   <tr key={l.key} className="border-t border-border/50"><td className="px-1 py-1">{l.short}</td>{set.map((c) => <td key={c} className="px-1 py-1 text-right tabular-nums">{fmt(p.byCode?.[c]?.layers[l.key] ?? 0)}</td>)}</tr>
@@ -540,8 +562,8 @@ function NetworkTab(p: TabProps) {
         <Stat label="Between countries" value={fmt(o.relationships.international)} note="Both organisations listed here" />
       </div>
       <Section title="Strongest country links">
-        {o.edges.length === 0 ? <p className="text-xs text-muted-foreground">No cross-border links between listed organisations yet.</p> : o.edges.slice(0, 12).map((e) => (
-          <Bar key={`${e.a}-${e.b}`} label={`${p.byCode?.[e.a]?.name ?? e.a} ↔ ${p.byCode?.[e.b]?.name ?? e.b}`} value={e.n} max={o.edges[0].n} onClick={() => p.onPick(e.a)} />
+        {p.edges.length === 0 ? <p className="text-xs text-muted-foreground">No cross-border links between listed organisations{p.layers.length ? " in these layers" : ""} yet.</p> : p.edges.slice(0, 12).map((e) => (
+          <Bar key={`${e.a}-${e.b}`} label={`${countryLabel(e.a, p.byCode)} ↔ ${countryLabel(e.b, p.byCode)}`} value={e.n} max={p.edges[0].n} onClick={() => p.onPick(e.a)} />
         ))}
       </Section>
       <p className="mt-4 text-[11px] leading-snug text-muted-foreground">{NETWORK_NOTE}</p>
@@ -578,8 +600,8 @@ function ReportsTab(p: TabProps) {
     <>
       <Section title="Download">
         <div className="space-y-2">
-          {set.length > 0 ? (
-            <a href={`/api/directories/map/export?${qs({ countries: set.join(",") })}`} className={btn} data-testid="export-csv"><Download className="size-4" /> Listings for {set.length === 1 ? p.byCode?.[set[0]]?.name ?? set[0] : `${set.length} countries`} (CSV)</a>
+          {set.length > 0 && set.every((c) => !p.byCode?.[c]?.total) ? <p className="text-xs text-muted-foreground">No listings to download for {set.length === 1 ? countryLabel(set[0], p.byCode) : "these countries"} yet.</p> : set.length > 0 ? (
+            <a href={`/api/directories/map/export?${qs({ countries: set.join(",") })}`} className={btn} data-testid="export-csv"><Download className="size-4" /> Listings for {set.length === 1 ? countryLabel(set[0], p.byCode) : `${set.length} countries`} (CSV)</a>
           ) : <p className="text-xs text-muted-foreground">Pick a country (or add some to compare) to download its listings.</p>}
           <button type="button" onClick={comparisonCsv} className={btn}><BarChart3 className="size-4" /> {set.length >= 2 ? "Comparison of these countries" : "Country summary, top 50"} (CSV)</button>
           {code && <a href={`/directories/map/report/${code}?${qs({})}`} target="_blank" rel="noopener" className={btn}><FileText className="size-4" /> Country report, ready to print or save as PDF</a>}
@@ -591,7 +613,7 @@ function ReportsTab(p: TabProps) {
       {code && (
         <Section title="Alerts">
           <SaveSearchButton kind="DIR_SEARCH" query={`country=${code}`} className="h-9" />
-          <p className="mt-1 text-[11px] text-muted-foreground">Get an email when new organisations in {p.byCode?.[code]?.name ?? code} are listed.</p>
+          <p className="mt-1 text-[11px] text-muted-foreground">Get an email when new organisations in {countryLabel(code, p.byCode)} are listed.</p>
         </Section>
       )}
 
@@ -613,7 +635,7 @@ function ReportsTab(p: TabProps) {
       <Section title="My watchlist" note="Countries you bookmark, saved in this browser.">
         {p.bookmarks.length === 0 ? <p className="text-xs text-muted-foreground">Use the bookmark button on any country to keep it here.</p> : (
           <ul className="flex flex-wrap gap-1.5">
-            {p.bookmarks.map((c) => <li key={c} className="inline-flex items-center gap-1 rounded-full border border-border/70 pl-2.5 pr-1 py-0.5 text-xs"><button type="button" onClick={() => p.onPick(c)} className="hover:underline">{p.byCode?.[c]?.name ?? c}</button><button type="button" onClick={() => p.onToggleBookmark(c)} className="rounded-full p-0.5 text-muted-foreground hover:text-foreground" aria-label={`Remove ${c}`}><X className="size-3" /></button></li>)}
+            {p.bookmarks.map((c) => <li key={c} className="inline-flex items-center gap-1 rounded-full border border-border/70 pl-2.5 pr-1 py-0.5 text-xs"><button type="button" onClick={() => p.onPick(c)} className="hover:underline">{countryLabel(c, p.byCode)}</button><button type="button" onClick={() => p.onToggleBookmark(c)} className="rounded-full p-0.5 text-muted-foreground hover:text-foreground" aria-label={`Remove ${c}`}><X className="size-3" /></button></li>)}
           </ul>
         )}
       </Section>

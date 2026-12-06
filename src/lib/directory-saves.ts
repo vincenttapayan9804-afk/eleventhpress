@@ -9,6 +9,7 @@ import { areaByKey, FUNDING_LABEL, LEVEL_LABEL, parseDirectoryQuery } from "@/li
 import { DIRECTORY_COLLECTIONS } from "@/lib/directories/collections";
 import { countryName } from "@/lib/directories/country";
 import { parseDirQuery } from "@/lib/directories/query";
+import { MAP_LAYERS } from "@/lib/directories/map-layers";
 
 export const SAVE_KINDS = ["OPP", "ORG"] as const;
 export type SaveKind = (typeof SAVE_KINDS)[number];
@@ -64,6 +65,8 @@ export function normaliseSearch(kind: "KD_SEARCH" | "DIR_SEARCH", qs: string): s
     if (q.country) p.set("country", q.country);
     if (q.source) p.set("source", q.source);
     if (q.premium) p.set("premium", "1");
+    if (q.layers.length) p.set("layer", q.layers.join(","));
+    if (q.city) p.set("city", q.city);
   }
   return p.toString();
 }
@@ -103,7 +106,8 @@ export function directoryAlertLabel(kind: string, query: string): string {
   if (kind === "DIR_SEARCH") {
     const q = parseDirQuery(Object.fromEntries(new URLSearchParams(query)));
     const dir = q.dir ? DIRECTORY_COLLECTIONS.find((c) => c.key === q.dir)?.short : null;
-    const bits = [dir, q.category, q.q ? `“${q.q}”` : null, q.country ? countryName(q.country) : null].filter(Boolean);
+    const layers = q.layers.map((k) => MAP_LAYERS.find((l) => l.key === k)?.short ?? k);
+    const bits = [dir, ...layers, q.category, q.q ? `“${q.q}”` : null, q.city, q.country ? countryName(q.country) : null].filter(Boolean);
     return `New organisations${bits.length ? `: ${bits.join(" · ")}` : ""}`;
   }
   return query;

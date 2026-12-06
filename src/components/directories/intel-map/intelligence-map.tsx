@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { geoCentroid } from "d3-geo";
 import { ChevronDown, ChevronLeft, ChevronRight, Filter, Globe2, Landmark, Layers, Map as MapIcon, Network, Search, CircleDot, X } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { BUBBLE_METRICS, CONTINENTS, MAP_LAYERS, RESEARCH_LAYERS, regionOf, SMALL_COUNTRY_CENTRES, type BubbleMetric } from "@/lib/directories/map-layers";
+import { BUBBLE_METRICS, CONTINENTS, MAP_LAYERS, RESEARCH_LAYERS, edgesFor, regionOf, SMALL_COUNTRY_CENTRES, type BubbleMetric } from "@/lib/directories/map-layers";
 import { SOURCE_LABEL } from "@/lib/directories/source-labels";
 import type { WorldIndicators } from "@/lib/directories/world-indicators";
 import type { CountryIntel, InternationalIntel, MapOverview } from "@/lib/directories/map-server";
@@ -105,7 +105,8 @@ export function IntelligenceMap({ initial, indicators, searchParams }: { initial
   const [hover, setHover] = useState<HoverInfo | null>(null);
   const [panelOpen, setPanelOpen] = useState(true);
   const [controlsOpen, setControlsOpen] = useState(true);
-  const [sheet, setSheet] = useState<"peek" | "open">("peek");
+  // A shared link to a country opens its profile straight away on phones too.
+  const [sheet, setSheet] = useState<"peek" | "open">(() => (s.sel ? "open" : "peek"));
   const [reduced, setReduced] = useState(false);
   const [bookmarks, setBookmarks] = useLocal<string[]>("gim:watchlist", []);
   const [views, setViews] = useLocal<{ name: string; url: string }[]>("gim:views", []);
@@ -192,6 +193,9 @@ export function IntelligenceMap({ initial, indicators, searchParams }: { initial
     return out;
   }, [overview, s.layers, s.continent]);
 
+  // Network lines for the chosen layers (the sidebar's Network tab uses the same ones).
+  const edges = useMemo(() => edgesFor(overview.edges, s.layers), [overview.edges, s.layers]);
+
   const centres = useMemo(() => {
     const m: Record<string, [number, number]> = { ...SMALL_COUNTRY_CENTRES };
     for (const f of shapes ?? []) if (f.id) m[f.id] = geoCentroid(f) as [number, number];
@@ -225,7 +229,7 @@ export function IntelligenceMap({ initial, indicators, searchParams }: { initial
 
   const sidebar = (
     <IntelSidebar
-      overview={overview} continent={s.continent} selection={s.sel} layers={s.layers} values={listingValues} intel={intel} intelLoading={intelLoading} intl={intl} indicators={indicators}
+      overview={overview} edges={edges} continent={s.continent} selection={s.sel} layers={s.layers} values={listingValues} intel={intel} intelLoading={intelLoading} intl={intl} indicators={indicators}
       compare={s.compare} bookmarks={bookmarks} savedViews={views} tab={s.tab} exportQuery={new URLSearchParams({ ...Object.fromEntries(new URLSearchParams(fq)), ...(layerQ ? { layers: layerQ } : {}) }).toString()}
       onTab={(t) => up({ tab: t })} onPick={pick} onToggleCompare={toggleCompare} onToggleBookmark={toggleBookmark}
       onSaveView={(name) => setViews([{ name, url: `${window.location.pathname}${stateQuery(s)}` }, ...views.filter((v) => v.url !== `${window.location.pathname}${stateQuery(s)}`)].slice(0, 20))}
@@ -242,13 +246,25 @@ export function IntelligenceMap({ initial, indicators, searchParams }: { initial
       <div ref={stageRef} className="relative min-w-0 flex-1 bg-[oklch(0.16_0.045_290)] text-white">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_20%_0%,oklch(0.42_0.16_296/0.35),transparent_65%),radial-gradient(40%_50%_at_100%_100%,oklch(0.78_0.12_80/0.08),transparent_60%)]" />
 
-        <div className={`absolute inset-0 pt-[104px] pb-14 transition-[padding] duration-300 lg:pt-16 lg:pb-12 ${controlsOpen ? "lg:pl-[17.5rem]" : ""}`}>
+        {/* On phones the map shrinks into the space above the open profile, so the picked country stays in view. */}
+        <div className={`absolute inset-x-0 top-0 pt-[140px] transition-[padding,bottom] sm:pt-[104px] duration-300 lg:bottom-0 lg:pt-16 lg:pb-12 ${sheet === "open" ? "bottom-[64%] pb-2 max-lg:[&_[role=group]]:hidden" : "bottom-0 pb-14"} ${controlsOpen ? "lg:pl-[17.5rem]" : ""}`}>
           <MapStage
             shapes={shapes} mode={s.mode} values={values} selected={s.sel && s.sel !== "INTL" ? s.sel : null} continent={s.continent} compare={s.compare}
-            edges={overview.edges} points={points} bubbleSource={cityMode ? "cities" : "countries"} centres={{}} reducedMotion={reduced}
+            edges={edges} points={points} bubbleSource={cityMode ? "cities" : "countries"} centres={{}} reducedMotion={reduced}
             onPick={(c) => pick(c)} onPickCity={(p) => { pick(p.country); }} onHover={setHover}
           />
         </div>
+
+        {/* Nothing to draw yet: say so instead of showing a bare map. */}
+        {((s.mode === "network" && edges.length === 0) || (cityMode && points !== null && points.length === 0)) && (
+          <div className={`pointer-events-none absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 justify-center px-6 ${controlsOpen ? "lg:pl-[17.5rem]" : ""}`} data-testid="stage-empty">
+            <p className="max-w-sm rounded-xl border border-white/15 bg-black/45 px-4 py-3 text-center text-xs leading-relaxed text-white/80 backdrop-blur">
+              {s.mode === "network"
+                ? "No cross-border relationships between listed organisations yet. They are collected from ROR as our daily import refreshes each record, so lines will appear over the coming days."
+                : "No organisations with map coordinates in this selection yet. Coordinates come from ROR and fill in as our daily import refreshes each record."}
+            </p>
+          </div>
+        )}
 
         {/* Top bar */}
         <div className="absolute inset-x-0 top-0 z-10 flex flex-wrap items-center gap-2 px-3 pt-3 lg:flex-nowrap lg:px-4">
@@ -285,7 +301,7 @@ export function IntelligenceMap({ initial, indicators, searchParams }: { initial
         </div>
 
         {/* Legend and international bodies */}
-        <div className="absolute bottom-3 left-3 z-10 flex max-w-[calc(100%-5rem)] flex-wrap items-end gap-2 lg:left-4">
+        <div className="absolute bottom-[4.25rem] left-3 z-10 flex max-w-[calc(100%-5rem)] flex-wrap items-end gap-2 lg:bottom-3 lg:left-4">
           <button type="button" onClick={() => pick("INTL")} aria-pressed={s.sel === "INTL"} data-testid="intl-chip"
             className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium backdrop-blur transition ${s.sel === "INTL" ? "border-[var(--gold-300)] bg-[var(--gold-300)] text-[oklch(0.24_0.10_292)]" : "border-white/15 bg-black/30 text-white/85 hover:border-white/35"}`}>
             <Landmark className="size-3.5" /> International bodies <span className="tabular-nums opacity-75">{overview.international.toLocaleString("en")}</span>
@@ -309,7 +325,7 @@ export function IntelligenceMap({ initial, indicators, searchParams }: { initial
         {/* Tooltip */}
         {hover && (
           <div className="pointer-events-none absolute z-20 max-w-[240px] rounded-xl border border-white/15 bg-[oklch(0.14_0.04_290/0.95)] px-3 py-2 text-xs text-white shadow-xl"
-            style={{ left: hover.x > (stageRef.current?.clientWidth ?? 1000) - 260 ? hover.x - 250 : hover.x + 14, top: hover.y + 14 + (typeof window !== "undefined" && window.innerWidth >= 1024 ? 64 : 104) }}>
+            style={{ left: hover.x > (stageRef.current?.clientWidth ?? 1000) - 260 ? hover.x - 250 : hover.x + 14, top: hover.y + 14 + (typeof window === "undefined" || window.innerWidth >= 1024 ? 64 : window.innerWidth >= 640 ? 104 : 140) }}>
             <Tip hover={hover} byCode={byCode} nameOf={nameOf} values={values} metricLabel={metricLabel} />
           </div>
         )}
@@ -379,7 +395,7 @@ function ControlsPanel({ s, up, overview, toggleLayer }: { s: State; up: (p: Par
         <div className="mt-2 flex flex-wrap gap-1.5">
           {LENSES.map((l) => (
             <button key={l.key} type="button" aria-pressed={activeLens?.key === l.key}
-              onClick={() => activeLens?.key === l.key ? up({ layers: [] }) : up({ layers: l.layers, ...(l.metric ? { metric: l.metric, mode: "bubbles" as MapMode } : {}) })}
+              onClick={() => activeLens?.key === l.key ? up({ layers: [], ...(l.metric ? { metric: "listings" as BubbleMetric } : {}) }) : up({ layers: l.layers, ...(l.metric ? { metric: l.metric, mode: "bubbles" as MapMode } : s.metric === "opportunities" ? { metric: "listings" as BubbleMetric } : {}) })}
               className={`rounded-full border px-2.5 py-1 text-xs transition ${activeLens?.key === l.key ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary/50"}`}>
               {l.label}
             </button>
@@ -473,6 +489,7 @@ function CountrySearch({ overview, centres, nameOf, onPick, onContinent }: { ove
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const results = useMemo(() => {
     const t = q.trim().toLowerCase();
     if (!t) return [];
@@ -510,16 +527,18 @@ function CountrySearch({ overview, centres, nameOf, onPick, onContinent }: { ove
         <input
           value={q}
           onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(0); }}
-          onFocus={() => setOpen(true)}
-          onBlur={() => setTimeout(() => setOpen(false), 150)}
+          onFocus={() => { if (closeTimer.current) clearTimeout(closeTimer.current); setOpen(true); }}
+          onBlur={() => { closeTimer.current = setTimeout(() => setOpen(false), 150); }}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(results.length - 1, a + 1)); }
             if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
             if (e.key === "Enter") { e.preventDefault(); choose(results[active]?.kind === "coords" ? results[active + 1] : results[active]); }
+            // Escape clears the box first; pressed again on an empty box, it goes back to the world view.
+            if (e.key === "Escape") { if (q) { setQ(""); setOpen(false); } else { e.currentTarget.blur(); onPick(null); } }
           }}
           role="combobox" aria-expanded={open && results.length > 0} aria-controls="gim-search-list" aria-autocomplete="list"
           placeholder="Country, continent or coordinates"
-          className="w-full min-w-0 bg-transparent text-xs text-white outline-none placeholder:text-white/50"
+          className="w-full min-w-0 bg-transparent text-xs text-white outline-none placeholder:text-white/50 focus:outline-none focus-visible:outline-none! focus-visible:ring-0"
           data-testid="map-search"
         />
         {q && <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="text-white/60 hover:text-white"><X className="size-3.5" /></button>}

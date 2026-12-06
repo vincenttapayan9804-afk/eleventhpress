@@ -9,7 +9,7 @@
 import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { DIR_SOURCES } from "./query";
-import { INTERNATIONAL_CATEGORIES, MAP_LAYERS, internationalGroupOf, layerOf, layerWhere, regionOf } from "./map-layers";
+import { INTERNATIONAL_CATEGORIES, MAP_LAYERS, internationalGroupOf, layerOf, layerWhere, regionOf, type MapEdge } from "./map-layers";
 import { countryName } from "./country";
 
 export interface MapFilters {
@@ -90,8 +90,8 @@ export interface MapOverview {
   layerTotals: Record<string, number>;
   total: number;
   worldwideOpportunities: number;
-  /** Documented relationships between listed organisations in different countries. */
-  edges: { a: string; b: string; n: number }[];
+  /** Documented relationships between listed organisations in different countries, with the layer at each end (la for country a). */
+  edges: MapEdge[];
   relationships: { total: number; betweenListed: number; international: number };
   history: { month: string; added: number }[];
 }
@@ -121,19 +121,23 @@ export function mapOverview(f: MapFilters = NO_FILTERS): Promise<MapOverview> {
         FROM "DirectoryRecord" WHERE ${where} GROUP BY 1, 2, 3`,
       db.$queryRaw<{ c: string; n: number }[]>`
         SELECT c, count(*)::int AS n FROM (SELECT unnest("eligibleCountries") AS c FROM "Opportunity" WHERE ${OPEN_OPP}) x GROUP BY 1`,
-      db.$queryRaw<{ a: string; b: string; n: number }[]>`
-        SELECT LEAST(r.country, o.country) AS a, GREATEST(r.country, o.country) AS b, count(DISTINCT LEAST(r.id, o.id) || GREATEST(r.id, o.id))::int AS n
+      // Each pair of organisations once, with the directory (and so the layer) of the organisation on each side.
+      db.$queryRaw<{ a: string; b: string; ca: string; ga: string; cb: string; gb: string; n: number }[]>`
+        SELECT LEAST(r.country, o.country) AS a, GREATEST(r.country, o.country) AS b,
+               CASE WHEN r.country < o.country THEN r.collection ELSE o.collection END AS ca, CASE WHEN r.country < o.country THEN r.category ELSE o.category END AS ga,
+               CASE WHEN r.country < o.country THEN o.collection ELSE r.collection END AS cb, CASE WHEN r.country < o.country THEN o.category ELSE r.category END AS gb,
+               count(DISTINCT LEAST(r.id, o.id) || GREATEST(r.id, o.id))::int AS n
         FROM "DirectoryRecord" r
         CROSS JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(r.details->'links') = 'array' THEN r.details->'links' ELSE '[]'::jsonb END) l
-        JOIN "DirectoryRecord" o ON o.source = 'ROR' AND o."sourceId" = l->>'id' AND o.hidden = false
-        WHERE r.source = 'ROR' AND r.hidden = false AND r.country <> o.country AND length(r.country) = 2 AND length(o.country) = 2
-        GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 400`,
+        JOIN "DirectoryRecord" o ON o.source = 'ROR' AND o."sourceId" = l->>'id'
+        WHERE r.source = 'ROR' AND ${filterSql(f, "r")} AND ${filterSql(f, "o")} AND r.country <> o.country AND length(r.country) = 2 AND length(o.country) = 2
+        GROUP BY 1, 2, 3, 4, 5, 6 ORDER BY 7 DESC LIMIT 4000`,
       db.$queryRaw<{ total: number; listed: number; intl: number }[]>`
         SELECT count(*)::int AS total, count(o.id)::int AS listed, count(o.id) FILTER (WHERE o.country <> r.country)::int AS intl
         FROM "DirectoryRecord" r
         CROSS JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(r.details->'links') = 'array' THEN r.details->'links' ELSE '[]'::jsonb END) l
-        LEFT JOIN "DirectoryRecord" o ON o.source = 'ROR' AND o."sourceId" = l->>'id' AND o.hidden = false
-        WHERE r.source = 'ROR' AND r.hidden = false`,
+        LEFT JOIN "DirectoryRecord" o ON o.source = 'ROR' AND o."sourceId" = l->>'id' AND ${filterSql(f, "o")}
+        WHERE r.source = 'ROR' AND ${filterSql(f, "r")}`,
       db.$queryRaw<{ month: Date; n: number }[]>`
         SELECT date_trunc('month', "createdAt") AS month, count(*)::int AS n FROM "DirectoryRecord" WHERE ${where} GROUP BY 1 ORDER BY 1`,
     ]);
@@ -184,7 +188,16 @@ export function mapOverview(f: MapFilters = NO_FILTERS): Promise<MapOverview> {
       layerTotals,
       total,
       worldwideOpportunities,
-      edges: edgeRows,
+      edges: (() => {
+        const m = new Map<string, MapEdge>();
+        for (const e of edgeRows) {
+          const la = layerOf(e.ca, e.ga), lb = layerOf(e.cb, e.gb);
+          const k = `${e.a}|${e.b}|${la}|${lb}`;
+          const x = m.get(k);
+          if (x) x.n += e.n; else m.set(k, { a: e.a, b: e.b, la, lb, n: e.n });
+        }
+        return [...m.values()];
+      })(),
       relationships: { total: rel.total, betweenListed: rel.listed, international: rel.intl },
       history: history.map((h) => ({ month: h.month.toISOString().slice(0, 7), added: h.n })),
     };
@@ -255,7 +268,7 @@ export function countryIntel(code: string, layers: string[], f: MapFilters = NO_
         FROM "DirectoryRecord" r
         CROSS JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(r.details->'links') = 'array' THEN r.details->'links' ELSE '[]'::jsonb END) l
         LEFT JOIN "DirectoryRecord" o ON o.source = 'ROR' AND o."sourceId" = l->>'id' AND o.hidden = false
-        WHERE r.source = 'ROR' AND r.hidden = false AND r.country = ${code} AND ${layerSql(layers, "r")}
+        WHERE r.source = 'ROR' AND ${filterSql(f, "r")} AND r.country = ${code} AND ${layerSql(layers, "r")}
         LIMIT 4000`,
     ]);
 

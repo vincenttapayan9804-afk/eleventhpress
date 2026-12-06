@@ -53,6 +53,20 @@ export function layerWhere(keys: readonly string[]): { collection: string; categ
 /** Layers that count as "research" for the research-activity bubbles. */
 export const RESEARCH_LAYERS = ["research", "repositories", "infrastructure", "publishers"] as const;
 
+export interface MapEdge { a: string; b: string; la: string; lb: string; n: number }
+
+/** Links between countries for the chosen layers: those with at least one end in a chosen layer, added up per pair of countries. */
+export function edgesFor(edges: MapEdge[], layers: string[]): { a: string; b: string; n: number }[] {
+  const m = new Map<string, { a: string; b: string; n: number }>();
+  for (const e of edges) {
+    if (layers.length && !layers.includes(e.la) && !layers.includes(e.lb)) continue;
+    const k = `${e.a}|${e.b}`;
+    const x = m.get(k);
+    if (x) x.n += e.n; else m.set(k, { a: e.a, b: e.b, n: e.n });
+  }
+  return [...m.values()].sort((x, y) => y.n - x.n);
+}
+
 // ── Regions (UN M49 groupings) ──────────────────────────────────────────────
 
 export const CONTINENTS = ["Africa", "Americas", "Asia", "Europe", "Oceania"] as const;

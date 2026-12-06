@@ -75,3 +75,27 @@ describe("ROR coordinates and relationships", () => {
     expect(r.details.links).toEqual([{ type: "parent", id: "000000000", name: "Ministry" }]);
   });
 });
+
+describe("map links and network lines", () => {
+  test("reads layer and city filters from a directory link, and drops unknown layers", async () => {
+    const { parseDirQuery, dirQueryString, isFiltered } = await import("./query");
+    const q = parseDirQuery({ layer: "ngos,bogus,ngos,research", city: " London ", country: "gb" });
+    expect(q.layers).toEqual(["ngos", "research"]);
+    expect(q.city).toBe("London");
+    expect(isFiltered(q)).toBe(true);
+    expect(dirQueryString(q)).toBe("?country=GB&layer=ngos%2Cresearch&city=London");
+    expect(parseDirQuery({}).layers).toEqual([]);
+  });
+
+  test("keeps network lines with at least one end in the chosen layers, added up per pair", async () => {
+    const { edgesFor } = await import("./map-layers");
+    const edges = [
+      { a: "DE", b: "US", la: "universities", lb: "research", n: 2 },
+      { a: "DE", b: "US", la: "publishers", lb: "publishers", n: 5 },
+      { a: "FR", b: "GB", la: "ngos", lb: "universities", n: 1 },
+    ];
+    expect(edgesFor(edges, [])).toEqual([{ a: "DE", b: "US", n: 7 }, { a: "FR", b: "GB", n: 1 }]);
+    expect(edgesFor(edges, ["universities"])).toEqual([{ a: "DE", b: "US", n: 2 }, { a: "FR", b: "GB", n: 1 }]);
+    expect(edgesFor(edges, ["investors"])).toEqual([]);
+  });
+});

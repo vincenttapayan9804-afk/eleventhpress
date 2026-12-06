@@ -6,7 +6,7 @@ import { COLLECTION_KEYS } from "./collections";
 describe("directory search addresses", () => {
   test("reads a search and writes it back without defaults", () => {
     const q = parseDirQuery({ dir: "journals-publishers", q: "  ocean  ", country: "gb", source: "doaj", premium: "1", sort: "name", page: "2" });
-    expect(q).toEqual({ dir: "journals-publishers", q: "ocean", category: null, country: "GB", source: "DOAJ", premium: true, sort: "name", page: 2 });
+    expect(q).toEqual({ dir: "journals-publishers", q: "ocean", category: null, country: "GB", source: "DOAJ", premium: true, layers: [], city: null, sort: "name", page: 2 });
     expect(dirQueryString(q)).toBe("?dir=journals-publishers&q=ocean&country=GB&source=DOAJ&premium=1&sort=name&page=2");
     expect(dirQueryString(q, false)).not.toContain("dir=");
     expect(isFiltered(q)).toBe(true);

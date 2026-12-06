@@ -3,6 +3,7 @@
  * every search can be shared and bookmarked (like /directory).
  */
 import { COLLECTION_KEYS } from "./collections";
+import { LAYER_KEYS } from "./map-layers";
 
 export const DIR_SORTS = ["relevance", "name", "newest", "country"] as const;
 export type DirSort = (typeof DIR_SORTS)[number];
@@ -18,6 +19,10 @@ export interface DirQuery {
   source: string | null;
   /** Only entries with premium fields sourced from a registry. */
   premium: boolean;
+  /** Global Intelligence Map layers (several collections each), so the map's links show the same counts. */
+  layers: string[];
+  /** An exact city, as the map's city lists count it. */
+  city: string | null;
   sort: DirSort;
   page: number;
 }
@@ -38,6 +43,8 @@ export function parseDirQuery(sp: SP, fixedDir?: string): DirQuery {
     country: /^([A-Z]{2}|INTL)$/.test(country) ? country : null,
     source: (DIR_SOURCES as readonly string[]).includes(source) ? source : null,
     premium: one(sp.premium) === "1",
+    layers: [...new Set(one(sp.layer).split(","))].filter((k) => LAYER_KEYS.includes(k)),
+    city: one(sp.city).trim().slice(0, 80) || null,
     sort: DIR_SORTS.includes(sort) ? sort : "relevance",
     page: Math.min(Math.max(page, 1), 500),
   };
@@ -52,6 +59,8 @@ export function dirQueryString(q: Partial<DirQuery>, withDir = true): string {
   if (q.country) p.set("country", q.country);
   if (q.source) p.set("source", q.source);
   if (q.premium) p.set("premium", "1");
+  if (q.layers?.length) p.set("layer", q.layers.join(","));
+  if (q.city) p.set("city", q.city);
   if (q.sort && q.sort !== "relevance") p.set("sort", q.sort);
   if (q.page && q.page > 1) p.set("page", String(q.page));
   const s = p.toString();
@@ -59,5 +68,5 @@ export function dirQueryString(q: Partial<DirQuery>, withDir = true): string {
 }
 
 export function isFiltered(q: DirQuery): boolean {
-  return !!(q.q || q.category || q.country || q.source || q.premium);
+  return !!(q.q || q.category || q.country || q.source || q.premium || q.layers.length || q.city);
 }

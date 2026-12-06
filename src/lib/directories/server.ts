@@ -5,6 +5,7 @@ import { DIRECTORY_ENTRIES, ENTRIES_CHECKED_ON, slugify } from "./entries";
 import { hostKey, type ImportedRecord } from "./importers/mappers";
 import { DIR_PAGE_SIZE, DIR_SOURCES, type DirQuery } from "./query";
 import { countryName } from "./country";
+import { layerWhere } from "./map-layers";
 import type { DirSearchResult, PublicRecord } from "./types";
 
 const VISIBLE = { hidden: false } as const;
@@ -126,6 +127,8 @@ export function whereFor(q: DirQuery): Prisma.DirectoryRecordWhereInput {
   if (q.country) and.push({ country: q.country });
   if (q.source) and.push({ source: q.source });
   if (q.premium) and.push({ hasPremium: true });
+  if (q.layers?.length) and.push({ OR: layerWhere(q.layers) });
+  if (q.city) and.push({ city: q.city });
   if (q.q) {
     for (const word of q.q.split(/\s+/).filter(Boolean).slice(0, 6)) {
       and.push({ OR: [{ name: { contains: word, mode: "insensitive" } }, { summary: { contains: word, mode: "insensitive" } }, { city: { contains: word, mode: "insensitive" } }, { category: { contains: word, mode: "insensitive" } }] });
