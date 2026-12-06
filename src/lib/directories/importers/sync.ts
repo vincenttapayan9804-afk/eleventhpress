@@ -193,12 +193,17 @@ const DAILY_INTERVAL_MS = 20 * 60 * 60_000;
  * DirectorySyncState works as a lock: only one run starts per interval,
  * however many pages are opened at once.
  */
-export async function autoSyncIfDue(budgetMs = 200_000): Promise<void> {
+export async function autoSyncIfDue(budgetMs = 180_000): Promise<void> {
   try {
     const imported = await db.directoryRecord.count({ where: { NOT: { source: "CURATED" } } });
     const now = new Date();
     const cutoff = new Date(now.getTime() - (imported < FILL_TARGET ? FILL_INTERVAL_MS : DAILY_INTERVAL_MS));
-    const claimed = await db.directorySyncState.updateMany({ where: { key: "AUTO", OR: [{ lastRunAt: null }, { lastRunAt: { lt: cutoff } }] }, data: { lastRunAt: now } });
+    // Due when the last finished run is old enough; a run that was cut off is tried again after 15 minutes.
+    const retryAfter = new Date(now.getTime() - FILL_INTERVAL_MS);
+    const claimed = await db.directorySyncState.updateMany({
+      where: { key: "AUTO", AND: [{ OR: [{ lastOkAt: null }, { lastOkAt: { lt: cutoff } }] }, { OR: [{ lastRunAt: null }, { lastRunAt: { lt: retryAfter } }] }] },
+      data: { lastRunAt: now },
+    });
     if (claimed.count === 0) {
       const created = await db.directorySyncState.createMany({ data: [{ key: "AUTO", lastRunAt: now }], skipDuplicates: true });
       if (created.count === 0) return; // already ran recently, or another page claimed it a moment ago

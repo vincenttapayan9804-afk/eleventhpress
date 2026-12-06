@@ -334,6 +334,7 @@ export async function syncFundingImports({ budgetMs = 150_000 }: { budgetMs?: nu
 }
 
 const IMPORT_INTERVAL_MS = 20 * 60 * 60 * 1000;
+const RETRY_AFTER_MS = 30 * 60 * 1000;
 
 /**
  * Called after a directory page is sent: runs the imports at most once every
@@ -341,11 +342,17 @@ const IMPORT_INTERVAL_MS = 20 * 60 * 60 * 1000;
  * without anyone having to start a job. A database row is the lock, so two
  * visitors at once never run it twice. Never throws.
  */
-export async function autoImportIfDue(budgetMs = 200_000): Promise<void> {
+export async function autoImportIfDue(budgetMs = 120_000): Promise<void> {
   try {
     const now = new Date();
     const cutoff = new Date(now.getTime() - IMPORT_INTERVAL_MS);
-    const claimed = await db.directorySyncState.updateMany({ where: { key: "KD_IMPORT", OR: [{ lastRunAt: null }, { lastRunAt: { lt: cutoff } }] }, data: { lastRunAt: now } });
+    // Due when the last successful import is 20 hours old. A run that was cut off
+    // (no success recorded) is tried again after 30 minutes, not 20 hours.
+    const retryAfter = new Date(now.getTime() - RETRY_AFTER_MS);
+    const claimed = await db.directorySyncState.updateMany({
+      where: { key: "KD_IMPORT", AND: [{ OR: [{ lastOkAt: null }, { lastOkAt: { lt: cutoff } }] }, { OR: [{ lastRunAt: null }, { lastRunAt: { lt: retryAfter } }] }] },
+      data: { lastRunAt: now },
+    });
     if (claimed.count === 0) {
       const created = await db.directorySyncState.createMany({ data: [{ key: "KD_IMPORT", lastRunAt: now }], skipDuplicates: true });
       if (created.count === 0) return;

@@ -27,6 +27,11 @@ export async function GET(req: NextRequest) {
   // Whatever is left, keeping a safe margin before the 300-second limit.
   const left = 250_000 - (Date.now() - started);
   const globalDirectories = left > 20_000 ? await runDirectorySync({ budgetMs: left }).catch((e) => ({ error: e instanceof Error ? e.message : String(e) })) : { skipped: "no time left today" };
+  // Tell the visit-triggered imports that today's run is done, so they don't repeat it.
+  const done = new Date();
+  for (const key of ["KD_IMPORT", "AUTO"]) {
+    await db.directorySyncState.upsert({ where: { key }, update: { lastRunAt: done, lastOkAt: done }, create: { key, lastRunAt: done, lastOkAt: done } }).catch(() => {});
+  }
   await db.maintenanceRun
     .upsert({ where: { name: IMPORTS_RUN_MARKER }, update: { completedAt: new Date() }, create: { name: IMPORTS_RUN_MARKER } })
     .catch((e) => console.error("[directory-imports] could not record the run", e));
