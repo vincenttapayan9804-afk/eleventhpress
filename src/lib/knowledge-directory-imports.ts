@@ -24,13 +24,14 @@ export const IMPORT_PREFIX = "import:";
 
 export type ImportSourceKey = "eu-ftp" | "grants-gov" | "nsf" | "ccfddl";
 
-export const IMPORT_SOURCES: Record<ImportSourceKey, { name: string; homepage: string; feedUrl: string; termsNote: string; tz: string }> = {
+export const IMPORT_SOURCES: Record<ImportSourceKey, { name: string; homepage: string; feedUrl: string; termsNote: string; tz: string; describe: string }> = {
   "eu-ftp": {
     name: "EU Funding & Tenders Portal",
     homepage: "https://ec.europa.eu/info/funding-tenders/opportunities/portal/",
     feedUrl: "https://api.tech.ec.europa.eu/search-api/prod/rest/search",
     termsNote: "European Commission content, reused with credit under Commission Decision 2011/833/EU. Read automatically through the portal's public search service.",
     tz: "Europe/Brussels",
+    describe: "an official public funding service",
   },
   "grants-gov": {
     name: "Grants.gov",
@@ -38,6 +39,7 @@ export const IMPORT_SOURCES: Record<ImportSourceKey, { name: string; homepage: s
     feedUrl: "https://api.grants.gov/v1/api/search2",
     termsNote: "US federal government information (public domain). Read automatically through the public Grants.gov search API.",
     tz: "America/New_York",
+    describe: "an official public funding service",
   },
   nsf: {
     name: "U.S. National Science Foundation",
@@ -45,6 +47,7 @@ export const IMPORT_SOURCES: Record<ImportSourceKey, { name: string; homepage: s
     feedUrl: "https://www.nsf.gov/rss/rss_www_funding-upcoming/rss.xml",
     termsNote: "US federal government information (public domain). Read automatically from NSF's official funding RSS feeds.",
     tz: "America/New_York",
+    describe: "the agency's official funding feed",
   },
   ccfddl: {
     name: "CCF Deadlines (open conference data)",
@@ -52,6 +55,7 @@ export const IMPORT_SOURCES: Record<ImportSourceKey, { name: string; homepage: s
     feedUrl: "https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/",
     termsNote: "Open conference deadline data shared under the MIT licence by the ccf-deadlines volunteers. Each listing links to the conference's own page.",
     tz: "Etc/GMT+12",
+    describe: "open conference deadline data kept by volunteers, which links to each conference's own call for papers",
   },
 };
 

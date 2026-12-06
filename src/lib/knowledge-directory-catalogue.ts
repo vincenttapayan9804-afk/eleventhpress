@@ -18,10 +18,11 @@
 import { deadlineToUtc, zonedToUtc, type Format, type Funding, type Selection } from "@/lib/knowledge-directory";
 import { MORE_CATALOGUE } from "@/lib/knowledge-directory-catalogue-more";
 import { GLOBAL_CATALOGUE } from "@/lib/knowledge-directory-catalogue-global";
+import { CURATED_CATALOGUE } from "@/lib/knowledge-directory-catalogue-curated";
 
-export const CATALOGUE_CHECKED_ON = "2026-12-05";
+export const CATALOGUE_CHECKED_ON = "2026-12-06";
 /** Bump whenever entries change. Sites resync once their last run is older than this. */
-export const CATALOGUE_UPDATED = "2026-12-05T22:00:00Z";
+export const CATALOGUE_UPDATED = "2026-12-06T09:00:00Z";
 
 export interface CatalogueEntry {
   key: string;
@@ -450,7 +451,7 @@ const CORE_CATALOGUE: readonly CatalogueEntry[] = [
 ];
 
 /** Every catalogue entry: the dated core above plus the wider list in knowledge-directory-catalogue-more.ts. */
-export const CATALOGUE: readonly CatalogueEntry[] = [...CORE_CATALOGUE, ...MORE_CATALOGUE, ...GLOBAL_CATALOGUE];
+export const CATALOGUE: readonly CatalogueEntry[] = [...CORE_CATALOGUE, ...MORE_CATALOGUE, ...GLOBAL_CATALOGUE, ...CURATED_CATALOGUE];
 
 function toUtc(local: string | undefined, tz: string | null, endOfDay: boolean): Date | null {
   if (!local) return null;

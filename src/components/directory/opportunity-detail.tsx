@@ -245,8 +245,7 @@ export function OpportunityDetail({ o, related, publisher }: { o: PublicOpportun
             {o.importedFrom ? (
               <p className="mt-2 text-sm leading-relaxed text-foreground/80">
                 Read automatically from{" "}
-                <a href={o.importedFrom.url} target="_blank" rel="noopener" className="font-medium text-primary hover:underline">{o.importedFrom.name}</a>, an official
-                public funding service. Not checked by hand. The title, reference and dates are the organiser&apos;s; the summary is ours. Always confirm
+                <a href={o.importedFrom.url} target="_blank" rel="noopener" className="font-medium text-primary hover:underline">{o.importedFrom.name}</a>, {o.importedFrom.describe ?? "an official public funding service"}. Not checked by hand. The title, reference and dates are the organiser&apos;s; the summary is ours. Always confirm
                 eligibility and the exact closing time on the official page. {o.importedFrom.name} is not affiliated with {publisher} and does not endorse it.
               </p>
             ) : (

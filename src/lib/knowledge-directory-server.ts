@@ -105,7 +105,7 @@ export function toPublic(o: Opportunity, now: Date = new Date()) {
     updatedAt: o.updatedAt.toISOString(),
     status,
     // Set for listings read automatically from an open funding service.
-    importedFrom: (() => { const k = importSourceOf(o.starterKey); return k ? { name: IMPORT_SOURCES[k].name, url: o.sourceUrl ?? IMPORT_SOURCES[k].homepage } : null; })(),
+    importedFrom: (() => { const k = importSourceOf(o.starterKey); return k ? { name: IMPORT_SOURCES[k].name, url: o.sourceUrl ?? IMPORT_SOURCES[k].homepage, describe: IMPORT_SOURCES[k].describe } : null; })(),
     daysLeft: status === "OPEN" ? daysLeft(o.rolling ? null : o.closesAt, now, o.timezone) : null,
   };
 }
