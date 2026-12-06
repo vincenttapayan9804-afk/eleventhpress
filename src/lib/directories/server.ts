@@ -119,7 +119,7 @@ export async function saveImported(records: ImportedRecord[]): Promise<{ added: 
 
 // ── Searching ───────────────────────────────────────────────────────────────
 
-function whereFor(q: DirQuery): Prisma.DirectoryRecordWhereInput {
+export function whereFor(q: DirQuery): Prisma.DirectoryRecordWhereInput {
   const and: Prisma.DirectoryRecordWhereInput[] = [VISIBLE];
   if (q.dir) and.push({ collection: q.dir });
   if (q.category) and.push({ category: q.category });

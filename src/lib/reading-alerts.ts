@@ -1,14 +1,16 @@
 import { db } from "@/lib/db";
 import { notify } from "@/lib/notify";
 import { articlePath } from "@/lib/spa-routes";
+import { directoryAlertLabel, isDirectoryAlertKind } from "@/lib/directory-saves";
 
-export const ALERT_KINDS = ["SEARCH", "DISCIPLINE", "AUTHOR", "MAGAZINE"] as const;
+export const ALERT_KINDS = ["SEARCH", "DISCIPLINE", "AUTHOR", "MAGAZINE", "KD_SEARCH", "DIR_SEARCH", "KD_ORGANISER"] as const;
 export type AlertKind = (typeof ALERT_KINDS)[number];
 
 const DAY = 86400000;
 
 /** A plain-language name for an alert. */
 export function alertLabel(kind: string, query: string): string {
+  if (isDirectoryAlertKind(kind)) return directoryAlertLabel(kind, query);
   switch (kind) {
     case "SEARCH": return `Articles mentioning “${query}”`;
     case "DISCIPLINE": return `New in ${query}`;
@@ -25,7 +27,8 @@ export function alertLabel(kind: string, query: string): string {
  * preferences, an email or a line in their daily summary).
  */
 export async function sendReadingAlerts(now = new Date()): Promise<{ checked: number; sent: number }> {
-  const alerts = await db.readingAlert.findMany({ take: 2000 });
+  // Directory alerts are sent by sendDirectoryAlerts (src/lib/directory-saves-server.ts).
+  const alerts = await db.readingAlert.findMany({ where: { kind: { in: ["SEARCH", "DISCIPLINE", "AUTHOR", "MAGAZINE"] } }, take: 2000 });
   let sent = 0;
   let checked = 0;
   for (const a of alerts) {

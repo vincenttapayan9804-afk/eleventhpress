@@ -2978,6 +2978,26 @@ model ReadingAlert {
   @@index([userId])
 }
 
+// Saved opportunities (Knowledge Directory) and organisations (Global
+// Directories), synced to the reader's account. src/lib/directory-saves.ts.
+model DirectorySave {
+  id            String   @id @default(cuid())
+  userId        String
+  kind          String // OPP (ref = opportunity slug) | ORG (ref = "collection/slug")
+  ref           String
+  title         String
+  // What the saved-list sheet shows without a lookup (organiser, deadline, country...).
+  data          Json?
+  list          String   @default("Saved")
+  // Deadline reminders already sent for this save: 30, 7, 1 (days before).
+  remindersSent Int[]    @default([])
+  createdAt     DateTime @default(now())
+
+  @@unique([userId, kind, ref])
+  @@index([userId])
+  @@index([kind, ref])
+}
+
 // One row per sign-in (the session JWT's sid), for Profile → "Where you're
 // signed in" and signing out individual devices. src/lib/user-sessions.ts.
 model UserSession {

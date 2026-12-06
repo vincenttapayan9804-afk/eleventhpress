@@ -12,6 +12,7 @@ import { purgeExpiredResearchData } from "@/lib/research-assistant";
 import { sendNotificationDigests } from "@/lib/notification-digest";
 import { sendReviewReminders } from "@/lib/review-reminders";
 import { sendReadingAlerts } from "@/lib/reading-alerts";
+import { sendDeadlineReminders, sendDirectoryAlerts } from "@/lib/directory-saves-server";
 import { sendInvoiceReminders } from "@/lib/invoice-reminders";
 import { sweepStudyGuides } from "@/lib/study-guide/server";
 import { submitSitemapToIndexNow } from "@/lib/indexnow";
@@ -100,6 +101,9 @@ const SWEEPS = [
     run: async () => ({
       reminders: await sendReviewReminders(),
       readingAlerts: await sendReadingAlerts(),
+      // Saved searches, followed organisers and saved-deadline reminders (both directories).
+      directoryAlerts: await sendDirectoryAlerts().catch((e) => ({ error: String(e) })),
+      deadlineReminders: await sendDeadlineReminders().catch((e) => ({ error: String(e) })),
       invoiceReminders: await sendInvoiceReminders(),
       digest: await sendNotificationDigests(),
     }),

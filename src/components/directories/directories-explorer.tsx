@@ -2,7 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, Filter, Loader2, Plus, Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Filter, Globe2, Loader2, Plus, Search, SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { SingleSelect } from "@/components/directory/directory-home";
@@ -10,6 +10,7 @@ import { DIR_SORTS, dirQueryString, isFiltered, type DirQuery, type DirSort } fr
 import { SOURCE_LABEL } from "@/lib/directories/source-labels";
 import type { PublicRecord } from "@/lib/directories/types";
 import { EntryCard, SavedButton, SuggestEntryDialog } from "./directories-client";
+import { CompareTray, SaveSearchButton, WorldMap } from "@/components/directory/phase1-ui";
 
 const SORT_LABEL: Record<DirSort, string> = { relevance: "Best match", name: "Name A to Z", newest: "Newest added", country: "Country" };
 
@@ -122,6 +123,7 @@ export function DirectoryResults({ items, total, page, pages, query, options, fi
   items: PublicRecord[]; total: number; page: number; pages: number; query: DirQuery; options: DirFilterOptions; fixedDir?: string | null; publisher: string; title?: string;
 }) {
   const { go: push, pending } = useGo(query, fixedDir);
+  const [showMap, setShowMap] = useState(false);
   const top = useRef<HTMLElement>(null);
   const go = (p: Partial<DirQuery>, scroll = false) => push(p, scroll ? top.current : null);
   const names = Object.fromEntries(options.directories);
@@ -165,9 +167,27 @@ export function DirectoryResults({ items, total, page, pages, query, options, fi
                 </SheetContent>
               </Sheet>
               <SingleSelect ariaLabel="Sort" value={query.sort} onChange={(v) => go({ sort: v as DirSort })} className="w-44" options={DIR_SORTS.map((k) => ({ value: k, label: SORT_LABEL[k] }))} />
+              <Button variant="outline" className="gap-2" aria-pressed={showMap} onClick={() => setShowMap((v) => !v)} data-testid="gd-map-toggle">
+                <Globe2 className="size-4" /> {showMap ? "Hide map" : "Map"}
+              </Button>
               <SavedButton directoryNames={names} />
             </div>
           </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <SaveSearchButton kind="DIR_SEARCH" query={dirQueryString({ ...query, page: 1, sort: "relevance" }).replace(/^\?/, "")} className="h-9" />
+            <span className="text-xs text-muted-foreground">Get an email when new organisations match this search.</span>
+          </div>
+          {showMap && (
+            <div className="mt-4">
+              <WorldMap
+                counts={Object.fromEntries(options.countries.map(([c, , n]) => [c, n]))}
+                selected={query.country}
+                onPick={(c) => go({ country: c }, true)}
+                noun={["entry", "entries"]}
+                note={`Entries by the country of the organisation${fixedDir ? " in this directory" : ""}. International bodies are not on the map. Click a country to filter.`}
+              />
+            </div>
+          )}
           {title && <p className="mt-1 text-sm text-muted-foreground" aria-live="polite">{total === 0 ? "No entries" : `Showing ${from.toLocaleString("en")}–${(from + items.length - 1).toLocaleString("en")} of ${total.toLocaleString("en")}`}</p>}
           {!title && total > 0 && <p className="mt-1 text-sm text-muted-foreground" aria-live="polite">Showing {from.toLocaleString("en")}–{(from + items.length - 1).toLocaleString("en")}</p>}
 
@@ -214,6 +234,7 @@ export function DirectoryResults({ items, total, page, pages, query, options, fi
           )}
         </div>
       </div>
+      <CompareTray kind="ORG" />
     </section>
   );
 }

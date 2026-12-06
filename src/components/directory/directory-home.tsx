@@ -16,6 +16,7 @@ import {
 import type { PublicOpportunity } from "@/lib/knowledge-directory-server";
 import { AREA_ICON, Countdown, SaveButton, StatusDot, isUndated, TrustBadge, verificationHelp, countryName, fmtDate, useSaved } from "./directory-ui";
 import { SuggestDialog } from "./suggest-dialog";
+import { AccountSyncNote, CompareToggle, CompareTray, MoveToList, SaveSearchButton, WorldMap, groupByList, useAccount } from "./phase1-ui";
 import { SourceCarousel } from "./source-carousel";
 import { areaCover } from "@/lib/knowledge-directory-covers";
 
@@ -39,6 +40,9 @@ interface Props {
   stats: DirectoryStats;
   publisher: string;
   filterOptions: FilterOptions;
+  /** Open listings naming each eligible country, for the map. */
+  countryCounts?: Record<string, number>;
+  openToAll?: number;
 }
 
 /** Option lists for the filter dropdowns, with display names worked out on the server so server and browser always agree. */
@@ -101,7 +105,10 @@ function OpportunityCard({ o }: { o: PublicOpportunity }) {
           </span>
           <span className="truncate">{o.subtype || area?.label}</span>
         </div>
-        <SaveButton item={{ slug: o.slug, title: o.title, organiserName: o.organiserName, closesAt: o.closesAt, rolling: o.rolling, timezone: o.timezone }} />
+        <div className="flex shrink-0 items-center gap-1.5">
+          <CompareToggle kind="OPP" item={{ ref: o.slug, title: o.title }} />
+          <SaveButton item={{ slug: o.slug, title: o.title, organiserName: o.organiserName, closesAt: o.closesAt, rolling: o.rolling, timezone: o.timezone }} />
+        </div>
       </div>
       <h3 className="mt-3 font-display text-lg leading-snug text-foreground">
         <Link href={`/directory/${o.slug}`} className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none group-hover:text-primary">
@@ -289,7 +296,10 @@ function FilterPanel({ query, go, options }: { query: DirectoryQuery; go: (p: Pa
 
 function SavedSheet() {
   const saved = useSaved();
+  const acct = useAccount();
   const count = saved.items.length;
+  const groups = groupByList(saved.items);
+  const lists = groups.map(([l]) => l);
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -301,25 +311,32 @@ function SavedSheet() {
       <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-md">
         <SheetHeader>
           <SheetTitle className="font-display text-xl">Saved opportunities</SheetTitle>
-          <SheetDescription>Kept on this device only. No account needed, and nothing is sent to us.</SheetDescription>
+          <SheetDescription>{acct.status === "signed-in" ? "Synced to your account, on every device you sign in on." : "Kept on this device. No account needed."}</SheetDescription>
         </SheetHeader>
         <div className="space-y-2 px-4 pb-6">
+          <AccountSyncNote kind="OPP" />
           {saved.items.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
               <Bookmark className="mx-auto mb-2 size-6" aria-hidden /> Tap the bookmark on any listing to keep it here.
             </div>
           ) : (
             <>
-              {saved.items.map((i) => (
+              {groups.map(([list, rows]) => (
+                <div key={list} className="space-y-2 pt-2">
+                  {(groups.length > 1 || acct.status === "signed-in") && <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{list} <span className="tabular-nums">({rows.length})</span></h3>}
+              {rows.map((i) => (
                 <div key={i.slug} className="flex items-start gap-3 rounded-xl border border-border/70 p-3">
                   <div className="min-w-0 flex-1">
                     <Link href={`/directory/${i.slug}`} className="font-medium hover:text-primary">{i.title}</Link>
                     <p className="text-xs text-muted-foreground">{i.organiserName}</p>
                     <div className="mt-1"><Countdown closesAt={i.closesAt} rolling={i.rolling} status="OPEN" compact tz={i.timezone ?? null} /></div>
+                    {acct.status === "signed-in" && <MoveToList current={i.list || "Saved"} lists={lists} label={i.title} onMove={(l) => saved.move(i.slug, l)} />}
                   </div>
                   <button type="button" onClick={() => saved.remove(i.slug)} aria-label={`Remove ${i.title}`} className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground">
                     <X className="size-4" />
                   </button>
+                </div>
+              ))}
                 </div>
               ))}
               <button type="button" onClick={saved.clear} className="pt-2 text-xs text-muted-foreground underline-offset-2 hover:underline">Clear all</button>
@@ -331,7 +348,8 @@ function SavedSheet() {
   );
 }
 
-export function DirectoryHome({ items, total, page, pages, query, stats, publisher, filterOptions }: Props) {
+export function DirectoryHome({ items, total, page, pages, query, stats, publisher, filterOptions, countryCounts = {}, openToAll = 0 }: Props) {
+  const [showMap, setShowMap] = useState(false);
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [text, setText] = useState(query.q);
@@ -557,9 +575,27 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
                   </SheetContent>
                 </Sheet>
                 <SingleSelect ariaLabel="Sort" value={query.sort} onChange={(v) => go({ sort: v as DirectoryQuery["sort"] })} className="w-48" options={SORTS.map((k) => ({ value: k, label: SORT_LABEL[k] }))} />
+                <Button variant="outline" className="gap-2" aria-pressed={showMap} onClick={() => setShowMap((v) => !v)} data-testid="kd-map-toggle">
+                  <Globe2 className="size-4" /> {showMap ? "Hide map" : "Map"}
+                </Button>
                 <SavedSheet />
               </div>
             </div>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <SaveSearchButton kind="KD_SEARCH" query={directoryQueryString({ ...query, page: 1, sort: "deadline", status: "open" }).replace(/^\?/, "")} className="h-9" />
+              <span className="text-xs text-muted-foreground">Get an email when new listings match this search.</span>
+            </div>
+            {showMap && (
+              <div className="mt-4">
+                <WorldMap
+                  counts={countryCounts}
+                  selected={query.country}
+                  onPick={(c) => go({ country: c }, true)}
+                  noun={["listing", "listings"]}
+                  note={`Open listings limited to named countries. ${openToAll} more are open to people from anywhere. Click a country to see what is open to people living there.`}
+                />
+              </div>
+            )}
 
             <div className="mt-4 flex flex-wrap items-center gap-1.5 rounded-full border border-border/70 bg-muted/40 p-1" role="tablist" aria-label="Status">
               {STATUS_TABS.map((s) => (
@@ -721,9 +757,10 @@ export function DirectoryHome({ items, total, page, pages, query, stats, publish
               </Button>
             </div>
           </div>
-          <p className="relative mt-6 flex items-center gap-1.5 text-xs text-white/60"><BadgeCheck className="size-3.5" aria-hidden /> No paid placement. No fees to apply through this directory. No tracking of what you save.</p>
+          <p className="relative mt-6 flex items-center gap-1.5 text-xs text-white/60"><BadgeCheck className="size-3.5" aria-hidden /> No paid placement. No fees to apply through this directory. Saves stay on your device unless you sign in to sync them.</p>
         </div>
       </section>
+      <CompareTray kind="OPP" />
     </div>
   );
 }

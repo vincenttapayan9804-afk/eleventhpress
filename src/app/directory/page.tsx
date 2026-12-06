@@ -49,7 +49,7 @@ export default async function DirectoryPage({ searchParams }: { searchParams: SP
   const brand = await resourceBrandFor(await getCurrentTenant().catch(() => null));
   const now = new Date();
   const [result, stats] = await Promise.all([searchOpportunities(query, now), directoryStats(now)]);
-  const { countryList: _countries, fieldList, languageList, ...summary } = stats; void _countries;
+  const { countryList: _countries, fieldList, languageList, countryCounts, openToAll, ...summary } = stats; void _countries;
   const named = (codes: readonly string[], type: "region" | "language") => {
     const dn = new Intl.DisplayNames(["en"], { type });
     return codes.map((c): [string, string] => [c, dn.of(c) ?? c]).sort((a, b) => a[1].localeCompare(b[1], "en"));
@@ -94,6 +94,8 @@ export default async function DirectoryPage({ searchParams }: { searchParams: SP
         stats={summary}
         publisher={brand.shortName}
         filterOptions={filterOptions}
+        countryCounts={countryCounts}
+        openToAll={openToAll}
       />
     </DirectoryPageShell>
   );

@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getSessionFromHeaders } from "@/lib/auth";
 import { ALERT_KINDS, alertLabel } from "@/lib/reading-alerts";
+import { isDirectoryAlertKind, normaliseSearch } from "@/lib/directory-saves";
 
-const MAX_ALERTS = 25;
+const MAX_ALERTS = 50;
 
 /** Reading alerts. GET list · POST { kind, query, frequency } · DELETE ?id= · PATCH { id, frequency } */
 export async function GET(req: NextRequest) {
@@ -18,13 +19,16 @@ export async function POST(req: NextRequest) {
   if (!session) return NextResponse.json({ error: "Unauthenticated" }, { status: 401 });
   const b = (await req.json().catch(() => ({}))) as { kind?: string; query?: string; frequency?: string };
   const kind = (ALERT_KINDS as readonly string[]).includes(b.kind || "") ? b.kind! : null;
-  const query = (b.query || "").trim().slice(0, 120) || (kind === "MAGAZINE" ? "magazines" : "");
+  let query = (b.query || "").trim().slice(0, isDirectoryAlertKind(kind || "") ? 400 : 120) || (kind === "MAGAZINE" ? "magazines" : "");
+  // A saved search keeps only its filters, so "all opportunities" is a valid (empty) search.
+  if (kind === "KD_SEARCH" || kind === "DIR_SEARCH") query = normaliseSearch(kind, query) || "all";
   if (!kind || !query) return NextResponse.json({ error: "Choose what to be alerted about" }, { status: 400 });
-  const frequency = b.frequency === "DAILY" ? "DAILY" : "WEEKLY";
+  let frequency = b.frequency === "DAILY" ? "DAILY" : "WEEKLY";
   const count = await db.readingAlert.count({ where: { userId: session.userId } });
   if (count >= MAX_ALERTS) return NextResponse.json({ error: `You can keep up to ${MAX_ALERTS} alerts` }, { status: 400 });
   const existing = await db.readingAlert.findFirst({ where: { userId: session.userId, kind, query: { equals: query, mode: "insensitive" } } });
   if (existing) return NextResponse.json({ alert: { ...existing, label: alertLabel(kind, query) }, existing: true });
+  if (isDirectoryAlertKind(kind) && b.frequency !== "DAILY" && b.frequency !== "WEEKLY") frequency = "DAILY";
   const alert = await db.readingAlert.create({ data: { userId: session.userId, kind, query, frequency, lastSentAt: new Date() } });
   return NextResponse.json({ alert: { ...alert, label: alertLabel(kind, query) } });
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { pushClear, pushMove, pushRemove, pushSave, registerSync, type ServerSave } from "./account-sync";
 import { useSyncExternalStore } from "react";
 import {
   Accessibility, BadgeCheck, BookOpen, Bookmark, BookmarkCheck, Briefcase, CalendarDays, Cpu, FlaskConical, Globe2, GraduationCap, HeartHandshake, Library, Network, Plane, Sprout, MessageSquarePlus, TrendingUp, Award, Users, type LucideIcon,
@@ -107,7 +108,7 @@ export function Countdown({ closesAt, rolling, status, compact, tz = null, start
   );
 }
 
-// ── Saved list (kept on this device only; no account needed) ────────────────
+// ── Saved list: on this device for guests, synced to the account once signed in ──
 
 export interface SavedItem {
   slug: string;
@@ -116,6 +117,7 @@ export interface SavedItem {
   closesAt: string | null;
   rolling: boolean;
   timezone?: string | null;
+  list?: string;
 }
 
 const KEY = "kd-saved-v1";
@@ -126,7 +128,7 @@ function read(): SavedItem[] {
   if (cache) return cache;
   try {
     const v = JSON.parse(localStorage.getItem(KEY) || "[]");
-    cache = Array.isArray(v) ? v.filter((x) => x && typeof x.slug === "string").slice(0, 200) : [];
+    cache = Array.isArray(v) ? v.filter((x) => x && typeof x.slug === "string").slice(0, 500) : [];
   } catch {
     cache = [];
   }
@@ -143,10 +145,25 @@ function write(next: SavedItem[]) {
 }
 const EMPTY: SavedItem[] = [];
 
+const toServer = (i: SavedItem) => ({
+  ref: i.slug,
+  title: i.title,
+  list: i.list,
+  data: { organiserName: i.organiserName, closesAt: i.closesAt, rolling: i.rolling, timezone: i.timezone ?? null },
+});
+function fromServer(s: ServerSave): SavedItem {
+  const d = s.data as { organiserName?: string; closesAt?: string | null; rolling?: boolean; timezone?: string | null };
+  return { slug: s.ref, title: s.title, organiserName: d.organiserName ?? "", closesAt: d.closesAt ?? null, rolling: !!d.rolling, timezone: d.timezone ?? null, list: s.list };
+}
+function startSync() {
+  registerSync({ kind: "OPP", local: () => read().map(toServer), apply: (items) => write(items.map(fromServer)) });
+}
+
 export function useSaved() {
   const items = useSyncExternalStore(
     (l) => {
       listeners.add(l);
+      startSync();
       const onStorage = (e: StorageEvent) => {
         if (e.key === KEY) {
           cache = null;
@@ -165,9 +182,28 @@ export function useSaved() {
   return {
     items,
     has: (slug: string) => items.some((i) => i.slug === slug),
-    toggle: (item: SavedItem) => write(items.some((i) => i.slug === item.slug) ? items.filter((i) => i.slug !== item.slug) : [item, ...items]),
-    remove: (slug: string) => write(items.filter((i) => i.slug !== slug)),
-    clear: () => write([]),
+    toggle: (item: SavedItem) => {
+      if (items.some((i) => i.slug === item.slug)) {
+        write(items.filter((i) => i.slug !== item.slug));
+        void pushRemove("OPP", item.slug);
+      } else {
+        write([item, ...items]);
+        void pushSave("OPP", toServer(item));
+      }
+    },
+    remove: (slug: string) => {
+      write(items.filter((i) => i.slug !== slug));
+      void pushRemove("OPP", slug);
+    },
+    move: async (slug: string, list: string) => {
+      const err = await pushMove("OPP", slug, list);
+      if (!err) write(read().map((i) => (i.slug === slug ? { ...i, list } : i)));
+      return err;
+    },
+    clear: () => {
+      write([]);
+      void pushClear("OPP");
+    },
   };
 }
 

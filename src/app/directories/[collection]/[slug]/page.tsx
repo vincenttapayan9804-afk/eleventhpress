@@ -14,6 +14,8 @@ import { TrustBadge } from "@/components/directory/directory-ui";
 import { PremiumPanel } from "@/components/directories/directories-ui";
 import { EntryCard, SaveEntryButton, ShareButton } from "@/components/directories/directories-client";
 import { Button } from "@/components/ui/button";
+import { CompareToggle, CompareTray, FollowButton } from "@/components/directory/phase1-ui";
+import { organiserQuery } from "@/lib/directory-saves";
 
 export const dynamic = "force-dynamic";
 
@@ -91,7 +93,10 @@ export default async function EntryPage({ params }: { params: P }) {
             <Button asChild className="h-10 gap-1.5"><a href={e.url} target="_blank" rel="noopener noreferrer">Official website <ArrowUpRight className="size-4" /></a></Button>
             <SaveEntryButton e={e} variant="full" />
             <ShareButton title={e.name} />
+            <CompareToggle kind="ORG" variant="full" item={{ ref: `${e.collection}/${e.slug}`, title: e.name }} />
+            <FollowButton query={organiserQuery(e.name, e.url)} name={e.name} />
           </div>
+          <p className="mt-2 text-xs text-muted-foreground">Follow to get an email when {e.name} has a new opportunity listed in the Knowledge Directory.</p>
           {premium.length > 0 && (
             <section className="mt-10 rounded-2xl border border-[var(--gold-400)]/40 bg-gradient-to-br from-[var(--gold-400)]/10 to-transparent p-5" aria-labelledby="dir-premium">
               <h2 id="dir-premium" className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-700)] dark:text-[var(--gold-300)]">Premium data</h2>
@@ -142,6 +147,7 @@ export default async function EntryPage({ params }: { params: P }) {
         <div className="mt-4 grid gap-3 md:grid-cols-3">{more.map((x) => <EntryCard key={x.id} e={x} />)}</div>
       </section>}
       {more.length === 0 && <div className="pb-20" />}
+      <CompareTray kind="ORG" />
     </DirectoryPageShell>
   );
 }

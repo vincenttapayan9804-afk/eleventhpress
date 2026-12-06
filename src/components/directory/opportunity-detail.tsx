@@ -12,6 +12,8 @@ import {
 } from "@/lib/knowledge-directory";
 import type { PublicOpportunity } from "@/lib/knowledge-directory-server";
 import { areaCover } from "@/lib/knowledge-directory-covers";
+import { CompareToggle, CompareTray, FollowButton } from "./phase1-ui";
+import { organiserQuery } from "@/lib/directory-saves";
 import { isUndated, AREA_ICON, Countdown, SaveButton, StatusDot, TrustBadge, verificationHelp, countryName, fmtDate, useNow } from "./directory-ui";
 
 function Fact({ icon: Icon, label, children }: { icon: typeof Clock; label: string; children: React.ReactNode }) {
@@ -153,6 +155,11 @@ export function OpportunityDetail({ o, related, publisher }: { o: PublicOpportun
                   <Button variant="outline" className="h-10 gap-1.5" onClick={() => navigator.clipboard?.writeText(o.officialUrl).then(() => toast.success("Official link copied"))}><Copy className="size-4" /> Link</Button>
                 )}
               </div>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <FollowButton query={organiserQuery(o.organiserName, o.organiserUrl)} name={o.organiserName} />
+                <CompareToggle kind="OPP" variant="full" item={{ ref: o.slug, title: o.title }} />
+              </div>
+              <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">Follow to get an email when {o.organiserName} has a new opportunity listed here.</p>
               <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
                 You apply directly with {o.organiserName}. {publisher} never charges a fee to apply and never asks for payment details.
               </p>
@@ -277,6 +284,7 @@ export function OpportunityDetail({ o, related, publisher }: { o: PublicOpportun
           </div>
         </section>
       )}
+      <CompareTray kind="OPP" />
     </div>
   );
 }

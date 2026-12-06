@@ -190,10 +190,17 @@ export async function directoryStats(now: Date = new Date()) {
   }
   const worldwide = countries.some((c) => c.eligibleCountries.includes("WORLDWIDE") || c.eligibleCountries.length === 0);
   const countrySet = new Set(countries.flatMap((c) => c.eligibleCountries).filter((c) => c !== "WORLDWIDE"));
+  // For the map: open listings that name each country, and how many are open to everyone.
+  const countryCounts: Record<string, number> = {};
+  let openToAll = 0;
+  for (const c of countries) {
+    if (c.eligibleCountries.length === 0 || c.eligibleCountries.includes("WORLDWIDE")) openToAll++;
+    else for (const k of c.eligibleCountries) countryCounts[k] = (countryCounts[k] ?? 0) + 1;
+  }
   // Subjects and languages offered as filter options: only values real listings use, so no option ever leads to nothing.
   const fieldList = [...new Set(countries.flatMap((c) => c.fields).map((f) => f.toLowerCase()).filter((f) => f && f !== "any"))].sort();
   const languageList = [...new Set(countries.flatMap((c) => c.languages).map((l) => l.toLowerCase()))].sort();
-  return { areaCounts, areaTotals, open: openCount, verified, checked, closingSoon, countries: countrySet.size, worldwide, countryList: [...countrySet].sort(), fieldList, languageList };
+  return { areaCounts, areaTotals, open: openCount, verified, checked, closingSoon, countries: countrySet.size, worldwide, countryList: [...countrySet].sort(), fieldList, languageList, countryCounts, openToAll };
 }
 
 export async function getVisibleBySlug(slug: string) {

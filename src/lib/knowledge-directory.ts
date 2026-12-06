@@ -527,8 +527,9 @@ export interface IcsInput {
  * otherwise an all-day "deadline" entry with a reminder two days before.
  * Null when there is no date to put in a calendar.
  */
-export function opportunityIcs(o: IcsInput, pageUrl: string, now: Date = new Date()): string | null {
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Open Knowledge Directory//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT"];
+/** One calendar event (VEVENT lines) for a listing, or null when it has no date. */
+export function opportunityEvent(o: IcsInput, pageUrl: string, now: Date = new Date()): string[] | null {
+  const lines = ["BEGIN:VEVENT"];
   lines.push(`UID:${o.id}@knowledge-directory`, `DTSTAMP:${icsDate(now)}`, `LAST-MODIFIED:${icsDate(o.updatedAt)}`);
   const desc = `${o.organiserName}. Apply only through the official link: ${o.officialUrl}\nDirectory page: ${pageUrl}`;
   if (o.startsAt) {
@@ -541,8 +542,20 @@ export function opportunityIcs(o: IcsInput, pageUrl: string, now: Date = new Dat
   } else {
     return null;
   }
-  lines.push(`DESCRIPTION:${icsEscape(desc)}`, `URL:${o.officialUrl}`, "END:VEVENT", "END:VCALENDAR");
-  return lines.map(icsFold).join("\r\n") + "\r\n";
+  lines.push(`DESCRIPTION:${icsEscape(desc)}`, `URL:${o.officialUrl}`, "END:VEVENT");
+  return lines;
+}
+
+/** A calendar holding the given events, folded and CRLF-terminated. */
+export function icsCalendar(events: string[][], name?: string): string {
+  const head = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Open Knowledge Directory//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  if (name) head.push(`X-WR-CALNAME:${icsEscape(name)}`, "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H");
+  return [...head, ...events.flat(), "END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
+}
+
+export function opportunityIcs(o: IcsInput, pageUrl: string, now: Date = new Date()): string | null {
+  const ev = opportunityEvent(o, pageUrl, now);
+  return ev ? icsCalendar([ev]) : null;
 }
 
 function xmlEscape(s: string): string {
